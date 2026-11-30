@@ -16,7 +16,7 @@ do_not_use_when:
   - "For a password, a number or a masked value: they are out of v1 and get their own task."
   - "To show the error message or the help: they belong to nph-field."
   - "To name the field with the placeholder alone: it disappears when the person types."
-  - "To show a value that cannot be edited: there is no read-only state."
+  - "To hide a value or to switch off the field: readonly shows a value the person reads and copies; disabled turns the field off."
   - "In compact on a touch screen: its 28 px target is for mouse and keyboard only."
 api:
   type:
@@ -36,9 +36,10 @@ api:
     reflects: true
     constraint: >-
       large changes only the height: input/height (default) or
-      control/height-large. compact changes the height, input/height-compact, and
-      the end padding, input/clear-padding-end. Reflects because the internal CSS
-      selects the measures by it. One size per form, the same as the button next
+      control/height-large. compact changes the height, input/height-compact, and,
+      only while the clear button is shown, the end padding, input/clear-padding-end;
+      without the button the end padding is space/control-padding, as the start one.
+      Reflects because the internal CSS selects the measures by it. One size per form, the same as the button next
       to the field.
   value:
     type: string
@@ -92,7 +93,19 @@ api:
     constraint: >-
       The whole piece at state/disabled-opacity, on input/background-disabled, out of the Tab
       order and of the form data. A disabled fieldset disables it too. It wins
-      over invalid.
+      over readonly and invalid.
+  readonly:
+    type: boolean
+    required: false
+    default: "false"
+    reflects: true
+    constraint: >-
+      The read-only state of Figma (property readOnly). The person
+      reads, selects and copies the value, and does not edit it; the field stays
+      focusable (WCAG 2.4.7) and the value is submitted with the form, as the native
+      attribute. The rest border, with no change on hover, and the focus border and
+      halo while it has focus. No error look and no clear button. disabled wins over
+      it, and it wins over invalid.
   invalid:
     type: boolean
     required: false
@@ -210,15 +223,21 @@ states:
   error-focus:
     token: focus/halo-error
     changes_for_user: "The border stays input/border-error and the halo is focus/halo-error."
+  readonly:
+    token: "input/border, input/border-bottom"
+    changes_for_user: "The resting split border, also on hover, with no error look and no clear button; the focus border and halo stay visible while the field has focus."
   disabled:
     token: state/disabled-opacity
-    changes_for_user: "The whole piece at state/disabled-opacity on input/background-disabled, with the whole border in input/border-disabled; it does not respond and wins over the error."
+    changes_for_user: "The whole piece at state/disabled-opacity on input/background-disabled, with the whole border in input/border-disabled; it does not respond and wins over readonly and the error."
 business_rules:
   - "The end icon always clears the value; swapping the icon changes only the art."
   - "The clear button shows only when there is a value; after clearing, the focus goes back to the field."
   - "Typing and clearing fire the native input and change; setting value from code fires nothing."
   - "Enter submits the form, through its default button, as a native field does."
-  - "disabled wins over invalid: no error look on a field the person cannot edit."
+  - "disabled wins over readonly and invalid: no error look on a field the person cannot edit."
+  - "readonly wins over invalid. The value of a readonly field is submitted with the form, and the clear button is not shown."
+  - "Only the border color changes with a transition, on hover and on focus, in motion/hover-duration and motion/hover-easing; the focus halo appears at once. A color change is not motion, so reduced motion does not touch it."
+  - "In compact the end padding is input/clear-padding-end only while the clear button is shown; without it (no icon-end, an empty, inactive or readonly field) it is space/control-padding."
 domain_errors:
   - "invalid: the value needs correction; nph-field writes the sentence and passes it as description."
 tokens:
@@ -227,7 +246,7 @@ tokens:
   radius: radius/control
   border: "border/width, in input/border (top and sides) and input/border-bottom (bottom line) at rest, and in input/border-hover, focus/border, input/border-error or input/border-disabled (disabled) on the whole border"
   background: "input/background; input/background-disabled when disabled"
-  padding: "space/control-padding; the end one is input/clear-padding-end in compact"
+  padding: "space/control-padding; the end one is input/clear-padding-end in compact, only while the clear button is shown"
   gap: space/inline
   value: "text/body-md in input/foreground"
   placeholder: "text/body-md in input/muted-foreground"
@@ -236,6 +255,7 @@ tokens:
   clear_target: "icon/size-sm with space/inline-tight around it"
   focus: "focus/border, focus/halo, focus/halo-error, focus/ring-width, focus/radius-control, focus/border-radius-control and focus/radius-control-with-border"
   disabled: state/disabled-opacity
+  motion: [motion/hover-duration, motion/hover-easing]
 ai_hints:
   - "Use nph-input for a one-line value; for multi-line text, a password, a number or a mask, nph-input is not the piece."
   - "Put nph-input inside nph-field when the field needs a label, help or an error message; on its own, give it a name with nph-label for or label."
@@ -310,7 +330,7 @@ the help and the error message belong to `nph-field`; the input shows only the `
 - **For a password, a number or a masked value** — they are out of v1 and get their own task.
 - **To show the error message or the help** — they belong to `nph-field`.
 - **To name the field with the placeholder alone** — it disappears when the person types.
-- **To show a value that cannot be edited** — there is no read-only state.
+- **To hide a value or to switch off the field** — `readonly` shows a value the person reads and copies; `disabled` turns the field off.
 - **In `compact` on a touch screen** — its 28 px target is for mouse and keyboard only.
 
 ## Variants
@@ -320,8 +340,10 @@ not create a variant.
 
 **By size:** `compact` (`input/height-compact`), `default` (`input/height`, 38) and
 `large` (`control/height-large`). `large` changes only the height; `compact` also changes the
-end padding to `input/clear-padding-end`, in every state, so the 24 × 24 clear target fits and
-the X sits 12 px from the end border, as the start icon does from the start border.
+end padding to `input/clear-padding-end` while the clear button is shown, so the 24 × 24 clear
+target fits and the X sits 12 px from the end border, as the start icon does from the start
+border. Without the clear button (no `icon-end`, an empty, inactive or `readonly` field) the end
+padding is `space/control-padding`, the same as the start.
 
 **By density:** `not_applicable`.
 
@@ -346,9 +368,10 @@ the X sits 12 px from the end border, as the start icon does from the start bord
 | `foco-limpar` | `focus/border`, `focus/halo` | The container keeps the resting split border (`input/border`, `input/border-bottom`); the border at `focus/border-radius-control` and the halo at `focus/radius-control-with-border` sit around the 24 × 24 clear target. In `compact` the halo goes 3 px past the top and the bottom of the field, only while the button has focus |
 | `erro` | `input/border-error` | The border is `input/border-error`, also on hover |
 | `erro-foco` | `input/border-error`, `focus/halo-error` | The border stays `input/border-error` and the halo is `focus/halo-error` |
+| `leitura` (`readonly`) | `input/border`, `input/border-bottom` | The resting split border, also on hover, with no error look and no clear button; the focus border and halo stay visible while the field has focus |
 | `disabled` | `state/disabled-opacity`, `input/background-disabled` | The whole piece at `state/disabled-opacity` on `input/background-disabled`, with the whole border in `input/border-disabled` |
 
-**Feedback and focus:** `disabled` wins over everything; `erro` keeps its border on hover and
+**Feedback and focus:** `disabled` wins over everything; `readonly` wins over `erro`; `erro` keeps its border on hover and
 on focus; with `erro` and the focus on the clear button, the container is `input/border-error` and
 the target takes the usual focus. The field shows its focus whenever it has it; the clear
 button shows its own only for the keyboard.
@@ -361,7 +384,10 @@ button shows its own only for the keyboard.
 - Typing and clearing fire the native `input` and `change`; setting `value` from code fires
   nothing.
 - Enter submits the form, through its default button, as a native field does.
-- `disabled` wins over `invalid`.
+- `disabled` wins over `readonly` and `invalid`; `readonly` wins over `invalid`.
+- A `readonly` field submits its value with the form, and shows no clear button.
+- Only the border color changes with a transition, on hover and on focus; the focus halo appears at once.
+- In `compact` the end padding is `input/clear-padding-end` only while the clear button is shown.
 
 **Domain error states:** `invalid`, when the value needs correction. `nph-field` writes the
 sentence and passes it to the input as `description`.
@@ -399,7 +425,7 @@ which names it on its own with `for`; `nph-icon`, through the start and end icon
 
 | Part | Token |
 |---|---|
-| Container | Height `input/height`, `control/height-large` or `input/height-compact`; width `layout/input-width`; radius `radius/control`; border `border/width`, with `input/border` on top and sides and `input/border-bottom` below at rest; side padding `space/control-padding`, with the end one `input/clear-padding-end` in `compact`; gap `space/inline`; background `input/background` |
+| Container | Height `input/height`, `control/height-large` or `input/height-compact`; width `layout/input-width`; radius `radius/control`; border `border/width`, with `input/border` on top and sides and `input/border-bottom` below at rest; side padding `space/control-padding`, with the end one `input/clear-padding-end` in `compact` while the clear button is shown; gap `space/inline`; background `input/background` |
 | Value | `text/body-md`, `input/foreground` |
 | Placeholder | `text/body-md`, `input/muted-foreground` |
 | Start and end icons | `icon/size-sm`, `input/muted-foreground` |
@@ -408,7 +434,7 @@ which names it on its own with `for`; `nph-icon`, through the start and end icon
 | Disabled | `state/disabled-opacity` on `input/background-disabled` |
 
 **Usage restrictions:** `input/background-disabled` is only the disabled background. The width may stretch
-to the parent, with no minimum. There is no motion.
+to the parent, with no minimum. Motion: only the border color changes with a transition, on hover and on focus, in `motion/hover-duration` and `motion/hover-easing`; the focus halo appears at once, and reduced motion does not touch the color change.
 
 **AI hints:**
 
@@ -447,8 +473,8 @@ with `name` and `autocomplete` for the form.
 - **Invalid combinations:** a `type` outside the five; a `size` outside the three; an icon
   value outside `none` and the core; `icon-end` without `clear-label`; `invalid` without the
   sentence in `nph-field`.
-- **Do not create without a decision:** a password, number or mask type, a read-only state,
-  `maxlength`, `pattern`, `inputmode`, a color property, motion or an event of its own.
+- **Do not create without a decision:** a password, number or mask type,
+  `maxlength`, `pattern`, `inputmode`, a color property, motion beyond the border color or an event of its own.
 
 ## Sources and decisions
 

@@ -2,9 +2,9 @@
  * `nph-dialog` — the modal window that blocks the page until the person finishes or
  * cancels a short task.
  *
- * Contract accepted in Figma (board `1368:27`, frame `2277:2`, set `2268:52262`, parts
- * `.nph-dialog/destaque` `2268:52091` and `.nph-dialog/conteúdo` `2311:5339`), recorded as
- * text in the evidence of the `figma-docs-accepted` gate of DSA-44, sheet
+ * Contract accepted in Figma, recorded as text in the evidence of the `figma-docs-accepted`
+ * gate of DSA-44; the highlight icon is the board `8566:74275` and the part
+ * `.nph-dialog/destaque` `8566:74299` (DSA-44 D3, DSA-131), sheet
  * `fichas/nph-dialog.md`, `design.md` and decision P87 — nph-dialog: API and semantics:
  * - `heading`: the title, always present. It is the `<h2>` of the header and the name of
  *   the dialog on screen and for the screen reader;
@@ -12,8 +12,15 @@
  * - `size`: `sm`, `md` (default) or `lg` — the Figma `tamanho` P, M and G. It sets the
  *   width CEILING: the dialog hugs its content, from `layout/dialog-min-width` up to
  *   `layout/dialog-sm`, `-md` or `-lg`;
- * - `actions`: `inline` (default) or `stacked` — the Figma `ações`. `stacked` puts the
- *   footer buttons one per line, the primary on top, below the `md` breakpoint (D1);
+ * - `status`: `info`, `success`, `warning` or `error`; none by default, and then nothing
+ *   changes (DSA-44 D3). With a status, a highlight icon sits before the title, aligned to
+ *   its top: a solid Font Awesome icon in a square box, decorative (`aria-hidden`), because
+ *   the title carries the meaning. A value outside the list warns in development and draws
+ *   no icon (the rule of P21);
+ * - every dialog stacks its footer buttons by itself below the `md` breakpoint: one per
+ *   line, full width, the primary on top; from `md` they stay in a row (DSA-44 D1).
+ *   `actions` (`inline` or `stacked`, the old Figma `ações`) has no effect any more: it is
+ *   deprecated, warns once in development when set, and leaves in 6.0.0;
  * - `hide-close`: turns off the close button, which is on by default. `close-label` is
  *   its accessible name, already localized, and is required while the button is shown;
  * - `header-separator` and `footer-separator`: the lines that separate long content from
@@ -34,7 +41,7 @@
  *   (`close-button`) or, with `close-on-backdrop`, a click on the veil (`backdrop`). A piece
  *   that mounts the dialog asks for the other origins with `requestClose(source)` (`open-key`,
  *   `command-run`). `preventDefault()` keeps it open. Setting `open` from code never fires it;
- * - no highlight icon yet (D3), no `::part` and no color property.
+ * - no `::part` and no color property.
  *
  * LAYER — the window is a native `<dialog>` opened with `showModal()`: it lives in the
  * top layer (no `z-index`, no clipping), the rest of the page is inert, and the veil
@@ -51,8 +58,7 @@
  * reaches it; no Tab trap is written in JavaScript.
  *
  * Invalid input does not render and emits `console.error` only in development, one per
- * cause while it lasts (the rule of P21): an empty `heading`, a `size` or an `actions`
- * outside the lists. An empty `close-label` with the close button on draws the dialog
+ * cause while it lasts (the rule of P21): an empty `heading` or a `size` outside the list. An empty `close-label` with the close button on draws the dialog
  * without the button and says why. Opening a dialog over another opens it and emits
  * `console.warn` in development: the board says to finish or close the first one.
  */
@@ -60,6 +66,7 @@ import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 
 import '../nph-button/nph-button';
+import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
 import dialogCss from './nph-dialog.css?inline';
 
@@ -71,8 +78,28 @@ export const NPH_DIALOG_CLOSE_EVENT = 'nph-close';
 export const NPH_DIALOG_SIZES = ['sm', 'md', 'lg'] as const;
 export type NphDialogSize = (typeof NPH_DIALOG_SIZES)[number];
 
+/** The status of the highlight icon (DSA-44 D3). */
+export const NPH_DIALOG_STATUSES = ['info', 'success', 'warning', 'error'] as const;
+export type NphDialogStatus = (typeof NPH_DIALOG_STATUSES)[number];
+
+/** The solid Font Awesome icon of each status. */
+const STATUS_ICON: Readonly<Record<NphDialogStatus, string>> = {
+  info: 'circle-info',
+  success: 'circle-check',
+  warning: 'triangle-exclamation',
+  error: 'circle-xmark',
+};
+
+/**
+ * @deprecated `actions` has no effect since DSA-131 (DSA-44 D1): every dialog stacks its footer
+ * buttons below the `md` breakpoint. The list leaves in 6.0.0.
+ */
 export const NPH_DIALOG_ACTIONS = ['inline', 'stacked'] as const;
+/** @deprecated See `NPH_DIALOG_ACTIONS`. */
 export type NphDialogActions = (typeof NPH_DIALOG_ACTIONS)[number];
+
+/** `actions` warns once per page, not once per dialog. */
+let warnedActions = false;
 
 /**
  * What the person used to ask for the close. The dialog itself reports `escape`,
@@ -291,9 +318,11 @@ export class NphDialog extends LitElement {
   static override properties = {
     heading: { type: String },
     description: { type: String },
-    /* `size`, `actions`, the separators, `hide-close` and `open` reflect: the internal CSS selects by them. */
+    /* `size`, `status`, the separators, `hide-close` and `open` reflect: the internal CSS selects by them. */
     size: { type: String, reflect: true },
-    actions: { type: String, reflect: true },
+    status: { type: String, reflect: true },
+    /* Deprecated, no effect: it does not reflect any more. */
+    actions: { type: String },
     hideClose: { type: Boolean, attribute: 'hide-close', reflect: true },
     closeLabel: { type: String, attribute: 'close-label' },
     headerSeparator: { type: Boolean, attribute: 'header-separator', reflect: true },
@@ -316,8 +345,11 @@ export class NphDialog extends LitElement {
   /** The width ceiling. `md` by default. */
   declare size: NphDialogSize;
 
-  /** How the footer buttons sit below the `md` breakpoint. `inline` by default. */
-  declare actions: NphDialogActions;
+  /** The highlight icon: `info`, `success`, `warning` or `error`. None by default (DSA-44 D3). */
+  declare status: NphDialogStatus | null;
+
+  /** @deprecated No effect: every dialog stacks its footer buttons below `md` (DSA-44 D1). Leaves in 6.0.0. */
+  declare actions: NphDialogActions | null;
 
   /** Turns off the close button. */
   declare hideClose: boolean;
@@ -363,13 +395,15 @@ export class NphDialog extends LitElement {
   });
   private returnFocus: Element | null = null;
   private reported: readonly string[] = [];
+  private warnedStatus: string | null = null;
 
   constructor() {
     super();
     this.heading = '';
     this.description = '';
     this.size = 'md';
-    this.actions = 'inline';
+    this.status = null;
+    this.actions = null;
     this.hideClose = false;
     this.closeLabel = '';
     this.headerSeparator = false;
@@ -410,7 +444,6 @@ export class NphDialog extends LitElement {
   protected override willUpdate(_changed: PropertyValues<this>): void {
     const heading = (this.heading ?? '').trim();
     const size = this.size ?? '';
-    const actions = this.actions ?? '';
     const errors: string[] = [];
     if (heading === '') {
       errors.push('heading is required: it is the name of the dialog; nothing was drawn.');
@@ -418,10 +451,18 @@ export class NphDialog extends LitElement {
     if (!oneOf(NPH_DIALOG_SIZES, size)) {
       errors.push(`size "${size}" does not exist. Use ${NPH_DIALOG_SIZES.join(', ')}; nothing was drawn.`);
     }
-    if (!oneOf(NPH_DIALOG_ACTIONS, actions)) {
-      errors.push(`actions "${actions}" does not exist. Use ${NPH_DIALOG_ACTIONS.join(', ')}; nothing was drawn.`);
-    }
     this.valid = errors.length === 0;
+    if (this.actions !== null && !warnedActions) {
+      warnedActions = true;
+      devWarn('actions is deprecated and has no effect: every dialog stacks its footer buttons below the md breakpoint. It leaves in 6.0.0.');
+    }
+    const status = this.status ?? null;
+    if (status === null || oneOf(NPH_DIALOG_STATUSES, status)) {
+      this.warnedStatus = null;
+    } else if (this.warnedStatus !== status) {
+      this.warnedStatus = status;
+      devWarn(`status "${status}" does not exist. Use ${NPH_DIALOG_STATUSES.join(', ')}; no highlight icon was drawn.`);
+    }
     const label = (this.closeLabel ?? '').trim();
     this.closeShown = !this.hideClose && label !== '';
     if (this.valid && !this.hideClose && label === '') {
@@ -753,6 +794,7 @@ export class NphDialog extends LitElement {
       return nothing;
     }
     const description = (this.description ?? '').trim();
+    const status = this.status ?? null;
     return html`<dialog
       class="panel"
       tabindex="-1"
@@ -764,6 +806,11 @@ export class NphDialog extends LitElement {
       @click=${this.onPanelClick}
     >
       <header class="header">
+        ${status !== null && oneOf(NPH_DIALOG_STATUSES, status)
+          ? html`<span class="highlight" aria-hidden="true"
+              ><nph-icon name=${STATUS_ICON[status]} variant="solid" size="lg"></nph-icon
+            ></span>`
+          : nothing}
         <div class="titles">
           <h2 id="heading" class="heading">${this.heading.trim()}</h2>
           ${description !== '' ? html`<p id="description" class="description">${description}</p>` : nothing}

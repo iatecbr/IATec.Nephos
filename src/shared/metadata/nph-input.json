@@ -15,7 +15,7 @@
     "For a password, a number or a masked value: they are out of v1 and get their own task.",
     "To show the error message or the help: they belong to nph-field.",
     "To name the field with the placeholder alone: it disappears when the person types.",
-    "To show a value that cannot be edited: there is no read-only state.",
+    "To hide a value or to switch off the field: readonly shows a value the person reads and copies; disabled turns the field off.",
     "In compact on a touch screen: its 28 px target is for mouse and keyboard only."
   ],
   "api": {
@@ -43,7 +43,7 @@
       "required": false,
       "default": "default",
       "reflects": true,
-      "constraint": "large changes only the height: input/height (default) or control/height-large. compact changes the height, input/height-compact, and the end padding, input/clear-padding-end. Reflects because the internal CSS selects the measures by it. One size per form, the same as the button next to the field."
+      "constraint": "large changes only the height: input/height (default) or control/height-large. compact changes the height, input/height-compact, and, only while the clear button is shown, the end padding, input/clear-padding-end; without the button the end padding is space/control-padding, as the start one. Reflects because the internal CSS selects the measures by it. One size per form, the same as the button next to the field."
     },
     "value": {
       "type": "string",
@@ -85,7 +85,14 @@
       "required": false,
       "default": "false",
       "reflects": true,
-      "constraint": "The whole piece at state/disabled-opacity, on input/background-disabled, out of the Tab order and of the form data. A disabled fieldset disables it too. It wins over invalid."
+      "constraint": "The whole piece at state/disabled-opacity, on input/background-disabled, out of the Tab order and of the form data. A disabled fieldset disables it too. It wins over readonly and invalid."
+    },
+    "readonly": {
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "reflects": true,
+      "constraint": "The read-only state of Figma (property readOnly). The person reads, selects and copies the value, and does not edit it; the field stays focusable (WCAG 2.4.7) and the value is submitted with the form, as the native attribute. The rest border, with no change on hover, and the focus border and halo while it has focus. No error look and no clear button. disabled wins over it, and it wins over invalid."
     },
     "invalid": {
       "type": "boolean",
@@ -197,9 +204,13 @@
       "token": "focus/halo-error",
       "changes_for_user": "The border stays input/border-error and the halo is focus/halo-error."
     },
+    "readonly": {
+      "token": "input/border, input/border-bottom",
+      "changes_for_user": "The resting split border, also on hover, with no error look and no clear button; the focus border and halo stay visible while the field has focus."
+    },
     "disabled": {
       "token": "state/disabled-opacity",
-      "changes_for_user": "The whole piece at state/disabled-opacity on input/background-disabled, with the whole border in input/border-disabled; it does not respond and wins over the error."
+      "changes_for_user": "The whole piece at state/disabled-opacity on input/background-disabled, with the whole border in input/border-disabled; it does not respond and wins over readonly and the error."
     }
   },
   "business_rules": [
@@ -207,7 +218,10 @@
     "The clear button shows only when there is a value; after clearing, the focus goes back to the field.",
     "Typing and clearing fire the native input and change; setting value from code fires nothing.",
     "Enter submits the form, through its default button, as a native field does.",
-    "disabled wins over invalid: no error look on a field the person cannot edit."
+    "disabled wins over readonly and invalid: no error look on a field the person cannot edit.",
+    "readonly wins over invalid. The value of a readonly field is submitted with the form, and the clear button is not shown.",
+    "Only the border color changes with a transition, on hover and on focus, in motion/hover-duration and motion/hover-easing; the focus halo appears at once. A color change is not motion, so reduced motion does not touch it.",
+    "In compact the end padding is input/clear-padding-end only while the clear button is shown; without it (no icon-end, an empty, inactive or readonly field) it is space/control-padding."
   ],
   "domain_errors": [
     "invalid: the value needs correction; nph-field writes the sentence and passes it as description."
@@ -218,7 +232,7 @@
     "radius": "radius/control",
     "border": "border/width, in input/border (top and sides) and input/border-bottom (bottom line) at rest, and in input/border-hover, focus/border, input/border-error or input/border-disabled (disabled) on the whole border",
     "background": "input/background; input/background-disabled when disabled",
-    "padding": "space/control-padding; the end one is input/clear-padding-end in compact",
+    "padding": "space/control-padding; the end one is input/clear-padding-end in compact, only while the clear button is shown",
     "gap": "space/inline",
     "value": "text/body-md in input/foreground",
     "placeholder": "text/body-md in input/muted-foreground",
@@ -226,7 +240,11 @@
     "affix": "text/body-md in input/affix-foreground, with input/affix-gap to the value",
     "clear_target": "icon/size-sm with space/inline-tight around it",
     "focus": "focus/border, focus/halo, focus/halo-error, focus/ring-width, focus/radius-control, focus/border-radius-control and focus/radius-control-with-border",
-    "disabled": "state/disabled-opacity"
+    "disabled": "state/disabled-opacity",
+    "motion": [
+      "motion/hover-duration",
+      "motion/hover-easing"
+    ]
   },
   "ai_hints": [
     "Use nph-input for a one-line value; for multi-line text, a password, a number or a mask, nph-input is not the piece.",

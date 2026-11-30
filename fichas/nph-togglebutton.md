@@ -159,7 +159,7 @@ business_rules:
   - "Icon only shows one icon, from icon-start; icon-end is ignored. The icon follows the size, and the piece hugs it, 50 by 28, 54 by 36 or 58 by 44 px, with label as the accessible name. shape square, an opt-in, makes it 28 by 28, 36 by 36 or 44 by 44 px."
   - "The icon is drawn light and solid, stacked: solid when the piece is on or under the pointer, light when it is off at rest and when it is disabled."
   - "The off-to-on change animates background, border and colors on motion/state-duration and motion/state-easing, with the icons cross-fading by opacity. Width, height and position never animate."
-  - "Under reduced motion the change takes motion/hover-duration, and the color still changes."
+  - "Under reduced motion the change takes togglebutton/reduced-duration, and the color still changes."
 domain_errors:
   - "invalid: the value of the option is not accepted by the screen. The piece shows the border; the message is written outside it."
 tokens:
@@ -178,7 +178,7 @@ tokens:
   disabled: state/disabled-opacity
   focus: [border/width, focus/border-radius-control, focus/ring-width, focus/radius-control-with-border, togglebutton/focus-border, focus/halo, togglebutton/border-error, focus/halo-error]
   motion: [motion/state-duration, motion/state-easing]
-  motion_reduced: motion/hover-duration
+  motion_reduced: togglebutton/reduced-duration
 ai_hints:
   - "Use nph-togglebutton for a button that holds on or off in a toolbar; to fire an action, use nph-button."
   - "Outside a toolbar, for a setting that turns on or off with an immediate effect, use nph-switch; in a form, when the choice goes with the submission, use nph-checkbox."
@@ -301,7 +301,7 @@ with text, `icon-start` and `icon-end` both on.
 is not an error case. The off-to-on change animates the background, the border and the
 colors on `motion/state-duration` and `motion/state-easing`, with the two icons cross-fading
 by opacity; width, height and position never animate. Under reduced motion the change takes
-`motion/hover-duration` and the color still changes: reducing motion does not remove the
+`togglebutton/reduced-duration` and the color still changes: reducing motion does not remove the
 feedback.
 
 **Business rule the piece carries:**
@@ -333,7 +333,7 @@ The piece shows the border; the message is written outside it, by whoever uses t
 | Contrast | The label and the icon pass 6:1 on the background of each state, in every brand and in both schemes; the test measures every pair: `color/muted-foreground` on the page at rest, and `color/foreground` on `togglebutton/background-hover`, `togglebutton/background-checked` and `togglebutton/background-checked-hover`. The error border, `status/error` on `color/background`, measures 6.88:1 in light and 5.01:1 in dark. Known limit: the off label uses `color/muted-foreground`, and `design.md` marks that token as not for text needed to complete the task; the measured ratio passes 6:1 in both schemes |
 | Alternative to color | The pressed state shows in the background, in the label color and in the icon, which swaps from `xmark` to `check` and turns `solid`, and `aria-pressed` exposes it. Known limit, accepted with the board: the checked background is 1.26:1 on the page in light and 1.39:1 in dark, and in dark without an icon the label barely changes. The invalid piece changes its border |
 | Touch target | The whole piece is the target: 28, 36 or 44 px high by size, with or without text. On touch screens, use `large` |
-| Motion | Under reduced motion the change takes `motion/hover-duration`, and the color still changes |
+| Motion | Under reduced motion the change takes `togglebutton/reduced-duration`, and the color still changes |
 
 ## Relations
 
@@ -365,7 +365,7 @@ with text and in the icon size of `size` icon only. The piece has no slot.
 | Invalid | `togglebutton/border-error` |
 | Disabled | `state/disabled-opacity` |
 | Focus | `border/width`, `focus/border-radius-control`, `focus/ring-width`, `focus/radius-control-with-border`, `togglebutton/focus-border`, `focus/halo`, `togglebutton/border-error` and `focus/halo-error` |
-| Motion | `motion/state-duration` and `motion/state-easing`; `motion/hover-duration` under reduced motion |
+| Motion | `motion/state-duration` and `motion/state-easing`; `togglebutton/reduced-duration` under reduced motion |
 
 **Usage restrictions:** the component does not choose height, color, radius or
 typography: everything comes from a token. The width has no token: the piece hugs its

@@ -1,12 +1,12 @@
 /**
  * VALIDATION stories of `nph-dialog`.
  *
- * Each story proves a part of the contract accepted in Figma (board `1368:27`, set
- * `2268:52262`) and of P87: the three required examples of the board — the short form in
+ * Each story proves a part of the contract accepted in Figma and of P87: the three required examples of the board — the short form in
  * `md`, the short confirmation in `sm` with no content area and the wide content in `lg`
  * with both lines —, the stacked actions below the `md` breakpoint, the primary in
  * `loading` while the action finishes, and where the focus goes when the dialog opens and
- * closes. The highlight icon is not drawn until D3 of DSA-44 is answered.
+ * closes. The highlight icon of `status` (DSA-44 D3, board `8566:74275`) shows in each status, in
+ * light and dark.
  *
  * The examples open in frames of their own, one per mode (`nph-dialog.demo.ts` says why): a
  * modal dialog covers the window it opens in. The focus story opens the dialog over this
@@ -29,8 +29,9 @@ import { localeOf, validationPage, validationTitle } from '../../shared/docs/val
 import type { GlobalsContext } from '../../shared/docs/validation';
 import '../nph-button/nph-button';
 import './nph-dialog';
+import { NPH_DIALOG_STATUSES } from './nph-dialog';
 import type { NphDialog } from './nph-dialog';
-import { bothModes, example } from './nph-dialog.demo';
+import { bothModes, example, framed } from './nph-dialog.demo';
 import type { Example } from './nph-dialog.demo';
 
 const meta: Meta = {
@@ -92,6 +93,26 @@ export const StackedActions: Story = {
     frame(context, 'stacked-actions', modes(context, 'stacked', t(context).stackedCaption)),
 };
 
+/** The four statuses: the highlight icon before the title, in light and in dark mode. */
+export const HighlightIcon: Story = {
+  name: 'Highlight icon',
+  render: (_args, context: GlobalsContext) => {
+    const v = t(context);
+    const locale = localeOf(context);
+    return frame(
+      context,
+      'highlight-icon',
+      html`${caption(v.highlightCaption)}
+        ${NPH_DIALOG_STATUSES.map(
+          (status) => html`${caption(`status: ${status}`)}
+            <div style="display: flex; flex-wrap: wrap; gap: var(--nph-space-stack);">
+              ${framed('send-for-approval', 'light', locale, v.frameTitle, v.lightCaption, { status })}
+              ${framed('send-for-approval', 'dark', locale, v.frameTitle, v.darkCaption, { status })}
+            </div>`,
+        )}`,
+    );
+  },
+};
 /** The primary in loading while the action finishes, next to the solid secondary. */
 export const LoadingAction: Story = {
   name: 'Loading action',

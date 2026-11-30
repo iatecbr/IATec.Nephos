@@ -104,6 +104,42 @@
   gap: var(--nph-space-inline);
 }
 
+/*
+ * The highlight icon (DSA-44 D3): a square box before the title, aligned to its top, at
+ * `space/inline` from it (the gap of the header). `dialog/highlight-padding` around a solid icon
+ * of `dialog/highlight-icon-size`; the box and the icon take their colors from the status.
+ */
+:host([status='info']) {
+  --_highlight-surface: var(--nph-dialog-highlight-info-surface);
+  --_highlight-icon: var(--nph-dialog-highlight-info-icon);
+}
+:host([status='success']) {
+  --_highlight-surface: var(--nph-dialog-highlight-success-surface);
+  --_highlight-icon: var(--nph-dialog-highlight-success-icon);
+}
+:host([status='warning']) {
+  --_highlight-surface: var(--nph-dialog-highlight-warning-surface);
+  --_highlight-icon: var(--nph-dialog-highlight-warning-icon);
+}
+:host([status='error']) {
+  --_highlight-surface: var(--nph-dialog-highlight-error-surface);
+  --_highlight-icon: var(--nph-dialog-highlight-error-icon);
+}
+
+.highlight {
+  display: flex;
+  flex: none;
+  padding: var(--nph-dialog-highlight-padding);
+  border-radius: var(--nph-dialog-highlight-radius);
+  background-color: var(--_highlight-surface);
+  color: var(--_highlight-icon);
+}
+
+/* The icon takes the size `nph-icon` gives `lg`; its token is `dialog/highlight-icon-size`. */
+.highlight nph-icon {
+  --nph-icon-size-lg: var(--nph-dialog-highlight-icon-size);
+}
+
 .titles {
   display: flex;
   flex: 1 1 auto;
@@ -190,19 +226,20 @@
 }
 
 /*
- * Stacked, below the `md` breakpoint (768, `design.md` `tokens_breakpoint`): one button
- * per line at full width, the primary on top. A media query does not accept a custom
- * property, so the breakpoint is written here (P87); `rem` in a media query follows the
- * browser's default font size, and 48rem is 768 px at 16 px.
+ * Stacked by itself in every dialog, below the `md` breakpoint (768, `design.md`
+ * `tokens_breakpoint`; DSA-44 D1): one button per line at full width, the primary on top.
+ * A media query does not accept a custom property, so the breakpoint is written here (P87);
+ * `rem` in a media query follows the browser's default font size, and 48rem is 768 px at
+ * 16 px. From `md` the buttons stay in a row.
  */
 @media (width < 48rem) {
-  :host([actions='stacked']) .footer {
+  .footer {
     flex-direction: column-reverse;
     flex-wrap: nowrap;
     align-items: stretch;
   }
 
-  :host([actions='stacked']) slot[name='footer']::slotted(*) {
+  slot[name='footer']::slotted(*) {
     inline-size: 100%;
   }
 }

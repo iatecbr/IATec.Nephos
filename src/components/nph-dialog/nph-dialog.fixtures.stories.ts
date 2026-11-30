@@ -12,15 +12,16 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { translations } from '../../../.storybook/i18n/index.js';
 import { localeOf } from '../../shared/docs/validation';
 import type { GlobalsContext } from '../../shared/docs/validation';
-import { NPH_DIALOG_ACTIONS, NPH_DIALOG_SIZES } from './nph-dialog';
-import type { NphDialogActions, NphDialogSize } from './nph-dialog';
-import { EXAMPLES, example } from './nph-dialog.demo';
-import type { Example as ExampleName } from './nph-dialog.demo';
+import { NPH_DIALOG_SIZES, NPH_DIALOG_STATUSES } from './nph-dialog';
+import type { NphDialogSize, NphDialogStatus } from './nph-dialog';
+import { ARRANGEMENTS, EXAMPLES, example } from './nph-dialog.demo';
+import type { Arrangement, Example as ExampleName } from './nph-dialog.demo';
 
 interface FixtureArgs {
   example: ExampleName;
   size?: NphDialogSize;
-  actions?: NphDialogActions;
+  arrangement?: Arrangement;
+  status?: NphDialogStatus;
 }
 
 const meta: Meta<FixtureArgs> = {
@@ -32,7 +33,8 @@ const meta: Meta<FixtureArgs> = {
   argTypes: {
     example: { control: 'select', options: [...EXAMPLES] },
     size: { control: 'select', options: [...NPH_DIALOG_SIZES] },
-    actions: { control: 'select', options: [...NPH_DIALOG_ACTIONS] },
+    arrangement: { control: 'select', options: [...ARRANGEMENTS] },
+    status: { control: 'select', options: [...NPH_DIALOG_STATUSES] },
   },
   args: {
     example: 'edit-profile',
@@ -47,7 +49,8 @@ export const Example: StoryObj<FixtureArgs> = {
   render: (args, context: GlobalsContext) => {
     const variant = {
       ...(args.size ? { size: args.size } : {}),
-      ...(args.actions ? { actions: args.actions } : {}),
+      ...(args.arrangement ? { arrangement: args.arrangement } : {}),
+      ...(args.status ? { status: args.status } : {}),
     };
     return example(args.example, translations(localeOf(context)).dialogValidation, variant);
   },
@@ -67,18 +70,26 @@ function gate(name: ExampleName, mode: Mode, variant: Omit<FixtureArgs, 'example
   return { ...Example, args: { example: name, ...variant }, globals: { colorScheme: mode } };
 }
 
-export const EditProfileSmInlineLight = gate('edit-profile', 'light', { size: 'sm', actions: 'inline' });
-export const EditProfileSmInlineDark = gate('edit-profile', 'dark', { size: 'sm', actions: 'inline' });
-export const EditProfileSmStackedLight = gate('edit-profile', 'light', { size: 'sm', actions: 'stacked' });
-export const EditProfileSmStackedDark = gate('edit-profile', 'dark', { size: 'sm', actions: 'stacked' });
-export const EditProfileMdInlineLight = gate('edit-profile', 'light', { size: 'md', actions: 'inline' });
-export const EditProfileMdInlineDark = gate('edit-profile', 'dark', { size: 'md', actions: 'inline' });
-export const EditProfileMdStackedLight = gate('edit-profile', 'light', { size: 'md', actions: 'stacked' });
-export const EditProfileMdStackedDark = gate('edit-profile', 'dark', { size: 'md', actions: 'stacked' });
-export const EditProfileLgInlineLight = gate('edit-profile', 'light', { size: 'lg', actions: 'inline' });
-export const EditProfileLgInlineDark = gate('edit-profile', 'dark', { size: 'lg', actions: 'inline' });
-export const EditProfileLgStackedLight = gate('edit-profile', 'light', { size: 'lg', actions: 'stacked' });
-export const EditProfileLgStackedDark = gate('edit-profile', 'dark', { size: 'lg', actions: 'stacked' });
+export const EditProfileSmRowLight = gate('edit-profile', 'light', { size: 'sm', arrangement: 'row' });
+export const EditProfileSmRowDark = gate('edit-profile', 'dark', { size: 'sm', arrangement: 'row' });
+export const EditProfileSmStackedLight = gate('edit-profile', 'light', { size: 'sm', arrangement: 'stacked' });
+export const EditProfileSmStackedDark = gate('edit-profile', 'dark', { size: 'sm', arrangement: 'stacked' });
+export const EditProfileMdRowLight = gate('edit-profile', 'light', { size: 'md', arrangement: 'row' });
+export const EditProfileMdRowDark = gate('edit-profile', 'dark', { size: 'md', arrangement: 'row' });
+export const EditProfileMdStackedLight = gate('edit-profile', 'light', { size: 'md', arrangement: 'stacked' });
+export const EditProfileMdStackedDark = gate('edit-profile', 'dark', { size: 'md', arrangement: 'stacked' });
+export const EditProfileLgRowLight = gate('edit-profile', 'light', { size: 'lg', arrangement: 'row' });
+export const EditProfileLgRowDark = gate('edit-profile', 'dark', { size: 'lg', arrangement: 'row' });
+export const EditProfileLgStackedLight = gate('edit-profile', 'light', { size: 'lg', arrangement: 'stacked' });
+export const EditProfileLgStackedDark = gate('edit-profile', 'dark', { size: 'lg', arrangement: 'stacked' });
+export const HighlightInfoLight = gate('send-for-approval', 'light', { status: 'info' });
+export const HighlightInfoDark = gate('send-for-approval', 'dark', { status: 'info' });
+export const HighlightSuccessLight = gate('send-for-approval', 'light', { status: 'success' });
+export const HighlightSuccessDark = gate('send-for-approval', 'dark', { status: 'success' });
+export const HighlightWarningLight = gate('send-for-approval', 'light', { status: 'warning' });
+export const HighlightWarningDark = gate('send-for-approval', 'dark', { status: 'warning' });
+export const HighlightErrorLight = gate('send-for-approval', 'light', { status: 'error' });
+export const HighlightErrorDark = gate('send-for-approval', 'dark', { status: 'error' });
 export const SendForApprovalLight = gate('send-for-approval', 'light');
 export const SendForApprovalDark = gate('send-for-approval', 'dark');
 export const ImportContactsSmLight = gate('import-contacts', 'light', { size: 'sm' });

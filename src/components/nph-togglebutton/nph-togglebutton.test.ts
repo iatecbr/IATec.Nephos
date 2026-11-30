@@ -1100,7 +1100,7 @@ describe('motion', () => {
     expect([after.width, after.height]).toEqual([before.width, before.height]);
   });
 
-  it('with reduced motion, the duration is 100 ms (core/duration/100 through its semantic alias), the easing stays and the colors still change', async () => {
+  it('with reduced motion, the duration is 100 ms (togglebutton/reduced-duration, an alias of motion/reduced-duration), the easing stays and the colors still change', async () => {
     const session = cdp();
     try {
       await session.send('Emulation.setEmulatedMedia', {
@@ -1108,7 +1108,7 @@ describe('motion', () => {
       });
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
       const element = await mount({ text: 'Bold' });
-      const duration = resolved('transition-duration', '--nph-motion-hover-duration');
+      const duration = resolved('transition-duration', '--nph-togglebutton-reduced-duration');
       expect(duration).toBe('0.1s');
       expect(duration).not.toBe(resolved('transition-duration', '--nph-motion-state-duration'));
       for (const part of animated(element)) {
@@ -1293,7 +1293,7 @@ describe('token contract', () => {
         '--nph-state-disabled-opacity',
         '--nph-motion-state-duration',
         '--nph-motion-state-easing',
-        '--nph-motion-hover-duration',
+        '--nph-togglebutton-reduced-duration',
       ]),
     );
     for (const name of used) {
@@ -1313,14 +1313,14 @@ describe('token contract', () => {
   });
 
   it('design.md says what the tokens of the piece are for, and the evidence motion is the one it names', () => {
-    for (const token of ['color/muted-foreground', 'control/height-compact', 'control/height-large', 'focus/halo-error', 'state/disabled-opacity', 'motion/hover-duration', 'motion/state-duration']) {
+    for (const token of ['color/muted-foreground', 'control/height-compact', 'control/height-large', 'focus/halo-error', 'state/disabled-opacity', 'motion/reduced-duration', 'motion/state-duration']) {
       expect(designMd, token).toContain(`  ${token}:`);
     }
-    /* Reduced motion asks for core/duration/100; the piece uses its semantic alias, which design.md ties to the same core token. */
+    /* Reduced motion asks for core/duration/100; the piece uses togglebutton/reduced-duration, which aliases motion/reduced-duration, tied by design.md to the same core token. */
     const reducedEnd = designMd.indexOf('Reducing motion is NOT removing feedback');
     expect(reducedEnd).toBeGreaterThan(0);
     expect(designMd.slice(Math.max(0, reducedEnd - 400), reducedEnd)).toContain('core/duration/100');
-    expect(designMd).toMatch(/motion\/hover-duration:\s*\n\s*css: '--nph-motion-hover-duration'\s*\n\s*alias: core\/duration\/100/);
+    expect(designMd).toMatch(/motion\/reduced-duration:\s*\n\s*css: '--nph-motion-reduced-duration'\s*\n\s*alias: core\/duration\/100/);
     expect(designMd).toMatch(/motion\/state-duration:\s*\n\s*css: '--nph-motion-state-duration'\s*\n\s*alias: core\/duration\/200/);
     expect(designMd).toContain('Width, height and layout position');
   });

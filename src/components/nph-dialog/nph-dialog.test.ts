@@ -3,13 +3,13 @@
  * page, the focus, Esc, the measures and the media query only exist where there is layout
  * and a keyboard.
  *
- * They prove the contract accepted in Figma (board `1368:27`, set `2268:52262`), recorded in
- * the evidence of DSA-44: the API, opening and closing, where the focus goes on open and on
+ * They prove the contract accepted in Figma, recorded in the evidence of DSA-44 and amended
+ * by the answers of 2026-11-30 (DSA-131): the API, opening and closing, where the focus goes on open and on
  * close, Esc and the close button with the own event, the veil, the scroll of the content
  * and the lock of the page, the width that hugs the content between the minimum and the
- * ceiling of the size, the spaces, the inline and stacked actions, the colors redefined in
- * the window, the semantics, the invalid input and the token contract. The highlight icon
- * is out until D3 is answered. Accessibility assertions are written by hand (P72 moves the
+ * ceiling of the size, the spaces, the footer that stacks by itself below `md` (D1), the highlight
+ * icon of `status` (D3), the colors redefined in the window, the semantics, the invalid input
+ * and the token contract. Accessibility assertions are written by hand (P72 moves the
  * addon to DSA-32).
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -23,7 +23,7 @@ import designMd from '../../../design.md?raw';
 import componentCss from './nph-dialog.css?raw';
 import '../nph-tooltip/nph-tooltip';
 import '../nph-slider/nph-slider';
-import { NPH_DIALOG_ACTIONS, NPH_DIALOG_CLOSE_EVENT, NPH_DIALOG_SIZES, NphDialog } from './nph-dialog';
+import { NPH_DIALOG_ACTIONS, NPH_DIALOG_CLOSE_EVENT, NPH_DIALOG_SIZES, NPH_DIALOG_STATUSES, NphDialog } from './nph-dialog';
 import type { NphDialogCloseDetail } from './nph-dialog';
 import type { NphButton } from '../nph-button/nph-button';
 import type { NphTooltip } from '../nph-tooltip/nph-tooltip';
@@ -269,6 +269,7 @@ describe('registration and API', () => {
       'heading',
       'description',
       'size',
+      'status',
       'actions',
       'hideClose',
       'closeLabel',
@@ -285,10 +286,11 @@ describe('registration and API', () => {
     expect(NPH_DIALOG_CLOSE_EVENT).toBe('nph-close');
   });
 
-  it('the defaults are md, inline actions, the close button on, no lines, closed', async () => {
+  it('the defaults are md, no status, no actions, the close button on, no lines, closed', async () => {
     const dialog = await mount();
     expect(dialog.size).toBe('md');
-    expect(dialog.actions).toBe('inline');
+    expect(dialog.status).toBeNull();
+    expect(dialog.actions).toBeNull();
     expect(dialog.hideClose).toBe(false);
     expect(dialog.headerSeparator).toBe(false);
     expect(dialog.footerSeparator).toBe(false);
@@ -297,7 +299,8 @@ describe('registration and API', () => {
     expect(dialog.closeOnBackdrop).toBe(false);
     expect(dialog.open).toBe(false);
     expect(dialog.getAttribute('size')).toBe('md');
-    expect(dialog.getAttribute('actions')).toBe('inline');
+    expect(dialog.hasAttribute('status')).toBe(false);
+    expect(dialog.hasAttribute('actions')).toBe(false);
   });
 
   it('has open Shadow DOM, the default slot and the footer slot only, and no part', async () => {
@@ -308,9 +311,9 @@ describe('registration and API', () => {
     expect(dialog.shadowRoot?.querySelector('[part]')).toBeNull();
   });
 
-  it('has no status, color, variant or method to open: open is the only way (P87, D3)', () => {
+  it('has no color, variant or method to open: open is the only way (P87)', () => {
     const declared = [...(NphDialog as unknown as { elementProperties: Map<string, unknown> }).elementProperties.keys()];
-    for (const absent of ['status', 'color', 'variant', 'title', 'modal']) {
+    for (const absent of ['color', 'variant', 'title', 'modal']) {
       expect(declared).not.toContain(absent);
     }
     const prototype = NphDialog.prototype as unknown as Record<string, unknown>;
@@ -830,7 +833,7 @@ describe('scroll', () => {
 
   it('in a window too short for the header and the stacked actions, the window scrolls and every action is reachable', async () => {
     await page.viewport(NARROW.width, 220);
-    const dialog = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+    const dialog = await mount({ content: FORM, footer: ACTIONS });
     const panel = await openIt(dialog);
     expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight);
     /* Scrollable by the person (wheel and touch), not only by code. */
@@ -844,7 +847,7 @@ describe('scroll', () => {
 
   it('in that short window, the content keeps a usable row (D6) and its fields can be reached and edited', async () => {
     await page.viewport(NARROW.width, 220);
-    const dialog = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+    const dialog = await mount({ content: FORM, footer: ACTIONS });
     const panel = await openIt(dialog);
     expect(contentBox(dialog).height).toBeGreaterThanOrEqual(tokenPx('--nph-control-height-large') - 0.5);
     const email = dialog.querySelector('#email') as HTMLInputElement;
@@ -1109,7 +1112,7 @@ describe('window, header and spaces', () => {
 });
 
 describe('actions', () => {
-  it('inline: on the right, side by side at space/inline-loose, the primary last', async () => {
+  it('at md and above: on the right, side by side at space/inline-loose, the primary last', async () => {
     const dialog = await mount({ content: FORM, footer: ACTIONS });
     const panel = await openIt(dialog);
     const [cancel, save] = actionRects(dialog);
@@ -1118,18 +1121,19 @@ describe('actions', () => {
     expect(panel.getBoundingClientRect().right - save.right).toBeCloseTo(px(getComputedStyle(panel).paddingRight), 0);
   });
 
-  it('inline never stacks, even below the md breakpoint', async () => {
+  it('every dialog stacks by itself below the md breakpoint, with no property set (DSA-44 D1)', async () => {
     await page.viewport(NARROW.width, NARROW.height);
     const dialog = await mount({ content: FORM, footer: ACTIONS });
+    expect(dialog.actions).toBeNull();
     await openIt(dialog);
     const [cancel, save] = actionRects(dialog);
-    expect(save.top).toBeCloseTo(cancel.top, 0);
+    expect(save.bottom).toBeLessThan(cancel.top);
   });
 
-  it('stacked, below the md breakpoint: one per line at space/inline-loose, the primary on top, full width of the footer', async () => {
+  it('below the md breakpoint: one per line at space/inline-loose, the primary on top, full width of the footer', async () => {
     await page.viewport(NARROW.width, NARROW.height);
     expect(matchMedia('(width < 48rem)').matches).toBe(true);
-    const dialog = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+    const dialog = await mount({ content: FORM, footer: ACTIONS });
     await openIt(dialog);
     const footer = part(dialog, '.footer')?.getBoundingClientRect() as DOMRect;
     const [cancel, save] = actionRects(dialog);
@@ -1142,7 +1146,7 @@ describe('actions', () => {
   /* The inner native button of nph-button fills its host by the rule of Q1 in `nph-button.css` (P87). */
   it('stacked, the button itself fills the line: the inner control has the width of the footer (Q1)', async () => {
     await page.viewport(NARROW.width, NARROW.height);
-    const dialog = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+    const dialog = await mount({ content: FORM, footer: ACTIONS });
     await openIt(dialog);
     const footer = part(dialog, '.footer')?.getBoundingClientRect() as DOMRect;
     for (const button of dialog.querySelectorAll('nph-button')) {
@@ -1151,15 +1155,115 @@ describe('actions', () => {
     }
   });
 
-  it('stacked, at or above the md breakpoint: inline', async () => {
-    const dialog = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+  it('at the md breakpoint exactly, the buttons stay in a row', async () => {
+    await page.viewport(768, NARROW.height);
+    expect(matchMedia('(width < 48rem)').matches).toBe(false);
+    const dialog = await mount({ content: FORM, footer: ACTIONS });
     await openIt(dialog);
     const [cancel, save] = actionRects(dialog);
     expect(save.top).toBeCloseTo(cancel.top, 0);
     expect(save.left).toBeGreaterThan(cancel.right);
   });
+  it('actions is deprecated: it has no effect, and warns once in development however many dialogs set it', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const messages = (): string[] =>
+      warn.mock.calls.map((call) => String(call[0])).filter((message) => message.includes('actions is deprecated'));
+    await page.viewport(NARROW.width, NARROW.height);
+    const first = await mount({ actions: 'inline', content: FORM, footer: ACTIONS });
+    await openIt(first);
+    const [cancel, save] = actionRects(first);
+    expect(save.bottom).toBeLessThan(cancel.top);
+    first.remove();
+    await page.viewport(WIDE.width, WIDE.height);
+    const second = await mount({ actions: 'stacked', content: FORM, footer: ACTIONS });
+    await openIt(second);
+    const [cancelWide, saveWide] = actionRects(second);
+    expect(saveWide.top).toBeCloseTo(cancelWide.top, 0);
+    expect(messages()).toHaveLength(1);
+    expect(messages()[0]).toContain('leaves in 6.0.0');
+  });
 });
 
+describe('status: the highlight icon (DSA-44 D3)', () => {
+  const STATUSES = [
+    ['info', 'circle-info'],
+    ['success', 'circle-check'],
+    ['warning', 'triangle-exclamation'],
+    ['error', 'circle-xmark'],
+  ] as const;
+  const highlight = (dialog: NphDialog): HTMLElement | null => part(dialog, '.highlight');
+  it('with no status nothing changes: no highlight icon is drawn', async () => {
+    const dialog = await mount({ content: FORM });
+    await openIt(dialog);
+    expect(highlight(dialog)).toBeNull();
+    expect(NPH_DIALOG_STATUSES).toEqual(['info', 'success', 'warning', 'error']);
+  });
+  for (const [status, icon] of STATUSES) {
+    it(`${status}: a solid ${icon} icon in a 40 px box, before the title, on the tokens of the status, in light and dark`, async () => {
+      for (const scheme of SCHEMES) {
+        document.documentElement.setAttribute('data-nph-color-scheme', scheme);
+        const dialog = await mount({ content: FORM });
+        dialog.status = status;
+        await openIt(dialog);
+        const box = highlight(dialog) as HTMLElement;
+        expect(box).not.toBeNull();
+        const glyph = box.querySelector('nph-icon') as HTMLElement;
+        expect(glyph.getAttribute('name')).toBe(icon);
+        expect(glyph.getAttribute('variant')).toBe('solid');
+        expect(box.getAttribute('aria-hidden')).toBe('true');
+        const style = getComputedStyle(box);
+        expect(style.backgroundColor).toBe(resolved('background-color', `--nph-dialog-highlight-${status}-surface`));
+        expect(style.color).toBe(resolved('color', `--nph-dialog-highlight-${status}-icon`));
+        expect(style.borderTopLeftRadius).toBe(resolved('border-top-left-radius', '--nph-dialog-highlight-radius'));
+        expect(style.paddingTop).toBe(resolved('padding-top', '--nph-dialog-highlight-padding'));
+        const frame = box.getBoundingClientRect();
+        const size = tokenPx('--nph-dialog-highlight-icon-size');
+        const padding = tokenPx('--nph-dialog-highlight-padding');
+        expect(size).toBe(24);
+        expect(frame.width).toBeCloseTo(size + 2 * padding, 1);
+        expect(frame.height).toBeCloseTo(size + 2 * padding, 1);
+        expect(glyph.getBoundingClientRect().width).toBeCloseTo(size, 1);
+        /* Before the title, aligned to its top, at space/inline from it. */
+        const titles = part(dialog, '.titles')?.getBoundingClientRect() as DOMRect;
+        const header = part(dialog, '.header')?.getBoundingClientRect() as DOMRect;
+        expect(frame.top).toBeCloseTo(header.top, 0);
+        expect(titles.left - frame.right).toBeCloseTo(tokenPx('--nph-space-inline'), 0);
+        dialog.remove();
+      }
+      document.documentElement.removeAttribute('data-nph-color-scheme');
+    });
+  }
+  it('the title carries the meaning: the icon is out of the accessibility tree and the name stays the heading', async () => {
+    const dialog = await mount({ heading: 'Delete the record', content: FORM });
+    dialog.status = 'error';
+    const panel = await openIt(dialog);
+    expect(highlight(dialog)?.getAttribute('aria-hidden')).toBe('true');
+    expect(panel.getAttribute('aria-labelledby')).toBe('heading');
+    expect(part(dialog, '#heading')?.textContent).toBe('Delete the record');
+  });
+  it('the attribute reflects, and removing it takes the icon away', async () => {
+    const dialog = await mount({ content: FORM });
+    dialog.setAttribute('status', 'warning');
+    await settle(dialog);
+    expect(highlight(dialog)).not.toBeNull();
+    dialog.removeAttribute('status');
+    await settle(dialog);
+    expect(highlight(dialog)).toBeNull();
+  });
+  it('a status outside the list warns once in development and draws no icon, but the dialog still draws', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const messages = (): string[] => warn.mock.calls.map((call) => String(call[0])).filter((message) => message.includes('status "'));
+    const dialog = await mount({ content: FORM });
+    dialog.status = 'danger' as NphDialog['status'];
+    await openIt(dialog);
+    expect(highlight(dialog)).toBeNull();
+    expect(dialog.shadowRoot?.querySelector('dialog')?.open).toBe(true);
+    dialog.heading = 'Again';
+    await settle(dialog);
+    expect(messages()).toHaveLength(1);
+    expect(messages()[0]).toContain('status "danger"');
+  });
+});
 describe('the solid secondary inside the window (DSA-64 D-1)', () => {
   const background = (button: Element | null | undefined): string =>
     getComputedStyle(button?.shadowRoot?.querySelector('button') as HTMLButtonElement).backgroundColor;
@@ -1308,16 +1412,15 @@ describe('invalid input: it renders nothing and says why, once per cause', () =>
     expect(errors(error)[0]).toContain('heading is required');
   });
 
-  it('a size or an actions outside the lists', async () => {
+  it('a size outside the list', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const dialog = await mount({ size: 'xl', actions: 'grid' });
+    const dialog = await mount({ size: 'xl' });
     expect(dialog.shadowRoot?.querySelector('dialog')).toBeNull();
-    expect(errors(error)).toHaveLength(2);
+    expect(errors(error)).toHaveLength(1);
     expect(errors(error)[0]).toContain('size "xl"');
-    expect(errors(error)[1]).toContain('actions "grid"');
     dialog.heading = 'Again';
     await dialog.updateComplete;
-    expect(errors(error)).toHaveLength(2);
+    expect(errors(error)).toHaveLength(1);
   });
 
   it('a valid value set later makes it draw, and no new error appears', async () => {
@@ -1424,6 +1527,10 @@ describe('token contract', () => {
       '--nph-space-stack',
       '--nph-space-stack-snug',
       '--nph-space-inline-loose',
+      '--nph-dialog-highlight-radius',
+      '--nph-dialog-highlight-padding',
+      '--nph-dialog-highlight-icon-size',
+      ...['info', 'success', 'warning', 'error'].flatMap((status) => [`--nph-dialog-highlight-${status}-surface`, `--nph-dialog-highlight-${status}-icon`]),
     ]) {
       expect(consumed, token).toContain(token);
     }

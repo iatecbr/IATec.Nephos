@@ -8,17 +8,22 @@
  *   number and mask are out of v1;
  * - `size`: `compact`, `default` or `large`. Reflects, because the internal CSS
  *   selects the measures by it: `large` changes only the height; `compact` changes
- *   the height and the end padding (P80, amendment of 28/10/2026);
+ *   the height and, only while the clear button is shown, the end padding (DSA-59 D1);
  * - `value`: the current value. The `value` ATTRIBUTE is the initial value and the
  *   value of `form.reset()`, as in the native `<input>`: it applies only while the
  *   person has not edited the field and setting the property has not made it dirty;
  * - `placeholder`, `required`, `autocomplete` (WCAG 1.3.5) and `name`, passed to
  *   the inner native `<input>`. `name` reflects because the form reads the
  *   attribute of the host: without it, the value is left out of the form data;
+ * - `readOnly` (attribute `readonly`): the Figma `leitura` (DSA-16 D5), drawn as the
+ *   read-only `nph-textarea`. The person reads, selects and copies the value and does
+ *   not edit it. The field stays focusable (WCAG 2.4.7): the rest border, no hover
+ *   change and the focus border and halo. The value is submitted with the form, as the
+ *   native attribute, and the clear button is not shown. No error look;
  * - `invalid`: the `erro` state, an error border and `aria-invalid`. The sentence
  *   belongs to `nph-field`; `invalid` is not a constraint of the form;
  * - `disabled`: native `disabled` on the inner field and on the clear button. It
- *   wins over `invalid`. A disabled `<fieldset>` disables the piece too;
+ *   wins over `readOnly` and `invalid`. A disabled `<fieldset>` disables the piece too;
  * - `label`: the accessible name in text, never visible, for a field with no
  *   associated label. An associated label (`<label for>` pointing to the host, as
  *   `nph-label for` does) wins over it;
@@ -136,6 +141,7 @@ export class NphInput extends LitElement {
     autocomplete: { type: String },
     /* The reflected booleans are read by the internal CSS and by the consumer's selectors. */
     required: { type: Boolean, reflect: true },
+    readOnly: { type: Boolean, reflect: true, attribute: 'readonly' },
     disabled: { type: Boolean, reflect: true },
     invalid: { type: Boolean, reflect: true },
     label: { type: String },
@@ -156,6 +162,8 @@ export class NphInput extends LitElement {
   /** The purpose of the value for autofill, such as `email` (WCAG 1.3.5). */
   declare autocomplete: string;
   declare required: boolean;
+  /** The person reads and copies the value and does not edit it. Still submitted. */
+  declare readOnly: boolean;
   declare disabled: boolean;
   declare invalid: boolean;
   /** Accessible name in text, never visible. An associated label wins over it. */
@@ -193,6 +201,7 @@ export class NphInput extends LitElement {
     this.name = null;
     this.autocomplete = '';
     this.required = false;
+    this.readOnly = false;
     this.disabled = false;
     this.invalid = false;
     this.label = '';
@@ -526,7 +535,8 @@ export class NphInput extends LitElement {
     const description = (this.description ?? '').trim();
     const autocomplete = (this.autocomplete ?? '').trim();
     const placeholder = this.placeholder ?? '';
-    const showClear = this.clearable && this.current !== '' && !inactive;
+    const readOnly = this.readOnly && !inactive;
+    const showClear = this.clearable && this.current !== '' && !inactive && !readOnly;
 
     return html`<div class="control">
       ${this.glyph(iconValue(this.iconStart), 'icon-start')}
@@ -539,8 +549,9 @@ export class NphInput extends LitElement {
           placeholder=${placeholder === '' ? nothing : placeholder}
           autocomplete=${autocomplete === '' ? nothing : autocomplete}
           ?required=${this.required}
+          ?readonly=${readOnly}
           ?disabled=${inactive}
-          aria-invalid=${this.invalid && !inactive ? 'true' : nothing}
+          aria-invalid=${this.invalid && !inactive && !readOnly ? 'true' : nothing}
           aria-describedby=${description === '' ? nothing : 'description'}
           @change=${this.onChange}
           @keydown=${this.onKeydown}

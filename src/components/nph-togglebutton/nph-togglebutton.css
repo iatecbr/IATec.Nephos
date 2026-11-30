@@ -185,14 +185,14 @@
 }
 
 /*
- * Reduced motion: the evidence (D6) asks for `core/duration/100`. Components never
- * consume core tokens, so this uses the semantic alias `motion/hover-duration`,
- * which resolves to the same value (100 ms). The easing stays, and the colors still
- * change: reducing motion shortens the change, it does not remove the feedback.
+ * Reduced motion (DSA-22 D7): the duration is `togglebutton/reduced-duration`, which
+ * aliases `motion/reduced-duration` (`core/duration/100`, 100 ms). The easing stays, and
+ * the colors still change: reducing motion shortens the change, it does not remove the
+ * feedback.
  */
 @media (prefers-reduced-motion: reduce) {
   .control,
   .glyph {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-togglebutton-reduced-duration);
   }
 }

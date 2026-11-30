@@ -86,13 +86,14 @@ export const Documentation: Story = {
   render: (_args, context: GlobalsContext) => {
     const d = translations(localeOf(context)).inputDocs;
     const pair = ([term, rule]: [string, string]) => [term, rule] as const;
-    const piece = (attributes: { size?: string; value?: boolean; invalid?: boolean; disabled?: boolean }): TemplateResult =>
+    const piece = (attributes: { size?: string; value?: boolean; invalid?: boolean; readOnly?: boolean; disabled?: boolean }): TemplateResult =>
       html`<nph-input
         size=${attributes.size ?? 'default'}
         label=${d.emailLabel}
         placeholder=${d.emailPlaceholder}
         value=${attributes.value ? d.emailValue : ''}
         ?invalid=${attributes.invalid ?? false}
+        ?readonly=${attributes.readOnly ?? false}
         ?disabled=${attributes.disabled ?? false}
       ></nph-input>`;
     const searchText = { label: d.searchLabel, placeholder: d.searchPlaceholder, clearLabel: d.clearLabel };
@@ -107,6 +108,7 @@ export const Documentation: Story = {
             { label: 'placeholder', cells: SIZES.map((size) => piece({ size })) },
             { label: 'value', cells: SIZES.map((size) => piece({ size, value: true })) },
             { label: 'invalid', cells: SIZES.map((size) => piece({ size, value: true, invalid: true })) },
+            { label: 'readonly', cells: SIZES.map((size) => piece({ size, value: true, readOnly: true })) },
             { label: 'disabled', cells: SIZES.map((size) => piece({ size, value: true, disabled: true })) },
           ],
         )}
@@ -167,7 +169,7 @@ export const Documentation: Story = {
             ${table(d.statesHeader, d.states.map(pair))}
             ${demo(
               html`<div style=${column}>
-                ${piece({ value: true })} ${piece({ value: true, invalid: true })} ${piece({ value: true, disabled: true })}
+                ${piece({ value: true })} ${piece({ value: true, invalid: true })} ${piece({ value: true, readOnly: true })} ${piece({ value: true, disabled: true })}
                 ${piece({ value: true, disabled: true, invalid: true })}
               </div>`,
               d.statesCaption,

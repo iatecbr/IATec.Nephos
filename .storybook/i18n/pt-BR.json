@@ -244,6 +244,7 @@
     "components-nph-dialog-validation--short-confirmation": "Confirmação curta",
     "components-nph-dialog-validation--wide-content": "Conteúdo largo",
     "components-nph-dialog-validation--stacked-actions": "Ações empilhadas",
+    "components-nph-dialog-validation--highlight-icon": "Ícone de destaque",
     "components-nph-dialog-validation--loading-action": "Ação carregando",
     "components-nph-dialog-validation--focus-and-escape": "Foco e Esc",
     "components-nph-dialog-validation--brands": "Marcas",
@@ -2222,7 +2223,7 @@
       ],
       [
         "Movimento",
-        "A mudança anima em motion/state-duration e motion/state-easing; com movimento reduzido, usa motion/hover-duration, e a cor continua mudando."
+        "A mudança anima em motion/state-duration e motion/state-easing; com movimento reduzido, usa togglebutton/reduced-duration, e a cor continua mudando."
       ]
     ],
     "examplesTitle": "Exemplos",
@@ -2719,7 +2720,7 @@
       "Para senha, número ou valor com máscara: estão fora da v1 e terão tarefa própria.",
       "Para mostrar a mensagem de erro ou a ajuda: são do nph-field.",
       "Para nomear o campo só com o placeholder: ele some quando a pessoa digita.",
-      "Para mostrar um valor que não pode ser editado: não há estado somente leitura.",
+      "Para esconder um valor ou desligar o campo: readonly mostra um valor que a pessoa lê e copia; disabled desliga o campo.",
       "Em compact numa tela de toque: o alvo de 28 px é só para mouse e teclado."
     ],
     "relationsText": "O nph-field compõe o rótulo, o campo, a ajuda e a mensagem de erro, e escreve label, description, invalid e required no input. Sozinho, o nph-label dá nome ao input com for. Os ícones de início e de fim vêm só do núcleo do nph-icon.",
@@ -2735,7 +2736,7 @@
       ],
       [
         "size",
-        "compact (input/height-compact), default (input/height, 38) ou large (control/height-large). large muda só a altura; compact muda também o respiro do fim, para input/clear-padding-end. Refletida no atributo."
+        "compact (input/height-compact), default (input/height, 38) ou large (control/height-large). large muda só a altura; compact muda também o respiro do fim, para input/clear-padding-end, só enquanto o botão de limpar aparece; sem ele, o respiro do fim é space/control-padding. Refletida no atributo."
       ],
       [
         "value",
@@ -2758,8 +2759,12 @@
         "O required nativo: anunciado pelo leitor de tela e conferido pelo formulário. Refletida no atributo."
       ],
       [
+        "readonly",
+        "O estado somente leitura (leitura). A pessoa lê, seleciona e copia o valor e não o edita; o campo continua focável e o valor vai com o formulário. A borda de repouso, também no hover, com a borda e o halo de foco enquanto tem o foco. Sem aparência de erro e sem botão de limpar. Refletida no atributo."
+      ],
+      [
         "disabled",
-        "A peça inteira em state/disabled-opacity sobre color/muted, fora da ordem do Tab e dos dados do formulário. Um fieldset desabilitado também a desabilita. Vence invalid."
+        "A peça inteira em state/disabled-opacity sobre color/muted, fora da ordem do Tab e dos dados do formulário. Um fieldset desabilitado também a desabilita. Vence readonly e invalid."
       ],
       [
         "invalid",
@@ -2838,11 +2843,15 @@
         "A borda é status/error, também no hover; no foco, o halo é focus/halo-error. Com o foco no botão de limpar, o alvo recebe o foco usual."
       ],
       [
+        "somente leitura",
+        "A borda dividida de repouso (input/border e input/border-bottom), também no hover, sem aparência de erro e sem botão de limpar. A borda e o halo de foco continuam visíveis enquanto o campo tem o foco."
+      ],
+      [
         "desabilitado",
-        "A peça inteira em state/disabled-opacity, sobre color/muted, com a borda inteira em color/input. Vence inválido."
+        "A peça inteira em state/disabled-opacity, sobre color/muted, com a borda inteira em color/input. Vence somente leitura e inválido."
       ]
     ],
-    "statesCaption": "Valor, inválido, desabilitado e desabilitado com inválido. Passe o mouse sobre um campo para ver o hover, clique para ver o foco e use Tab para chegar ao botão de limpar.",
+    "statesCaption": "Valor, inválido, somente leitura, desabilitado e desabilitado com inválido. Passe o mouse sobre um campo para ver o hover, clique para ver o foco e use Tab para chegar ao botão de limpar.",
     "iconsTitle": "Ícones",
     "iconsText": "O ícone de início e o de fim são ligados por propriedade e não criam variante. Os dois são light, em icon/size-sm, em color/muted-foreground.",
     "iconsCaption": "Uma busca com magnifying-glass no início e o xmark que limpa no fim.",
@@ -2897,7 +2906,7 @@
     "anatomy": [
       [
         "Contêiner",
-        "Altura input/height, control/height-large ou input/height-compact, largura layout/input-width, radius/control, border/width com input/border em cima e nas laterais e input/border-bottom embaixo em repouso, respiro lateral space/control-padding, com o do fim em input/clear-padding-end no compact, espaço space/inline, fundo color/background."
+        "Altura input/height, control/height-large ou input/height-compact, largura layout/input-width, radius/control, border/width com input/border em cima e nas laterais e input/border-bottom embaixo em repouso, respiro lateral space/control-padding, com o do fim em input/clear-padding-end no compact enquanto o botão de limpar aparece, espaço space/inline, fundo color/background."
       ],
       [
         "Ícone de início",
@@ -5430,7 +5439,7 @@
   },
   "dialogDocs": {
     "summary": "Janela modal que bloqueia a página até a pessoa concluir ou cancelar uma tarefa curta, sempre sobre o véu overlay/scrim.",
-    "matrixLabel": "nph-dialog por tamanho e por ações",
+    "matrixLabel": "nph-dialog por tamanho e por disposição do rodapé",
     "frameTitle": "Exemplo de nph-dialog",
     "onThisPage": "Nesta página",
     "derivedTitle": "Esta página é derivada.",
@@ -5442,7 +5451,7 @@
       "Uma tarefa curta que precisa de resposta antes de seguir: editar um registro, preencher um formulário curto, escolher uma opção.",
       "Escolha o tamanho pelo conteúdo, como teto da largura: sm para uma escolha ou uma confirmação curta sem ação destrutiva, md para um formulário curto, lg para uma tabela, uma lista longa ou um formulário em duas colunas.",
       "Ligue as linhas com conteúdo longo, como uma lista ou uma tabela.",
-      "Use ações empilhadas em tela estreita."
+      "Ponha um status no diálogo quando o título precisar de um ícone de destaque: info, success, warning ou error."
     ],
     "whenNotToUseTitle": "Quando não usar",
     "whenNotToUse": [
@@ -5470,8 +5479,12 @@
         "sm, md (padrão) ou lg: o teto da largura. O diálogo abraça o conteúdo de layout/dialog-min-width até o teto."
       ],
       [
+        "status",
+        "info, success, warning ou error: um ícone de destaque antes do título, um ícone sólido numa caixa com as cores do estado. Nenhum por padrão. Decorativo: o título carrega o significado."
+      ],
+      [
         "actions",
-        "inline (padrão) ou stacked. stacked põe os botões do rodapé um por linha, o primário em cima, abaixo do breakpoint md."
+        "Obsoleta, sem efeito: todo diálogo empilha sozinho os botões do rodapé abaixo do breakpoint md, um por linha, o primário em cima. Avisa uma vez em desenvolvimento e sai na 6.0.0."
       ],
       [
         "hide-close",
@@ -5536,8 +5549,8 @@
     "usageImport": "Registra o componente com seus estilos. O CSS gerado dos tokens é importado à parte.",
     "sourceUsage": "ficha do nph-dialog; docs/decisoes-tecnicas.md › P70",
     "variantsTitle": "Variantes",
-    "variantsText": "actions define como os botões do rodapé ficam. inline os põe à direita, lado a lado, o primário por último. stacked os põe um por linha em largura total, o primário em cima, abaixo do breakpoint md; a partir dele, ficam em linha.",
-    "variantsCaption": "O mesmo diálogo com actions inline e stacked, numa janela mais estreita que o breakpoint md.",
+    "variantsText": "status liga o ícone de destaque antes do título: info, success, warning ou error. Nenhum, o padrão, não desenha ícone. O rodapé não precisa de propriedade: todo diálogo empilha os botões sozinho abaixo do breakpoint md, um por linha em largura total, o primário em cima, e a partir dele ficam em uma linha.",
+    "variantsCaption": "O mesmo diálogo numa janela no breakpoint md ou mais larga, com os botões em linha, e numa mais estreita, com eles empilhados.",
     "sizesTitle": "Tamanhos",
     "sizesHeader": [
       "Tamanho",
@@ -5646,15 +5659,15 @@
     "darkCaption": "Modo escuro",
     "referencesTitle": "Referências",
     "references": [
-      "Figma DS-IA-NEPHOS 5.0, board do nph-dialog 1368:27, frame 2277:2 e set 2268:52262.",
+      "Figma DS-IA-NEPHOS 5.0, página do nph-dialog 1368:2, board do ícone de destaque 8566:74275 e parte 8566:74299.",
       "A ficha do nph-dialog, em fichas/nph-dialog.md.",
       "P87, em docs/decisoes-tecnicas.md.",
       "design.md: color/dialog, overlay/scrim, elevation/modal e as larguras layout/dialog-*.",
       "WAI-ARIA Authoring Practices: Dialog (Modal) Pattern."
     ],
-    "sourceBoard": "Board do nph-dialog 1368:27 (DS-IA-NEPHOS 5.0) e a ficha do nph-dialog.",
+    "sourceBoard": "Página do nph-dialog 1368:2 e board do ícone de destaque 8566:74275 (DS-IA-NEPHOS 5.0) e a ficha do nph-dialog.",
     "sourceApi": "P87 e a ficha do nph-dialog.",
-    "sourceAccessibility": "Acessibilidade do board 1368:27 e P87."
+    "sourceAccessibility": "Acessibilidade da página do nph-dialog 1368:2 e P87."
   },
   "dialogValidation": {
     "close": "Fechar",
@@ -5704,7 +5717,8 @@
     "shortFormCaption": "Formulário curto em md, o tamanho padrão: título, descrição, área de conteúdo e ações. A largura abraça os campos.",
     "shortConfirmationCaption": "Confirmação curta em sm, sem ação destrutiva e sem área de conteúdo: o texto do cabeçalho define a largura, até o teto.",
     "wideContentCaption": "Conteúdo largo em lg, uma lista, com as duas linhas ligadas: só a lista rola; o cabeçalho e o rodapé ficam.",
-    "stackedCaption": "Ações empilhadas: numa janela mais estreita que o breakpoint md, um botão por linha em largura total, o primário em cima.",
+    "stackedCaption": "Ações empilhadas: todo diálogo, numa janela mais estreita que o breakpoint md, põe um botão por linha em largura total, o primário em cima.",
+    "highlightCaption": "Os quatro estados, cada um em modo claro e escuro: um ícone sólido numa caixa antes do título, alinhado ao topo dele. O ícone é decorativo; o título carrega o significado.",
     "loadingCaption": "O primário em loading enquanto a ação termina, ao lado do secundário sólido, que mantém o próprio fundo.",
     "focusCaption": "Pressione o botão para abrir o diálogo: o foco vai para o primeiro campo. O Tab fica no diálogo; Esc ou o botão fechar o fecham, e o foco volta ao botão."
   },
@@ -8695,6 +8709,7 @@
       "components-nph-dialog-validation--short-confirmation": "Confirmação curta em sm, sem área de conteúdo: o texto do cabeçalho define a largura, até o teto.",
       "components-nph-dialog-validation--wide-content": "Conteúdo largo em lg, uma lista, com as duas linhas ligadas: só o conteúdo rola.",
       "components-nph-dialog-validation--stacked-actions": "Ações empilhadas abaixo do breakpoint md: um botão por linha, o primário em cima.",
+      "components-nph-dialog-validation--highlight-icon": "O ícone de destaque de status: info, success, warning e error, antes do título, em modo claro e escuro.",
       "components-nph-dialog-validation--loading-action": "O primário em loading enquanto a ação termina, ao lado do secundário sólido do diálogo.",
       "components-nph-dialog-validation--focus-and-escape": "Abrir move o foco para dentro do diálogo; Esc ou o botão fechar o fecham e o foco volta ao botão que o abriu.",
       "components-nph-dialog-validation--brands": "As sete marcas no claro e no escuro: aberto pelo botão do seu quadro, o diálogo segue a marca desse quadro, e o anel de foco da região rolável aparece no Tab.",
