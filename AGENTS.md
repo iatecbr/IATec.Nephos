@@ -180,8 +180,10 @@ tasks with `owner: "claude-code"`. Full contract in
 
 ## Prohibitions
 
-- NEVER implement Nephos with React, Vue, Angular, Svelte or another
-  framework. They are consumption environments, not the authoring technology.
+- NEVER write a component with React, Vue, Angular, Svelte or another
+  framework: a component is written only in Lit. A framework package
+  (`packages/<framework>`, P144) only exposes the custom elements to its
+  framework and carries no markup, CSS or behavior of its own.
 - NEVER use Tailwind or another utility CSS framework.
 - NEVER install shadcn/ui, Radix or another component library. Obra is a
   visual and structural reference, not a code dependency.
@@ -264,7 +266,9 @@ component contract and the validation base (P21). The Azure Pipeline
 package to the private feed (P75); the Storybook has its own pipeline,
 `azure-pipelines.storybook.yml`, which builds it on pull requests and
 publishes it as the private Build artifact `files` on every merge into
-`v/5.0.0` and on `v5.*` tags (P19).
+`v/5.0.0` and on `v5.*` tags (P19). P144 makes the repository an npm
+workspaces monorepo, with `@iatec/nephos` in `packages/web-components`; until
+the move of `DSA-134` lands, the package still lives at the root, in `src/`.
 
 The technical tokens live in `src/tokens/source/*.tokens.json`, in the layers
 `core`, `theme` and `semantic`, with the generated CSS in
