@@ -1,6 +1,6 @@
 /**
  * Tests of the three options `nph-dialog` gained for a piece that mounts it as its own surface
- * (P123, from DSA-80): `hide-heading`, `no-padding` and `close-on-backdrop`, and the two new
+ * (P123, from DSA-80): `hide-heading`, `no-padding` and `close-on-backdrop`, then `top-offset` (DSA-85), and the two new
  * origins of `nph-close`, asked for through `requestClose`. They prove that each option is off
  * by default and leaves the dialog of P87 as it was, and what each one does when it is on. The
  * tests of P87 live in `nph-dialog.test.ts` and stay untouched, but for the list of properties.
@@ -36,6 +36,7 @@ interface Spec {
   hideHeading?: boolean;
   noPadding?: boolean;
   closeOnBackdrop?: boolean;
+  topOffset?: boolean;
   hideClose?: boolean;
   open?: boolean;
   description?: string;
@@ -51,6 +52,7 @@ async function mount(spec: Spec = {}): Promise<NphDialog> {
   dialog.hideHeading = spec.hideHeading ?? false;
   dialog.noPadding = spec.noPadding ?? false;
   dialog.closeOnBackdrop = spec.closeOnBackdrop ?? false;
+  dialog.topOffset = spec.topOffset ?? false;
   dialog.hideClose = spec.hideClose ?? false;
   dialog.innerHTML = CONTENT;
   document.body.append(dialog);
@@ -331,5 +333,29 @@ describe('requestClose and the new origins', () => {
     button.click();
     await closed(dialog);
     expect(seen[1]?.source).toBe('close-button');
+  });
+});
+describe('top-offset', () => {
+  it('is off by default, reflects, and leaves the window centered', async () => {
+    const dialog = await mount();
+    expect(dialog.topOffset).toBe(false);
+    expect(dialog.hasAttribute('top-offset')).toBe(false);
+    const box = panelOf(dialog).getBoundingClientRect();
+    expect(box.top + box.height / 2).toBeCloseTo(WIDE.height / 2, 0);
+    dialog.topOffset = true;
+    await dialog.updateComplete;
+    expect(dialog.hasAttribute('top-offset')).toBe(true);
+  });
+  it('opens the window at command/offset-top from the top of the window, a percentage of its height', async () => {
+    const dialog = await mount({ topOffset: true, noPadding: true, hideHeading: true, hideClose: true });
+    expect(panelOf(dialog).getBoundingClientRect().top).toBeCloseTo(WIDE.height * 0.16, 0);
+  });
+  it('keeps the window above the bottom edge in a short window', async () => {
+    await page.viewport(WIDE.width, 300);
+    const dialog = await mount({ topOffset: true });
+    const box = panelOf(dialog).getBoundingClientRect();
+    expect(box.top).toBeCloseTo(300 * 0.16, 0);
+    expect(box.bottom).toBeLessThanOrEqual(300);
+    await page.viewport(WIDE.width, WIDE.height);
   });
 });

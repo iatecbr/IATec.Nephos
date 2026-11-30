@@ -179,6 +179,7 @@ describe('nph-dialog Documentation', () => {
         'hide-heading',
         'no-padding',
         'close-on-backdrop',
+        'top-offset',
         'open',
         'slot',
         'slot footer',

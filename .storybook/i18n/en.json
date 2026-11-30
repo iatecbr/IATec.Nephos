@@ -5441,6 +5441,10 @@
         "A click on the veil asks to close, with detail.source backdrop. Off by default: a click on the veil does not close the dialog."
       ],
       [
+        "top-offset",
+        "For a piece that mounts the dialog as its own surface, such as nph-command. The window opens at command/offset-top from the top of the window, a percentage of its height, instead of centered, and keeps room to the bottom edge. Off by default."
+      ],
+      [
         "open",
         "Boolean, reflected. The only way to open and close the dialog; it turns false by itself when the person closes it."
       ],
