@@ -58,6 +58,16 @@ api:
       Icon only, the icon follows it: icon/size-sm, icon/size-md or icon/size-lg.
       Inside nph-toggle-group, the group writes it on every button. Any other value
       draws nothing and emits console.error in development.
+  shape:
+    type: string
+    required: false
+    default: default
+    reflects: true
+    constraint: >-
+      The opt-in of DSA-105: default or square. Icon only, default hugs the icon (50, 54 or
+      58 px wide) and square makes the piece as wide as it is high (28, 36 or 44 px), with
+      the icon centered. Used by nph-rich-text-editor. With text, square draws nothing and
+      emits console.error in development, as does any other value.
   text:
     type: string
     required: false
@@ -146,7 +156,7 @@ business_rules:
   - "nph-change bubbles, crosses the shadow root, is not cancelable and carries detail.pressed with the new value."
   - "disabled wins over invalid: a disabled piece draws no error border. It is not an error case."
   - "The piece shows one icon at most. icon-start is auto and icon-end is none by default; with text, both on is invalid input."
-  - "Icon only shows one icon, from icon-start; icon-end is ignored. The icon follows the size, and the piece hugs it, never square: 50 by 28, 54 by 36 or 58 by 44 px, with label as the accessible name."
+  - "Icon only shows one icon, from icon-start; icon-end is ignored. The icon follows the size, and the piece hugs it, 50 by 28, 54 by 36 or 58 by 44 px, with label as the accessible name. shape square, an opt-in, makes it 28 by 28, 36 by 36 or 44 by 44 px."
   - "The icon is drawn light and solid, stacked: solid when the piece is on or under the pointer, light when it is off at rest and when it is disabled."
   - "The off-to-on change animates background, border and colors on motion/state-duration and motion/state-easing, with the icons cross-fading by opacity. Width, height and position never animate."
   - "Under reduced motion the change takes motion/hover-duration, and the color still changes."
@@ -304,7 +314,8 @@ feedback.
   default; with text, both on is invalid input. The start is the default side; the end only
   when the icon tells what comes next, such as opening options.
 - Icon only shows one icon, from `icon-start`; `icon-end` is ignored. The icon follows the
-  size, and the piece hugs it, never square: 50 by 28, 54 by 36 or 58 by 44 px.
+  size, and the piece hugs it: 50 by 28, 54 by 36 or 58 by 44 px. `shape` `square` is the opt-in
+  that makes it as wide as it is high: 28 by 28, 36 by 36 or 44 by 44 px.
 - The icon is drawn `light` and `solid`, stacked: `solid` when the piece is on or under the
   pointer, `light` when it is off at rest and when it is disabled.
 
@@ -358,7 +369,7 @@ with text and in the icon size of `size` icon only. The piece has no slot.
 
 **Usage restrictions:** the component does not choose height, color, radius or
 typography: everything comes from a token. The width has no token: the piece hugs its
-content, and icon only is never square. In a part of the screen with another brand,
+content, and icon only hugs it unless `shape` is `square`. In a part of the screen with another brand,
 `data-nph-brand` and `data-nph-color-scheme` go on the same element (P67). The `use` of
 some tokens in `design.md` is narrower than the accepted Figma (`space/inline-tight` on
 four sides and the focus tokens): P73 records it for review.

@@ -32,7 +32,7 @@ import {
 } from './nph-togglebutton';
 import type { NphTogglebuttonChangeDetail } from './nph-togglebutton';
 
-type Props = Partial<Pick<NphTogglebutton, 'pressed' | 'invalid' | 'disabled' | 'size' | 'text' | 'label' | 'iconStart' | 'iconEnd'>>;
+type Props = Partial<Pick<NphTogglebutton, 'pressed' | 'invalid' | 'disabled' | 'size' | 'shape' | 'text' | 'label' | 'iconStart' | 'iconEnd'>>;
 
 beforeAll(async () => {
   await document.fonts.load('500 14px "Noto Sans"');
@@ -137,9 +137,9 @@ describe('registration and API', () => {
     expect(customElements.get('nph-togglebutton')).toBe(NphTogglebutton);
   });
 
-  it('the public API is exactly the one in P73, with the size of its amendment', () => {
+  it('the public API is the one in P73, with the size of its amendment and the shape of DSA-105', () => {
     const declared = [...(NphTogglebutton as unknown as { elementProperties: Map<string, unknown> }).elementProperties.keys()];
-    expect(declared).toEqual(['pressed', 'invalid', 'disabled', 'size', 'text', 'label', 'iconStart', 'iconEnd']);
+    expect(declared).toEqual(['pressed', 'invalid', 'disabled', 'size', 'shape', 'text', 'label', 'iconStart', 'iconEnd']);
   });
 
   it('the defaults are off, valid, enabled and default size, with one automatic icon at the start', async () => {
@@ -1330,5 +1330,40 @@ describe('token contract', () => {
     expect(tokensCss).toContain('--nph-togglebutton-background-checked: var(--nph-color-primary-surface-hover);');
     expect(tokensCss).toContain('--nph-togglebutton-background-checked-hover: var(--nph-theme-brand-200);');
     expect(tokensCss).toContain('--nph-togglebutton-background-checked-hover: var(--nph-theme-brand-700);');
+  });
+});
+
+describe('shape (DSA-105)', () => {
+  it('defaults to the piece that hugs its icon, and the default keeps its width', async () => {
+    const element = await mount({ label: 'Bold', iconStart: 'bold', size: 'compact' });
+    expect(element.shape).toBe('default');
+    expect(element.getBoundingClientRect().width).toBeGreaterThan(element.getBoundingClientRect().height);
+  });
+
+  it('square makes the icon-only piece as wide as it is high, in the three sizes', async () => {
+    for (const size of NPH_TOGGLEBUTTON_SIZES) {
+      const element = await mount({ label: 'Bold', iconStart: 'bold', size, shape: 'square' });
+      const box = element.getBoundingClientRect();
+      expect(box.width, size).toBe(box.height);
+      expect(box.height, size).toBe(Number.parseFloat(resolved('height', HEIGHT_TOKEN[size] ?? '')));
+    }
+  });
+
+  it('square keeps the icon centered and the state of the piece', async () => {
+    const element = await mount({ label: 'Bold', iconStart: 'bold', size: 'compact', shape: 'square', pressed: true });
+    const icon = element.shadowRoot?.querySelector('.glyph-solid') as HTMLElement;
+    const box = element.getBoundingClientRect();
+    const mark = icon.getBoundingClientRect();
+    expect(mark.left + mark.width / 2).toBeCloseTo(box.left + box.width / 2, 0);
+    expect(control(element).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('square with text and a shape outside the two draw nothing and emit console.error', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const withText = await mount({ text: 'Bold', shape: 'square' });
+    const unknown = await mount({ label: 'Bold', iconStart: 'bold', shape: 'round' as never });
+    expect(withText.hasAttribute('data-nph-rendered')).toBe(false);
+    expect(unknown.hasAttribute('data-nph-rendered')).toBe(false);
+    expect(error.mock.calls.map((call) => String(call[0])).join('\n')).toContain('shape');
   });
 });

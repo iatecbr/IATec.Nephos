@@ -27,11 +27,15 @@
  * - own event `nph-change` (bubbles, composed, not cancelable) with
  *   `detail: { pressed }`, fired only when the person toggles the piece (click,
  *   Enter or Space). Setting `pressed` from code never fires it;
+ * - `shape` (DSA-105): `default` (default) or `square`. The icon-only piece hugs its icon; `square` is the opt-in
+ *   form that makes it as wide as it is high (28, 36 or 44 px), used by `nph-rich-text-editor`. Every other
+ *   consumer keeps the default. Reflects. With text, `square` is invalid input;
  * - no slot, no `::part`, no form association;
  * - invalid input does not render and emits `console.error` only in development,
  *   one per cause and accumulating (P68, P21 rule): no text and no label, an icon
  *   value outside `auto`, `none` and the core names, icon only with
- *   `icon-start="none"`, a `size` outside the three, and text with both icons on.
+ *   `icon-start="none"`, a `size` outside the three, a `shape` outside the two, `shape="square"` with
+ *   text, and text with both icons on.
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
@@ -45,6 +49,8 @@ const TAG = 'nph-togglebutton';
 
 /** Internal marker, not API: present only when the input is valid. */
 const RENDERED_ATTRIBUTE = 'data-nph-rendered';
+/** Internal marker, not API: present while the piece is icon only. */
+const ICON_ONLY_ATTRIBUTE = 'data-nph-icon-only';
 
 /** The event the piece fires when the person toggles it. */
 export const NPH_TOGGLEBUTTON_CHANGE_EVENT = 'nph-change';
@@ -59,6 +65,10 @@ export const NPH_TOGGLEBUTTON_AUTO_ICONS = ['xmark', 'check'] as const;
 /** The sizes of the Figma `tamanho`: 28, 36 and 44 px high. */
 export const NPH_TOGGLEBUTTON_SIZES = ['compact', 'default', 'large'] as const;
 export type NphTogglebuttonSize = (typeof NPH_TOGGLEBUTTON_SIZES)[number];
+
+/** The two shapes of the icon-only piece: hugging its icon (default) or square (DSA-105). */
+export const NPH_TOGGLEBUTTON_SHAPES = ['default', 'square'] as const;
+export type NphTogglebuttonShape = (typeof NPH_TOGGLEBUTTON_SHAPES)[number];
 
 /** The icon of the icon-only piece follows the size; with text it is always `sm`. */
 const ICON_ONLY_ICON_SIZE: Record<NphTogglebuttonSize, NphIconSize> = { compact: 'sm', default: 'md', large: 'lg' };
@@ -100,6 +110,7 @@ export class NphTogglebutton extends LitElement {
     invalid: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     size: { type: String, reflect: true },
+    shape: { type: String, reflect: true },
     text: { type: String },
     label: { type: String },
     iconStart: { type: String, attribute: 'icon-start' },
@@ -112,6 +123,8 @@ export class NphTogglebutton extends LitElement {
   declare disabled: boolean;
   /** `compact`, `default` or `large`. */
   declare size: NphTogglebuttonSize;
+  /** `default` hugs the icon of an icon-only piece; `square` makes it as wide as it is high. */
+  declare shape: NphTogglebuttonShape;
   /** The label, already localized by the consuming application. */
   declare text: string;
   /** Accessible name of the icon-only piece. With text, it is not used. */
@@ -130,6 +143,7 @@ export class NphTogglebutton extends LitElement {
     this.invalid = false;
     this.disabled = false;
     this.size = 'default';
+    this.shape = 'default';
     this.text = '';
     this.label = '';
     this.iconStart = 'auto';
@@ -164,7 +178,7 @@ export class NphTogglebutton extends LitElement {
 
   protected override willUpdate(changed: PropertyValues): void {
     /* Only the inputs that decide validity are checked again, so the errors do not repeat on a toggle. */
-    const decisive = ['size', 'text', 'label', 'iconStart', 'iconEnd'].some((name) => changed.has(name));
+    const decisive = ['size', 'shape', 'text', 'label', 'iconStart', 'iconEnd'].some((name) => changed.has(name));
     if (!decisive) {
       return;
     }
@@ -178,6 +192,14 @@ export class NphTogglebutton extends LitElement {
 
     if (!isSize(size)) {
       devError(`size "${size}" does not exist. Use ${NPH_TOGGLEBUTTON_SIZES.join(', ')}.`);
+      valid = false;
+    }
+    const shape = this.shape ?? '';
+    if (!(NPH_TOGGLEBUTTON_SHAPES as readonly string[]).includes(shape)) {
+      devError(`shape "${shape}" does not exist. Use ${NPH_TOGGLEBUTTON_SHAPES.join(', ')}.`);
+      valid = false;
+    } else if (shape === 'square' && text !== '') {
+      devError('shape "square" exists only in the icon-only piece: with text, the piece hugs its content.');
       valid = false;
     }
     if (text === '' && label === '') {
@@ -204,6 +226,7 @@ export class NphTogglebutton extends LitElement {
     this.valid = valid;
     this.iconOnly = text === '';
     this.toggleAttribute(RENDERED_ATTRIBUTE, this.valid);
+    this.toggleAttribute(ICON_ONLY_ATTRIBUTE, this.valid && this.iconOnly);
   }
 
   /** One name drawn `light` and `solid`, stacked; the CSS shows one by the state. */
