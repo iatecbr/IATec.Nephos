@@ -48,7 +48,7 @@
     ]
   },
   {
-    "file": "scripts/test-package.mjs",
+    "file": "packages/web-components/scripts/test-package.mjs",
     "class": "contract-path",
     "names": [
       "docs/decisoes-tecnicas.md",
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "file": "src/components/nph-icon/nph-icon.test.ts",
+    "file": "packages/web-components/src/components/nph-icon/nph-icon.test.ts",
     "class": "design-md",
     "names": [
       "icones:\\s*\\[([^\\]]+)\\]",
@@ -89,7 +89,7 @@
     ]
   },
   {
-    "file": "src/components/nph-icon/nph-icon.test.ts",
+    "file": "packages/web-components/src/components/nph-icon/nph-icon.test.ts",
     "class": "ui-text",
     "names": [
       "Buscar",
@@ -97,14 +97,14 @@
     ]
   },
   {
-    "file": "src/components/nph-label/nph-label.test.ts",
+    "file": "packages/web-components/src/components/nph-label/nph-label.test.ts",
     "class": "design-md",
     "names": [
       "nao_use"
     ]
   },
   {
-    "file": "src/shared/docs/page.test.ts",
+    "file": "packages/web-components/src/shared/docs/page.test.ts",
     "class": "ui-text",
     "names": [
       "<p>texto</p>",
@@ -123,14 +123,14 @@
     ]
   },
   {
-    "file": "src/shared/docs/validation.ts",
+    "file": "packages/web-components/src/shared/docs/validation.ts",
     "class": "contract-path",
     "names": [
       "fichas/${}.md"
     ]
   },
   {
-    "file": "src/components/nph-scheduler/nph-scheduler.css",
+    "file": "packages/web-components/src/components/nph-scheduler/nph-scheduler.css",
     "class": "token-schema",
     "names": [
       "--nph-scheduler-event-educacao-background",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "file": "src/components/nph-scheduler/nph-scheduler.demo.ts",
+    "file": "packages/web-components/src/components/nph-scheduler/nph-scheduler.demo.ts",
     "class": "token-schema",
     "names": [
       "educacao",
@@ -169,14 +169,14 @@
     ]
   },
   {
-    "file": "src/components/nph-scheduler/nph-scheduler.logic.test.ts",
+    "file": "packages/web-components/src/components/nph-scheduler/nph-scheduler.logic.test.ts",
     "class": "token-schema",
     "names": [
       "educacao"
     ]
   },
   {
-    "file": "src/components/nph-scheduler/nph-scheduler.logic.ts",
+    "file": "packages/web-components/src/components/nph-scheduler/nph-scheduler.logic.ts",
     "class": "token-schema",
     "names": [
       "educacao",
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "file": "src/components/nph-scheduler/nph-scheduler.test.ts",
+    "file": "packages/web-components/src/components/nph-scheduler/nph-scheduler.test.ts",
     "class": "token-schema",
     "names": [
       "--nph-scheduler-event-educacao-background-hover",

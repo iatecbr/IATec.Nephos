@@ -38,19 +38,19 @@ const PROBES = [
   { name: 'Markdown citation between backticks', path: 'docs/probe.md', text: 'The word `colour` is British.\n' },
   {
     name: 'template literal in code',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: 'console.error(`Invalid colour: ${value}`);\n',
     expect: ['colour'],
   },
   {
     name: 'snake_case identifier in code',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: "const DEFAULT_COLOUR = 'red';\nfunction normalise_value(value) { return value; }\n",
     expect: ['colour', 'normalise'],
   },
   {
     name: 'member access in code',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: 'this.colour = value.normaliseText();\n',
     expect: ['colour', 'normalise'],
   },
@@ -61,13 +61,13 @@ const PROBES = [
   },
   {
     name: 'member of a member in code',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: 'const name = this.colour.app;\n',
     expect: ['colour'],
   },
   {
     name: 'public names, ARIA attributes, custom properties and token names in code',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: "el.setAttribute('aria-labelledby', 'nph-togglebutton');\nel.style.color = 'var(--nph-color-foreground)'; // color/foreground\n",
   },
   {
@@ -76,16 +76,16 @@ const PROBES = [
     text: '[{ "file": "README.md", "class": "prose-text", "names": ["Sistemas"], "reason": "The colour of a brand." }]\n',
     expect: ['colour'],
   },
-  { name: 'citation in a code comment', path: 'src/probe.ts', text: '/** The British `colour` is cited. */\n' },
+  { name: 'citation in a code comment', path: 'packages/web-components/src/probe.ts', text: '/** The British `colour` is cited. */\n' },
   {
     name: 'template literal after a block comment on the same line',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: '/* validation */ console.error(`Invalid colour: ${value}`);\n',
     expect: ['colour'],
   },
   {
     name: 'template literal on the closing line of a multiline comment',
-    path: 'src/probe.ts',
+    path: 'packages/web-components/src/probe.ts',
     text: '/**\n * Validation.\n */ console.error(`Invalid colour: ${value}`);\n',
     expect: ['colour'],
   },

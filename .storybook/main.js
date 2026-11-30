@@ -6,7 +6,7 @@
  *
  * The first glob is the root pages, `Start here` and `Foundations`. The
  * second serves P03: story next to the component, in
- * `src/components/<name>/`, in TypeScript. The divergence recorded in P03 ends
+ * `packages/web-components/src/components/<name>/`, in TypeScript. The divergence recorded in P03 ends
  * with `nph-icon`.
  *
  * The frame carries only what serves the reading: the update notice and the
@@ -48,7 +48,7 @@ const config = {
       },
     },
   }),
-  stories: ['../stories/**/*.stories.js', '../src/components/**/*.stories.ts'],
+  stories: ['../stories/**/*.stories.js', '../packages/web-components/src/components/**/*.stories.ts'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: {
     name: '@storybook/web-components-vite',

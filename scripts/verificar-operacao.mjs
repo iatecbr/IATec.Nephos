@@ -30,10 +30,10 @@ import { SpecError, readSpec } from './spec-lib.mjs';
 
 const OPERATIONS_ROOT = 'docs/operacao';
 const FIXTURES_ROOT = 'scripts/fixtures/operations';
-const COMPONENTS_ROOT = 'src/components';
+const COMPONENTS_ROOT = 'packages/web-components/src/components';
 const SPECS_ROOT = 'fichas';
 /** The Metadata is generated: only `--gerar-metadata` writes here. Never edit by hand. */
-const METADATA_ROOT = 'src/shared/metadata';
+const METADATA_ROOT = 'packages/web-components/src/shared/metadata';
 
 const STATES = ['ready', 'in-progress', 'awaiting-decision', 'blocked', 'in-review', 'done'];
 const OWNERS = ['indiane', 'thassila', 'claude-code', 'claude-figma', 'copilot', 'elvys', 'helielton'];

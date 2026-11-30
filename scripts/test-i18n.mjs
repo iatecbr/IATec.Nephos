@@ -32,8 +32,8 @@ const PROTECTED = [
   'com.iatec.nephos',
   'npm run build:tokens',
   'design.md',
-  'src/tokens/source',
-  'src/tokens/generated',
+  'packages/web-components/src/tokens/source',
+  'packages/web-components/src/tokens/generated',
 ];
 
 /** Normalizes line endings so CRLF and LF produce the same hash. */

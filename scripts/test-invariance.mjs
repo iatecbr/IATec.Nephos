@@ -11,9 +11,14 @@
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { canon, classify, buildIndex, dependents, dimensionProblem, NS } from './tokens-lib.mjs';
 
+/* The paths come from this file, so the proof runs the same from any folder (DSA-134). */
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const TOKENS_SOURCE = join(REPO_ROOT, 'packages/web-components/src/tokens/source');
+const BUILD_TOKENS = join(REPO_ROOT, 'scripts/build-tokens.mjs');
 const MODES = ['light', 'dark'];
 const DEFAULT_MODES = { core: null, theme: 'sistemas', semantic: null };
 
@@ -178,12 +183,12 @@ const unitChecks = [
 function buildCopy(edit) {
   const dir = mkdtempSync(join(tmpdir(), 'nephos-tokens-'));
   try {
-    cpSync('src/tokens/source', join(dir, 'source'), { recursive: true });
+    cpSync(TOKENS_SOURCE, join(dir, 'source'), { recursive: true });
     const corePath = join(dir, 'source', 'core.tokens.json');
     const core = JSON.parse(readFileSync(corePath, 'utf8'));
     edit(core);
     writeFileSync(corePath, JSON.stringify(core, null, 2));
-    const run = spawnSync(process.execPath, ['scripts/build-tokens.mjs'], {
+    const run = spawnSync(process.execPath, [BUILD_TOKENS], {
       encoding: 'utf8',
       env: { ...process.env, NEPHOS_TOKENS_SRC: join(dir, 'source'), NEPHOS_TOKENS_OUT: join(dir, 'tokens.css') },
     });

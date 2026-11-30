@@ -6,7 +6,7 @@
  * There is no copy of this page per language — tripling it would require
  * fixing every change three times.
  *
- * Built with the blocks of `src/shared/docs/page.ts`: every text uses a text
+ * Built with the blocks of `packages/web-components/src/shared/docs/page.ts`: every text uses a text
  * role and every value is a `--nph-*` token. The cover title is
  * `text/heading-xl`, which design.md reserves for the documentation cover.
  * A step whose destination is a story links to it; the step that points
@@ -15,9 +15,9 @@
 import { html } from 'lit';
 
 import { LOCALE_GLOBAL, DEFAULT_LOCALE, translations } from '../.storybook/i18n/index.js';
-import { PAGE_FOCUS, body, section, textRole } from '../src/shared/docs/page';
-import { goToStory, storyHref } from '../src/shared/docs/story-link';
-import '../src/components/nph-icon/nph-icon';
+import { PAGE_FOCUS, body, section, textRole } from '../packages/web-components/src/shared/docs/page';
+import { goToStory, storyHref } from '../packages/web-components/src/shared/docs/story-link';
+import '../packages/web-components/src/components/nph-icon/nph-icon';
 
 export default {
   title: 'Start here/Welcome',

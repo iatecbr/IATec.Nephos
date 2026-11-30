@@ -1,0 +1,41 @@
+{
+  "name": "@iatec/nephos",
+  "version": "5.0.0-rc.4",
+  "description": "Nephos, IATec's Design System: Web Components written in Lit, with the design tokens as CSS custom properties.",
+  "license": "Unlicense",
+  "type": "module",
+  "exports": {
+    "./nph-*": {
+      "types": "./dist/nph-*/nph-*.d.ts",
+      "import": "./dist/nph-*/nph-*.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./scrollbar.css": "./dist/scrollbar.css",
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "customElements": "dist/custom-elements.json",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community/npm/registry/",
+    "tag": "rc"
+  },
+  "scripts": {
+    "build:lib": "node scripts/build-lib.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "pack:check": "publint --strict && attw --pack --profile esm-only --exclude-entrypoints ./tokens.css ./scrollbar.css",
+    "prepack": "node -e \"for (const f of ['README.md', 'README.pt-BR.md', 'README.es.md', 'LICENSE']) require('node:fs').copyFileSync('../../' + f, f)\"",
+    "postpack": "node -e \"for (const f of ['README.md', 'README.pt-BR.md', 'README.es.md', 'LICENSE']) require('node:fs').rmSync(f, { force: true })\"",
+    "prepublishOnly": "npm run test:package"
+  },
+  "peerDependencies": {
+    "@fortawesome/pro-light-svg-icons": "^6.7.2",
+    "@fortawesome/pro-solid-svg-icons": "^6.7.2",
+    "lit": "^3.3.3"
+  }
+}
