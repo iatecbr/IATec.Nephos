@@ -29,14 +29,7 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D-2",
-      "question": "The frame has no `leitura` state with focus. The code keeps the focus border and halo in `readonly`, because the field stays focusable (WCAG 2.4.7). It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-23"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-38/documentacao-figma-aceita-2026-10-16.md",
     "docs/operacao/evidencias/DSA-38/review-and-merge-2026-10-24.md"
@@ -45,7 +38,8 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, Elvys writes component code and specs; Claude takes only tokens",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-15.md, nph-textarea modernized, height tokens created, counter decided and documentation accepted",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-16.md, gap between the footer actions decided and textual audit approved",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D-1, D-3, D-4, D-5, after market research with sources"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D-1, D-3, D-4, D-5, after market research with sources",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D-2 in the chat, all as recommended, after market research with sources; it does not change the code"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -61,7 +55,7 @@
     "pr": "https://github.com/iatecbr/IATec.Nephos/pull/111"
   },
   "context": null,
-  "updated_at": "2026-11-26"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -79,11 +73,7 @@ carries the Figma documentation converted to text. There is no need to open Figm
 ## Pending decisions
 Value, form participation, events, keyboard and the way the counter reads the text
 are technical proposals for the PR (P93). The two height tokens are already on
-`v/5.0.0`. One point remains for Indiane (D-2); D-1, D-3, D-4 and D-5 were answered on 2026-11-26, see the section below. The code follows the stated default meanwhile.
-
-| ID | What the evidence gives | What is missing | What the code does meanwhile |
-|---|---|---|---|
-| D-2 | `leitura` has no hover change and no error. | Focus in `leitura`. | The focus border and halo stay. |
+`v/5.0.0`. No point remains for Indiane: D-1, D-3, D-4 and D-5 were answered on 2026-11-26 and D-2 on 2026-11-30, see the sections below.
 
 ## Decision answered on 2026-11-26
 Indiane answered D-1, D-3, D-4, D-5 on 2026-11-26, in the approval round of the pending items, as recommended, after market research with sources.
@@ -94,6 +84,13 @@ Indiane answered D-1, D-3, D-4, D-5 on 2026-11-26, in the approval round of the 
 | D-3 | Option 1: counter at the start, actions at the end of the footer. No direct market source; it separates reading (counter) from action (buttons). | Nothing changes. Figma already draws it (footer 1890:582). |
 | D-4 | Option 1: the default width outside `nph-field` is `layout/input-width` (280), as `nph-input`. Same shadcn source as D-1. | Nothing changes. Figma already draws it (node 1632:2). |
 | D-5 | Option 2: one opacity only; the disabled textarea is at 0.5 and its actions do not fade again. Opacity multiplies from parent to child (https://developer.mozilla.org/en-US/docs/Web/CSS/opacity ). | The actions inside a disabled textarea stop applying their own disabled opacity. Figma updated on 2026-11-26: nodes 1890:660 and 1890:666 lose their own opacity. |
+
+## Decisions answered on 2026-11-30
+Indiane answered D-2 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D-2 | Accepted: in `leitura` the field keeps the focus border and halo, because a read-only field stays focusable (WCAG 2.4.7, https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html ; https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly ). The nph-input takes the same read-only drawing (DSA-16 D5). | Nothing changes. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS,

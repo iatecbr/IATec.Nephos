@@ -29,14 +29,7 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D1",
-      "question": "The evidence lists the hover state of the cell and the focus halo, and says the disabled state applies opacity, but names no token for the hover border, the halo width or the opacity, and does not say which of disabled and error wins. The code follows the nph-input (DSA-16): hover border color/input-hover on every cell while the pointer is over the field, halo width focus/ring-width, opacity state/disabled-opacity, and disabled wins over error. Does Indiane confirm? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-41/documentacao-figma-aceita-2026-10-16.md",
     "docs/operacao/evidencias/DSA-41/review-and-merge-2026-10-24.md"
@@ -45,7 +38,8 @@
     "docs/decisoes-tecnicas.md#p85",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, Elvys writes component code and specs; Claude takes only tokens",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-16.md, nph-input-otp visual acceptance, Figma UX QA approved, documentation accepted, textual audit approved and the token color/link",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:0x), lot A of the pending decisions of the v1 closing: Indiane answered D2 to D4 in the chat, all as recommended, after market research with sources; D2 and D4 change the code in DSA-115"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:0x), lot A of the pending decisions of the v1 closing: Indiane answered D2 to D4 in the chat, all as recommended, after market research with sources; D2 and D4 change the code in DSA-115",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D1 in the chat, all as recommended, after market research with sources; it does not change the code"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -61,7 +55,7 @@
     "pr": "110"
   },
   "context": null,
-  "updated_at": "2026-11-23"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -90,6 +84,13 @@ Indiane answered D2 to D4 in the chat on 2026-11-23, in lot A of the pending dec
 | D2 | Yes: a mode that takes digits only, with `inputmode="numeric"`, so a phone shows the numeric keyboard. GOV.UK uses `inputmode="numeric"` for a security code (https://design-system.service.gov.uk/patterns/confirm-a-phone-number/ ), and shadcn has a digits-only mode for codes (https://ui.shadcn.com/docs/components/input-otp ). | Changes in DSA-115. |
 | D3 | Accepted: `masked` on the host hides every cell, without changing the value. Ant Design does the same with `mask` on the whole Input.OTP (https://ant.design/components/input ). | Nothing changes. |
 | D4 | No new look: the resend action is a common ghost `nph-button`, with no link color and no underline. Resend is an action on the same screen, so it is a button; GOV.UK uses a link because it leads to another page (https://design-system.service.gov.uk/patterns/confirm-a-phone-number/ ). | No nph-button task. The resend examples come to the Docs page with the common ghost button, in DSA-115. |
+
+## Decisions answered on 2026-11-30
+Indiane answered D1 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D1 | Accepted, as the nph-input (DSA-16): hover border `color/input-hover` on every cell while the pointer is over the field, halo width `focus/ring-width`, opacity `state/disabled-opacity`, and disabled wins over error (one input behind the cells). shadcn draws its OTP the same way (https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/input-otp.tsx ); Fluent 2 input (https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-input/library/src/components/Input/useInputStyles.styles.ts ). | Nothing changes. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS,

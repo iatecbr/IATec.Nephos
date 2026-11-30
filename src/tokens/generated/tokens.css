@@ -621,6 +621,7 @@
   --nph-motion-hover-delay: var(--nph-core-duration-delay);
   --nph-motion-hover-duration: var(--nph-core-duration-100);
   --nph-motion-hover-easing: var(--nph-core-easing-standard);
+  --nph-motion-reduced-duration: var(--nph-core-duration-100);
   --nph-motion-loop-duration: var(--nph-core-duration-loop);
   --nph-motion-loop-easing: var(--nph-core-easing-linear);
   --nph-motion-loop-long-duration: var(--nph-core-duration-loop-long);
@@ -835,6 +836,7 @@
   --nph-popconfirm-arrow-width: var(--nph-core-space-400);
   --nph-popconfirm-arrow-height: var(--nph-core-space-200);
   --nph-popconfirm-arrow-inset: var(--nph-core-space-400);
+  --nph-dialog-highlight-padding: var(--nph-core-space-200);
   --nph-rich-text-editor-disabled-opacity: var(--nph-state-disabled-opacity);
   --nph-rich-text-editor-content-padding-y: var(--nph-core-space-200);
   --nph-rich-text-editor-list-indent: var(--nph-core-space-600);
@@ -962,6 +964,7 @@
   --nph-combobox-free-text-padding-end: var(--nph-space-control-padding);
   --nph-combobox-panel-radius: var(--nph-radius-overlay-anchored);
   --nph-multi-combobox-height: var(--nph-control-height-field);
+  --nph-togglebutton-reduced-duration: var(--nph-motion-reduced-duration);
   --nph-navigation-menu-trigger-padding-x: var(--nph-space-control-padding);
   --nph-navigation-menu-trigger-padding-y: var(--nph-space-inline);
   --nph-navigation-menu-trigger-gap: var(--nph-space-inline-tight);
@@ -1273,6 +1276,8 @@
   --nph-popconfirm-icon-box-radius: var(--nph-radius-inset);
   --nph-popconfirm-enter-duration: var(--nph-motion-enter-duration);
   --nph-popconfirm-exit-duration: var(--nph-motion-exit-duration);
+  --nph-dialog-highlight-radius: var(--nph-radius-inset);
+  --nph-dialog-highlight-icon-size: var(--nph-icon-size-lg);
   --nph-rich-text-editor-border-width: var(--nph-border-width);
   --nph-rich-text-editor-radius: var(--nph-radius-control);
   --nph-rich-text-editor-width: var(--nph-layout-input-width);
@@ -1819,6 +1824,14 @@
   --nph-popconfirm-icon-foreground: var(--nph-status-info);
   --nph-popconfirm-icon-foreground-warning: var(--nph-status-warning);
   --nph-popconfirm-icon-foreground-destructive: var(--nph-color-destructive-on-surface);
+  --nph-dialog-highlight-info-surface: var(--nph-status-info-surface);
+  --nph-dialog-highlight-info-icon: var(--nph-status-info);
+  --nph-dialog-highlight-success-surface: var(--nph-status-success-surface);
+  --nph-dialog-highlight-success-icon: var(--nph-status-success);
+  --nph-dialog-highlight-warning-surface: var(--nph-status-warning-surface);
+  --nph-dialog-highlight-warning-icon: var(--nph-status-warning);
+  --nph-dialog-highlight-error-surface: var(--nph-status-error-surface);
+  --nph-dialog-highlight-error-icon: var(--nph-status-error);
   --nph-rich-text-editor-background: var(--nph-color-background);
   --nph-rich-text-editor-background-disabled: var(--nph-color-muted);
   --nph-rich-text-editor-border: var(--nph-color-input);

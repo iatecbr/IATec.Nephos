@@ -29,20 +29,7 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D4",
-      "question": "The evidence says nothing about motion. Does the color change of the border on hover and on focus use the pair `motion/hover-duration` and `motion/hover-easing`, like the other form controls? The code has no transition. It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D5",
-      "question": "Is `readonly` out of v1, or does it get a drawing of its own? The code leaves it out. It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-16/documentacao-figma-aceita-2026-10-01.md",
     "docs/operacao/evidencias/DSA-16/review-and-merge-2026-10-23.md"
@@ -51,7 +38,8 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, Elvys writes component code and specs; Claude takes only tokens",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-16.md, Indiane answered D1 to D7 of the nph-input",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-16.md, DSA-33 D2: the nph-icon example inside nph-input comes with this task",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:0x), lot A of the pending decisions of the v1 closing: Indiane answered D1 to D3 (the points opened on 2026-10-22, not the D1 to D3 answered on 2026-10-16) in the chat, all as recommended, after market research with sources"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:0x), lot A of the pending decisions of the v1 closing: Indiane answered D1 to D3 (the points opened on 2026-10-22, not the D1 to D3 answered on 2026-10-16) in the chat, all as recommended, after market research with sources",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D4 and D5 in the chat, all as recommended, after market research with sources; both change the code in DSA-131"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -67,7 +55,7 @@
     "pr": "99"
   },
   "context": null,
-  "updated_at": "2026-11-23"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -114,18 +102,21 @@ Indiane answered D1 to D3 in the chat on 2026-11-23, in lot A of the pending dec
 | D2 | Accepted: the clear button is one more Tab stop in a field with a value. Carbon does the same: the clear button of its search is the next Tab stop (https://carbondesignsystem.com/components/search/accessibility/ ). | Nothing changes. |
 | D3 | Accepted: the clear target stays 24 by 24 in both sizes, which meets the minimum of WCAG 2.2, 2.5.8 (https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ). | Nothing changes. |
 
+## Decisions answered on 2026-11-30
+Indiane answered D4 and D5 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources. The code work is in DSA-131, so this task stays done.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D4 | Yes, only the border color animates, on hover and on focus, in the pair `motion/hover-duration` and `motion/hover-easing` (100 ms), the role `design.md` gives to hover, focus and color change. The focus halo appears at once, with no animation. Mantine animates the input border in 100 ms (https://github.com/mantinedev/mantine/blob/master/packages/@mantine/core/src/components/Input/Input.module.css ). A color change is not motion (WCAG 2.3.3, https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html ), so nothing changes under reduced motion. The nph-textarea and the nph-input-otp do not animate either; taking the same rule to them is another decision. | Changes in DSA-131. |
+| D5 | Yes, `readonly` enters v1, drawn as the read-only nph-textarea (DSA-38, DSA-119): the rest border, no change on hover, visible focus (border and halo, WCAG 2.4.7). Carbon draws its read-only text input the same way (https://carbondesignsystem.com/components/text-input/usage/ ); the field stays focusable and its value is submitted (https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/readonly ). Figma: `state=leitura` of the nph-input set `622:18359`, in the three sizes. | Changes in DSA-131. |
+
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS,
 tests, stories and spec pass the proof commands in
 `docs/operacao/component-handoff.md` and are merged into `v/5.0.0`.
 
 ## Pending decisions
-The evidence gives the whole contract, so the code could start. D1 to D3 were answered on 2026-11-23 (section "Decisions answered on 2026-11-23"); D4 and D5 remain for Indiane. The code follows the stated default meanwhile, and none blocks the pull request.
-
-| ID | What the evidence gives | What is missing | What the code does meanwhile |
-|---|---|---|---|
-| D4 | Nothing about motion. | Whether hover and focus animate the border color. | No transition. |
-| D5 | Seven states, none read-only. | Whether `readonly` enters v1. | Out of v1. |
+None. D1 to D3 were answered on 2026-11-23 and D4 and D5 on 2026-11-30 (sections "Decisions answered on 2026-11-23" and "Decisions answered on 2026-11-30").
 
 ## What this task does not do
 It does not create a token or change a token value.

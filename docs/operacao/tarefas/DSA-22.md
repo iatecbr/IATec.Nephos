@@ -29,21 +29,15 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D7",
-      "question": "The evidence of D6 asks core/duration/100 for reduced motion. The component cannot consume core/* (design.md, rule 4, and A57) and uses --nph-motion-hover-duration, the semantic alias with the same value, 100 ms. Does Indiane approve that substitution, or create a semantic alias for it? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-19"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-22/documentacao-figma-aceita-2026-10-07.md",
     "docs/operacao/evidencias/DSA-22/review-and-merge-2026-10-20.md"
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, Elvys writes component code and specs; Claude takes only tokens",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-19.md, Indiane answered D6 of the nph-togglebutton"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-19.md, Indiane answered D6 of the nph-togglebutton",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D7 in the chat, all as recommended, after market research with sources; it changes the code in DSA-131; the tokens togglebutton/reduced-duration and motion/reduced-duration are on v/5.0.0"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -59,7 +53,7 @@
     "pr": "87"
   },
   "context": null,
-  "updated_at": "2026-10-20"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -85,11 +79,14 @@ section "Measures and focus read from the set". D6 is answered in the section
 | D6 | The off-to-on change animates on `motion/state`: background, border and colors, with the icons cross-fading by opacity. Under reduced motion, `core/duration/100`, and color still changes. | Adds a transition on `motion/state-duration` and `motion/state-easing`, with the reduced-motion rule. |
 
 ## Pending decisions
-The evidence gives the whole contract, so the code can start: the task stays in progress. One point remains for Indiane; the code follows the semantic alias meanwhile, and the answer only adjusts one declaration.
+None. D7 was answered on 2026-11-30 (section "Decisions answered on 2026-11-30").
 
-| ID | What the evidence gives | What is missing | What the code does with the answer |
-|---|---|---|---|
-| D7 | D6: under reduced motion the change uses `core/duration/100`, and color still changes. | A component cannot consume `core/*` (`design.md`, rule 4, and A57). The semantic alias `motion/hover-duration` has the same value, 100 ms, but pairs with `motion/state-easing`, which touches A58. | Either keeps `--nph-motion-hover-duration`, or consumes the new semantic alias Indiane creates. |
+## Decisions answered on 2026-11-30
+Indiane answered D7 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources. The code work is in DSA-131, so this task stays done.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D7 | Neither the hover alias nor `core/*`: the toggle reads a token of its own, `togglebutton/reduced-duration`, which aliases the new semantic `motion/reduced-duration` (the single duration of reduced motion, `design.md` `movimento_reduzido`), which aliases `core/duration/100` (100 ms). No new value in `core` (rule T9 of the decision log: component, then semantic, then primitive). Both tokens are on `v/5.0.0`. The other 17 components that use `motion/hover-duration` in their reduced motion block move in DSA-132. No market design system has a token only for this (no source read); WCAG 2.3.3: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html | Changes in DSA-131: one declaration and the test that resolves it. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS,

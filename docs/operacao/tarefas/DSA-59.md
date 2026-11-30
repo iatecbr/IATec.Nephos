@@ -31,14 +31,7 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D1",
-      "question": "The evidence sets the end padding of the compact size to `input/clear-padding-end` (5 px) in every state. The code follows it literally, so a compact field with no clear button, or with the button hidden because there is no value, has its value and placeholder 5 px from the end border, while default and large keep 12 px. Is that intended, or should a compact field without the clear button keep `space/control-padding`? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-28"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-59/documentacao-figma-aceita-2026-10-28.md",
     "docs/operacao/evidencias/DSA-59/review-and-merge-2026-10-28.md"
@@ -46,7 +39,8 @@
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-27.md, nph-input compact size visual acceptance",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-28.md, Figma UX QA and textual audit approved; the clear button focus ring in the compact size stays as it is and goes past the field only on focus (option 1 of the preview); documentation accepted; approved_order 580"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-28.md, Figma UX QA and textual audit approved; the clear button focus ring in the compact size stays as it is and goes past the field only on focus (option 1 of the preview); documentation accepted; approved_order 580",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D1 in the chat, all as recommended, after market research with sources; it changes the code in DSA-131, with no new token"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -58,7 +52,7 @@
   },
   "git_review": { "branch": "claude/strange-goldberg-ae2bb1", "commit": "db15bee9c44738ffee1a276098c16563a6f19a7d", "pr": "139" },
   "context": null,
-  "updated_at": "2026-10-28"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -74,6 +68,13 @@ In the evidence of the `figma-docs-accepted` gate: `docs/operacao/evidencias/DSA
 The 2 `input/*` tokens came with this task and are on `v/5.0.0`: `input/height-compact`, an alias of `control/height-compact`, and `input/clear-padding-end`, an alias of the new core primitive `core/space/off-scale/5` (5 px). The nph-input itself is done (DSA-16); this task only adds a size.
 
 The search in the compact nph-toolbar is an nph-input of 28 px. With this task on `v/5.0.0`, B1 of DSA-55 is closed. This task does not change DSA-55.
+
+## Decisions answered on 2026-11-30
+Indiane answered D1 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources. The code work is in DSA-131, so this task stays done.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D1 | The end padding of the compact nph-input goes back to `space/control-padding` (12), the same as the start, when there is no clear button or it is hidden because the field is empty; with the clear button shown it stays `input/clear-padding-end` (5). No new token. Fluent 2 keeps the same padding on both ends (https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-input/library/src/components/Input/useInputStyles.styles.ts ); Primer too (https://github.com/primer/react/blob/main/packages/react/src/internal/components/TextInputWrapper.module.css ). | Changes in DSA-131. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS, tests, stories and spec pass the proof commands in `docs/operacao/component-handoff.md` and are merged into `v/5.0.0`.

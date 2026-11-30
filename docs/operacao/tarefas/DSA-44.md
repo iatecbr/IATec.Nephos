@@ -29,44 +29,7 @@
     }
   ],
   "blockers": [],
-  "pending_decisions": [
-    {
-      "id": "D1",
-      "question": "The evidence says the stacked value of the actions property puts the buttons at full width, the primary on top, below core/breakpoint/md, and to use stacked actions on a narrow screen. Is stacked a choice of the consumer that applies only below md, or does every dialog stack by itself below md? The code reads it as the consumer's choice: actions=stacked stacks only below md, and actions=inline never stacks. It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D2",
-      "question": "The evidence gives the minimum width and the width ceilings, but not the space between the dialog and the edge of a small window. The code keeps layout/margin-compact (16) on each side, a token whose documented use is the page margin. Does Indiane confirm, or name the token? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D3",
-      "question": "The highlight icon (.nph-dialog/destaque) is a solid icon in the status color over the status background, for warning, info, success and error. The evidence does not give which icon each status uses, the icon size, the size, shape and radius of its box, or its place (before the title on the same line, or above it). The code does not draw the highlight icon until the answer: the status property stays out of the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D4",
-      "question": "The evidence puts the line at space/stack from the content and the actions at space/stack plus space/stack-snug from what comes before. It does not say whether the line runs edge to edge or inside the padding, the space between the header and its line, or the space between the title and the close button. The code keeps the line inside the padding, space/stack between the header and its line, and space/inline between the title and the close button. Does Indiane confirm? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D5",
-      "question": "The evidence does not say whether a click on the overlay/scrim veil closes the dialog. The code does not close it, so a half-filled form is not lost; Esc and the close button close it. Does Indiane confirm? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-22"
-    },
-    {
-      "id": "D6",
-      "question": "The evidence does not give a minimum height for the content in a window too short for the header, the content and the stacked actions. The code keeps at least one control row, control/height-large (44), and the whole window scrolls. Does Indiane confirm, or does she want another floor? It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-10-24"
-    }
-  ],
+  "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-44/documentacao-figma-aceita-2026-10-21.md",
     "docs/operacao/evidencias/DSA-44/review-and-merge-2026-10-24.md"
@@ -74,7 +37,8 @@
   "decision_refs": [
     "docs/decisoes-tecnicas.md#p87",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, Elvys writes component code and specs; Claude takes only tokens",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-21.md, nph-dialog visual acceptance, width that hugs the content, Figma UX QA approved, documentation accepted, textual audit approved and the 20 tokens; the hover token color/secondary-on-dialog-hover was added afterwards"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-21.md, nph-dialog visual acceptance, width that hugs the content, Figma UX QA approved, documentation accepted, textual audit approved and the 20 tokens; the hover token color/secondary-on-dialog-hover was added afterwards",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-30.md (06:0x to 06:1x), lot P3 of the pending decisions: Indiane answered D1 to D6 (the 6 decisions of the nph-dialog stay valid while it exists in the code) in the chat, all as recommended, after market research with sources; D1 and D3 change the code in DSA-131; the 11 tokens dialog/highlight-* are on v/5.0.0"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -90,7 +54,7 @@
     "pr": "115"
   },
   "context": null,
-  "updated_at": "2026-10-24"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -111,6 +75,18 @@ It depends on no other task to be built. Every token it uses is on `v/5.0.0`:
 the 21 new tokens (14 semantic and 7 primitives) were taken to the token sources,
 to `tokens.css` and to `design.md` together with this task. The footer uses the
 `nph-button` (DSA-13, done) and the lines use the `nph-separator` (DSA-10, done).
+
+## Decisions answered on 2026-11-30
+Indiane answered D1 to D6 in the chat on 2026-11-30, in lot P3 of the pending decisions, all as recommended, after market research with sources. First she confirmed that the six still apply while the `nph-dialog` exists in the code (the `nph-command` mounts it, P123). The code work is in DSA-131, so this task stays done.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D1 | Every dialog stacks its footer buttons by itself below the `md` breakpoint (768 px), one per line at full width, the primary on top. The `actions` property loses its effect: it is marked deprecated in the code and the sheet, warns only in development and leaves only in 6.0.0. shadcn (https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/dialog.tsx ) and Fluent 2 (https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-dialog/library/src/components/DialogActions/useDialogActionsStyles.styles.ts ) stack by themselves; the nph-popconfirm already stacks what does not fit (DSA-99 D-2). | Changes in DSA-131. |
+| D2 | Accepted: 16 px between the dialog and the edge of a small window, `layout/margin-compact`, as shadcn (https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/dialog.tsx ). | Nothing changes. |
+| D3 | The highlight icon follows the icon box of the nph-popconfirm (DSA-99): a square box with radius 8 (`dialog/highlight-radius` → `radius/inset`), padding 8 (`dialog/highlight-padding` → `core/space/200`, the same exception to T9 as `popconfirm/icon-box-padding`) and a solid icon of 24 (`dialog/highlight-icon-size` → `icon/size-lg`), 40 in all, before the title, aligned to the top. A new property `status` (`info`, `success`, `warning`, `error`; none by default) turns it on, with the Font Awesome solid icons `circle-info`, `circle-check`, `triangle-exclamation` and `circle-xmark`; the box takes `dialog/highlight-<status>-surface` (→ `status/<status>-surface`) and the icon `dialog/highlight-<status>-icon` (→ `status/<status>`). Icon over box: 4.40 to 5.89:1 in light and 5.86 to 6.75:1 in dark (WCAG 1.4.11 asks 3:1). The 11 tokens are on `v/5.0.0`. Figma: board `8566:74275` and part `.nph-dialog/destaque` `8566:74299`. Sources: `nph-popconfirm.css` and the `popconfirm/icon-box-*` tokens; Ant modal confirm (https://raw.githubusercontent.com/ant-design/ant-design/master/components/modal/style/confirm.ts ); Atlassian modal dialog (https://atlassian.design/components/modal-dialog/usage ). | Changes in DSA-131. |
+| D4 | Accepted: the header line runs inside the padding, `space/stack` (16) between the header and its line and `space/inline` (8) between the title and the close button, as Fluent 2 and shadcn. | Nothing changes. |
+| D5 | Accepted: a click on the veil does not close by default, so a half-filled form is not lost; `close-on-backdrop` turns it on for a dialog that only shows information. This is the default of the native `<dialog>` (https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog ); Carbon (https://carbondesignsystem.com/components/modal/usage/ ) and Ant (https://ant.design/components/modal ) protect forms the same way. | Nothing changes. |
+| D6 | Accepted: the content keeps at least one control row, `control/height-large` (44), and the whole window scrolls when it does not fit, as Fluent 2 (https://raw.githubusercontent.com/microsoft/fluentui/master/packages/react-components/react-dialog/library/src/components/DialogSurface/useDialogSurfaceStyles.styles.ts ). | Nothing changes. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS,
