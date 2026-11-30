@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 730,
   "owner": "elvys",
-  "state": "ready",
+  "state": "in-review",
   "piece": "nph-file-upload",
   "dependencies": [
     "DSA-03",
@@ -28,10 +28,10 @@
       "id": "stroke-style-token",
       "description": "The build accepts the strokeStyle type and the two border-style tokens that exist in Figma are in the repository: core.border-style.dashed (dashed) and file-upload.border-style pointing to {core.border-style.dashed}. Two steps, in this order (section 'What is left'): the code owner adds strokeStyle to HANDLED_TYPES in scripts/tokens-lib.mjs, with no token; then Claude creates the two tokens, as in Figma (approved decision; in Figma the dash is 6 and the gap is 4; in CSS dashed). Until then the drop zone uses border-style: dashed.",
       "command": "npm run build:tokens && npm run test:tokens",
-      "evidence": null,
-      "result": "pending",
-      "verified_at": null,
-      "verified_by": null
+      "evidence": "docs/operacao/evidencias/DSA-74/stroke-style-token-2026-11-30.md",
+      "result": "passed",
+      "verified_at": "2026-11-30",
+      "verified_by": "helifiora"
     },
     {
       "id": "review-and-merge",
@@ -47,7 +47,8 @@
   "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-74/figma-docs-accepted-2026-11-10.md",
-    "docs/operacao/evidencias/DSA-74/review-and-merge-2026-11-11.md"
+    "docs/operacao/evidencias/DSA-74/review-and-merge-2026-11-11.md",
+    "docs/operacao/evidencias/DSA-74/stroke-style-token-2026-11-30.md"
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
@@ -67,7 +68,7 @@
   },
   "git_review": { "branch": "feat/dsa-74-file-upload", "commit": "d261d6c", "pr": 168 },
   "context": null,
-  "updated_at": "2026-11-29"
+  "updated_at": "2026-11-30"
 }
 ```
 

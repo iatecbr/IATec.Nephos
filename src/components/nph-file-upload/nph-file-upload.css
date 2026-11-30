@@ -6,16 +6,13 @@
  * `text/body-sm` (the rule). The state of the zone is read from `data-state` on the zone and the format
  * from `data-format`. The row of a file is drawn by `nph-file-upload-item`, which has its own style.
  *
- * No literal design value goes in here. Written box relations and resets: `0`, `none`, `dashed` (the
- * border of the zone, see below), `hidden`, `1px` (the visually hidden box of the live region and of the
+ * No literal design value goes in here. Written box relations and resets: `0`, `none`, `hidden`, `1px` (the visually hidden box of the live region and of the
  * description: it is not a design measure) and `41.75rem`, the width from which the compact format
  * applies.
  *
  * THE DASHED BORDER — the Figma border is a stroke style, in the token `file-upload/border-style` that
- * points to `core/border-style/dashed`. The build does not accept that type yet (gate
- * `stroke-style-token` of DSA-74, with Indiane), so neither token is in the repository and the zone
- * writes `border-style: dashed`, as the task says until the gate passes. When the tokens exist, only the
- * line below changes.
+ * points to `core/border-style/dashed`. The zone reads `--nph-file-upload-border-style` (DSA-74, gate
+ * `stroke-style-token`): in CSS the keyword `dashed`, in Figma a dash of 6 and a gap of 4.
  *
  * THE COMPACT FORMAT — a query does not accept a custom property, so the 668 px of the accepted contract
  * is written here, in `rem` (`41.75rem`, 668 px at the default font size). It is a container query on the
@@ -52,8 +49,7 @@
   row-gap: var(--nph-file-upload-gap);
   padding: var(--nph-file-upload-padding);
   border: var(--nph-file-upload-border-width) solid var(--nph-file-upload-border);
-  /* The dashed border: the stroke style token is pending (gate `stroke-style-token`, DSA-74). */
-  border-style: dashed;
+  border-style: var(--nph-file-upload-border-style);
   border-radius: var(--nph-file-upload-radius);
   background-color: var(--nph-file-upload-background);
   color: var(--nph-file-upload-foreground);

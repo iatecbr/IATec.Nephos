@@ -349,7 +349,7 @@
     "A text the zone or the item needs and the page did not give, a done item without href and an item in error without reason draw anyway and warn once in development, because the texts may arrive after the first render."
   ],
   "tokens": {
-    "zone": "file-upload/background, file-upload/border, file-upload/border-width, file-upload/radius, file-upload/padding, file-upload/gap, file-upload/disabled-opacity",
+    "zone": "file-upload/background, file-upload/border, file-upload/border-width, file-upload/border-style, file-upload/radius, file-upload/padding, file-upload/gap, file-upload/disabled-opacity",
     "zone_states": "file-upload/background-dragging, file-upload/background-error, file-upload/background-limit, file-upload/border-dragging, file-upload/border-error, file-upload/border-limit",
     "compact": "file-upload/padding-compact-block, file-upload/padding-compact-inline, file-upload/gap-compact, file-upload/gap-text-compact",
     "icon": "file-upload/icon-size, file-upload/icon-foreground, file-upload/icon-foreground-dragging, file-upload/icon-foreground-error, file-upload/icon-foreground-limit",
@@ -360,8 +360,7 @@
     "item_layout": "file-upload-item/padding-block, file-upload-item/padding-inline, file-upload-item/gap, file-upload-item/text-gap, file-upload-item/status-gap, file-upload-item/actions-gap",
     "item_box": "file-upload-item/thumbnail-size, file-upload-item/thumbnail-radius, file-upload-item/thumbnail-background, file-upload-item/thumbnail-background-uploading, file-upload-item/thumbnail-background-success, file-upload-item/thumbnail-background-error",
     "item_text": "file-upload-item/icon-foreground, file-upload-item/icon-foreground-uploading, file-upload-item/icon-foreground-success, file-upload-item/icon-foreground-error, file-upload-item/foreground, file-upload-item/muted-foreground, file-upload-item/error-foreground",
-    "typography": "text/label-md (the file name), text/body-md (the phrase of the zone), text/body-sm (the rule, the format, the size and the status)",
-    "pending": "file-upload/border-style and core/border-style/dashed: the stroke style is not in the repository yet (gate stroke-style-token of DSA-74, with Indiane); the CSS writes border-style dashed until then"
+    "typography": "text/label-md (the file name), text/body-md (the phrase of the zone), text/body-sm (the rule, the format, the size and the status)"
   },
   "ai_hints": [
     "Use nph-file-upload for a form that attaches several files; for one file use nph-input-file, and for the files of a record outside the form use nph-data-table.",

@@ -376,7 +376,7 @@ domain_errors:
   - "A files that is not a list, an entry without id or name, a repeated id, a status or kind outside the list, an uploading entry without progress, an unsafe href, a format or size outside the list, or a max-size or max-files that is not a positive number: the zone draws nothing and emits console.error in development, one per cause."
   - "A text the zone or the item needs and the page did not give, a done item without href and an item in error without reason draw anyway and warn once in development, because the texts may arrive after the first render."
 tokens:
-  zone: "file-upload/background, file-upload/border, file-upload/border-width, file-upload/radius, file-upload/padding, file-upload/gap, file-upload/disabled-opacity"
+  zone: "file-upload/background, file-upload/border, file-upload/border-width, file-upload/border-style, file-upload/radius, file-upload/padding, file-upload/gap, file-upload/disabled-opacity"
   zone_states: "file-upload/background-dragging, file-upload/background-error, file-upload/background-limit, file-upload/border-dragging, file-upload/border-error, file-upload/border-limit"
   compact: "file-upload/padding-compact-block, file-upload/padding-compact-inline, file-upload/gap-compact, file-upload/gap-text-compact"
   icon: "file-upload/icon-size, file-upload/icon-foreground, file-upload/icon-foreground-dragging, file-upload/icon-foreground-error, file-upload/icon-foreground-limit"
@@ -388,7 +388,6 @@ tokens:
   item_box: "file-upload-item/thumbnail-size, file-upload-item/thumbnail-radius, file-upload-item/thumbnail-background, file-upload-item/thumbnail-background-uploading, file-upload-item/thumbnail-background-success, file-upload-item/thumbnail-background-error"
   item_text: "file-upload-item/icon-foreground, file-upload-item/icon-foreground-uploading, file-upload-item/icon-foreground-success, file-upload-item/icon-foreground-error, file-upload-item/foreground, file-upload-item/muted-foreground, file-upload-item/error-foreground"
   typography: "text/label-md (the file name), text/body-md (the phrase of the zone), text/body-sm (the rule, the format, the size and the status)"
-  pending: "file-upload/border-style and core/border-style/dashed: the stroke style is not in the repository yet (gate stroke-style-token of DSA-74, with Indiane); the CSS writes border-style dashed until then"
 ai_hints:
   - "Use nph-file-upload for a form that attaches several files; for one file use nph-input-file, and for the files of a record outside the form use nph-data-table."
   - "Own the list: set files, and change it when nph-file-upload-add, nph-file-upload-remove and nph-file-upload-retry fire. The zone keeps no state."
@@ -569,7 +568,7 @@ icon-only `nph-button`), `nph-icon`, `nph-spinner` and `nph-image` (the thumbnai
 
 | Part | Token |
 |---|---|
-| Zone | `file-upload/background`, `file-upload/border`, `file-upload/border-width`, `file-upload/radius`, `file-upload/padding`, `file-upload/gap` |
+| Zone | `file-upload/background`, `file-upload/border`, `file-upload/border-width`, `file-upload/border-style`, `file-upload/radius`, `file-upload/padding`, `file-upload/gap` |
 | Compact format | `file-upload/padding-compact-block`, `file-upload/padding-compact-inline`, `file-upload/gap-compact`, `file-upload/gap-text-compact` |
 | States | `file-upload/*-dragging`, `file-upload/*-error`, `file-upload/*-limit`, `file-upload/disabled-opacity` |
 | Icon and text | `file-upload/icon-size`, `file-upload/icon-foreground*`, `file-upload/foreground*`, `file-upload/muted-foreground`, `file-upload/error-foreground`, `file-upload/error-gap` |
@@ -578,9 +577,8 @@ icon-only `nph-button`), `nph-icon`, `nph-spinner` and `nph-image` (the thumbnai
 | Typography | `text/label-md`, `text/body-md`, `text/body-sm` |
 
 **Usage restrictions:** the component does not choose size, color or radius: everything comes from
-a token. The dashed border is a stroke style: its token, `file-upload/border-style` pointing to
-`core/border-style/dashed`, is not in the repository yet (gate `stroke-style-token`, with Indiane),
-and the CSS writes `border-style: dashed` until it exists. The 668 px of the compact format is
+a token. The dashed border is a stroke style: the zone reads `file-upload/border-style`, which
+points to `core/border-style/dashed` (in CSS the keyword `dashed`). The 668 px of the compact format is
 written in the CSS in `rem`, because a container query takes no custom property; the zone must
 have a width of its own, which a block parent and a flex column give it.
 
@@ -630,7 +628,7 @@ single zone in an error, with the reason in place of the rule.
   thumbnail are a technical proposal of this implementation. Decisions answered on 2026-11-16
   (DSA-74): D-2 (decided by Claude by Indiane's delegation), the description of `nph-button`; D-3
   and D-5, nothing changes; D-4, the reason shows once, in the zone (code in DSA-82, P127). D-1, the
-  dashed border token, stays open with the gate `stroke-style-token`.
+  dashed border token, was closed in DSA-74: the zone reads `file-upload/border-style`.
 - **Tests:** `src/components/nph-file-upload/nph-file-upload.test.ts` and
   `src/components/nph-file-upload-item/nph-file-upload-item.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
