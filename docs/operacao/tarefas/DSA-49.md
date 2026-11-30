@@ -52,7 +52,8 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-22.md, nph-table visual acceptance, focus ring at 2 px, rating star kept with the WCAG 1.4.11 exception, link in dark on theme/brand-200, header in dark on color/muted, thumbnail on image/size-sm, selection left to the nph-data-table, Figma UX QA approved and documentation accepted",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-23.md, textual audit approved; underlined cell link, actions with Edit and ⋮ as icons, generic photo in thumbnail and expanded item; approved_order 490",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-25.md, fixed-header line on color/border in both modes (Figma and tokens); the table ships the ⋮ as the nph-icon-button and wires the nph-dropdown-menu when DSA-45 is done",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D1 to D7, after market research with sources"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D1 to D7, after market research with sources",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-28.md, night batch N2 (2026-11-29 00:09): the example \"Items grouped by category\" (2428:1280) moved to the group row 8478:47901 in its six tables"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -64,7 +65,7 @@
   },
   "git_review": { "branch": "claude/dsa-49-nph-table-8d2ed2", "commit": "72fb0c28c7b37c70ef3bdfcdc9a31817a5c22f27", "pr": "119" },
   "context": null,
-  "updated_at": "2026-11-26"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -103,7 +104,7 @@ Indiane answered D1 to D8 on 2026-11-26, in the approval round of the pending it
 
 | ID | Answer | What the code does |
 |---|---|---|
-| D1 | Option 2: a full-width group row with chevron, name in `text/heading-xs` and the count in an `nph-badge` secondary light, on `table/header-background`. AG Grid draws a full-width group row with name, count and chevron (https://www.ag-grid.com/javascript-data-grid/grouping-group-rows/ ). | The code draws the category group as that full-width row, with no new token. Figma updated on 2026-11-26: the set `nph-table / linha de grupo` 8478:47901 (open and closed), in the nph-table root (example 2428:1280 and the category 2425:984). The example "Items grouped by category" (2428:1280) still uses the category cell (2425:984); it moves to the group row in a later change. |
+| D1 | Option 2: a full-width group row with chevron, name in `text/heading-xs` and the count in an `nph-badge` secondary light, on `table/header-background`. AG Grid draws a full-width group row with name, count and chevron (https://www.ag-grid.com/javascript-data-grid/grouping-group-rows/ ). | The code draws the category group as that full-width row, with no new token. Figma updated on 2026-11-26: the set `nph-table / linha de grupo` 8478:47901 (open and closed), in the nph-table root (example 2428:1280 and the category 2425:984). Figma updated on 2026-11-29: the example "Items grouped by category" (2428:1280) and its six tables (matrix light 2428:1282 and dark 2428:60841; documentation 2584:69333, 2584:69441, 2584:69175 and 2584:69263) use the group row 8478:47901; the category cell and the Category header column left the example. |
 | D2 | Option 1: keep the roles of today: caption title `text/heading-sm`, description and cell `text/body-md`, second line `text/body-sm`. No market source; the basis is `design.md`. | Nothing changes. Figma updated on 2026-11-26: caption in node 1370:21 and its 9 variants (title `text/heading-sm`, description `text/body-md`). |
 | D3 | Option 2: `image` (Font Awesome light and solid) enters the core and shows centered, 16 px, in `table/muted-foreground`, on a thumbnail without a photo (https://fontawesome.com/icons/image?s=light ). | Adds `image` to the `nph-icon` core and the empty thumbnail shows it. Figma already draws it (node 2571:65008). |
 | D4 | Option 1: `pen-to-square` for every Edit in Nephos. In Font Awesome it has the official alias edit (https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/js-packages/@fortawesome/free-regular-svg-icons/faPenToSquare.js ). | Every Edit action uses `pen-to-square`. Figma updated on 2026-11-26: `nph-context-menu` 4819:15828, 12 instances from `pen` to `pen-to-square`. |
