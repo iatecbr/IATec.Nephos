@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 730,
   "owner": "elvys",
-  "state": "in-review",
+  "state": "done",
   "piece": "nph-file-upload",
   "dependencies": [
     "DSA-03",
@@ -48,7 +48,8 @@
   "evidence": [
     "docs/operacao/evidencias/DSA-74/figma-docs-accepted-2026-11-10.md",
     "docs/operacao/evidencias/DSA-74/review-and-merge-2026-11-11.md",
-    "docs/operacao/evidencias/DSA-74/stroke-style-token-2026-11-30.md"
+    "docs/operacao/evidencias/DSA-74/stroke-style-token-2026-11-30.md",
+    "docs/operacao/evidencias/DSA-74/review-and-merge-2026-11-30.md"
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
@@ -66,7 +67,7 @@
     "excerpt": null,
     "converted_decision": "The nph-file-upload documentation frame (5311:8328) was accepted as the API and behavior specification of nph-file-upload. COMPONENT_SET nph-file-upload (5297:7473) and COMPONENT_SET nph-file-upload-item (5298:7669). The specification, converted to text, is in the evidence of the figma-docs-accepted gate."
   },
-  "git_review": { "branch": "feat/dsa-74-border-style-token", "commit": "4609209ded4a87a20e337a683c64167775926fb1", "pr": 220 },
+  "git_review": { "branch": "feat/dsa-74-border-style-token", "commit": "49be6b1a0d29aee711ab487b439661d2fe4f5243", "pr": 220 },
   "context": null,
   "updated_at": "2026-11-30"
 }
