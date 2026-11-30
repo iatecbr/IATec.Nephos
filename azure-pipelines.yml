@@ -118,7 +118,7 @@ stages:
           - bash: |
               set -euo pipefail
               npm run build:tokens
-              git diff --exit-code src/tokens/generated/tokens.css
+              git diff --exit-code packages/web-components/src/tokens/generated/tokens.css
             displayName: Tokens are up to date
             workingDirectory: $(Build.SourcesDirectory)
 
@@ -135,11 +135,13 @@ stages:
             displayName: Build library and check the package
             workingDirectory: $(Build.SourcesDirectory)
 
-          # Version guard. On a tag build the tag must be `v<package.json version>`.
+          # Version guard. On a tag build the tag must be `v<package.json version>`,
+          # read from the package (`packages/web-components/package.json`): the root
+          # is the private workspaces root and has no version (DSA-134).
           # It also fails early on a prerelease id this pipeline does not publish.
           - bash: |
               set -euo pipefail
-              VERSION="$(node -p "require('./package.json').version")"
+              VERSION="$(node -p "require('./packages/web-components/package.json').version")"
               echo "package.json version: ${VERSION}"
               case "${VERSION}" in
                 *-rc.*) ;;
@@ -160,11 +162,13 @@ stages:
             displayName: Version guard
             workingDirectory: $(Build.SourcesDirectory)
 
-          # The tarball that Publish ships is exactly the one validated here.
+          # The tarball that Publish ships is exactly the one validated here. It is
+          # packed from the workspace, whose prepack copies the root README files
+          # and LICENSE into it.
           - bash: |
               set -euo pipefail
               mkdir -p "$(Build.ArtifactStagingDirectory)"
-              npm pack --pack-destination "$(Build.ArtifactStagingDirectory)"
+              npm pack -w @iatec/nephos --pack-destination "$(Build.ArtifactStagingDirectory)"
               ls -l "$(Build.ArtifactStagingDirectory)"
             displayName: Pack tarball
             workingDirectory: $(Build.SourcesDirectory)
