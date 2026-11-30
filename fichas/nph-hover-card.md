@@ -167,7 +167,7 @@ tokens:
   arrow: "hover-card/arrow-width, hover-card/arrow-height, hover-card/arrow-inset, hover-card/background, hover-card/border"
   distance: hover-card/offset
   delay: "hover-card/open-delay, hover-card/close-delay"
-  motion: "hover-card/enter-duration, hover-card/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration"
+  motion: "hover-card/enter-duration, hover-card/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration"
   focus: "hover-card/focus-border, hover-card/focus-halo, focus/ring-width, focus/border-radius-inner, focus/radius-inner-with-border"
 ai_hints:
   - "Use nph-hover-card next to a link whose destination can be summed up in a title and a short description; for a short text about an element use nph-tooltip, and for content with an action use nph-popover."
@@ -298,7 +298,7 @@ follows the link.
 
 **Motion:** the card enters on `hover-card/enter-duration` and leaves on `hover-card/exit-duration`, each
 with the easing of its role, animating only opacity. With reduced motion, the duration is the one of
-`motion/hover-duration`; the card still appears and still leaves.
+`motion/reduced-duration`; the card still appears and still leaves.
 
 **Business rule the piece carries:**
 
@@ -378,7 +378,7 @@ goes (`href`), what it reads (the default slot), what the card says (`heading`, 
 | Wait before closing | `hover-card/close-delay` |
 | Enter | `hover-card/enter-duration` and `motion/enter-easing` |
 | Exit | `hover-card/exit-duration` and `motion/exit-easing` |
-| Reduced motion | `motion/hover-duration` |
+| Reduced motion | `motion/reduced-duration` |
 | Shadow | `elevation/dropdown`, with no component token: diffuse in light, none in dark |
 
 **Usage restrictions:** the piece does not choose color, radius, size, distance, wait or typography:

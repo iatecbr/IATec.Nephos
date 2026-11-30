@@ -129,12 +129,12 @@
 /*
  * Reduced motion: the evidence of the rule (`design.md`, reduced motion) asks for
  * `core/duration/100`. Components never consume core tokens, so this uses the
- * semantic alias `motion/hover-duration`, which resolves to the same value
+ * semantic alias `motion/reduced-duration`, which resolves to the same value
  * (100 ms). The curve stays: the balloon still appears and still leaves.
  */
 @media (prefers-reduced-motion: reduce) {
   .bubble,
   .bubble[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

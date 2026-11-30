@@ -967,19 +967,19 @@ describe('the list in the top layer', () => {
     expect(list(element).matches(':popover-open')).toBe(true);
   });
 
-  it('with reduced motion, only the opacity moves, in motion/hover-duration (D2, design.md 2g)', async () => {
+  it('with reduced motion, only the opacity moves, in motion/reduced-duration (D2, design.md 2g)', async () => {
     const session = cdp();
     await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     try {
       const element = await mount();
       const closed = getComputedStyle(list(element));
       expect(closed.translate).toBe('none');
-      expect(closed.transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+      expect(closed.transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
       element.open = true;
       await settle();
       const open = getComputedStyle(list(element));
       expect(open.translate).toBe('none');
-      expect(open.transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+      expect(open.transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
     } finally {
       await session.send('Emulation.setEmulatedMedia', { features: [] });
     }
@@ -1320,7 +1320,7 @@ describe('token contract', () => {
         '--nph-motion-enter-duration',
         '--nph-motion-enter-easing',
         '--nph-layout-max-list-height',
-        '--nph-motion-hover-duration',
+        '--nph-motion-reduced-duration',
       ]),
     );
     for (const name of used) {

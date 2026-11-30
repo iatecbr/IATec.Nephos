@@ -298,7 +298,7 @@
   flex-direction: column;
 }
 /*
- * Reduced motion: the semantic alias `motion/hover-duration` (100 ms), as in
+ * Reduced motion: the semantic alias `motion/reduced-duration` (100 ms), as in
  * `nph-tooltip` and `nph-togglebutton`. The curve stays: the window still appears and
  * still leaves.
  */
@@ -307,6 +307,6 @@
   .panel::backdrop,
   .panel[data-open],
   .panel[data-open]::backdrop {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

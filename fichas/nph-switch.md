@@ -135,7 +135,7 @@ business_rules:
   - "disabled wins over invalid: a disabled piece draws no error outline and has no aria-invalid. It is not an error case."
   - "A disabled fieldset around the piece disables it as disabled does, except inside the first legend of that fieldset, as the browser does."
   - "The knob slides by transform, never by layout position, and the track fill and outline change on motion/state-duration and motion/state-easing."
-  - "Under reduced motion the knob does not slide: it changes side by opacity on motion/hover-duration, and the color still changes."
+  - "Under reduced motion the knob does not slide: it changes side by opacity on motion/reduced-duration, and the color still changes."
   - "Inside nph-field, the piece is one option of a group: nphFieldRole is option, and the field writes invalid and disabled on it."
   - "In the default size the label drops by switch/label-offset (2), so its first line is centered on the 24 track; the track stays at the top, so a label that wraps keeps the track on the first line. The small size has no offset."
   - "The small size changes only the measures: the track, the knob and the gap, in a piece icon/size-md high with the track centered. Colors, states, focus, radius and the knob travel rule (track width minus the knob minus twice the gap) are the same."
@@ -159,7 +159,7 @@ tokens:
   disabled: state/disabled-opacity
   focus: [border/width, focus/border, focus/ring-width, focus/halo, radius/full, switch/border-error, focus/halo-error]
   motion: [motion/state-duration, motion/state-easing]
-  motion_reduced: motion/hover-duration
+  motion_reduced: motion/reduced-duration
 ai_hints:
   - "Use nph-switch for a setting that turns on or off with an immediate effect, outside a toolbar; in a toolbar, use nph-togglebutton; in a form, use nph-checkbox."
   - "Stack several settings, one nph-switch per line; there is no group component."
@@ -279,7 +279,7 @@ and that is not an error case. A disabled `<fieldset>` around the piece disables
 way, except inside its first `<legend>`, as the browser does. The knob slides by transform and the track fill and outline
 change on `motion/state-duration` and `motion/state-easing`, both ways; width, height and
 layout position never animate. Under reduced motion the knob does not slide: it changes side
-by opacity on `motion/hover-duration`, and the color still changes: reducing motion does not
+by opacity on `motion/reduced-duration`, and the color still changes: reducing motion does not
 remove the feedback.
 
 **Business rule the piece carries:**
@@ -310,7 +310,7 @@ The piece shows the outline; the sentence is written outside it, by whoever uses
 | Contrast | 3:1 for the track edge on the page background and for the knob on its track, in every brand and in both schemes; the test measures both. `switch/track-background` on `switch/thumb-background` measures 3.23:1 in light and 6.58:1 in dark; `switch/track-border-checked` at least 4.96:1 in light and 4.91:1 in dark. `switch/thumb-background` on `switch/track-background` measures 3.23:1 in light and 6.58:1 in dark, and `switch/thumb-background-checked` on `switch/track-background-checked` at least 4.96:1. The error outline, `switch/border-error` on `switch/thumb-background`, measures 6.88:1 in light and 5.01:1 in dark |
 | Alternative to color | On and off show in the knob position, not only in the track color. The invalid piece changes its outline |
 | Touch target | The whole track, 40 by 24 px; with a label, the whole piece. The small track, 32 by 16 px, is below 24 by 24 (WCAG 2.5.8): it is only for the `nph-dropdown-menu` item, where the whole row is the target |
-| Motion | Under reduced motion the knob changes side by opacity on `motion/hover-duration`, and the color still changes |
+| Motion | Under reduced motion the knob changes side by opacity on `motion/reduced-duration`, and the color still changes |
 | Known limits | A forced-colors mode and a right-to-left page are not handled yet. The error sentence outside the piece cannot be tied to it by `aria-describedby` across the shadow root; inside `nph-field`, the field describes the group |
 
 ## Relations
@@ -341,7 +341,7 @@ counts on submission, it is `nph-checkbox`.
 | Invalid | `switch/border-error` |
 | Disabled | `state/disabled-opacity` |
 | Focus | `border/width`, `focus/border`, `focus/ring-width`, `focus/halo`, `radius/full`, `switch/border-error` and `focus/halo-error` |
-| Motion | `motion/state-duration` and `motion/state-easing`; `motion/hover-duration` under reduced motion |
+| Motion | `motion/state-duration` and `motion/state-easing`; `motion/reduced-duration` under reduced motion |
 
 **Usage restrictions:** the component does not choose width, height, color, radius or
 typography: everything comes from a token. The knob travel is the track width minus the knob

@@ -181,7 +181,7 @@ tokens:
   width: "popover/width-sm, popover/width-md, popover/width-lg"
   position: "popover/offset"
   arrow: "popover/arrow-width, popover/arrow-height, popover/arrow-inset, popover/background, popover/border"
-  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-duration"
+  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/reduced-duration"
   touch: "control/height-compact, control/height-default"
 ai_hints:
   - "Use nph-popover to adjust or decide something short without leaving the page; for a list of commands use nph-dropdown-menu, for a decision that blocks the page use a modal dialog."
@@ -357,7 +357,7 @@ and the close `nph-button`, drawn by the piece. Its parts are its own: there is 
 | Width | `popover/width-sm`, `popover/width-md`, `popover/width-lg` |
 | Distance to the trigger | `popover/offset` |
 | Arrow | `popover/arrow-width`, `popover/arrow-height`, `popover/arrow-inset` |
-| Motion | `motion/enter-duration`, `motion/enter-easing`, `motion/exit-duration`, `motion/exit-easing`, `motion/hover-duration` |
+| Motion | `motion/enter-duration`, `motion/enter-easing`, `motion/exit-duration`, `motion/exit-easing`, `motion/reduced-duration` |
 | Touch | `control/height-compact`, `control/height-default` |
 
 **Usage restrictions:** the piece does not choose color, radius, size or typography: everything comes

@@ -403,6 +403,6 @@
   }
   .panel,
   .panel[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

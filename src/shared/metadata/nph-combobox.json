@@ -340,7 +340,7 @@
     "group_label": "text/label-sm in combobox/list-muted-foreground, space/inline on the sides and space/inline-tight above and below",
     "separator": "nph-separator with space/inline-tight above and below",
     "footer": "border/width in color/border above, space/inline around, text/label-sm in combobox/list-muted-foreground",
-    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/hover-duration with reduced motion",
+    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/reduced-duration with reduced motion",
     "focus": "focus/border, focus/halo, focus/halo-error, focus/ring-width, focus/radius-control and, on the clear button, focus/border-radius-control and focus/radius-control-with-border",
     "disabled": "state/disabled-opacity"
   },

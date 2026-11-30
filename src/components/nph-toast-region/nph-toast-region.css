@@ -4,7 +4,7 @@
  * Classes and selectors here are NOT public API (P02). The contract is the token custom
  * properties this file consumes: `toast-region/gap`, `inset`, `inset-compact`, `enter-duration` and
  * `exit-duration`, the curves `motion/enter-easing` and `motion/exit-easing`, the reduced motion
- * duration `motion/hover-duration` (used straight, as `nph-hover-card`, P112) and the global tokens
+ * duration `motion/reduced-duration` (used straight, as `nph-hover-card`, P112) and the global tokens
  * `focus/ring-width` and `color/foreground` of the ring, read only while the list scrolls (D-1). The component exposes no `::part` and
  * declares no custom property of its own beyond the private `--_inset`.
  *
@@ -168,15 +168,15 @@
   pointer-events: none;
 }
 
-/* Reduced motion: the slide becomes only opacity, in `motion/hover-duration` (100 ms), straight. */
+/* Reduced motion: the slide becomes only opacity, in `motion/reduced-duration` (100 ms), straight. */
 @media (prefers-reduced-motion: reduce) {
   ::slotted(nph-notification) {
     animation-name: nph-toast-region-fade-in;
-    animation-duration: var(--nph-motion-hover-duration);
+    animation-duration: var(--nph-motion-reduced-duration);
   }
 
   ::slotted(nph-notification[data-nph-leaving]) {
     animation-name: nph-toast-region-fade-out;
-    animation-duration: var(--nph-motion-hover-duration);
+    animation-duration: var(--nph-motion-reduced-duration);
   }
 }

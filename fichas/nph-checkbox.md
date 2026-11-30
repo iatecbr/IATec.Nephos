@@ -142,7 +142,7 @@ business_rules:
   - "There is no required and no constraint validation: invalid never blocks the submission."
   - "disabled wins over invalid: a disabled piece draws no error border and has no aria-invalid. It is not an error case."
   - "Inside nph-field, the piece is an option of a group (nphFieldRole option): the field names and describes the group and writes invalid and disabled on each box."
-  - "The change between unchecked, checked and indeterminate animates the fill, the border and the opacity of the mark on motion/state-duration and motion/state-easing. Width, height and position never animate. Under reduced motion it takes motion/hover-duration."
+  - "The change between unchecked, checked and indeterminate animates the fill, the border and the opacity of the mark on motion/state-duration and motion/state-easing. Width, height and position never animate. Under reduced motion it takes motion/reduced-duration."
 domain_errors:
   - "invalid: the choice needs a correction, such as terms that must be accepted. The piece shows the border; the sentence is written outside it, by the page or by nph-field."
 tokens:
@@ -160,7 +160,7 @@ tokens:
   disabled: state/disabled-opacity
   focus: [focus/border, focus/halo, focus/ring-width, focus/radius-inner, checkbox/border-error, focus/halo-error]
   motion: [motion/state-duration, motion/state-easing]
-  motion_reduced: motion/hover-duration
+  motion_reduced: motion/reduced-duration
 ai_hints:
   - "Use nph-checkbox when the person can check more than one option, each independent, or turns one option on or off in a form."
   - "When the options exclude each other, use nph-radio; do not mix both in the same group."
@@ -276,7 +276,7 @@ border follows a strict precedence: error, then focus, then hover, then rest. `d
 state. With text that wraps, the box sits at the top, centered on the first line. The change
 between unchecked, checked and indeterminate animates the fill, the border and the opacity
 of the mark on `motion/state-duration` and `motion/state-easing`; width, height and position
-never animate. Under reduced motion the change takes `motion/hover-duration` and the fill
+never animate. Under reduced motion the change takes `motion/reduced-duration` and the fill
 still changes.
 
 **Business rule the piece carries:**
@@ -310,7 +310,7 @@ by `nph-field`.
 | Contrast | 3:1 for the box border against the background (WCAG 1.4.11), 3:1 for the mark on the checked fill and 4.5:1 for the text; the test measures the seven brands in both schemes. The box border, `checkbox/border`, measures 3.23:1 in light and 6.58:1 in dark. The mark is at least 4.96:1. The error border measures 6.88:1 in light and 5.01:1 in dark. Known limit: the checked fill, `checkbox/background-checked`, is below 3:1 against the background in dark gerencial (2.71:1) and dark rh (2.88:1); the box border keeps the box visible |
 | Alternative to color | Checked and indeterminate show a mark, `check` or `minus`. The invalid piece changes its border and takes `aria-invalid`; the error sentence is written outside it |
 | Touch target | 24 × 24 around the 16 × 16 box (WCAG 2.5.8); the text is part of the click area |
-| Motion | Under reduced motion the change takes `motion/hover-duration`, and the fill still changes |
+| Motion | Under reduced motion the change takes `motion/reduced-duration`, and the fill still changes |
 | Forced colors and right to left | Not treated by the piece; a known limit shared by the form controls |
 
 ## Relations
@@ -343,7 +343,7 @@ carries the error message. The text is part of the piece, not an `nph-label`. `n
 | Invalid | `checkbox/border-error` |
 | Disabled | `state/disabled-opacity` |
 | Focus | `focus/border`, `focus/halo`, `focus/ring-width`, `focus/radius-inner`, `checkbox/border-error` and `focus/halo-error` |
-| Motion | `motion/state-duration` and `motion/state-easing`; `motion/hover-duration` under reduced motion |
+| Motion | `motion/state-duration` and `motion/state-easing`; `motion/reduced-duration` under reduced motion |
 
 **Usage restrictions:** the component does not choose size, color, radius or typography:
 everything comes from a token. In a part of the screen with another brand, `data-nph-brand`

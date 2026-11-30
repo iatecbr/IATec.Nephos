@@ -1516,9 +1516,9 @@ describe('the exit and the motion', () => {
     expect(surface(setup.popover).hasAttribute('data-open')).toBe(true);
   });
 
-  it('reduced motion: only the duration of motion/hover-duration, the curve stays', () => {
+  it('reduced motion: only the duration of motion/reduced-duration, the curve stays', () => {
     expect(componentCss).toMatch(
-      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.surface,\s*\.surface\[data-open\]\s*\{\s*transition-duration: var\(--nph-motion-hover-duration\);/,
+      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.surface,\s*\.surface\[data-open\]\s*\{\s*transition-duration: var\(--nph-motion-reduced-duration\);/,
     );
   });
 });

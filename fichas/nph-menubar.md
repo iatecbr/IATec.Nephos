@@ -148,7 +148,7 @@ business_rules:
   - "Overflow: the bar measures its own width. The top items that do not fit go into a last top item, with more-label as its text, which opens a panel with them as items with a submenu, in one level. The bar does not wrap into a second line. A menu that already has a submenu shows those items under a group label, so the panel stays in one level. Without more-label nothing overflows."
   - "narrow: the consumer swaps the bar for a button with the bars icon, named by menu-label, which opens the same panel as the overflow item, with every menu as an item with a submenu in one level. The piece does not measure the breakpoint. Mobile is out of this piece."
   - "The panel is not an instance of nph-dropdown-menu in code: it is drawn by the bar, with the same dropdown/* tokens, so it looks the same (D-4)."
-  - "The panel enters and leaves with motion/enter-* and motion/exit-*, sliding space/inline-tight. Under reduced motion, opacity only, on motion/hover-duration. A submenu opens and closes by pointer after motion/hover-delay."
+  - "The panel enters and leaves with motion/enter-* and motion/exit-*, sliding space/inline-tight. Under reduced motion, opacity only, on motion/reduced-duration. A submenu opens and closes by pointer after motion/hover-delay."
 domain_errors: []
 tokens:
   bar: menubar/bar-gap
@@ -172,7 +172,7 @@ tokens:
   item_focus: [border/width, focus/border, dropdown/item-focus-border-radius, focus/ring-width, focus/halo, dropdown/item-focus-halo-radius]
   disabled: state/disabled-opacity
   motion: [motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-delay]
-  motion_reduced: motion/hover-duration
+  motion_reduced: motion/reduced-duration
 ai_hints:
   - "Use nph-menubar for the commands of a whole application, grouped by subject; for frequent actions in view, use nph-toolbar; for the few actions of one button, use nph-dropdown-menu; for the actions of an object, use nph-context-menu; to go to another page, use nph-navigation-menu or nph-sidebar."
   - "Give the bar its name with label, and fill menus with data: each menu has a value, a label and items, with labels and separators between the groups."
@@ -382,7 +382,7 @@ look.
   shrinks and scrolls when it is short of height. It keeps 4 px from the window edge: the collision
   padding is a code setting (`COLLISION_PADDING`), with no token and no Figma part.
 - The panel enters and leaves on `motion/enter-*` and `motion/exit-*`, sliding `space/inline-tight`; under
-  reduced motion, opacity only, on `motion/hover-duration`. A submenu opens and closes by pointer after
+  reduced motion, opacity only, on `motion/reduced-duration`. A submenu opens and closes by pointer after
   `motion/hover-delay`.
 
 **Domain error states:** an invalid `menus` or a `narrow` bar without `menu-label` draws nothing; a menu or
@@ -457,7 +457,7 @@ item is not a tag of its own.
 | Item focus | `border/width`, `focus/border`, `dropdown/item-focus-border-radius`, `focus/ring-width`, `focus/halo`, `dropdown/item-focus-halo-radius` |
 | Item disabled | `state/disabled-opacity` |
 | Icons | `icon/size-md` at the start, `icon/size-sm` for the arrow and the check |
-| Motion | `motion/enter-*` and `motion/exit-*`; `motion/hover-delay` for the submenu; `motion/hover-duration` under reduced motion |
+| Motion | `motion/enter-*` and `motion/exit-*`; `motion/hover-delay` for the submenu; `motion/reduced-duration` under reduced motion |
 | Narrow button | The tokens of `nph-button` |
 | Window edge | 4 px; a code setting (`COLLISION_PADDING`), with no token |
 

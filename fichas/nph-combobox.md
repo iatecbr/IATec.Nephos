@@ -378,7 +378,7 @@ tokens:
   group_label: "text/label-sm in combobox/list-muted-foreground, space/inline on the sides and space/inline-tight above and below"
   separator: "nph-separator with space/inline-tight above and below"
   footer: "border/width in color/border above, space/inline around, text/label-sm in combobox/list-muted-foreground"
-  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/hover-duration with reduced motion"
+  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/reduced-duration with reduced motion"
   focus: "focus/border, focus/halo, focus/halo-error, focus/ring-width, focus/radius-control and, on the clear button, focus/border-radius-control and focus/radius-control-with-border"
   disabled: state/disabled-opacity
 ai_hints:
@@ -527,7 +527,7 @@ list.
 The list opens `space/inline-tight` below the field, with its width, and turns up when it
 does not fit below and fits above, as the `nph-select` list (P91). It fades in and slides
 into place with `motion/enter-*`, and leaves with `motion/exit-*`; with reduced motion, only
-the opacity changes, in `motion/hover-duration`. The options sit inside
+the opacity changes, in `motion/reduced-duration`. The options sit inside
 `layout/max-list-height`, with the border outside it, and scroll above that.
 
 **Business rule the piece carries:**
@@ -623,7 +623,7 @@ entries, the search, the groups, the highlight and the style — instead of buil
 | Group label | `text/label-sm` in `combobox/list-muted-foreground`; `space/inline` on the sides, `space/inline-tight` above and below |
 | Separator | `nph-separator`, `space/inline-tight` above and below |
 | Footer | `border/width` in `color/border` above; `space/inline` around; `text/label-sm` in `combobox/list-muted-foreground` |
-| Motion | `motion/enter-*` and `motion/exit-*`; with reduced motion, opacity only in `motion/hover-duration` |
+| Motion | `motion/enter-*` and `motion/exit-*`; with reduced motion, opacity only in `motion/reduced-duration` |
 | Focus | `focus/border`, `focus/halo`, `focus/halo-error`, `focus/ring-width`, `focus/radius-control`; on the clear button, `focus/border-radius-control` and `focus/radius-control-with-border` |
 | Disabled | `state/disabled-opacity` on `combobox/background-disabled` |
 

@@ -244,12 +244,12 @@
 }
 
 /*
- * Reduced motion: the semantic alias `motion/hover-duration`, as in `nph-dialog` and
+ * Reduced motion: the semantic alias `motion/reduced-duration`, as in `nph-dialog` and
  * `nph-tooltip`. The curve stays: the surface still appears and still leaves.
  */
 @media (prefers-reduced-motion: reduce) {
   .surface,
   .surface[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

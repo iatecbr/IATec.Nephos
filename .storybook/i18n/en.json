@@ -4335,7 +4335,7 @@
       ],
       [
         "Motion",
-        "The knob slides and the colors change on motion/state-duration and motion/state-easing. Under reduced motion the knob does not slide: it changes side by opacity, on motion/hover-duration, and the color still changes."
+        "The knob slides and the colors change on motion/state-duration and motion/state-easing. Under reduced motion the knob does not slide: it changes side by opacity, on motion/reduced-duration, and the color still changes."
       ]
     ],
     "examplesTitle": "Examples",

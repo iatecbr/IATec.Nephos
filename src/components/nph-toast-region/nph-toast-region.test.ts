@@ -736,11 +736,11 @@ describe('motion', () => {
     }
   });
 
-  it('with reduced motion the slide becomes only opacity, in motion/hover-duration', () => {
+  it('with reduced motion the slide becomes only opacity, in motion/reduced-duration', () => {
     const block = componentCss.slice(componentCss.indexOf('@media (prefers-reduced-motion: reduce)'));
     expect(block).toContain('nph-toast-region-fade-in');
     expect(block).toContain('nph-toast-region-fade-out');
-    expect(block).toContain('var(--nph-motion-hover-duration)');
+    expect(block).toContain('var(--nph-motion-reduced-duration)');
     expect(block).not.toContain('translate');
   });
 });
@@ -825,7 +825,7 @@ describe('the token contract of the CSS', () => {
     '--nph-toast-region-exit-duration',
     '--nph-motion-enter-easing',
     '--nph-motion-exit-easing',
-    '--nph-motion-hover-duration',
+    '--nph-motion-reduced-duration',
   ];
 
   it('reads every token of the contract', () => {

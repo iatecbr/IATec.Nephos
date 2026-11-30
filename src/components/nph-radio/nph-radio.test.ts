@@ -1188,7 +1188,7 @@ describe('motion (D5)', () => {
       });
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
       const element = await mount();
-      const duration = resolved('transition-duration', '--nph-motion-hover-duration');
+      const duration = resolved('transition-duration', '--nph-motion-reduced-duration');
       expect(duration).toBe('0.1s');
       for (const part of animated(element)) {
         const style = getComputedStyle(part);
@@ -1351,7 +1351,7 @@ describe('token contract', () => {
         '--nph-text-label-md-letter-spacing',
         '--nph-motion-state-duration',
         '--nph-motion-state-easing',
-        '--nph-motion-hover-duration',
+        '--nph-motion-reduced-duration',
       ]),
     );
     for (const name of used) {
@@ -1391,11 +1391,11 @@ describe('token contract', () => {
       'space/inline-tight',
       'space/inline',
       'motion/state-duration',
-      'motion/hover-duration',
+      'motion/reduced-duration',
     ]) {
       expect(designMd, token).toContain(`  ${token}:`);
     }
-    expect(designMd).toMatch(/motion\/hover-duration:\s*\n\s*css: '--nph-motion-hover-duration'\s*\n\s*alias: core\/duration\/100/);
+    expect(designMd).toMatch(/motion\/reduced-duration:\s*\n\s*css: '--nph-motion-reduced-duration'\s*\n\s*alias: core\/duration\/100/);
     expect(designMd).toContain('Applies to checkbox, radio and switch');
   });
 });

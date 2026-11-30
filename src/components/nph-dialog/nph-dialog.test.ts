@@ -1485,14 +1485,14 @@ describe('motion', () => {
     await closed(dialog);
   });
 
-  it('with reduced motion, both use motion/hover-duration', async () => {
+  it('with reduced motion, both use motion/reduced-duration', async () => {
     const session = cdp();
     try {
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       const dialog = await mount({ content: FORM });
       const panel = await openIt(dialog);
-      expect(getComputedStyle(panel).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
-      expect(getComputedStyle(panel, '::backdrop').transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+      expect(getComputedStyle(panel).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
+      expect(getComputedStyle(panel, '::backdrop').transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
     } finally {
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     }

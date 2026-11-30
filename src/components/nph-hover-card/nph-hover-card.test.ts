@@ -1387,8 +1387,8 @@ describe('token contract', () => {
     expect(px('--nph-hover-card-arrow-inset')).toBe(16);
   });
 
-  it('with reduced motion the card still enters and leaves, on motion/hover-duration', () => {
-    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*var\(--nph-motion-hover-duration\)/);
+  it('with reduced motion the card still enters and leaves, on motion/reduced-duration', () => {
+    expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*var\(--nph-motion-reduced-duration\)/);
   });
 });
 

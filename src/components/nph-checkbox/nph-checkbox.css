@@ -174,12 +174,12 @@
 
 /*
  * Reduced motion: `movimento_reduzido` in `design.md` asks for `core/duration/100`. Components
- * never consume core tokens, so this uses the semantic alias `motion/hover-duration`, which
+ * never consume core tokens, so this uses the semantic alias `motion/reduced-duration`, which
  * resolves to the same value (100 ms), as P73 does. The colors still change.
  */
 @media (prefers-reduced-motion: reduce) {
   .box,
   .mark {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

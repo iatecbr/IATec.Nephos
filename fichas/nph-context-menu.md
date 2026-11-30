@@ -142,7 +142,7 @@ business_rules:
   - "It closes with Esc (the submenu first, then the menu, which gives the focus back to the object and does not reach a dialog around it), a press outside the menu, Tab, the focus leaving it, or a scroll of the page or of a container around the object. A menu opened from code stays on scroll."
   - "A disabled item takes the focus but does not activate. Hide an action the person can never perform (permission); disable one that is unavailable now."
   - "Up to about 12 items, in short groups, with the destructive item last. The context menu never replaces the visible path: every action also exists on the screen."
-  - "Opening fades in and slides space/inline-tight on motion/enter-duration and motion/enter-easing; closing on motion/exit-duration and motion/exit-easing. Under reduced motion, opacity only, on motion/hover-duration. A submenu opens by pointer after motion/hover-delay."
+  - "Opening fades in and slides space/inline-tight on motion/enter-duration and motion/enter-easing; closing on motion/exit-duration and motion/exit-easing. Under reduced motion, opacity only, on motion/reduced-duration. A submenu opens by pointer after motion/hover-delay."
 domain_errors: []
 tokens:
   panel: [context-menu/background, color/popover-foreground, layout/input-width, dropdown/panel-radius, elevation/dropdown]
@@ -163,7 +163,7 @@ tokens:
   disabled: state/disabled-opacity
   motion: [motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-delay]
   long_press: [context-menu/long-press-delay, context-menu/long-press-tolerance]
-  motion_reduced: motion/hover-duration
+  motion_reduced: motion/reduced-duration
 ai_hints:
   - "Use nph-context-menu for the actions of an object the person is looking at; for actions that open from a button, use nph-dropdown-menu."
   - "Name the object with for, an id in the same root, and fill items with data: items, labels and separators."
@@ -360,7 +360,7 @@ not a tag of its own.
 | Submenu gap | `dropdown/submenu-offset` (4 px) between the panel and the open submenu, on the side that faces the panel; read by the code from the computed style, with no literal fallback |
 | Focus | `border/width`, `focus/border`, `dropdown/item-focus-border-radius`, `focus/ring-width`, `focus/halo`, `dropdown/item-focus-halo-radius` |
 | Disabled | `state/disabled-opacity` |
-| Motion | `motion/enter-*` and `motion/exit-*`; `motion/hover-delay` for the submenu; `motion/hover-duration` under reduced motion |
+| Motion | `motion/enter-*` and `motion/exit-*`; `motion/hover-delay` for the submenu; `motion/reduced-duration` under reduced motion |
 | Long press | `context-menu/long-press-delay` (how long a touch is held) and `context-menu/long-press-tolerance` (how far it may move), read by the code from the computed style |
 
 **Usage restrictions:** the component has as its own the two tokens of the panel, `context-menu/background` and `context-menu/border`, and the two of the long press, and does

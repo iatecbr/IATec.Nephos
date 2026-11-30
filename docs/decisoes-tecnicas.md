@@ -1560,7 +1560,9 @@ duration of the `hover` role with the curve of the `state` role. The two curves 
 **Answered on 2026-11-30 (D7 of DSA-22, applied by DSA-131):** the piece reads its own
 token `togglebutton/reduced-duration`, which aliases `motion/reduced-duration`
 (`core/duration/100`, 100 ms), in place of `motion/hover-duration`. The value does not
-change; the other components move to `motion/reduced-duration` in DSA-132.
+change. The other 17 components moved to `motion/reduced-duration` in DSA-132 (30/11/2026,
+D-1: straight, with no component token of their own), so every decision above that names
+`motion/hover-duration` for reduced motion now reads `motion/reduced-duration`.
 
 **Points for review.**
 
@@ -2119,7 +2121,7 @@ slider) and DSA-43 (the icon-only button) both wait for.
 6. **Motion.** It enters on `motion/enter-duration` with `motion/enter-easing` and leaves on
    `motion/exit-duration` with `motion/exit-easing` (the board names the durations; `design.md` makes
    the pair one role). Only opacity moves. The balloon leaves the top layer when the exit ends. With
-   reduced motion, the duration is that of `motion/hover-duration`, the semantic alias of
+   reduced motion, the duration is that of `motion/reduced-duration`, the semantic alias of
    `core/duration/100`, as in `nph-togglebutton`; the curve stays and the balloon still appears and
    still leaves.
 7. **Semantics.** *(Superseded by the amendment of 22/10/2026, DSA-48: with `relation="name"` the `id` goes to the `aria-labelledby` of the element instead, and the reference follows a change of the tooltip `id`.)* The host is a `role="tooltip"` from mount, open or closed (WAI-ARIA 1.2; APG
@@ -2476,7 +2478,7 @@ by its own decision, as in P66, P68, P73 and P76. The names follow P64.
    `color/primary-foreground`, which fades in over it while both slide; the off knob stays
    opaque, so the knob never dims in the middle of the slide. Under `prefers-reduced-motion` the
    knobs do not slide: the off knob stays on the left and fades out, the on knob stays on the
-   right and fades in, and the colors change on `motion/hover-duration`. The evidence names
+   right and fades in, and the colors change on `motion/reduced-duration`. The evidence names
    `core/duration/100`; the piece uses its semantic alias, with the same value, 100 ms, as P73
    does, with the same touch on A58 (the duration of the `hover` role with the curve of the
    `state` role, both `cubic-bezier(0.4, 0, 0.2, 1)`). The open question is still D7 of the
@@ -2864,7 +2866,7 @@ controls of P83, and records here only what differs.
 9. **Motion.** The evidence says nothing about it; `design.md` gives the checkbox the state role.
    The fill, the border and the opacity of the marks animate on `motion/state-duration` and
    `motion/state-easing`, as a pair. Width, height and position never animate. Under
-   `prefers-reduced-motion` the change takes `motion/hover-duration`, the semantic alias of
+   `prefers-reduced-motion` the change takes `motion/reduced-duration`, the semantic alias of
    `core/duration/100`, the same substitution P73 records, open as D7 of DSA-22.
 
 **Points for review.**
@@ -3018,7 +3020,7 @@ P66, P68, P73, P74 and P76. The names follow P64. The form pattern is the one of
 
 11. **Motion.** Fill and border change on `motion/state-duration` and `motion/state-easing`, and the
     dot fades by opacity on the same pair; width, height and position never animate. Under
-    `prefers-reduced-motion` the duration is `motion/hover-duration`, the semantic alias of
+    `prefers-reduced-motion` the duration is `motion/reduced-duration`, the semantic alias of
     `core/duration/100`, as in `nph-togglebutton`; the curve stays and the colors still change. The
     question about this substitution is the open D7 of DSA-22; no new one is opened.
 
@@ -3607,7 +3609,7 @@ modal dialog covers the window it opens in, which a page with several examples i
 
 10. **Motion.** The window and the veil enter on `motion/enter-*` and leave on `motion/exit-*`, the
     roles `design.md` gives to the dialog; only opacity moves. With reduced motion, the duration is
-    `motion/hover-duration`, as P77.
+    `motion/reduced-duration`, as P77.
 
 11. **Stories in frames.** Each example is the real dialog, open, in a story hidden from the sidebar
     (`Components/nph-dialog/Fixtures`, without the `dev` tag). The Validation and Docs pages embed it
@@ -4241,7 +4243,7 @@ here as in P80. The names follow P64.
    `space/inline-tight` above the trigger (D-2 of DSA-29, open). It fades in and slides
    `space/inline-tight` into place with `motion/enter-*`, and leaves with `motion/exit-*`; it leaves
    the top layer when the exit ends; with reduced motion, only the opacity moves (D2), in
-   `motion/hover-duration` (100 ms, the rule of `design.md` 2g, as in `nph-tooltip`). A click
+   `motion/reduced-duration` (100 ms, the rule of `design.md` 2g, as in `nph-tooltip`). A click
    during the exit chooses nothing: the list is already closed. The
    maximum height `layout/max-list-height` is on an inner box that scrolls, with the border outside
    it (D9); the active option scrolls into view without scrolling the page. A press outside the
@@ -4516,7 +4518,7 @@ custom element definition per folder (`vite.config.lib.ts`, `scripts/test-packag
    preferred width: a narrower window, or a larger font, holds the panel inside it. Only a menu taller
    than the room scrolls inside. `open` set before the trigger exists waits for the lookup. Opening fades in and slides `space/inline-tight` on `motion/enter-*`,
    closing on `motion/exit-*`, as the list of `nph-select` (D-2); under reduced motion, opacity only
-   on `motion/hover-duration`.
+   on `motion/reduced-duration`.
 7. **Solid icon on hover.** On the hover of a `default` item, the start icon and the submenu arrow
    swap to their solid twin in `dropdown/item-hover-icon-foreground` (rule of 21/10/2026); two
    `nph-icon` per place, the CSS shows one, as P88. The destructive item keeps its light icon in
@@ -6779,7 +6781,7 @@ per cause — the rule of P66. The names follow P64.
 
 12. **Motion.** The card enters on `hover-card/enter-duration` with `motion/enter-easing` and leaves on
     `hover-card/exit-duration` with `motion/exit-easing`, animating only opacity; it leaves the top layer when
-    the exit ends. With reduced motion the duration is `motion/hover-duration`, as in `nph-tooltip`: the card
+    the exit ends. With reduced motion the duration is `motion/reduced-duration`, as in `nph-tooltip`: the card
     still appears and still leaves.
 
 **Inherited limit.** The contrast of the link in the dark scheme is 2.71:1 in the Gerencial brand, as point 9

@@ -162,7 +162,7 @@
     "arrow": "hover-card/arrow-width, hover-card/arrow-height, hover-card/arrow-inset, hover-card/background, hover-card/border",
     "distance": "hover-card/offset",
     "delay": "hover-card/open-delay, hover-card/close-delay",
-    "motion": "hover-card/enter-duration, hover-card/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration",
+    "motion": "hover-card/enter-duration, hover-card/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration",
     "focus": "hover-card/focus-border, hover-card/focus-halo, focus/ring-width, focus/border-radius-inner, focus/radius-inner-with-border"
   },
   "ai_hints": [

@@ -136,7 +136,7 @@
     "There is no required and no constraint validation: invalid never blocks the submission.",
     "disabled wins over invalid: a disabled piece draws no error border and has no aria-invalid. It is not an error case.",
     "Inside nph-field, the piece is an option of a group (nphFieldRole option): the field names and describes the group and writes invalid and disabled on each box.",
-    "The change between unchecked, checked and indeterminate animates the fill, the border and the opacity of the mark on motion/state-duration and motion/state-easing. Width, height and position never animate. Under reduced motion it takes motion/hover-duration."
+    "The change between unchecked, checked and indeterminate animates the fill, the border and the opacity of the mark on motion/state-duration and motion/state-easing. Width, height and position never animate. Under reduced motion it takes motion/reduced-duration."
   ],
   "domain_errors": [
     "invalid: the choice needs a correction, such as terms that must be accepted. The piece shows the border; the sentence is written outside it, by the page or by nph-field."
@@ -178,7 +178,7 @@
       "motion/state-duration",
       "motion/state-easing"
     ],
-    "motion_reduced": "motion/hover-duration"
+    "motion_reduced": "motion/reduced-duration"
   },
   "ai_hints": [
     "Use nph-checkbox when the person can check more than one option, each independent, or turns one option on or off in a form.",

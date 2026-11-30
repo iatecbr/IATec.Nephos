@@ -205,7 +205,7 @@
     "arrow_area": "no background, control/height-default or control/height-large wide, radius/none on the left and radius/control-inner on the right; the arrow icon/size-sm in select/muted-foreground",
     "list": "select/list-background, border/width in select/list-border, select/panel-radius (radius/overlay-anchored), elevation/dropdown, padding space/inline-tight, maximum height layout/max-list-height",
     "list_offset": "space/inline-tight",
-    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/hover-duration with reduced motion",
+    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration and motion/exit-easing; motion/reduced-duration with reduced motion",
     "focus": "focus/border, focus/halo, focus/halo-error, focus/ring-width and focus/radius-control",
     "disabled": "state/disabled-opacity"
   },

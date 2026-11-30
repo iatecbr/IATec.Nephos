@@ -1268,7 +1268,7 @@ describe('motion', () => {
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
       const element = await mount();
-      const duration = resolved('transition-duration', '--nph-motion-hover-duration');
+      const duration = resolved('transition-duration', '--nph-motion-reduced-duration');
       expect(duration).toBe('0.1s');
       for (const item of animated(element)) {
         const style = getComputedStyle(item);
@@ -1404,7 +1404,7 @@ describe('token contract', () => {
         '--nph-focus-radius-inner',
         '--nph-motion-state-duration',
         '--nph-motion-state-easing',
-        '--nph-motion-hover-duration',
+        '--nph-motion-reduced-duration',
       ]),
     );
     for (const name of used) {
@@ -1435,7 +1435,7 @@ describe('token contract', () => {
     expect(end).toBeGreaterThan(start);
     expect(designMd.slice(start, end)).toContain('Applies to checkbox, radio and switch');
     expect(designMd).toContain('use: "State change that STAYS: selection, checkbox, toggle, tab change.');
-    expect(designMd).toMatch(/motion\/hover-duration:\s*\n\s*css: '--nph-motion-hover-duration'\s*\n\s*alias: core\/duration\/100/);
+    expect(designMd).toMatch(/motion\/reduced-duration:\s*\n\s*css: '--nph-motion-reduced-duration'\s*\n\s*alias: core\/duration\/100/);
     expect(designMd).toMatch(/minus by the indeterminate nph-checkbox/);
   });
 });

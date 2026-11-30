@@ -58,8 +58,8 @@
       "changes_for_user": "The fourth and the next toasts wait out of view, in order of arrival, and are not announced; nothing is drawn for the queue. They come into view when a toast leaves."
     },
     "entering-leaving": {
-      "token": "toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration",
-      "changes_for_user": "A toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in motion/hover-duration."
+      "token": "toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration",
+      "changes_for_user": "A toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in motion/reduced-duration."
     },
     "paused": {
       "token": "not_applicable",
@@ -100,7 +100,7 @@
       "toast-region/exit-duration",
       "motion/enter-easing",
       "motion/exit-easing",
-      "motion/hover-duration"
+      "motion/reduced-duration"
     ],
     "scrim": "overlay/scrim",
     "focus": [
@@ -161,7 +161,7 @@
     "More than one region in the page."
   ],
   "sources": {
-    "design_md": "design.md, the toast-region/* tokens, space/stack, motion/enter-duration, motion/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration and overlay/scrim",
+    "design_md": "design.md, the toast-region/* tokens, space/stack, motion/enter-duration, motion/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration and overlay/scrim",
     "decision": "P140 — nph-toast-region: API, announcement, keyboard and queue (DSA-100)",
     "tests": "src/components/nph-toast-region/nph-toast-region.test.ts",
     "usage_evidence": "the three required examples of the nph-toast-region Examples story and the real region of the Live story",

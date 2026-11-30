@@ -133,7 +133,7 @@ business_rules:
   - "A disabled or loading item takes the focus but does not activate. In loading, the spinner takes the end of the item, in place of shortcut, counter, tag, switch, arrow and check."
   - "The menu opens space/inline-tight below the trigger, aligned to its start edge (or to its end edge, with align end), turns up when it does not fit below and fits above, never leaves the window and follows the trigger on scroll and resize. layout/input-width is the preferred width; a narrower window, or a larger font, holds the panel inside it. Only a menu taller than the room scrolls inside."
   - "A trigger that is disabled, aria-disabled or an nph-button in loading opens nothing, by click or by key."
-  - "Opening fades in and slides space/inline-tight on motion/enter-duration and motion/enter-easing; closing on motion/exit-duration and motion/exit-easing. Under reduced motion, opacity only, on motion/hover-duration."
+  - "Opening fades in and slides space/inline-tight on motion/enter-duration and motion/enter-easing; closing on motion/exit-duration and motion/exit-easing. Under reduced motion, opacity only, on motion/reduced-duration."
 domain_errors: []
 tokens:
   panel: [dropdown/background, color/popover-foreground, layout/input-width, dropdown/panel-radius, elevation/dropdown]
@@ -156,7 +156,7 @@ tokens:
   focus: [border/width, focus/border, dropdown/item-focus-border-radius, focus/ring-width, focus/halo, dropdown/item-focus-halo-radius]
   disabled: state/disabled-opacity
   motion: [motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing]
-  motion_reduced: motion/hover-duration
+  motion_reduced: motion/reduced-duration
 ai_hints:
   - "Use nph-dropdown-menu for secondary actions that open from a button; the button is an nph-button outside the component, named by for."
   - "Fill items with data: items, labels and separators. The item is not a tag of its own."
@@ -361,7 +361,7 @@ takes the destructive item with the color change only.
 | Hover | `dropdown/item-background-hover`, `dropdown/item-destructive-hover-background`, `dropdown/item-hover-icon-foreground` |
 | Focus | `border/width`, `focus/border`, `dropdown/item-focus-border-radius`, `focus/ring-width`, `focus/halo`, `dropdown/item-focus-halo-radius` |
 | Disabled | `state/disabled-opacity` |
-| Motion | `motion/enter-*` and `motion/exit-*`; `motion/hover-duration` under reduced motion |
+| Motion | `motion/enter-*` and `motion/exit-*`; `motion/reduced-duration` under reduced motion |
 
 **Usage restrictions:** the component does not choose width, height, color, radius or
 typography: everything comes from a token. The row height comes from its content. In a part
