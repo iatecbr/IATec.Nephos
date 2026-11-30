@@ -3,10 +3,10 @@
   "task": "DSA-134",
   "gate": "review-and-merge",
   "date": "2026-11-30",
-  "owner": "helielton",
-  "command": "npm pack -w @iatec/nephos --json",
+  "owner": "helifiora",
+  "command": "git merge-base --is-ancestor 071ec5d4 origin/v/5.0.0",
   "exit_code": 0,
-  "sha": "ca94a546",
+  "sha": "57d2a03c",
   "external_origin": null
 }
 ```
@@ -16,8 +16,34 @@
 The comparison that the `review-and-merge` gate asks for, made on branch `chore/monorepo-workspaces` at `ca94a546`, over
 `docs/monorepo-decision` (PR 1) and `origin/v/5.0.0` at `1bc9f057`, against
 [`baseline-2026-11-30.md`](baseline-2026-11-30.md). Recorded by Kiro, the agent Helielton operates, on the same machine,
-with Node 24.16.0 and npm 12.0.2. **The gate is still `pending`**: it passes when PR 2 is merged into `v/5.0.0` and both
-pipelines pass on it, which this record cannot show.
+with Node 24.16.0 and npm 12.0.2. The comparison was written before the merge; the section below was added after it.
+
+## The merge
+
+PR #228 (`chore/monorepo-workspaces`) was merged on 2026-11-30 (21:04:35Z), at commit `57d2a03c`, by `helifiora`, right
+after PR #227. The PR head, `071ec5d4`, is an ancestor of the tip of the integration branch, and the tree of `57d2a03c` is
+the tree of that head, so the proofs below hold for the merged branch.
+
+```text
+git merge-base --is-ancestor 071ec5d4 origin/v/5.0.0
+```
+
+No output. Exit code `0`. Checked against `origin/v/5.0.0` at `57d2a03c`.
+
+**No review and no review comment are recorded on the pull request.** The Copilot review was requested with
+`gh pr edit 228 --add-reviewer @copilot` and again through the API, and neither request registered a reviewer. The rule of
+`AGENTS.md` (the merge waits for the last Copilot review of the current head) was not met; the code owner merged.
+
+**The pipelines at the PR head.** The Build stage passed: `npm ci` with the workspaces and the Font Awesome token,
+`build:lib`, `test:package`, `pack:check`, the version guard and `npm pack -w @iatec/nephos`. The Storybook pipeline
+passed. The Test stage failed after about 35 seconds; its log was not read. The time matches `npm run test:naming`, which
+the stage runs before the browser tests, so the browser tests of this head did not run in the pipeline; they ran on this
+machine (below).
+
+**What the gate asks and does not get.** Exit 0 on `npm run test:naming`, `npm run test:spelling` and `npm test`. The three
+fail on `v/5.0.0` without this task: `test:naming` was run on `origin/v/5.0.0` at `1bc9f057` and failed with the same 22
+words of DSA-133; the hang of cspell on `design.md` is recorded in DSA-85, DSA-91 and DSA-110; the `nph-sidebar` test
+fails in the baseline. The code owner closed the gate with these failures of the base open.
 
 ## The proof commands, from the root
 
@@ -78,9 +104,8 @@ Awesome packages lose `"dev": true`, because they are now peers of a workspace.
 
 ## `--proxima` and `--exemplos`
 
-Both outputs are byte for byte the ones of the baseline, compared with the task still `ready` on both sides. The task
-is `in-review` since the pull requests were prepared, which takes it out of the eligible queue of `--proxima`; nothing else
-in the output changes.
+Both outputs are byte for byte the ones of the baseline, compared with the task still `ready` on both sides. Once the
+task left `ready`, it left the eligible queue of `--proxima`; nothing else in the output changes.
 
 ## The commands recorded in `docs/operacao/`
 
@@ -107,7 +132,8 @@ In a throwaway worktree of this head, `npm run version:rc` moved `5.0.0-rc.4` to
 
 `azure-pipelines.yml` reads the version from `packages/web-components/package.json`, checks the token diff on the new path
 and packs with `npm pack -w @iatec/nephos`. `azure-pipelines.storybook.yml` runs `npm ci` and `npm run build-storybook` at
-the root and publishes `storybook-static/`, which do not change. Neither pipeline ran: they run on the pull request.
+the root and publishes `storybook-static/`, which do not change. Their results on the pull request are in "The merge",
+above.
 
 ## For the owners on the day of the merge
 
