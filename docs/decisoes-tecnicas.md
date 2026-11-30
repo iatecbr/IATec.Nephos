@@ -10925,6 +10925,60 @@ merge is the approval.
 
 ---
 
+## P145 — The behaviors package `@iatec/nephos-behaviors`, private and bundled into `@iatec/nephos` (extends P03 and P144)
+
+**Technical conflict.** The components re-implement the same behavior file by file. The roving tabindex of
+`nph-toggle-group` and `nph-toolbar` is the same code; `nph-radio` and `nph-tabs` repeat its arithmetic; six components
+carry their own typeahead; four listbox popups carry the same `revealActive`; and the comment of `nph-popover` says it in
+words: "copied: there is no shared helper". The copies already diverge, and every fix is made once per copy. The tests
+repeat the same keyboard checks in each component, all in a browser. P03 fixes the layout of a component and allows
+`src/shared/` only when the piece requires it, P144 item 9 says a framework package carries no behavior, and the
+`AGENTS.md` write table lists no other package: no decision says where shared behavior lives.
+
+**Decision.** Agreed by Helielton on 30/11/2026, in the session that planned task `DSA-135`.
+
+1. **The package.** `packages/behaviors`, named `@iatec/nephos-behaviors`, `private: true`, `sideEffects: false`. It is
+   never published and is never a dependency of a published package: `@iatec/nephos` does not list it in `dependencies`
+   or `peerDependencies`. Its `exports` point to the TypeScript source, and the library build of `@iatec/nephos` inlines
+   it, as it inlines `d3` in `nph-chart` (DSA-101).
+2. **Three layers.** `src/core/` is pure: it compiles with `lib: ["ES2022"]` and no DOM types, so a `document`,
+   `HTMLElement` or `KeyboardEvent` there fails the typecheck. It receives keys as data (`KeyInput`) and the clock and the
+   timers as parameters, and it reads no global, clock or randomness of its own. `src/dom/` holds the thin bindings that
+   need the browser. `src/testing/` holds the test helpers and the contracts by WAI-ARIA pattern.
+3. **The adapter of Lit** lives in `packages/web-components/src/shared/controllers/` (P03): the behaviors package has no
+   framework. An adapter is a function that registers a plain object with `host.addController(...)`; it exists only where a
+   behavior has a lifecycle to clean, such as a timer or a set of managed elements. A behavior with no lifecycle is a pure
+   function the component calls.
+4. **Style of the code.** Functions composed, not classes or mixins. Iteration with an explicit stack, not recursion. No
+   effect when a module is imported: a document listener is installed lazily and counted. Each behavior stands alone and
+   does not import another; the component composes them. The names follow the vocabulary of ui-sdk (`create*` for a
+   stateful behavior, `use*` for an adapter, `bind*` for a DOM binding), which, with zag.js, is a design reference only:
+   no code is copied and neither is a dependency.
+5. **The public contract does not change.** A type of the behaviors package appears only in a `private` member, so it
+   never reaches a published `.d.ts`; a migrated component gains no reactive property and no state. `test-package.mjs`
+   fails if a file of `dist/`, a declaration or `custom-elements.json` names the package.
+6. **Tests.** `src/core` runs in a Vitest project with the `node` environment: P21 item 5 asks for a real browser because
+   layout and focus need one, and the pure core has neither. `src/dom` and `src/testing` run in the browser project. A
+   component test checks its pattern with one contract call; a contract proves it fails when the behavior is broken on
+   purpose before it replaces the copied checks.
+7. **Floating UI.** `@floating-ui/dom` (MIT) is the positioning library of the floating layer, used only in `src/dom`,
+   bundled like the rest, in task `DSA-136`. This decision does not install it.
+8. **No CSS changes.** The package changes behavior and accessibility only; the CSS of the components stays as it is.
+9. **A migration is identical.** A component moves to a behavior with no change of behavior: what differs between the copies
+   today becomes an option, set by each component to the value it uses. Unifying a difference is a decision of the design
+   owner, recorded apart.
+
+**Reason.** A behavior written once is fixed once and tested once, without a browser for the part that is only arithmetic.
+Keeping the core pure and the adapter next to Lit leaves the core usable by any later output, and keeping the package
+private and inlined leaves the published package, its exports and its peers as they are.
+
+**Out of scope.** Publishing the package. Any change of behavior or of CSS. The floating layer, the dismiss stack and
+presence, which are `DSA-136`. Form association, grids, trees, drag and the other families, which are later tasks.
+
+**Status.** Agreed by Helielton on 30/11/2026. Reviewed in the pull request that brings it; the merge is the approval.
+
+---
+
 ## How to change one of these decisions
 
 Do not change, replace or reopen P01, P02, P03, P17, P19, P20, P21, P62, P63, P64, P65, P66, P67, P68, P69, P70, P71, P72, P73, P74, P75, P76, P77, P78, P79, P80, P81, P82, P83, P84, P85, P86, P87, P90, P91, P92, P93, P94, P95, P96, P97, P98, P99, P100, P101, P102, P104, P105, P106, P107, P108, P109, P110, P111, P112, P113, P114, P115, P116, P117, P118, P119, P120, P121, P122, P123, P124, P126, P127, P128, P129, P130, P131, P132, P133, P134, P135, P136, P137, P138, P139, P140 or P141 without:
