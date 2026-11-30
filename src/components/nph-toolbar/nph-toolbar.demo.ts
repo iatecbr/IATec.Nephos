@@ -21,6 +21,7 @@ import '../nph-checkbox/nph-checkbox';
 import '../nph-chip/nph-chip';
 import '../nph-input/nph-input';
 import '../nph-separator/nph-separator';
+import '../nph-split-button/nph-split-button';
 import '../nph-toggle-group/nph-toggle-group';
 import '../nph-togglebutton/nph-togglebutton';
 import './nph-toolbar';

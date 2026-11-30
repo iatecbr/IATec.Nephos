@@ -5728,7 +5728,7 @@ emits `console.warn` only in development, once while it lasts, as P76. The names
    the end share the free space, so the center sits in the middle; the bar does not wrap.
 
 3. **The bar writes the size.** The bar writes `size` on every direct child that has one —
-   `nph-button`, `nph-togglebutton`, `nph-toggle-group` and `nph-input` — so they are 28, 36 or 44 px
+   `nph-button`, `nph-togglebutton`, `nph-toggle-group`, `nph-split-button` and `nph-input` — so they are 28, 36 or 44 px
    high, and a `size` set on such a child is written back, as `nph-toggle-group` writes on its
    buttons (P76). `nph-chip`, which has two sizes, takes `compact` in the compact bar and `default` in
    the other two, as the evidence says. Only direct children are reached: a wrapper hides a piece
@@ -5750,6 +5750,14 @@ emits `console.warn` only in development, once while it lasts, as P76. The names
    `nph-input` keeps its own Tab stop and its arrow keys, which edit its text. A key from the panel
    of `nph-dropdown-menu` or from a field does not move the bar. The bar gives the `tabindex` back to
    a piece that leaves it.
+   *(Amended on 30/11/2026, DSA-112: an `nph-split-button` is two actions of the bar, the main part
+   and then the arrow, found in its open shadow root (P01). The bar writes the roving `tabindex` on
+   the two `nph-button` parts and writes `size` on the split, which passes it to both. It watches
+   the shadow root of each split, because a part that becomes disabled or loading raises nothing in
+   the light DOM. A disabled part is skipped, a loading main part is still an action, Down Arrow on
+   the arrow opens the menu (the split and the `nph-dropdown-menu` already do it) and Esc gives the
+   focus back to the arrow, which stays the current action. The caveat of the decision, Down Arrow
+   competing with a vertical bar, does not apply: the bar has no vertical form.)*
 
 6. **The applied filters strip (D-3, D-4).** `applied-filters` is a `role="group"` with no arrow
    keys: each X and the clear button are Tab stops of their own. Its children are removable

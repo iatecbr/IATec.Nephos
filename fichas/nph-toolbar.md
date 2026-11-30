@@ -36,7 +36,7 @@ api:
     constraint: >-
       The Figma property `tamanho`: compact, default or large. The bar has no height of
       its own: it writes size on every direct child that has one — nph-button,
-      nph-togglebutton, nph-toggle-group and nph-input — so they are 28, 36 or 44 px
+      nph-togglebutton, nph-toggle-group, nph-split-button and nph-input — so they are 28, 36 or 44 px
       high (the nph-input search is 28, 38 or 44: the default height of a field is
       input/height), and a size set on such a child is overwritten. nph-chip, which has two
       sizes, takes compact in the compact bar and default in the other two. Any other
@@ -156,6 +156,7 @@ business_rules:
   - "The bar is the source of the height: it writes size on every direct child that has one."
   - "The actions are one Tab stop: the left and right arrows move between them, wrapping at the ends, and Home and End go to the first and the last (D-2)."
   - "The search field keeps its own Tab stop and its arrow keys (D-2)."
+  - "An nph-split-button is two actions of the bar, in order: the main part, then the arrow. The arrows go from one to the other, a disabled part is skipped and a loading main part is still an action. Down Arrow on the arrow opens its menu, as the APG menu button, and Esc gives the focus back to the arrow, which stays the current action (DSA-112)."
   - "The bar never removes a chip: the consumer takes the filter away on nph-remove and keeps the strip in the page while it is empty."
   - "After a chip leaves by its X, the focus goes to the next chip, else to the previous one, else to trigger; after Clear filters empties the strip, to trigger."
   - "The bar does not wrap and does not collapse by itself: on a narrow screen, the consumer drops the text of the buttons first, then sends the actions at the back to More (D-5). A button whose text is a value (the current choice of a menu, such as the block style of the nph-rich-text-editor) keeps its text: on a narrow screen it goes whole to More, as its labeled group with the current value checked, instead of becoming icon only (DSA-106; precedent: nph-rich-text-editor, DSA-105). Only the applied filters strip wraps."
@@ -199,9 +200,9 @@ invalid_combinations:
   - "A divider that opens or closes the bar — the bar warns in development."
   - "In applied-filters: content in another slot, a child that is not a removable nph-chip or the clear nph-button, more than one button, the button before a chip, no trigger or no removed-text — the bar warns in development."
 relations:
-  combines_with: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-chip, nph-separator, nph-dropdown-menu]
+  combines_with: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip, nph-separator, nph-dropdown-menu]
   parents: ["the area it controls: table, list or editor"]
-  children: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-chip, nph-separator]
+  children: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip, nph-separator]
   complements_block: []
   appears_in: []
 anti_patterns:
@@ -294,6 +295,10 @@ The icon of the ghost buttons becomes solid on hover and when checked.
 - The actions are one Tab stop: the left and right arrows move between them, wrapping at the
   ends, and Home and End go to the first and the last (D-2).
 - The search field keeps its own Tab stop and its arrow keys (D-2).
+- An `nph-split-button` is two actions of the bar, the main part and then the arrow: the arrows
+  go from one to the other, a disabled part is skipped and a loading main part is still an action.
+  Down Arrow on the arrow opens its menu, and Esc gives the focus back to the arrow, which stays
+  the current action (DSA-112).
 - The bar never removes a chip: the consumer takes the filter away on `nph-remove` and keeps
   the strip in the page while it is empty.
 - After a chip leaves by its X, the focus goes to the next chip, else to the previous one,
@@ -313,7 +318,7 @@ The icon of the ghost buttons becomes solid on hover and when checked.
 |---|---|
 | Semantics | The host is `role` toolbar, named by `label`; the applied filters strip is `role` group (D-3). The divider is decorative. The strip has a status region that announces `removed-text` and `cleared-text` |
 | Accessible name | The bar is named with the area, such as "Table actions". Each icon-only button has a `label` and its own tooltip with the same name. The X of each chip says `remove-label` and the text of the filter |
-| Keyboard | Tab enters the actions once, on the last action reached; the search field is a Tab stop of its own. The right and left arrows move between the actions, wrapping at the ends, and follow the reading direction in a right-to-left page. Home and End go to the first and the last. A disabled action is skipped. In the applied filters strip, each X and Clear filters are Tab stops of their own |
+| Keyboard | Tab enters the actions once, on the last action reached; the search field is a Tab stop of its own. The right and left arrows move between the actions, wrapping at the ends, and follow the reading direction in a right-to-left page. Home and End go to the first and the last. A disabled action is skipped. An `nph-split-button` is two actions, the main part and the arrow; Down Arrow on the arrow opens its menu and Esc brings the focus back to it. In the applied filters strip, each X and Clear filters are Tab stops of their own |
 | Focus | Each piece shows its own focus, with border and halo. The bar draws no focus of its own |
 | Contrast | Text and icon over the bar background pass 4.5:1 and 3:1, in light and dark. In the bulk bar, the hover of the actions uses `toolbar/bulk-action-background-hover` |
 | Alternative to color | The destructive action has a label or a trash icon besides the red. The checked item in the center changes its background and its icon becomes solid |
@@ -321,7 +326,7 @@ The icon of the ghost buttons becomes solid on hover and when checked.
 
 ## Relations
 
-**Combines with:** `nph-checkbox`, `nph-input`, `nph-button`, `nph-toggle-group`,
+**Combines with:** `nph-checkbox`, `nph-input`, `nph-button`, `nph-toggle-group`, `nph-split-button`,
 `nph-chip` and `nph-separator`, inside it; `nph-dropdown-menu`, opened by More.
 
 **What is the parent:** the area it controls — a table, a list or an editor. The floating bar
