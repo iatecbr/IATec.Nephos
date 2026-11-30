@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /*
- * The cspell entry runs with the same Node that runs this script, as in scripts/build-lib.mjs.
+ * The cspell entry runs with the same Node that runs this script, as in
+ * packages/web-components/scripts/build-lib.mjs.
  * cspell does not export its package.json, so the folder comes from its main module.
  */
 function cspellEntry() {
