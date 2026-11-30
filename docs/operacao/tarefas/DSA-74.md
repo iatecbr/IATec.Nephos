@@ -66,7 +66,7 @@
     "excerpt": null,
     "converted_decision": "The nph-file-upload documentation frame (5311:8328) was accepted as the API and behavior specification of nph-file-upload. COMPONENT_SET nph-file-upload (5297:7473) and COMPONENT_SET nph-file-upload-item (5298:7669). The specification, converted to text, is in the evidence of the figma-docs-accepted gate."
   },
-  "git_review": { "branch": "feat/dsa-74-file-upload", "commit": "d261d6c", "pr": 168 },
+  "git_review": { "branch": "feat/dsa-74-border-style-token", "commit": "4609209ded4a87a20e337a683c64167775926fb1", "pr": 220 },
   "context": null,
   "updated_at": "2026-11-30"
 }
