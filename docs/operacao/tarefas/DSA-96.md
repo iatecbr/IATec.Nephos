@@ -52,7 +52,7 @@
   },
   "git_review": { "branch": "feat/dsa-96-date-picker", "commit": "475790c", "pr": 188 },
   "context": null,
-  "updated_at": "2026-11-26"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -97,7 +97,7 @@ The evidence of the `design-decision` gate has the six answers, what the code do
 Where the specs, the metadata or the stories call these six rules provisional, they become decided. The other answers (D-1 six rows, D-3, D-4, D-7, D-8, the rest of D-10, D-11) already match the code and are not part of this task.
 
 ## Why there is no token
-Every new measure has a token already: the large header and the large cell are `control/height-large`, the default cell `control/height-default`. D-12 (the default header 40, the shortcut column 192 and the cell width) stays open with the design owner; the header and the cell of this task do not wait for it.
+Every new measure has a token already: the large header and the large cell are `control/height-large`, the default cell `control/height-default`. D-12 (the default header 40, the shortcut column 192 and the cell width) was answered on 2026-11-29 (DSA-90, section "Decision answered on 2026-11-29"); its tokens are on `v/5.0.0` and its code change is DSA-130, apart from this task.
 
 ## Order with other tasks
 After DSA-90. It does not touch the nph-scheduler, which takes the grid `nph-calendar` only in its own adjustment task (DSA-77 D-1); the six rows already drawn in the scheduler page of Figma come from the owner grid.
@@ -124,7 +124,7 @@ Indiane answered D-18 on 2026-11-26, in the approval round of the pending items,
 - The stories show the large views, the range in the month view and a period stopped by an unavailable day.
 
 ## What this task does not do
-It does not create a token or change a token value. It does not change Figma. It does not answer D-12 of DSA-90, which stays open with the design owner (D-14 was answered on 2026-11-26; D-13 was answered on 2026-11-23, with no change to the code). It does not change a typed period or a shortcut that holds an unavailable day: that is DSA-115 (D-15).
+It does not create a token or change a token value. It does not change Figma. It does not answer D-12 of DSA-90 (answered on 2026-11-29, code in DSA-130; D-14 was answered on 2026-11-26; D-13 was answered on 2026-11-23, with no change to the code). It does not change a typed period or a shortcut that holds an unavailable day: that is DSA-115 (D-15).
 
 ## Sources
 https://raw.githubusercontent.com/react-component/picker/master/src/PickerPanel/DatePanel/index.tsx ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers/src/DateCalendar/DayCalendar.tsx ; https://raw.githubusercontent.com/mantinedev/mantine/master/packages/@mantine/dates/src/components/PickerControl/PickerControl.module.css ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers/src/internals/constants/dimensions.ts ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers-pro/src/PickersRangeCalendarHeader/PickersRangeCalendarHeader.tsx ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers/src/internals/components/PickersArrowSwitcher/PickersArrowSwitcher.tsx ; https://raw.githubusercontent.com/mantinedev/mantine/master/packages/@mantine/dates/src/components/MonthLevelGroup/MonthLevelGroup.tsx ; https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/patterns/date-picking/variants/date-range.mdx ; https://developers.google.com/google-ads/api/docs/query/date-ranges ; https://mui.com/x/react-date-pickers/shortcuts/ ; https://raw.githubusercontent.com/mantinedev/mantine/master/packages/@mantine/dates/src/components/Calendar/Calendar.tsx ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers/src/PickersCalendarHeader/PickersCalendarHeader.tsx ; https://raw.githubusercontent.com/adobe/react-spectrum/main/packages/react-stately/src/calendar/useRangeCalendarState.ts ; https://raw.githubusercontent.com/mantinedev/mantine/master/packages/@mantine/dates/src/components/CalendarHeader/CalendarHeader.module.css ; https://raw.githubusercontent.com/carbon-design-system/carbon/main/packages/styles/scss/components/date-picker/_flatpickr.scss ; https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html

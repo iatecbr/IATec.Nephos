@@ -175,6 +175,7 @@
   --nph-core-layout-width-stepper-text: 10rem;
   --nph-core-layout-width-list-time-compact: 4.5rem;
   --nph-core-layout-width-tree-column: 15rem;
+  --nph-core-layout-width-date-picker-shortcuts: 12rem;
   --nph-core-line-height-100: 1rem;
   --nph-core-line-height-200: 1.25rem;
   --nph-core-radius-0: 0px;
@@ -812,7 +813,9 @@
   --nph-select-option-content-offset: var(--nph-core-space-50);
   --nph-calendar-day-radius: var(--nph-core-radius-450);
   --nph-calendar-day-focus-radius: var(--nph-core-radius-600);
+  --nph-calendar-header-height: var(--nph-core-space-800);
   --nph-date-picker-panel-offset: var(--nph-core-space-100);
+  --nph-date-picker-shortcuts-width: var(--nph-core-layout-width-date-picker-shortcuts);
   --nph-accordion-title-gap: var(--nph-core-space-50);
   --nph-accordion-tile-padding: var(--nph-core-space-200);
   --nph-accordion-tile-padding-compact: var(--nph-core-space-100);
@@ -1228,6 +1231,9 @@
   --nph-select-option-focus-halo-width: var(--nph-focus-ring-width);
   --nph-select-option-focus-halo-radius: var(--nph-focus-radius-inner-with-border);
   --nph-select-panel-radius: var(--nph-radius-overlay-anchored);
+  --nph-calendar-header-height-large: var(--nph-control-height-large);
+  --nph-calendar-period-cell-height: var(--nph-control-height-default);
+  --nph-calendar-period-cell-height-large: var(--nph-control-height-large);
   --nph-date-picker-height: var(--nph-control-height-field);
   --nph-date-picker-panel-radius: var(--nph-radius-overlay-anchored);
   --nph-date-picker-panel-padding: var(--nph-space-container-padding);

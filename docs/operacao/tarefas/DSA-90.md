@@ -110,12 +110,6 @@
       "question": "[Pending decision, recommended: pick the date; one Tab stop per grid; arrows cross between the grids] Days outside the month and the two grids of the range: Figma draws the days of the previous and next month with hover, and the range has two grids, with no rule for them. Recommended: picking a day outside the month chooses that date; in the single date the shown month changes to the month of that date, and in the range the two months stay where they are (Mantine Month and MUI X DayCalendar let the person pick it; React Aria disables it; the month change in the single date has no source read). In the range, each grid is one Tab stop, in the order header 1, grid 1, header 2, grid 2, and the arrow keys cross from the last day of the left month to the first day of the right month and back (Mantine get-date-in-tab-order and MonthLevelGroup; React Aria keeps one Tab stop for both grids). Opening the range with only the End filled: the month of End on the right, the month before on the left, focus on the End day (no market source read; by analogy with opening on the Start). Alternative: one Tab stop for both grids, as React Aria, or days outside the month that cannot be picked. Until the design owner answers, the code follows the recommendation. It does not block the pull request.",
       "decider": "indiane",
       "opened_at": "2026-11-18"
-    },
-    {
-      "id": "D-12",
-      "question": "Three measures drawn in Figma have no token: the shortcut column is 192 wide, the grid header is 40 high and the month and year cell is 84 wide. The code derives them from tokens, with no literal value: the column is 12 steps of date-picker/panel-padding, the header is control/height-default plus space/inline-tight, and the cell is 3 of 7 of the default week row. If these measures should be tokens, she decides in Figma, through Claude. It does not block the pull request.",
-      "decider": "indiane",
-      "opened_at": "2026-11-18"
     }
   ],
   "evidence": [
@@ -127,7 +121,8 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-15.md and 2026-11-16.md, nph-date-picker: redesign with the corrections of the design owner (soft style, rounder corners, range mode with shortcuts and two months, solid icon on the calendar button hover, calendar icon color)",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-17.md, nph-date-picker: green light (visual acceptance) and the 10 approval items approved as recommended: documentation accepted, calendar/day-radius, calendar/day-focus-radius, date-picker/panel-radius and date-picker/panel-offset straight to the core by decision, the floating layer radius semantic as a later foundation task, the scheduler day radius in a later adjustment task, today and the current month on color/primary-text in the owner grid, a date unavailable by rule focusable and never chosen, and the calendar button unchanged on field hover",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:1x), lot B of the pending decisions of the v1 closing: Indiane answered D-13 in the chat, as recommended, after market research with sources",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D-14, after market research with sources"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D-14, after market research with sources",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-29.md (20:4x), approval round P2 of the pending items: the design owner answered D-12 with the three recommended options (shortcut column token 192, grid header and month and year cell height tokens), after market research with sources"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -139,7 +134,7 @@
   },
   "git_review": { "branch": "feat/dsa-90-date-picker", "commit": "4906ba6", "pr": 186 },
   "context": null,
-  "updated_at": "2026-11-26"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -167,8 +162,8 @@ In the evidence of the `figma-docs-accepted` gate: `docs/operacao/evidencias/DSA
 
 ## Decisions open with the design owner
 
-> **Superseded on 2026-11-18.** The design owner answered D-1 to D-11 as recommended (evidence of DSA-96, `design-decision-2026-11-18.md`); DSA-96 and P135 bring the code to the answers that change it. D-13 was answered on 2026-11-23, as the code does (section "Decision answered on 2026-11-23"); D-12 stays open; D-14 was answered on 2026-11-26 (section "Decision answered on 2026-11-26").
-The reviews of 17-11 and 18-11 found the first eleven of these questions; the code added D-12 to D-14 (D-14 answered on 2026-11-26: see the section below). They are questions with no drawing or rule in Figma. Each of the first eleven has a recommendation from market research with sources, and each says what the code does until the design owner answers (last column): the recommendation, or the accepted drawing where the recommendation would change it (D-2, D-5 and the year title icon of D-9); D-1 follows the recommendation, six rows, because the five drawn rows cannot hold a six-week month. None blocks the pull request. The ones marked preview need a Figma preview, in light and dark, before the design owner decides.
+> **Superseded on 2026-11-18.** The design owner answered D-1 to D-11 as recommended (evidence of DSA-96, `design-decision-2026-11-18.md`); DSA-96 and P135 bring the code to the answers that change it. D-13 was answered on 2026-11-23, as the code does (section "Decision answered on 2026-11-23"); D-12 was answered on 2026-11-29 (section "Decision answered on 2026-11-29"); D-14 was answered on 2026-11-26 (section "Decision answered on 2026-11-26").
+The reviews of 17-11 and 18-11 found the first eleven of these questions; the code added D-12 to D-14 (D-12 answered on 2026-11-29 and D-14 on 2026-11-26: see the sections below). They are questions with no drawing or rule in Figma. Each of the first eleven has a recommendation from market research with sources, and each says what the code does until the design owner answers (last column): the recommendation, or the accepted drawing where the recommendation would change it (D-2, D-5 and the year title icon of D-9); D-1 follows the recommendation, six rows, because the five drawn rows cannot hold a six-week month. None blocks the pull request. The ones marked preview need a Figma preview, in light and dark, before the design owner decides.
 
 | ID | Question | Recommended | Preview | Until the design owner answers, the code |
 |---|---|---|---|---|
@@ -213,6 +208,13 @@ Indiane answered D-14 on 2026-11-26, in the approval round of the pending items,
 | ID | Answer | What the code does |
 |---|---|---|
 | D-14 | Option 3: the page margin follows the breakpoint, `layout/margin-compact` (16) below 768 and `layout/margin-default` (24) from 768, as `nph-toast-region`. Carbon uses 16 px margins on medium and large breakpoints and 24 at the maximum (https://carbondesignsystem.com/elements/2x-grid/overview/ ). | Replaces `space/container-padding` with that margin; the period becomes one month below 810 px (922 px for the large panel). Figma does not draw the margin; nothing to update. |
+
+## Decision answered on 2026-11-29
+Indiane answered D-12 on 2026-11-29, in the approval round P2 of the pending items, with the three recommended options, after market research with sources. The tokens are on `v/5.0.0` and Figma reads them; the code change is DSA-130.
+
+| ID | Answer | What the code does |
+|---|---|---|
+| D-12 | Three answers. (1) Shortcut column: a fixed 192 in a token of the piece, `date-picker/shortcuts-width` → `core/layout-width/date-picker-shortcuts` (192, new in the core). Ant Design and MUI X keep the limit of the shortcut column in a value of the component, not in the padding (https://raw.githubusercontent.com/ant-design/ant-design/master/components/date-picker/style/token.ts ; https://raw.githubusercontent.com/mui/mui-x/master/packages/x-date-pickers/src/PickersShortcuts/PickersShortcuts.tsx ). (2) Grid header: `calendar/header-height` → `core/space/800` (40) and `calendar/header-height-large` → `control/height-large` (44), as `table/row-height` and `table/row-height-large`; react-day-picker and Spectrum give the header a variable of the component (https://raw.githubusercontent.com/gpbl/react-day-picker/main/packages/react-day-picker/src/style.css ; https://raw.githubusercontent.com/adobe/spectrum-css/main/components/calendar/index.css ). (3) Month and year cell: a token for the height only, `calendar/period-cell-height` → `control/height-default` (36) and `calendar/period-cell-height-large` → `control/height-large` (44); the width stays three equal columns of the week row, with no token. Ant Design has a token for that cell height only (`withoutTimeCellHeight`, token.ts above); Mantine takes the width from the same sum (https://raw.githubusercontent.com/mantinedev/mantine/master/packages/@mantine/dates/src/components/PickerControl/PickerControl.module.css ). | Reads the five tokens instead of the sums, in DSA-130. No measure changes. |
 
 ## How it is proved
 **`figma-docs-accepted`** — passed. **`review-and-merge`** — component, CSS, tests, stories and spec pass the proof commands in `docs/operacao/component-handoff.md` and are merged into `v/5.0.0`.
