@@ -978,7 +978,7 @@ describe('motion', () => {
       });
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
       const element = await mount();
-      const duration = resolved('transition-duration', '--nph-motion-hover-duration');
+      const duration = resolved('transition-duration', '--nph-motion-reduced-duration');
       expect(duration).toBe('0.1s');
       const easing = resolved('transition-timing-function', '--nph-motion-state-easing');
       for (const knob of [knobOff(element), knobOn(element)]) {
@@ -1270,7 +1270,7 @@ describe('token contract', () => {
         '--nph-focus-ring-width',
         '--nph-motion-state-duration',
         '--nph-motion-state-easing',
-        '--nph-motion-hover-duration',
+        '--nph-motion-reduced-duration',
       ]),
     );
     for (const name of used) {
@@ -1290,7 +1290,7 @@ describe('token contract', () => {
   });
 
   it('design.md names the switch tokens and the motion the evidence asks for', () => {
-    for (const token of ['switch/track-width', 'color/input', 'color/input-hover', 'color/primary-border', 'focus/border', 'focus/halo-error', 'radius/full', 'motion/hover-duration', 'motion/state-duration']) {
+    for (const token of ['switch/track-width', 'color/input', 'color/input-hover', 'color/primary-border', 'focus/border', 'focus/halo-error', 'radius/full', 'motion/reduced-duration', 'motion/state-duration']) {
       expect(designMd, token).toContain(`  ${token}:`);
     }
     expect(designMd).toMatch(/Width of the nph-switch track: 40\. USE only on the nph-switch track, with the height of icon\/size-lg \(24\)/);
@@ -1304,7 +1304,7 @@ describe('token contract', () => {
     expect(designMd.slice(start, end)).toContain('Applies to checkbox, radio and switch');
     expect(designMd).toMatch(/switch knob/);
     /* Reduced motion asks for core/duration/100; the piece uses its semantic alias, which design.md ties to the same core token. */
-    expect(designMd).toMatch(/motion\/hover-duration:\s*\n\s*css: '--nph-motion-hover-duration'\s*\n\s*alias: core\/duration\/100/);
+    expect(designMd).toMatch(/motion\/reduced-duration:\s*\n\s*css: '--nph-motion-reduced-duration'\s*\n\s*alias: core\/duration\/100/);
     expect(designMd).toContain('Width, height and layout position');
   });
 });

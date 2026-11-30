@@ -253,7 +253,7 @@
 
 /*
  * Reduced motion: opacity only (D2), and the duration of `design.md` 2g, 100 ms, through
- * the semantic alias `motion/hover-duration`, as in `nph-tooltip`.
+ * the semantic alias `motion/reduced-duration`, as in `nph-tooltip`.
  */
 @media (prefers-reduced-motion: reduce) {
   .list,
@@ -263,6 +263,6 @@
 
   .list,
   .list[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

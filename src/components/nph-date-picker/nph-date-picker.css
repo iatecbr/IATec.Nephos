@@ -168,7 +168,7 @@
 
 /*
  * Reduced motion: opacity only (DSA-29 D2), and the duration of `design.md` 2g, 100 ms, through the semantic alias
- * `motion/hover-duration`, as in `nph-select` and `nph-tooltip`.
+ * `motion/reduced-duration`, as in `nph-select` and `nph-tooltip`.
  */
 @media (prefers-reduced-motion: reduce) {
   .surface,
@@ -178,6 +178,6 @@
 
   .surface,
   .surface[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

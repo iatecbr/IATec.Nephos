@@ -248,7 +248,7 @@ tokens:
   secondary_action: [button/secondary-solid-background, button/secondary-solid-background-hover]
   enter: [motion/enter-duration, motion/enter-easing]
   exit: [motion/exit-duration, motion/exit-easing]
-  reduced_motion: motion/hover-duration
+  reduced_motion: motion/reduced-duration
 ai_hints:
   - "Use nph-dialog for a short task that needs an answer before going on; a long flow goes to a page and a notice with no answer stays on the page."
   - "Write the task or the question in heading: it is the name the screen reader reads."
@@ -358,7 +358,7 @@ from the bottom line up; the visual order is not the focus order there.
 
 **Motion:** it enters on `motion/enter-duration` and leaves on `motion/exit-duration`, each with
 its own curve, animating only the opacity of the window and of the veil. With reduced motion, the
-duration is the one of `motion/hover-duration`.
+duration is the one of `motion/reduced-duration`.
 
 **Business rule the piece carries:**
 
@@ -449,7 +449,7 @@ and the actions and opens and closes it with `open`. The `nph-alert-dialog` buil
 | Spaces | `space/stack` between header, line and content; `space/stack` plus `space/stack-snug` before the actions; `space/inline-loose` between the actions |
 | Lines | `nph-separator` in `color/dialog-separator` |
 | Solid secondary | `button/secondary-solid-background` and its hover, `icon-button/secondary-solid-background` and its hover: the same as outside the dialog |
-| Motion | `motion/enter-*`, `motion/exit-*`; `motion/hover-duration` with reduced motion |
+| Motion | `motion/enter-*`, `motion/exit-*`; `motion/reduced-duration` with reduced motion |
 
 **Usage restrictions:** the dialog redefines, in the scope of its window, only `separator/border`, on
 its own lines, as `color/dialog-separator`. The solid secondary `nph-button` keeps its own background

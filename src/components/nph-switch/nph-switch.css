@@ -219,17 +219,17 @@
  * Reduced motion: the knob does not slide; it changes side by opacity. The off knob stays
  * on the left and fades out, the on knob stays on the right and fades in. The evidence
  * (D3) asks for `core/duration/100`. Components never consume core tokens, so this uses
- * the semantic alias `motion/hover-duration`, the same value (100 ms), as P73 does. The
+ * the semantic alias `motion/reduced-duration`, the same value (100 ms), as P73 does. The
  * easing stays, and the colors still change: reducing motion does not remove the feedback.
  */
 @media (prefers-reduced-motion: reduce) {
   .track {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 
   .knob {
     transition-property: opacity;
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 
   .knob-off,

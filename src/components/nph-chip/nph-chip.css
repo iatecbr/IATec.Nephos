@@ -308,6 +308,6 @@
   .chip,
   .counter,
   .remove {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

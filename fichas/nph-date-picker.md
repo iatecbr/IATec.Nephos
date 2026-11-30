@@ -609,7 +609,7 @@ tokens:
   calendar_button_icon: "date-picker/icon"
   grid: "calendar/day-radius, calendar/day-focus-radius, date-picker/shortcuts-width, space/container-padding, space/inline, control/height-default, control/height-large"
   narrow_rule: "date-picker/shortcuts-width, control/height-default, control/height-large, space/container-padding, border/width"
-  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-duration"
+  motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/reduced-duration"
   field: "layout/field-width, space/stack-tight, status/error-text, color/muted-foreground, color/input, date-picker/border, date-picker/border-bottom, date-picker/height, color/input-hover, status/error, state/disabled-opacity"
 ai_hints:
   - "Use nph-date-picker for a date or a period in a form; for a grid that stays on the page use nph-calendar, and for events over days nph-scheduler."
@@ -740,7 +740,7 @@ fields of different sizes in one form; two single date fields for the start and 
 The field states come by instance from `nph-field`, `nph-input` and `nph-button`. The calendar icon is
 `date-picker/icon`, light, and goes solid on the hover of the button itself and when open. The panel
 enters with opacity and a slide of `date-picker/panel-offset` and leaves with the exit role of motion; with
-reduced motion only the opacity changes, in `motion/hover-duration`.
+reduced motion only the opacity changes, in `motion/reduced-duration`.
 
 **Feedback and focus:** on opening the focus goes to a day (the date of the field, else today, else the
 nearest allowed day); on closing it goes back to the calendar button, the one of the End field in a range,
@@ -867,7 +867,7 @@ hands it the labels, the limits and the period, and stops its `nph-pick` and `np
 | Calendar icon | `date-picker/icon` |
 | Grid | `calendar/day-radius`, `calendar/day-focus-radius`, `date-picker/shortcuts-width`, `space/container-padding`, `space/inline`, `control/height-default`, `control/height-large` |
 | Narrow rule | `date-picker/shortcuts-width`, `control/height-default`, `control/height-large`, `space/container-padding`, `border/width` |
-| Motion | `motion/enter-duration`, `motion/enter-easing`, `motion/exit-duration`, `motion/exit-easing`, `motion/hover-duration` |
+| Motion | `motion/enter-duration`, `motion/enter-easing`, `motion/exit-duration`, `motion/exit-easing`, `motion/reduced-duration` |
 | Field, by instance | `layout/field-width`, `space/stack-tight`, `status/error-text`, `color/muted-foreground`, `color/input`, `date-picker/border`, `date-picker/border-bottom`, `date-picker/height`, `color/input-hover`, `status/error`, `state/disabled-opacity` |
 
 **Usage restrictions:** the piece does not choose color, radius, size or typography: everything comes from a

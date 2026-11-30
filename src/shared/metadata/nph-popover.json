@@ -187,7 +187,7 @@
     "width": "popover/width-sm, popover/width-md, popover/width-lg",
     "position": "popover/offset",
     "arrow": "popover/arrow-width, popover/arrow-height, popover/arrow-inset, popover/background, popover/border",
-    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-duration",
+    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/reduced-duration",
     "touch": "control/height-compact, control/height-default"
   },
   "ai_hints": [

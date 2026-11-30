@@ -108,7 +108,7 @@ tokens:
   distance_to_element: space/inline
   enter: [motion/enter-duration, motion/enter-easing]
   exit: [motion/exit-duration, motion/exit-easing]
-  reduced_motion: motion/hover-duration
+  reduced_motion: motion/reduced-duration
   hover_delay: motion/hover-delay
 ai_hints:
   - "Use nph-tooltip with relation name to name an icon-only button, or with the default description to give complementary context to an element that receives focus."
@@ -222,7 +222,7 @@ balloon.
 
 **Motion:** it enters on `motion/enter-duration` (250 ms) and leaves on `motion/exit-duration`
 (150 ms), each with its own curve, animating only opacity. With reduced motion, the duration is
-the one of `motion/hover-duration` (100 ms); the balloon still appears and still leaves.
+the one of `motion/reduced-duration` (100 ms); the balloon still appears and still leaves.
 
 **Business rule the piece carries:** the text follows the width up to `layout/max-tooltip-width`
 and then breaks only between words. It fits entirely in up to two lines, without ellipsis,
@@ -302,7 +302,7 @@ which element it belongs to (`for`) and what it says (`text`). Help text and err
 | Distance to the element | `space/inline` |
 | Enter | `motion/enter-duration` and `motion/enter-easing` |
 | Exit | `motion/exit-duration` and `motion/exit-easing` |
-| Reduced motion | `motion/hover-duration` |
+| Reduced motion | `motion/reduced-duration` |
 | Wait before the pointer opens it | `motion/hover-delay` |
 
 **Usage restrictions:** do not use a border or an arrow. The accepted padding is

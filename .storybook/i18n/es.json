@@ -4334,7 +4334,7 @@
       ],
       [
         "Movimiento",
-        "La perilla se desliza y los colores cambian en motion/state-duration y motion/state-easing. Con movimiento reducido la perilla no se desliza: cambia de lado por opacidad, en motion/hover-duration, y el color sigue cambiando."
+        "La perilla se desliza y los colores cambian en motion/state-duration y motion/state-easing. Con movimiento reducido la perilla no se desliza: cambia de lado por opacidad, en motion/reduced-duration, y el color sigue cambiando."
       ]
     ],
     "examplesTitle": "Ejemplos",

@@ -397,7 +397,7 @@
 
 /*
  * Reduced motion: opacity only, and the duration of `design.md` 2g, 100 ms, through the semantic alias
- * `motion/hover-duration`, as in `nph-dropdown-menu`.
+ * `motion/reduced-duration`, as in `nph-dropdown-menu`.
  */
 @media (prefers-reduced-motion: reduce) {
   .panel {
@@ -406,6 +406,6 @@
 
   .panel,
   .panel[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

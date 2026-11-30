@@ -149,7 +149,7 @@ tokens:
   text: "text/label-md, radio/label-foreground"
   focus: "focus/border, focus/halo, focus/halo-error, focus/ring-width"
   states: "state/hover-opacity, state/disabled-opacity"
-  motion: "motion/state-duration and motion/state-easing; reduced, motion/hover-duration"
+  motion: "motion/state-duration and motion/state-easing; reduced, motion/reduced-duration"
 ai_hints:
   - "Use nph-radio when the options exclude each other and there are two to five of them; if the person can check more than one, use nph-checkbox; with more than five, nph-select."
   - "Give every radio of a group the same name and its own value; put the group inside an nph-field, which names it and carries the error message."
@@ -263,7 +263,7 @@ The border says the state; the fill and the dot say the choice.
 **Feedback and focus:** the change from unchecked to checked, and back, animates the fill and
 the border on `motion/state-duration` and `motion/state-easing`, and the dot fades in and
 out by opacity on the same pair. Under `prefers-reduced-motion` it takes
-`motion/hover-duration`, the semantic alias of `core/duration/100`; the color still
+`motion/reduced-duration`, the semantic alias of `core/duration/100`; the color still
 changes. Width, height and position never animate. The focus shows only for the keyboard.
 
 **Business rule the piece carries:**
@@ -342,7 +342,7 @@ is an exclusive choice. `nph-checkbox`, for options that do not exclude each oth
 | Text | `text/label-md`, `radio/label-foreground` |
 | Focus | `focus/border`, `focus/halo`, `focus/halo-error`, `focus/ring-width` |
 | States | `state/hover-opacity`, `state/disabled-opacity` |
-| Motion | `motion/state-duration`, `motion/state-easing`; reduced, `motion/hover-duration` |
+| Motion | `motion/state-duration`, `motion/state-easing`; reduced, `motion/reduced-duration` |
 
 **Usage restrictions:** only semantic tokens. The `use` of some tokens in `design.md` is
 narrower than the accepted frame: `radius/full` ("never on a field"), `state/hover-opacity`

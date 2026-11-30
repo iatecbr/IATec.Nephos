@@ -789,7 +789,7 @@ describe('token contract', () => {
       '--nph-dropdown-item-destructive-foreground',
       '--nph-motion-enter-duration',
       '--nph-motion-exit-duration',
-      '--nph-motion-hover-duration',
+      '--nph-motion-reduced-duration',
     ]) {
       expect(used, name).toContain(name);
     }
@@ -2442,17 +2442,17 @@ describe('motion', () => {
     expect(Number.parseFloat(getComputedStyle(panel(bar)).translate.split(' ')[1] ?? 'NaN')).toBeCloseTo(px('--nph-space-inline-tight'), 1);
   });
 
-  it('with reduced motion the slide goes away and only the opacity moves, in motion/hover-duration', async () => {
+  it('with reduced motion the slide goes away and only the opacity moves, in motion/reduced-duration', async () => {
     const session = cdp();
     const bar = await mount();
     try {
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
       await openFromCode(bar);
-      expect(getComputedStyle(panel(bar)).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+      expect(getComputedStyle(panel(bar)).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
       bar.openMenu = '';
       await settle(bar);
-      expect(getComputedStyle(panel(bar)).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+      expect(getComputedStyle(panel(bar)).transitionDuration).toBe(resolved('transition-duration', '--nph-motion-reduced-duration'));
       await vi.waitFor(() => expect(shown(bar)).toBe(false));
       expect(getComputedStyle(panel(bar)).translate).toBe('none');
     } finally {

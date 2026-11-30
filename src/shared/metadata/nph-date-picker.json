@@ -580,7 +580,7 @@
     "calendar_button_icon": "date-picker/icon",
     "grid": "calendar/day-radius, calendar/day-focus-radius, date-picker/shortcuts-width, space/container-padding, space/inline, control/height-default, control/height-large",
     "narrow_rule": "date-picker/shortcuts-width, control/height-default, control/height-large, space/container-padding, border/width",
-    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-duration",
+    "motion": "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/reduced-duration",
     "field": "layout/field-width, space/stack-tight, status/error-text, color/muted-foreground, color/input, date-picker/border, date-picker/border-bottom, date-picker/height, color/input-hover, status/error, state/disabled-opacity"
   },
   "ai_hints": [

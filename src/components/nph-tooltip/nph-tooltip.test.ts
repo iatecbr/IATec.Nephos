@@ -1930,7 +1930,7 @@ describe('motion', () => {
       const { button, tooltip } = await mount();
       const bubble = bubbleOf(tooltip);
       await hoverOpen(button, tooltip);
-      const duration = resolved('transition-duration', '--nph-motion-hover-duration');
+      const duration = resolved('transition-duration', '--nph-motion-reduced-duration');
       expect(duration).toBe('0.1s');
       expect(getComputedStyle(bubble).transitionDuration).toBe(duration);
       expect(getComputedStyle(bubble).transitionTimingFunction).toBe(resolved('transition-timing-function', '--nph-motion-enter-easing'));
@@ -1960,7 +1960,7 @@ describe('token contract', () => {
         '--nph-motion-enter-easing',
         '--nph-motion-exit-duration',
         '--nph-motion-exit-easing',
-        '--nph-motion-hover-duration',
+        '--nph-motion-reduced-duration',
         '--nph-radius-inner',
         '--nph-space-inline',
         '--nph-space-inline-tight',

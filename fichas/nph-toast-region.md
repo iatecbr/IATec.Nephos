@@ -53,8 +53,8 @@ states:
     token: not_applicable
     changes_for_user: "The fourth and the next toasts wait out of view, in order of arrival, and are not announced; nothing is drawn for the queue. They come into view when a toast leaves."
   entering-leaving:
-    token: "toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration"
-    changes_for_user: "A toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in motion/hover-duration."
+    token: "toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration"
+    changes_for_user: "A toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in motion/reduced-duration."
   paused:
     token: not_applicable
     changes_for_user: "With the pointer on the region, the focus inside it or a modal dialog open, every toast holds its time and goes on with what was left."
@@ -81,7 +81,7 @@ domain_errors: []
 tokens:
   gap: toast-region/gap
   inset: [toast-region/inset, toast-region/inset-compact]
-  motion: [toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration]
+  motion: [toast-region/enter-duration, toast-region/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration]
   scrim: overlay/scrim
   focus: [color/foreground, focus/ring-width]
   toast: "every token inside the toast belongs to the nph-notification, by composition, with no change"
@@ -124,7 +124,7 @@ anti_patterns:
   - "A region built by the application with its own container, position and gap."
   - "More than one region in the page."
 sources:
-  design_md: "design.md, the toast-region/* tokens, space/stack, motion/enter-duration, motion/exit-duration, motion/enter-easing, motion/exit-easing, motion/hover-duration and overlay/scrim"
+  design_md: "design.md, the toast-region/* tokens, space/stack, motion/enter-duration, motion/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration and overlay/scrim"
   decision: "P140 — nph-toast-region: API, announcement, keyboard and queue (DSA-100)"
   tests: "src/components/nph-toast-region/nph-toast-region.test.ts"
   usage_evidence: "the three required examples of the nph-toast-region Examples story and the real region of the Live story"
@@ -194,7 +194,7 @@ controls inside them.
 | Empty | `not_applicable` | Nothing is drawn: no background, border or shadow. The region stays in the top layer and keeps its two live regions mounted |
 | Stacked | `toast-region/gap`, `toast-region/inset`, `toast-region/inset-compact` | From the oldest at the top to the newest at the bottom, next to the corner, with only space between them |
 | Queued | `not_applicable` | The fourth and the next toasts wait out of view, in order of arrival, and are not announced. Nothing is drawn for the queue |
-| Entering and leaving | `toast-region/enter-duration`, `toast-region/exit-duration`, `motion/enter-easing`, `motion/exit-easing` | The toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in `motion/hover-duration` |
+| Entering and leaving | `toast-region/enter-duration`, `toast-region/exit-duration`, `motion/enter-easing`, `motion/exit-easing` | The toast fades in sliding up and fades out sliding down; with reduced motion it only fades, in `motion/reduced-duration` |
 | Paused | `not_applicable` | With the pointer on the region, the focus inside it or a modal dialog open, every toast holds its time |
 | Below a modal dialog | `overlay/scrim` | The region stays in view below the scrim, inert, until the dialog closes |
 | Scrolling | `color/foreground`, `focus/ring-width` | In a window lower than the stack, the list scrolls and takes the focus; a ring shows while it has it |
@@ -258,7 +258,7 @@ person stays where they were.
 | Keyboard | F6 takes the focus to the first control of the newest toast that has one, and F6 again returns it. Tab and Shift+Tab go through the controls. Esc with the focus in a toast closes that toast; with the focus on the icon-only close, the first Esc closes its tooltip and the second closes the toast. With no toast that has a control, F6 goes to the list while it scrolls and is left alone otherwise |
 | Focus | The toast never takes the focus. When the toast that had it leaves, it goes to the next toast with a control or back to where it came from. The region takes no focus and has no ring; only the list that scrolls takes it, with a ring |
 | Time | 6 seconds by default, with every toast paused together by the pointer on the region, the focus inside it or a modal dialog. Error, loading and a toast with an action never close by themselves (WCAG 2.2.1) |
-| Reduced motion | The slide becomes only opacity, in `motion/hover-duration` |
+| Reduced motion | The slide becomes only opacity, in `motion/reduced-duration` |
 | Contrast | The region has no color: the text and the icon of the toast pass 4.5:1 and 3:1 in both themes |
 | Touch target | The action and the close are 36 px high, above the 24 px of WCAG 2.5.8. The region has no target of its own |
 
@@ -309,7 +309,7 @@ decides what each one says and removes it after `nph-close`.
 | Distance from the edge, compact screen | `toast-region/inset-compact`, from the bottom and from each side |
 | Entrance | `toast-region/enter-duration` with `motion/enter-easing` |
 | Exit | `toast-region/exit-duration` with `motion/exit-easing` |
-| Reduced motion | `motion/hover-duration`, used straight |
+| Reduced motion | `motion/reduced-duration`, used straight |
 | Scrim | `overlay/scrim`, the dialog's, not the region's |
 | Ring of the scrolling list | `color/foreground` and `focus/ring-width`; not in Figma, and not brand-dependent on purpose |
 | Toast | every token of the `nph-notification`, by composition |
@@ -365,7 +365,7 @@ toast that turns from loading into success in place; the stack in right-to-left 
 ## Sources and decisions
 
 - **The repository `design.md`:** the `toast-region/*` tokens, `space/stack`, `motion/enter-duration`,
-  `motion/exit-duration`, `motion/enter-easing`, `motion/exit-easing`, `motion/hover-duration` and
+  `motion/exit-duration`, `motion/enter-easing`, `motion/exit-easing`, `motion/reduced-duration` and
   `overlay/scrim`. The tokens are in `src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P140, and the answer to D-1 of DSA-63.
 - **Pending decisions:** none. The ring of the scrolling list is not drawn in Figma: the code uses `color/foreground`, which does not follow the brand, and the design owner can ask for another through Figma. The slide has no token: a fixed distance would need one, and the design

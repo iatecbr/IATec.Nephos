@@ -128,7 +128,7 @@
     "disabled wins over invalid: a disabled piece draws no error outline and has no aria-invalid. It is not an error case.",
     "A disabled fieldset around the piece disables it as disabled does, except inside the first legend of that fieldset, as the browser does.",
     "The knob slides by transform, never by layout position, and the track fill and outline change on motion/state-duration and motion/state-easing.",
-    "Under reduced motion the knob does not slide: it changes side by opacity on motion/hover-duration, and the color still changes.",
+    "Under reduced motion the knob does not slide: it changes side by opacity on motion/reduced-duration, and the color still changes.",
     "Inside nph-field, the piece is one option of a group: nphFieldRole is option, and the field writes invalid and disabled on it.",
     "In the default size the label drops by switch/label-offset (2), so its first line is centered on the 24 track; the track stays at the top, so a label that wraps keeps the track on the first line. The small size has no offset.",
     "The small size changes only the measures: the track, the knob and the gap, in a piece icon/size-md high with the track centered. Colors, states, focus, radius and the knob travel rule (track width minus the knob minus twice the gap) are the same."
@@ -184,7 +184,7 @@
       "motion/state-duration",
       "motion/state-easing"
     ],
-    "motion_reduced": "motion/hover-duration"
+    "motion_reduced": "motion/reduced-duration"
   },
   "ai_hints": [
     "Use nph-switch for a setting that turns on or off with an immediate effect, outside a toolbar; in a toolbar, use nph-togglebutton; in a form, use nph-checkbox.",

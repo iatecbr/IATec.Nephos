@@ -99,7 +99,7 @@
       "motion/exit-duration",
       "motion/exit-easing"
     ],
-    "reduced_motion": "motion/hover-duration",
+    "reduced_motion": "motion/reduced-duration",
     "hover_delay": "motion/hover-delay"
   },
   "ai_hints": [

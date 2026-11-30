@@ -138,7 +138,7 @@
     "text": "text/label-md, radio/label-foreground",
     "focus": "focus/border, focus/halo, focus/halo-error, focus/ring-width",
     "states": "state/hover-opacity, state/disabled-opacity",
-    "motion": "motion/state-duration and motion/state-easing; reduced, motion/hover-duration"
+    "motion": "motion/state-duration and motion/state-easing; reduced, motion/reduced-duration"
   },
   "ai_hints": [
     "Use nph-radio when the options exclude each other and there are two to five of them; if the person can check more than one, use nph-checkbox; with more than five, nph-select.",

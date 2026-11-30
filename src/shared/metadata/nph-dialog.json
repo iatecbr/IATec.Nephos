@@ -251,7 +251,7 @@
       "motion/exit-duration",
       "motion/exit-easing"
     ],
-    "reduced_motion": "motion/hover-duration"
+    "reduced_motion": "motion/reduced-duration"
   },
   "ai_hints": [
     "Use nph-dialog for a short task that needs an answer before going on; a long flow goes to a page and a notice with no answer stays on the page.",

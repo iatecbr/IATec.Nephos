@@ -243,11 +243,11 @@
 
 /*
  * Reduced motion: the card still appears and still leaves, only quicker. Components never consume
- * core tokens, so this uses the semantic alias `motion/hover-duration` (100 ms), as `nph-tooltip`.
+ * core tokens, so this uses the semantic alias `motion/reduced-duration` (100 ms), as `nph-tooltip`.
  */
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }

@@ -785,6 +785,6 @@ dialog.panel[data-open] {
   dialog.panel[data-open]::backdrop,
   .flyout,
   .flyout[data-open] {
-    transition-duration: var(--nph-motion-hover-duration);
+    transition-duration: var(--nph-motion-reduced-duration);
   }
 }
