@@ -145,9 +145,9 @@ word `done`: it opens the evidence file.
 
 ## 2b. The documentation lock: Figma → local code → spec → review
 
-A **component task** is one with `piece` filled in; its owner is `elvys`
-(see [`component-handoff.md`](component-handoff.md)). The verifier enforces the
-order below: `V28` and `V31` on every task, `V30` only on tasks with
+A **component task** is one with `piece` filled in; its owner is `elvys` or
+`helielton` (see [`component-handoff.md`](component-handoff.md)). The verifier
+enforces the order below: `V28` and `V31` on every task, `V30` only on tasks with
 `owner: "claude-code"`:
 
 | Moment | What must already exist | Who enforces it |

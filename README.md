@@ -171,7 +171,7 @@ Figma.
 
 Every pull request is reviewed by Copilot on GitHub, requested when it is
 opened and again after each round of fixes; no human reviewer is requested.
-Elvys merges.
+Elvys or Helielton merges.
 
 ## First P0 slice
 
