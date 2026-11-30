@@ -35,6 +35,7 @@ type Props = Partial<
     | 'name'
     | 'autocomplete'
     | 'required'
+    | 'readOnly'
     | 'disabled'
     | 'invalid'
     | 'label'
@@ -165,6 +166,7 @@ describe('registration and API', () => {
         'name',
         'placeholder',
         'prefixText',
+        'readOnly',
         'required',
         'size',
         'suffixText',
@@ -949,26 +951,39 @@ describe('measures and anatomy', () => {
     expect(getComputedStyle(field(large)).fontSize).toBe(getComputedStyle(field(regular)).fontSize);
   });
 
-  it('compact changes the height and the end padding, in every state, with or without the clear button', async () => {
+  it('compact changes the height, and the end padding only while the clear button is shown (DSA-59 D1)', async () => {
     const regular = await mount({ label: 'Search', iconStart: 'magnifying-glass' });
     const compact = await mount({ label: 'Search', iconStart: 'magnifying-glass', size: 'compact' });
     const clearable = await mount({ label: 'Search', iconStart: 'magnifying-glass', iconEnd: 'xmark', clearLabel: 'Clear', value: 'a', size: 'compact' });
     const invalid = await mount({ label: 'Search', invalid: true, size: 'compact' });
     const disabled = await mount({ label: 'Search', disabled: true, size: 'compact' });
+    const inactiveClearable = await mount({ label: 'Search', iconEnd: 'xmark', clearLabel: 'Clear', value: 'a', disabled: true, size: 'compact' });
+    const readOnly = await mount({ label: 'Search', iconEnd: 'xmark', clearLabel: 'Clear', value: 'a', readOnly: true, size: 'compact' });
+    const emptyClearable = await mount({ label: 'Search', iconEnd: 'xmark', clearLabel: 'Clear', size: 'compact' });
     expect(px('--nph-input-height-compact')).toBe(28);
     expect(px('--nph-input-clear-padding-end')).toBe(5);
     const a = getComputedStyle(container(regular));
-    for (const element of [compact, clearable, invalid, disabled]) {
+    const start = resolved('padding-left', '--nph-space-control-padding');
+    const withClear = resolved('padding-left', '--nph-input-clear-padding-end');
+    for (const element of [compact, clearable, invalid, disabled, inactiveClearable, readOnly, emptyClearable]) {
       expect(container(element).getBoundingClientRect().height).toBeCloseTo(px('--nph-input-height-compact'), 2);
       const b = getComputedStyle(container(element));
-      expect(b.paddingInlineEnd).toBe(resolved('padding-left', '--nph-input-clear-padding-end'));
+      /* The clear button is drawn only when there is a value and the field is neither inactive nor read-only. */
+      expect(b.paddingInlineEnd).toBe(element === clearable ? withClear : start);
+      expect(clearButton(element) !== null).toBe(element === clearable);
       for (const property of ['paddingInlineStart', 'columnGap', 'borderTopLeftRadius', 'borderTopWidth'] as const) {
         expect(b[property]).toBe(a[property]);
       }
       expect(getComputedStyle(field(element)).fontSize).toBe(getComputedStyle(field(regular)).fontSize);
     }
     field(compact).focus();
-    expect(getComputedStyle(container(compact)).paddingInlineEnd).toBe(resolved('padding-left', '--nph-input-clear-padding-end'));
+    expect(getComputedStyle(container(compact)).paddingInlineEnd).toBe(start);
+    /* Typing in an empty clearable field shows the button, and the end padding follows it. */
+    field(emptyClearable).focus();
+    await userEvent.keyboard('a');
+    await emptyClearable.updateComplete;
+    expect(clearButton(emptyClearable)).not.toBeNull();
+    expect(getComputedStyle(container(emptyClearable)).paddingInlineEnd).toBe(withClear);
   });
 
   it('compact: the 24 x 24 clear target fits inside the field, and the X sits as far from the end border as the start icon from the start', async () => {
@@ -1068,8 +1083,18 @@ describe('measures and anatomy', () => {
 });
 
 describe('states and precedence (D4, D5)', () => {
-  const border = (element: NphInput): string => getComputedStyle(container(element)).borderTopColor;
-  const borderBottom = (element: NphInput): string => getComputedStyle(container(element)).borderBottomColor;
+  /* The border color transitions (DSA-16 D4): read the end value, after finishing the transition the style change started. */
+  const settled = (element: NphInput): CSSStyleDeclaration => {
+    const box = container(element);
+    const style = getComputedStyle(box);
+    void style.borderTopColor;
+    for (const animation of box.getAnimations()) {
+      animation.finish();
+    }
+    return style;
+  };
+  const border = (element: NphInput): string => settled(element).borderTopColor;
+  const borderBottom = (element: NphInput): string => settled(element).borderBottomColor;
   const halo = (element: NphInput): CSSStyleDeclaration => getComputedStyle(container(element), '::after');
 
   for (const scheme of ['light', 'dark'] as const) {
@@ -1215,12 +1240,69 @@ describe('states and precedence (D4, D5)', () => {
     expect(borderBottom(element)).toBe(resolved('color', '--nph-color-input'));
   });
 
-  it('an enabled piece is at full opacity, with no transition (D4)', async () => {
+  it('an enabled piece is at full opacity; only the border color transitions, in motion/hover-duration and motion/hover-easing (DSA-16 D4)', async () => {
     const element = await mount();
     expect(getComputedStyle(element).opacity).toBe('1');
-    for (const part of [container(element), field(element)]) {
-      expect(getComputedStyle(part).transitionDuration).toBe('0s');
+    const style = getComputedStyle(container(element));
+    expect(style.transitionProperty).toBe('border-color');
+    expect(style.transitionDuration).toBe(resolved('transition-duration', '--nph-motion-hover-duration'));
+    expect(style.transitionDuration).toBe('0.1s');
+    expect(style.transitionTimingFunction).toBe(resolved('transition-timing-function', '--nph-motion-hover-easing'));
+    expect(getComputedStyle(field(element)).transitionDuration).toBe('0s');
+  });
+  it('the focus halo appears at once, with no transition (DSA-16 D4)', async () => {
+    const element = await mount();
+    field(element).focus();
+    expect(halo(element).transitionDuration).toBe('0s');
+    expect(halo(element).content).toBe('""');
+  });
+  it('the border color changes by a transition on hover, and the reduced motion block does not touch it', async () => {
+    const session = cdp();
+    try {
+      await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      const element = await mount();
+      const style = getComputedStyle(container(element));
+      expect(style.transitionDuration).toBe('0.1s');
+      expect(style.transitionProperty).toBe('border-color');
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     }
+  });
+  it('read-only (DSA-16 D5): the rest border also under the pointer, no error look, and the focus border and halo while it has focus', async () => {
+    const element = await mount({ label: 'Email', value: 'ana@example.com', readOnly: true, invalid: true });
+    expect(element.hasAttribute('readonly')).toBe(true);
+    expect(field(element).readOnly).toBe(true);
+    expect(field(element).hasAttribute('aria-invalid')).toBe(false);
+    expect(border(element)).toBe(resolved('color', '--nph-color-field-border'));
+    expect(borderBottom(element)).toBe(resolved('color', '--nph-color-field-border-bottom'));
+    await userEvent.hover(container(element));
+    expect(border(element)).toBe(resolved('color', '--nph-color-field-border'));
+    expect(borderBottom(element)).toBe(resolved('color', '--nph-color-field-border-bottom'));
+    field(element).focus();
+    expect(element.shadowRoot?.activeElement).toBe(field(element));
+    expect(border(element)).toBe(resolved('color', '--nph-focus-border'));
+    expect(borderBottom(element)).toBe(resolved('color', '--nph-focus-border'));
+    expect(halo(element).borderTopColor).toBe(resolved('color', '--nph-focus-halo'));
+  });
+  it('read-only: the value is submitted with the form, it cannot be edited and the clear button is not shown', async () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const element = await mount({ label: 'City', name: 'city', value: 'Recife', readOnly: true, iconEnd: 'xmark', clearLabel: 'Clear' }, form);
+    expect(new FormData(form).get('city')).toBe('Recife');
+    expect(clearButton(element)).toBeNull();
+    field(element).focus();
+    await userEvent.keyboard('x');
+    expect(element.value).toBe('Recife');
+    element.readOnly = false;
+    await element.updateComplete;
+    expect(clearButton(element)).not.toBeNull();
+    form.remove();
+  });
+  it('disabled wins over read-only: the disabled look and the field out of Tab', async () => {
+    const element = await mount({ label: 'Email', disabled: true, readOnly: true, value: 'a' });
+    expect(border(element)).toBe(resolved('color', '--nph-color-input'));
+    expect(field(element).disabled).toBe(true);
+    expect(field(element).readOnly).toBe(false);
   });
 });
 
@@ -1341,9 +1423,10 @@ describe('what the piece does not have', () => {
     expect(element.shadowRoot?.querySelector('slot, [part]')).toBeNull();
   });
 
-  it('has no color, variant or read-only property, and no own error message (it belongs to nph-field)', () => {
+  it('has no color or variant property, and no own error message (it belongs to nph-field); readOnly exists (DSA-16 D5)', () => {
     const declared = [...(NphInput as unknown as { elementProperties: Map<string, unknown> }).elementProperties.keys()];
-    for (const name of ['variant', 'severity', 'color', 'readonly', 'readOnly', 'error', 'errorMessage', 'help', 'maxlength', 'pattern', 'inputmode']) {
+    expect(declared).toContain('readOnly');
+    for (const name of ['variant', 'severity', 'color', 'readonly', 'error', 'errorMessage', 'help', 'maxlength', 'pattern', 'inputmode']) {
       expect(declared).not.toContain(name);
     }
   });
@@ -1398,6 +1481,8 @@ describe('token contract', () => {
         '--nph-focus-border-radius-control',
         '--nph-focus-radius-control-with-border',
         '--nph-focus-halo-error',
+        '--nph-motion-hover-duration',
+        '--nph-motion-hover-easing',
       ]),
     );
     for (const name of used) {
@@ -1409,11 +1494,15 @@ describe('token contract', () => {
     expect(componentCss).not.toMatch(/--nph-core-|--nph-theme-/);
   });
 
-  it('the CSS has no literal color, measure or duration, and no transition', () => {
+  it('the CSS has no literal color, measure or duration, and its only transition is the border color on the motion tokens', () => {
     expect(cssWithoutComments).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(cssWithoutComments).not.toMatch(/\b(rgb|rgba|hsl|hsla)\(/i);
     expect(cssWithoutComments).not.toMatch(/\d+(\.\d+)?(px|rem|em|ms|s)\b/);
-    expect(cssWithoutComments).not.toMatch(/\btransition/);
+    expect(cssWithoutComments).not.toMatch(/\btransition\s*:/);
+    expect(cssWithoutComments).toMatch(/transition-property:\s*border-color;/);
+    expect(cssWithoutComments).toContain('transition-duration: var(--nph-motion-hover-duration);');
+    expect(cssWithoutComments).toContain('transition-timing-function: var(--nph-motion-hover-easing);');
+    expect(cssWithoutComments.match(/transition-property/g)).toHaveLength(1);
   });
 
   it('design.md says what the tokens of the piece are for', () => {

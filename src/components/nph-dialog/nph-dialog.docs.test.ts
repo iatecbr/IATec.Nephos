@@ -2,7 +2,7 @@
  * Contract of the `nph-dialog` Documentation page, of its Validation stories and of its hidden
  * Fixtures story: index with no orphan anchor in all three languages, no leftover placeholder,
  * every frame titled and pointing at the Fixtures story with a known example, the matrix of size
- * by actions, the three required examples in light and dark mode, the `dialogDocs` and
+ * by footer arrangement, the three required examples in light and dark mode, the `dialogDocs` and
  * `dialogValidation` dictionaries with the same shape in pt-BR, en and es (`test:i18n` only reads
  * `.md` pairs), no text of another language on the English page, the two "When to use" lists equal
  * to the ones of the sheet, and the Fixtures story drawing the real dialog, open, with text from
@@ -112,23 +112,23 @@ describe('nph-dialog Documentation', () => {
       }
     });
 
-    it(`${locale}: the matrix is size by actions, in the mode of the selector`, () => {
+    it(`${locale}: the matrix is size by footer arrangement, in the mode of the selector`, () => {
       for (const scheme of ['light', 'dark']) {
         const target = renderInLocale(locale, scheme);
         const matrix = target.querySelector('[data-nph-matrix]') as HTMLElement;
         const columns = [...matrix.querySelectorAll('thead th')].map((th) => th.textContent?.trim());
-        expect(columns).toEqual(['actions: inline', 'actions: stacked']);
+        expect(columns).toEqual(['footer: row', 'footer: stacked']);
         const rows = [...matrix.querySelectorAll('tbody tr')].map((tr) => ({
           label: tr.querySelector('th')?.textContent?.trim(),
           cells: [...tr.querySelectorAll('iframe')].map((frame) => {
             const { args, globals } = frameRequest(frame);
-            return `${args.size}/${args.actions}/${globals.colorScheme}`;
+            return `${args.size}/${args.arrangement}/${globals.colorScheme}`;
           }),
         }));
         expect(rows).toEqual([
-          { label: 'size: sm', cells: [`sm/inline/${scheme}`, `sm/stacked/${scheme}`] },
-          { label: 'size: md', cells: [`md/inline/${scheme}`, `md/stacked/${scheme}`] },
-          { label: 'size: lg', cells: [`lg/inline/${scheme}`, `lg/stacked/${scheme}`] },
+          { label: 'size: sm', cells: [`sm/row/${scheme}`, `sm/stacked/${scheme}`] },
+          { label: 'size: md', cells: [`md/row/${scheme}`, `md/stacked/${scheme}`] },
+          { label: 'size: lg', cells: [`lg/row/${scheme}`, `lg/stacked/${scheme}`] },
         ]);
         target.remove();
       }
@@ -171,6 +171,7 @@ describe('nph-dialog Documentation', () => {
         'heading',
         'description',
         'size',
+        'status',
         'actions',
         'hide-close',
         'close-label',
@@ -249,6 +250,7 @@ describe('nph-dialog Validation: text only from the dictionary', () => {
     expect(stories.map(([name]) => name).sort()).toEqual([
       'Brands',
       'FocusAndEscape',
+      'HighlightIcon',
       'LoadingAction',
       'ShortConfirmation',
       'ShortForm',
@@ -276,7 +278,7 @@ describe('nph-dialog Validation: text only from the dictionary', () => {
 
   it('the examples come in light and in dark mode, in frames of their own', () => {
     /* The shape of the brand frames is proved in src/shared/tokens/brand-validation.test.ts. */
-    for (const [name, story] of stories.filter(([name]) => name !== 'FocusAndEscape' && name !== 'Brands')) {
+    for (const [name, story] of stories.filter(([name]) => name !== 'FocusAndEscape' && name !== 'Brands' && name !== 'HighlightIcon')) {
       const target = draw(story, 'en');
       const frames = [...target.querySelectorAll('iframe')].map((frame) => frameRequest(frame).globals.colorScheme);
       expect(frames, name).toEqual(['light', 'dark']);
@@ -284,6 +286,29 @@ describe('nph-dialog Validation: text only from the dictionary', () => {
     }
   });
 
+  it('HighlightIcon shows each status in light and in dark mode, in frames of their own (DSA-44 D3)', () => {
+    const target = draw(validation.HighlightIcon as Renderable, 'en');
+    const requests = [...target.querySelectorAll('iframe')].map((frame) => frameRequest(frame));
+    expect(requests.map((request) => `${request.args.status}/${request.globals.colorScheme}`)).toEqual([
+      'info/light',
+      'info/dark',
+      'success/light',
+      'success/dark',
+      'warning/light',
+      'warning/dark',
+      'error/light',
+      'error/dark',
+    ]);
+    target.remove();
+  });
+  it('the example sets the status of the frame on the real dialog, and none by default', async () => {
+    const withStatus = draw(Example as unknown as Renderable, 'en', { example: 'send-for-approval', status: 'warning' });
+    const dialog = withStatus.querySelector('nph-dialog') as NphDialog;
+    await dialog.updateComplete;
+    expect(dialog.status).toBe('warning');
+    const without = draw(Example as unknown as Renderable, 'en', { example: 'send-for-approval' });
+    expect((without.querySelector('nph-dialog') as NphDialog).status).toBeNull();
+  });
   it('FocusAndEscape opens the real dialog over the page from a button, with text from the dictionary', async () => {
     const target = draw(validation.FocusAndEscape as Renderable, 'pt-BR');
     const v = translations('pt-BR').dialogValidation;
@@ -351,11 +376,12 @@ describe('nph-dialog Fixtures', () => {
     });
   }
 
-  it('the matrix variant changes the size and the actions of the example', async () => {
-    const target = draw(Example as unknown as Renderable, 'en', { example: 'edit-profile', size: 'lg', actions: 'stacked' });
+  it('the matrix variant changes the size of the example; the arrangement is the width of the frame, not a property', async () => {
+    const target = draw(Example as unknown as Renderable, 'en', { example: 'edit-profile', size: 'lg', arrangement: 'stacked' });
     const dialog = target.querySelector('nph-dialog') as NphDialog;
     await dialog.updateComplete;
     expect(dialog.size).toBe('lg');
-    expect(dialog.actions).toBe('stacked');
+    expect(dialog.actions).toBeNull();
+    expect(dialog.hasAttribute('actions')).toBe(false);
   });
 });

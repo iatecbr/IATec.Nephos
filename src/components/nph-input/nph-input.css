@@ -14,7 +14,11 @@
  * piece is the only one.
  *
  * The order of the state rules is the precedence of D5: hover, then focus, then
- * error, then disabled, which wins over everything.
+ * error, then read-only, then disabled, which wins over everything.
+ *
+ * Motion (DSA-16 D4): only the border color changes with a transition, on hover and on
+ * focus, in `motion/hover-duration` and `motion/hover-easing`. The focus halo appears at
+ * once. A color change is not motion (WCAG 2.3.3), so reduced motion does not touch it.
  */
 
 /* With invalid input, it takes no space: no visual fallback. */
@@ -55,6 +59,9 @@
   border-radius: var(--nph-radius-control);
   background-color: var(--nph-input-background);
   color: var(--nph-input-muted-foreground);
+  transition-property: border-color;
+  transition-duration: var(--nph-motion-hover-duration);
+  transition-timing-function: var(--nph-motion-hover-easing);
 }
 
 /* `large` changes only the height. */
@@ -63,13 +70,18 @@
 }
 
 /*
- * `compact` changes the height and the end padding, in every state: the 24 x 24 clear
- * target fits inside the field and the X is drawn as far from the end border as the
- * start icon is from the start border. The focus ring of the clear button goes past
- * the field (P80, amendment of 28/10/2026): nothing here clips it.
+ * `compact` changes the height, and the end padding only while the clear button is
+ * shown (DSA-59 D1): the 24 x 24 clear target fits inside the field and the X is drawn
+ * as far from the end border as the start icon is from the start border. Without the
+ * clear button (none, empty, inactive or read-only) the end padding is the start one,
+ * `space/control-padding`. The focus ring of the clear button goes past the field:
+ * nothing here clips it.
  */
 :host([size='compact']) .control {
   block-size: var(--nph-input-height-compact);
+}
+
+:host([size='compact']) .control:has(.clear) {
   padding-inline-end: var(--nph-input-clear-padding-end);
 }
 
@@ -233,6 +245,22 @@
 
 :host([invalid]) .control:has(.field:focus)::after {
   border-color: var(--nph-focus-halo-error);
+}
+
+/* `leitura`: the resting split border, also under the pointer, and no error look. The focus stays visible. */
+:host([readonly]) .control,
+:host([readonly]) .control:hover {
+  --_border: var(--nph-input-border);
+  --_border-bottom: var(--nph-input-border-bottom);
+}
+
+:host([readonly]) .control:has(.field:focus) {
+  --_border: var(--nph-focus-border);
+  --_border-bottom: var(--nph-focus-border);
+}
+
+:host([readonly]) .control:has(.field:focus)::after {
+  border-color: var(--nph-focus-halo);
 }
 
 /* Disabled wins: the whole border in `color/input`, the `color/muted` background, no hover and no error look. */

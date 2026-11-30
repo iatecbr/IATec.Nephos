@@ -26,8 +26,8 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { translations } from '../../../.storybook/i18n/index.js';
 import { localeOf } from '../../shared/docs/validation';
 import type { GlobalsContext } from '../../shared/docs/validation';
-import { NPH_DIALOG_ACTIONS, NPH_DIALOG_SIZES } from './nph-dialog';
-import { bothModes, framed } from './nph-dialog.demo';
+import { NPH_DIALOG_SIZES } from './nph-dialog';
+import { ARRANGEMENTS, bothModes, framed } from './nph-dialog.demo';
 import type { Scheme } from './nph-dialog.demo';
 import { body, demo, header, index, list, matrix, note, section, source, table, text, usage } from '../../shared/docs/page';
 import { sheetUseDontUse } from '../../shared/docs/sheet-lists';
@@ -78,11 +78,11 @@ export const Documentation: Story = {
         ${header('nph-dialog', d.summary)}
         ${matrix(
           d.matrixLabel,
-          NPH_DIALOG_ACTIONS.map((actions) => `actions: ${actions}`),
+          ARRANGEMENTS.map((arrangement) => `footer: ${arrangement}`),
           NPH_DIALOG_SIZES.map((size) => ({
             label: `size: ${size}`,
-            cells: NPH_DIALOG_ACTIONS.map((actions) =>
-              framed('edit-profile', scheme, locale, d.frameTitle, '', { size, actions }),
+            cells: ARRANGEMENTS.map((arrangement) =>
+              framed('edit-profile', scheme, locale, d.frameTitle, '', { size, arrangement }),
             ),
           })),
         )}
@@ -130,8 +130,8 @@ export const Documentation: Story = {
             ${text(d.variantsText)}
             ${demo(
               html`<div style=${row}>
-                ${NPH_DIALOG_ACTIONS.map((actions) =>
-                  framed('edit-profile', scheme, locale, d.frameTitle, `actions: ${actions}`, { size: 'sm', actions }),
+                ${ARRANGEMENTS.map((arrangement) =>
+                  framed('edit-profile', scheme, locale, d.frameTitle, `footer: ${arrangement}`, { size: 'sm', arrangement }),
                 )}
               </div>`,
               d.variantsCaption,

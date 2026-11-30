@@ -244,6 +244,7 @@
     "components-nph-dialog-validation--short-confirmation": "Short confirmation",
     "components-nph-dialog-validation--wide-content": "Wide content",
     "components-nph-dialog-validation--stacked-actions": "Stacked actions",
+    "components-nph-dialog-validation--highlight-icon": "Highlight icon",
     "components-nph-dialog-validation--loading-action": "Loading action",
     "components-nph-dialog-validation--focus-and-escape": "Focus and Esc",
     "components-nph-dialog-validation--brands": "Brands",
@@ -2222,7 +2223,7 @@
       ],
       [
         "Motion",
-        "The change animates on motion/state-duration and motion/state-easing; under reduced motion it takes motion/hover-duration, and the color still changes."
+        "The change animates on motion/state-duration and motion/state-easing; under reduced motion it takes togglebutton/reduced-duration, and the color still changes."
       ]
     ],
     "examplesTitle": "Examples",
@@ -2719,7 +2720,7 @@
       "For a password, a number or a masked value: they are out of v1 and get their own task.",
       "To show the error message or the help: they belong to nph-field.",
       "To name the field with the placeholder alone: it disappears when the person types.",
-      "To show a value that cannot be edited: there is no read-only state.",
+      "To hide a value or to switch off the field: readonly shows a value the person reads and copies; disabled turns the field off.",
       "In compact on a touch screen: its 28 px target is for mouse and keyboard only."
     ],
     "relationsText": "nph-field composes the label, the field, the help and the error message, and writes label, description, invalid and required on the input. On its own, nph-label names the input with for. The start and end icons come only from the nph-icon core.",
@@ -2735,7 +2736,7 @@
       ],
       [
         "size",
-        "compact (input/height-compact), default (input/height, 38) or large (control/height-large). large changes only the height; compact also changes the end padding, to input/clear-padding-end. Reflected to the attribute."
+        "compact (input/height-compact), default (input/height, 38) or large (control/height-large). large changes only the height; compact also changes the end padding, to input/clear-padding-end, only while the clear button is shown; without it the end padding is space/control-padding. Reflected to the attribute."
       ],
       [
         "value",
@@ -2758,8 +2759,12 @@
         "The native required: announced by the screen reader and checked by the form. Reflected to the attribute."
       ],
       [
+        "readonly",
+        "The read-only state (leitura). The person reads, selects and copies the value and does not edit it; the field stays focusable and the value is submitted with the form. The rest border, also on hover, with the focus border and halo while it has focus. No error look and no clear button. Reflected to the attribute."
+      ],
+      [
         "disabled",
-        "The whole piece at state/disabled-opacity on color/muted, out of the Tab order and of the form data. A disabled fieldset disables it too. It wins over invalid."
+        "The whole piece at state/disabled-opacity on color/muted, out of the Tab order and of the form data. A disabled fieldset disables it too. It wins over readonly and invalid."
       ],
       [
         "invalid",
@@ -2838,11 +2843,15 @@
         "The border is status/error, also on hover; on focus, the halo is focus/halo-error. With the focus on the clear button, the target takes the usual focus."
       ],
       [
+        "readonly",
+        "The resting split border (input/border and input/border-bottom), also on hover, with no error look and no clear button. The focus border and halo stay visible while the field has focus."
+      ],
+      [
         "disabled",
-        "The whole piece at state/disabled-opacity, on color/muted, with the whole border in color/input. It wins over invalid."
+        "The whole piece at state/disabled-opacity, on color/muted, with the whole border in color/input. It wins over readonly and invalid."
       ]
     ],
-    "statesCaption": "Value, invalid, disabled and disabled with invalid. Move the mouse over a field to see hover, click it to see focus and press Tab to reach the clear button.",
+    "statesCaption": "Value, invalid, readonly, disabled and disabled with invalid. Move the mouse over a field to see hover, click it to see focus and press Tab to reach the clear button.",
     "iconsTitle": "Icons",
     "iconsText": "The start icon and the end icon are turned on by a property and do not create a variant. Both are light, at icon/size-sm, in color/muted-foreground.",
     "iconsCaption": "A search with magnifying-glass at the start and the xmark that clears at the end.",
@@ -2897,7 +2906,7 @@
     "anatomy": [
       [
         "Container",
-        "Height input/height, control/height-large or input/height-compact, width layout/input-width, radius/control, border/width with input/border on top and sides and input/border-bottom below at rest, side padding space/control-padding, with the end one input/clear-padding-end in compact, gap space/inline, background color/background."
+        "Height input/height, control/height-large or input/height-compact, width layout/input-width, radius/control, border/width with input/border on top and sides and input/border-bottom below at rest, side padding space/control-padding, with the end one input/clear-padding-end in compact while the clear button is shown, gap space/inline, background color/background."
       ],
       [
         "Start icon",
@@ -5430,7 +5439,7 @@
   },
   "dialogDocs": {
     "summary": "Modal window that blocks the page until the person finishes or cancels a short task, always over the overlay/scrim veil.",
-    "matrixLabel": "nph-dialog by size and by actions",
+    "matrixLabel": "nph-dialog by size and by footer arrangement",
     "frameTitle": "Example of nph-dialog",
     "onThisPage": "On this page",
     "derivedTitle": "This page is derived.",
@@ -5442,7 +5451,7 @@
       "A short task that needs an answer before going on: edit a record, fill in a short form, choose an option.",
       "Choose the size by the content, as the width ceiling: sm for a choice or a short confirmation without a destructive action, md for a short form, lg for a table, a long list or a two-column form.",
       "Turn on the lines with long content, such as a list or a table.",
-      "Use stacked actions on a narrow screen."
+      "Put a status on the dialog when the title needs a highlight icon: info, success, warning or error."
     ],
     "whenNotToUseTitle": "When not to use",
     "whenNotToUse": [
@@ -5470,8 +5479,12 @@
         "sm, md (default) or lg: the width ceiling. The dialog hugs its content from layout/dialog-min-width up to the ceiling."
       ],
       [
+        "status",
+        "info, success, warning or error: a highlight icon before the title, a solid icon in a box on the colors of the status. None by default. Decorative: the title carries the meaning."
+      ],
+      [
         "actions",
-        "inline (default) or stacked. stacked puts the footer buttons one per line, the primary on top, below the md breakpoint."
+        "Deprecated, no effect: every dialog stacks its footer buttons by itself below the md breakpoint, one per line, the primary on top. It warns once in development and leaves in 6.0.0."
       ],
       [
         "hide-close",
@@ -5536,8 +5549,8 @@
     "usageImport": "Registers the component with its styles. The generated token CSS is imported on its own.",
     "sourceUsage": "nph-dialog spec sheet; docs/decisoes-tecnicas.md › P70",
     "variantsTitle": "Variants",
-    "variantsText": "actions sets how the footer buttons sit. inline puts them on the right, side by side, the primary last. stacked puts them one per line at full width, the primary on top, below the md breakpoint; at or above it, they stay inline.",
-    "variantsCaption": "The same dialog with actions inline and stacked, in a window narrower than the md breakpoint.",
+    "variantsText": "status turns on the highlight icon before the title: info, success, warning or error. None, the default, draws no icon. The footer needs no property: every dialog stacks its buttons by itself below the md breakpoint, one per line at full width, the primary on top, and from it they stay in a row.",
+    "variantsCaption": "The same dialog in a window at the md breakpoint or wider, with the buttons in a row, and in a narrower one, with them stacked.",
     "sizesTitle": "Sizes",
     "sizesHeader": [
       "Size",
@@ -5646,15 +5659,15 @@
     "darkCaption": "Dark mode",
     "referencesTitle": "References",
     "references": [
-      "Figma DS-IA-NEPHOS 5.0, nph-dialog board 1368:27, frame 2277:2 and set 2268:52262.",
+      "Figma DS-IA-NEPHOS 5.0, nph-dialog page 1368:2, highlight icon board 8566:74275 and part 8566:74299.",
       "The nph-dialog spec sheet, in fichas/nph-dialog.md.",
       "P87, in docs/decisoes-tecnicas.md.",
       "design.md: color/dialog, overlay/scrim, elevation/modal and the layout/dialog-* widths.",
       "WAI-ARIA Authoring Practices: Dialog (Modal) Pattern."
     ],
-    "sourceBoard": "nph-dialog board 1368:27 (DS-IA-NEPHOS 5.0) and the nph-dialog spec sheet.",
+    "sourceBoard": "nph-dialog page 1368:2 and highlight icon board 8566:74275 (DS-IA-NEPHOS 5.0) and the nph-dialog spec sheet.",
     "sourceApi": "P87 and the nph-dialog spec sheet.",
-    "sourceAccessibility": "Accessibility of the board 1368:27 and P87."
+    "sourceAccessibility": "Accessibility of the nph-dialog page 1368:2 and P87."
   },
   "dialogValidation": {
     "close": "Close",
@@ -5704,7 +5717,8 @@
     "shortFormCaption": "Short form in md, the default size: title, description, content area and actions. The width hugs the fields.",
     "shortConfirmationCaption": "Short confirmation in sm, without a destructive action and with no content area: the header text sets the width, up to the ceiling.",
     "wideContentCaption": "Wide content in lg, a list, with both lines on: only the list scrolls; the header and the footer stay.",
-    "stackedCaption": "Stacked actions: in a window narrower than the md breakpoint, one button per line at full width, the primary on top.",
+    "stackedCaption": "Stacked actions: every dialog, in a window narrower than the md breakpoint, puts one button per line at full width, the primary on top.",
+    "highlightCaption": "The four statuses, each in light and in dark mode: a solid icon in a box before the title, aligned to its top. The icon is decorative; the title carries the meaning.",
     "loadingCaption": "The primary in loading while the action finishes, next to the solid secondary, which keeps its own background.",
     "focusCaption": "Press the button to open the dialog: the focus goes to the first field. Tab stays in the dialog; Esc or the close button close it, and the focus goes back to the button."
   },
@@ -8695,6 +8709,7 @@
       "components-nph-dialog-validation--short-confirmation": "Short confirmation in sm, with no content area: the header text sets the width, up to the ceiling.",
       "components-nph-dialog-validation--wide-content": "Wide content in lg, a list, with both lines on: only the content scrolls.",
       "components-nph-dialog-validation--stacked-actions": "Stacked actions below the md breakpoint: one button per line, the primary on top.",
+      "components-nph-dialog-validation--highlight-icon": "The highlight icon of status: info, success, warning and error, before the title, in light and in dark mode.",
       "components-nph-dialog-validation--loading-action": "The primary in loading while the action finishes, next to the solid secondary of the dialog.",
       "components-nph-dialog-validation--focus-and-escape": "Opening moves the focus into the dialog; Esc or the close button close it and the focus goes back to the button that opened it.",
       "components-nph-dialog-validation--brands": "The seven brands in light and dark: opened by the button of its frame, the dialog follows the brand of that frame, and the focus ring of the scroll region shows on Tab.",

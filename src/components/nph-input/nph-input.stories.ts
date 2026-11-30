@@ -92,7 +92,7 @@ export const Matrix: Story = {
   name: 'Matrix',
   render: (_args, context: GlobalsContext) => {
     const v = t(context);
-    type State = { value?: boolean; clear?: boolean; invalid?: boolean; disabled?: boolean };
+    type State = { value?: boolean; clear?: boolean; invalid?: boolean; readOnly?: boolean; disabled?: boolean };
     const cell = (size: string, state: State): TemplateResult =>
       html`<nph-input
         size=${size}
@@ -102,6 +102,7 @@ export const Matrix: Story = {
         icon-end=${state.clear ? 'xmark' : 'none'}
         clear-label=${state.clear ? v.clearLabel : ''}
         ?invalid=${state.invalid ?? false}
+        ?readonly=${state.readOnly ?? false}
         ?disabled=${state.disabled ?? false}
       ></nph-input>`;
     const rows: Array<[string, State]> = [
@@ -109,6 +110,7 @@ export const Matrix: Story = {
       ['value', { value: true }],
       ['value · icon-end: xmark', { value: true, clear: true }],
       ['invalid', { value: true, invalid: true }],
+      ['readonly', { value: true, clear: true, readOnly: true }],
       ['disabled', { value: true, disabled: true }],
       ['disabled · invalid', { value: true, disabled: true, invalid: true }],
     ];

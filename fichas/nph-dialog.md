@@ -10,7 +10,7 @@ use_when:
   - "A short task that needs an answer before going on: edit a record, fill in a short form, choose an option."
   - "Choose the size by the content, as the width ceiling: sm for a choice or a short confirmation without a destructive action, md for a short form, lg for a table, a long list or a two-column form."
   - "Turn on the lines with long content, such as a list or a table."
-  - "Use stacked actions on a narrow screen."
+  - "Put a status on the dialog when the title needs a highlight icon: info, success, warning or error."
 do_not_use_when:
   - "To confirm a destructive action, such as deleting or discarding: use nph-alert-dialog."
   - "For a long flow: it goes to a page."
@@ -46,17 +46,32 @@ api:
       layout/dialog-min-width up to layout/dialog-sm, -md or -lg. Reflects because the
       internal CSS selects the ceiling by it. Any other value draws nothing and emits
       console.error in development.
+  status:
+    type: enum
+    values: [info, success, warning, error]
+    required: false
+    default: none
+    reflects: true
+    constraint: >-
+      The highlight icon (DSA-44 D3). With none, nothing changes. With a status, a square box
+      of dialog/highlight-padding and dialog/highlight-radius around a solid icon of
+      dialog/highlight-icon-size sits before the title, aligned to its top, at space/inline from
+      it. The icons are circle-info, circle-check, triangle-exclamation and circle-xmark; the box
+      takes dialog/highlight-<status>-surface and the icon dialog/highlight-<status>-icon. The
+      icon is decorative (aria-hidden): the title carries the meaning. A value outside the list
+      draws no icon and emits console.warn in development. Reflects because the internal CSS
+      selects the colors by it.
   actions:
     type: enum
     values: [inline, stacked]
     required: false
-    default: inline
-    reflects: true
+    default: none
+    reflects: false
+    deprecated: true
     constraint: >-
-      The Figma actions property. inline: the footer buttons on the right, side by side, the primary
-      last. stacked: below the md breakpoint (768), one button per line, the primary on top;
-      at or above it, inline. inline never stacks. Reflects because the internal CSS selects
-      by it. Any other value draws nothing and emits console.error in development.
+      Deprecated: it has no effect (DSA-44 D1). Every dialog stacks its footer buttons by itself
+      below the md breakpoint (768), one per line at full width, the primary on top; from md they
+      stay in a row. Setting it emits one console.warn in development. It leaves in 6.0.0.
   hide-close:
     type: boolean
     required: false
@@ -189,9 +204,9 @@ variants:
     axis: size
     choose_when: "sm for a choice or a short confirmation without a destructive action; md, the default, for a short form; lg for a table, a long list or a two-column form."
     do_not_combine_with: ["sm with a destructive action: that is nph-alert-dialog."]
-  actions:
-    axis: density
-    choose_when: "inline is the default. stacked on a narrow screen: below the md breakpoint, one button per line at full width, the primary on top."
+  status:
+    axis: appearance
+    choose_when: "info, success, warning or error when the title needs a highlight icon before it; none, the default, draws no icon."
     do_not_combine_with: []
 states:
   closed:
@@ -207,6 +222,8 @@ business_rules:
   - "Above layout/dialog-max-height only the content scrolls; the header and the footer stay."
   - "While the content scrolls and holds nothing focusable, it is a region named by the title in the Tab order, so the keyboard reaches the scroll; it is not a candidate of the focus rule on open."
   - "The width hugs the content between layout/dialog-min-width and the ceiling of the size; without the content area, the header text sets the width up to the ceiling."
+  - "Every dialog stacks its footer buttons by itself below the md breakpoint (768): one per line at full width, the primary on top; from md they stay in a row. The actions property has no effect."
+  - "With a status, the highlight icon is decorative: the title carries the meaning, and the dialog is named by the title as without it."
 domain_errors: []
 tokens:
   background: color/dialog
@@ -225,6 +242,7 @@ tokens:
   between_blocks: space/stack
   before_actions: [space/stack, space/stack-snug]
   between_actions: space/inline-loose
+  highlight: [dialog/highlight-padding, dialog/highlight-radius, dialog/highlight-icon-size, dialog/highlight-info-surface, dialog/highlight-info-icon, dialog/highlight-success-surface, dialog/highlight-success-icon, dialog/highlight-warning-surface, dialog/highlight-warning-icon, dialog/highlight-error-surface, dialog/highlight-error-icon]
   title_to_close: space/inline
   lines: color/dialog-separator
   secondary_action: [button/secondary-solid-background, button/secondary-solid-background-hover]
@@ -252,7 +270,8 @@ accessibility:
   color_alternative: "The title says the subject and the buttons say the actions; color only reinforces."
 invalid_combinations:
   - "An empty heading: the dialog has no name, so nothing is drawn."
-  - "A size other than sm, md or lg, or actions other than inline or stacked: nothing is drawn."
+  - "A size other than sm, md or lg: nothing is drawn."
+  - "A status other than info, success, warning or error: the dialog draws, with no highlight icon, and warns in development."
   - "The close button on without close-label: the button would have no name, so it is not drawn."
   - "A dialog opened over another: it opens and warns in development; finish or close the first one."
   - "An outline secondary in the footer: the system default is the solid secondary."
@@ -271,11 +290,11 @@ anti_patterns:
   - "Turning off the close button when the footer offers no way out."
 sources:
   design_md: "design.md, color/dialog, color/dialog-foreground, color/dialog-separator, button/secondary-solid-background, icon-button/secondary-solid-background, overlay/scrim, elevation/modal, radius/overlay, space/overlay-padding, space/stack, space/stack-snug, space/inline-loose, layout/dialog-*, the motion roles and the md breakpoint of tokens_breakpoint"
-  decision: "P87 — nph-dialog: API and semantics, 22-10-2026; D1 to D6 of DSA-44 pending with Indiane; DSA-64 D-1 — the solid secondary keeps its own background inside the dialog; P123 — the three options and the close origins brought by nph-command"
+  decision: "P87 — nph-dialog: API and semantics, 22-10-2026; D1 to D6 of DSA-44 answered on 2026-11-30 and applied by DSA-131; DSA-64 D-1 — the solid secondary keeps its own background inside the dialog; P123 — the three options and the close origins brought by nph-command"
   tests: "src/components/nph-dialog/nph-dialog.test.ts, nph-dialog.options.test.ts and nph-dialog.docs.test.ts"
   usage_evidence: "pending — no approved screen consumes the dialog yet"
   storybook: "src/components/nph-dialog/nph-dialog.stories.ts and nph-dialog.docs.stories.ts, with the examples in nph-dialog.fixtures.stories.ts"
-  figma: "DS-IA-NEPHOS 5.0, nph-dialog board 1368:27, frame 2277:2, set 2268:52262 and parts 2268:52091 and 2311:5339"
+  figma: "DS-IA-NEPHOS 5.0, page NPH — Dialog 1368:2, highlight icon board 8566:74275 and part .nph-dialog/destaque 8566:74299"
 ---
 
 # nph-dialog
@@ -293,7 +312,7 @@ form or choosing an option.
   without a destructive action, `md` for a short form, `lg` for a table, a long list or a
   two-column form.
 - Turn on the lines with long content, such as a list or a table.
-- Use stacked actions on a narrow screen.
+- Put a `status` on the dialog when the title needs a highlight icon: `info`, `success`, `warning` or `error`.
 
 **When NOT to use:**
 
@@ -313,9 +332,17 @@ content from `layout/dialog-min-width` (320) up to the ceiling.
 | `md` | `layout/dialog-md` (560), the default | A short form |
 | `lg` | `layout/dialog-lg` (720) | A table, a long list or a two-column form |
 
-**By density:** `actions`. `inline`, the default, puts the buttons on the right, side by side, the
-primary last. `stacked` puts them one per line below the `md` breakpoint (768), the primary on
-top; at or above the breakpoint, it is inline. `inline` never stacks.
+**By appearance:** `status`. None, the default, draws no highlight icon. `info`, `success`,
+`warning` and `error` put a solid icon in a 40 px box before the title, aligned to its top, at
+`space/inline` from it: `circle-info`, `circle-check`, `triangle-exclamation` and `circle-xmark`,
+on `dialog/highlight-<status>-surface` and `dialog/highlight-<status>-icon`. The icon is
+decorative: the title carries the meaning.
+
+**By density:** `not_applicable`. Every dialog stacks its footer buttons by itself below the `md`
+breakpoint (768): one per line at full width, the primary on top; from `md` they stay in a row.
+The `actions` property (`inline` or `stacked`) is deprecated, has no effect, warns once in
+development and leaves in 6.0.0. The DOM keeps the primary last, so below `md` the Tab order runs
+from the bottom line up; the visual order is not the focus order there.
 
 **Do not combine with:** a destructive action in `sm` — that is `nph-alert-dialog`.
 
@@ -417,6 +444,7 @@ and the actions and opens and closes it with `open`. The `nph-alert-dialog` buil
 | Veil | `overlay/scrim` |
 | Title | `text/heading-md` in `color/dialog-foreground` |
 | Description | `text/body-md` in `color/muted-foreground`, at `space/stack-snug` from the title |
+| Highlight icon | With `status`: `dialog/highlight-icon-size` in a box of `dialog/highlight-padding` and `dialog/highlight-radius`, on `dialog/highlight-<status>-surface` and `dialog/highlight-<status>-icon`, at `space/inline` from the title |
 | Close button | `nph-button` secondary, ghost, compact, at `space/inline` from the title |
 | Spaces | `space/stack` between header, line and content; `space/stack` plus `space/stack-snug` before the actions; `space/inline-loose` between the actions |
 | Lines | `nph-separator` in `color/dialog-separator` |
@@ -466,8 +494,9 @@ sets the width; a wide content in `lg`, a list, with both lines on, where only t
 - **The repository `design.md`:** the dialog colors, `overlay/scrim`, `elevation/modal`,
   `radius/overlay`, the spaces, the `layout/dialog-*` widths, the motion roles and the `md`
   breakpoint.
-- **The decision that originated it:** P87, of 22-10-2026. D1 to D6 of DSA-44 are pending with
-  Indiane; the highlight icon waits for D3.
+- **The decision that originated it:** P87, of 22-10-2026. D1 to D6 of DSA-44 were answered by
+  Indiane on 2026-11-30 and applied by DSA-131: the footer that stacks by itself (D1) and the
+  highlight icon (D3) change the code; D2, D4, D5 and D6 confirm it.
 - **The options of the palette:** P123 amends P87 with `hide-heading`, `no-padding`, `close-on-backdrop`
   and `requestClose`; the amendment of DSA-85 adds `top-offset`.
 - **Tests:** `src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts` and
@@ -475,5 +504,5 @@ sets the width; a wide content in `lg`, a list, with both lines on, where only t
 - **Usage evidence:** pending — no approved screen consumes the dialog yet.
 - **Storybook:** `src/components/nph-dialog/nph-dialog.stories.ts` and
   `nph-dialog.docs.stories.ts`, with the examples in `nph-dialog.fixtures.stories.ts`.
-- **Figma:** `nph-dialog` board (`1368:27`), frame (`2277:2`), set `2268:52262` and parts
-  `2268:52091` and `2311:5339` in `DS-IA-NEPHOS 5.0`.
+- **Figma:** the highlight icon board `8566:74275` and the part `.nph-dialog/destaque`
+  `8566:74299` in `DS-IA-NEPHOS 5.0`, page `NPH — Dialog` (`1368:2`).

@@ -98,7 +98,7 @@ describe('nph-input Documentation', () => {
       }
     });
 
-    it(`${locale}: the matrix shows size compact, default and large, with placeholder, value, invalid and disabled`, () => {
+    it(`${locale}: the matrix shows size compact, default and large, with placeholder, value, invalid, readonly and disabled`, () => {
       const target = renderInLocale(locale);
       const matrix = target.querySelector('[data-nph-matrix]') as HTMLElement;
       const columns = [...matrix.querySelectorAll('thead th')].map((th) => th.textContent?.trim());
@@ -107,7 +107,7 @@ describe('nph-input Documentation', () => {
         label: tr.querySelector('th')?.textContent?.trim(),
         sizes: [...tr.querySelectorAll('nph-input')].map((piece) => piece.getAttribute('size')),
       }));
-      expect(rows.map((row) => row.label)).toEqual(['placeholder', 'value', 'invalid', 'disabled']);
+      expect(rows.map((row) => row.label)).toEqual(['placeholder', 'value', 'invalid', 'readonly', 'disabled']);
       for (const row of rows) {
         expect(row.sizes).toEqual(['compact', 'default', 'large']);
       }

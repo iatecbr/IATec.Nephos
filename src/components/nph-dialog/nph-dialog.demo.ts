@@ -21,7 +21,7 @@ import type { TemplateResult } from 'lit';
 
 import '../nph-button/nph-button';
 import './nph-dialog';
-import type { NphDialogActions, NphDialogSize } from './nph-dialog';
+import type { NphDialogSize, NphDialogStatus } from './nph-dialog';
 
 export type Scheme = 'light' | 'dark';
 
@@ -35,6 +35,15 @@ export const EXAMPLES = [
 ] as const;
 
 export type Example = (typeof EXAMPLES)[number];
+
+/**
+ * How the footer buttons sit in a frame. The dialog stacks them by itself below the `md`
+ * breakpoint, which a media query reads from the width of the window it opens in (DSA-44 D1):
+ * here, the width of the frame. `row` is a frame at the `md` breakpoint or wider, `stacked`
+ * a frame narrower than it.
+ */
+export const ARRANGEMENTS = ['row', 'stacked'] as const;
+export type Arrangement = (typeof ARRANGEMENTS)[number];
 
 /** The texts of the examples, in the language of the page: the `dialogValidation` key. */
 export interface ExampleTexts {
@@ -59,19 +68,20 @@ export interface ExampleTexts {
   publishDescription: string;
 }
 
-/** The dialog an example asks for: size, actions and lines. */
+/** The dialog an example asks for: size, arrangement of the footer and lines. */
 interface Setup {
   size: NphDialogSize;
-  actions: NphDialogActions;
+  arrangement: Arrangement;
   lines: boolean;
+  status?: NphDialogStatus;
 }
 
 const SETUP: Record<Example, Setup> = {
-  'edit-profile': { size: 'md', actions: 'inline', lines: false },
-  'send-for-approval': { size: 'sm', actions: 'inline', lines: false },
-  'import-contacts': { size: 'lg', actions: 'inline', lines: true },
-  stacked: { size: 'md', actions: 'stacked', lines: false },
-  publishing: { size: 'sm', actions: 'inline', lines: false },
+  'edit-profile': { size: 'md', arrangement: 'row', lines: false },
+  'send-for-approval': { size: 'sm', arrangement: 'row', lines: false },
+  'import-contacts': { size: 'lg', arrangement: 'row', lines: true },
+  stacked: { size: 'md', arrangement: 'stacked', lines: false },
+  publishing: { size: 'sm', arrangement: 'row', lines: false },
 };
 
 /** A native field of the example, in the dialog's own text roles. The frame is not a precedent. */
@@ -135,10 +145,12 @@ function headingOf(example: Example, t: ExampleTexts): { heading: string; descri
   }
 }
 
-/** A size or an arrangement of the actions other than the example's own, for the matrix. */
+/** A size or an arrangement of the footer other than the example's own, for the matrix. */
 export interface Variant {
   size?: NphDialogSize;
-  actions?: NphDialogActions;
+  arrangement?: Arrangement;
+  /** The highlight icon (DSA-44 D3); none draws no icon. */
+  status?: NphDialogStatus;
 }
 
 function setupOf(name: Example, variant: Variant = {}): Setup {
@@ -153,7 +165,7 @@ export function example(name: Example, t: ExampleTexts, variant: Variant = {}, o
     heading=${heading}
     description=${description}
     size=${setup.size}
-    actions=${setup.actions}
+    status=${setup.status ?? nothing}
     close-label=${t.close}
     ?header-separator=${setup.lines}
     ?footer-separator=${setup.lines}
@@ -174,9 +186,11 @@ export function fixtureSrc(name: Example, scheme: Scheme, locale: string, varian
 
 /*
  * The size of each frame, only from tokens. The width leaves the dialog its ceiling and the
- * edge of the window; the stacked example stays below the `md` breakpoint on purpose. The
- * height is a share of `layout/dialog-max-height`; stacked actions take the height of the
- * stacked example.
+ * edge of the window. The dialog stacks its footer below the `md` breakpoint, and the
+ * breakpoint is read from the width of the frame: a `row` frame is at least `48rem` (768 px at
+ * 16 px, the `md` breakpoint, which is not a custom property); a `stacked` frame keeps the
+ * width from the tokens, which is below it. The height is a share of
+ * `layout/dialog-max-height`; stacked actions take the height of the stacked example.
  */
 const FRAME_WIDTH: Record<NphDialogSize, string> = {
   sm: 'calc(var(--nph-layout-dialog-sm) + 2 * var(--nph-layout-margin-compact))',
@@ -209,7 +223,7 @@ export function framed(
   return html`<figure
     data-nph-dialog-example=${name}
     data-nph-dialog-size=${setup.size}
-    data-nph-dialog-actions=${setup.actions}
+    data-nph-dialog-arrangement=${setup.arrangement}
     style="margin: 0; display: flex; flex-direction: column; gap: var(--nph-space-inline); max-inline-size: 100%;"
   >
     <iframe
@@ -217,7 +231,7 @@ export function framed(
       title=${title}
       src=${fixtureSrc(name, scheme, locale, variant)}
       loading="lazy"
-      style="display: block; inline-size: ${FRAME_WIDTH[setup.size]}; max-inline-size: 100%; block-size: ${setup.actions === 'stacked' ? FRAME_HEIGHT.stacked : FRAME_HEIGHT[name]}; border: var(--nph-border-width) solid var(--nph-color-border); border-radius: var(--nph-radius-control); background: var(--nph-color-background);"
+      style="display: block; inline-size: ${setup.arrangement === 'stacked' ? FRAME_WIDTH[setup.size] : `max(${FRAME_WIDTH[setup.size]}, 48rem)`}; max-inline-size: 100%; block-size: ${setup.arrangement === 'stacked' ? FRAME_HEIGHT.stacked : FRAME_HEIGHT[name]}; border: var(--nph-border-width) solid var(--nph-color-border); border-radius: var(--nph-radius-control); background: var(--nph-color-background);"
     ></iframe>
     ${caption !== ''
       ? html`<figcaption style="color: var(--nph-color-muted-foreground); font-family: var(--nph-text-caption-font-family); font-size: var(--nph-text-caption-font-size); line-height: var(--nph-text-caption-line-height);">${caption}</figcaption>`

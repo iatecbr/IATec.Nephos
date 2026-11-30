@@ -1546,7 +1546,7 @@ P21, adopted here by its own decision, as in P66 and P68. The names follow P64.
 8. **Motion.** The off-to-on change animates the background, the border, the icon color,
    the label color and the opacity of the icons on `motion/state-duration` and
    `motion/state-easing`, always as a pair (D6). Width, height and position never animate.
-   Under `prefers-reduced-motion` the change takes `motion/hover-duration`, and the color
+   Under `prefers-reduced-motion` the change takes `togglebutton/reduced-duration`, and the color
    still changes.
 
 **Reduced motion and `core/duration/100`.** The evidence of D6 and `movimento_reduzido` in
@@ -1557,8 +1557,10 @@ duration or a curve. `motion/hover-duration` is the semantic alias of
 created or changed. It touches the anti-pattern A58 (combine duration and curve outside the motion
 roles): the pair rule says each role is two tokens that never mix, and the piece uses the
 duration of the `hover` role with the curve of the `state` role. The two curves have the same value, `cubic-bezier(0.4, 0, 0.2, 1)`.
-**Open question of Indiane**, recorded as D7 of the task DSA-22: approve this
-substitution, or create a semantic alias for it. It does not block the pull request.
+**Answered on 2026-11-30 (D7 of DSA-22, applied by DSA-131):** the piece reads its own
+token `togglebutton/reduced-duration`, which aliases `motion/reduced-duration`
+(`core/duration/100`, 100 ms), in place of `motion/hover-duration`. The value does not
+change; the other components move to `motion/reduced-duration` in DSA-132.
 
 **Points for review.**
 
@@ -2654,7 +2656,9 @@ decision, as in P66, P68, P73, P74 and P76. The names follow P64.
    selected by `:host(:disabled)`, which also matches a disabled `<fieldset>`. The field shows
    its focus on a pointer click too: a text field always shows where the caret is. There is
    no motion: the evidence does not ask for it (D4-item of the task). *(Amended on 28/10/2026,
-   DSA-59: in `compact`, the `foco-limpar` ring goes past the field.)*
+   DSA-59: in `compact`, the `foco-limpar` ring goes past the field. Amended on 30/11/2026,
+   DSA-131: only the border color changes with a transition, and `readonly` exists; see the
+   amendment of 30/11/2026 below.)*
 
 7. **Box (D6).** The host is `inline-flex`, `layout/input-width` wide, with no minimum; the
    parent stretches it with its own `inline-size`, as `nph-field` will (P83).
@@ -2686,8 +2690,9 @@ Forced colors and right-to-left are not treated yet.
 reference, the native events, the Enter rule and the invalid input rules are a technical
 proposal of this implementation, approved in the plan by Elvys on 22/10/2026.
 
-**Out of scope.** Password, number and mask (D1). A read-only state, `maxlength`, `minlength`,
-`pattern` and `inputmode`. A `customError` from `invalid`. An event of its own. Motion. A shared
+**Out of scope.** Password, number and mask (D1). `maxlength`, `minlength`,
+`pattern` and `inputmode`. A `customError` from `invalid`. An event of its own. Motion beyond the
+border color (amendment of 30/11/2026; a read-only state came in with it). A shared
 helper for the form controls. The Usage section of the page (P70, DSA-35) and the page lists read
 from the Metadata (P71, DSA-34), as on every Docs page.
 
@@ -2712,7 +2717,8 @@ set accepted on 01/10/2026. On 28/10/2026 Indiane accepted a third size in the s
    selects the measures by the exact reflected attribute: `" compact "` or `"large "` is invalid
    input, as in `nph-button`, and no longer renders with the measures of `default`.
 2. **Measures.** `compact` changes two things: the height, `input/height-compact`, and the end
-   padding, `input/clear-padding-end`, in every state, with or without the clear button. The
+   padding, `input/clear-padding-end`, while the clear button is shown (amended on 30/11/2026,
+   DSA-59 D1: without the clear button the end padding is `space/control-padding`). The
    start padding, the gap, the radius, the border, the text role, the icons and the 24 × 24 clear
    target are the ones of the other sizes. The 5 px end padding keeps the target inside the 28 px
    height and draws the X 12 px from the end border, the distance of the start icon from the
@@ -2743,6 +2749,27 @@ technique of item 1, unchanged.
 
 **Status.** Size accepted by Indiane on 28/10/2026. Reviewed in the pull request that brings it;
 the merge is the approval.
+
+### Amendment of 30/11/2026 — DSA-131: `readonly`, the border transition and the compact end padding
+
+Indiane answered on 30/11/2026 (lot P3) three points of `nph-input`, applied by the task DSA-131.
+The answers live in the sections "Decisions answered on 2026-11-30" of DSA-16 and DSA-59.
+
+1. **`readonly` (DSA-16 D5).** The property `readOnly`, attribute `readonly`, reflected, is part
+   of v1, drawn as the read-only `nph-textarea` (P93, `state=leitura`): the resting split border,
+   no change on hover, and the focus border and halo while the field has focus. The field stays
+   focusable (WCAG 2.4.7), the native `readonly` is set on the inner field, so the value is
+   submitted with the form, and the clear button is not shown. `readonly` draws no error look and
+   no `aria-invalid`. The precedence is `disabled` over `readonly` over `invalid`.
+2. **Motion (DSA-16 D4).** Only the border color changes with a transition, on hover and on focus,
+   in `motion/hover-duration` and `motion/hover-easing` (100 ms). The focus halo appears at once.
+   A color change is not motion (WCAG 2.3.3), so the reduced motion block does not touch it. The
+   `nph-textarea` and the `nph-input-otp` do not change.
+3. **Compact end padding (DSA-59 D1).** The end padding of `compact` is
+   `input/clear-padding-end` (5) only while the clear button is shown, and `space/control-padding`
+   (12), the same as the start, otherwise: no `icon-end`, an empty field, an inactive field and
+   `readonly`. No token is created. This replaces item 2 of the amendment above, "in every
+   state, with or without the clear button".
 
 ---
 
@@ -3466,7 +3493,8 @@ modal dialog covers the window it opens in, which a page with several examples i
    | `heading` | String, required. The title, the `h2` of the header and the accessible name. Not `title`: it is a global HTML attribute and would show the browser's own balloon over the dialog |
    | `description` | String. The support sentence below the title, the accessible description. Empty: none |
    | `size` | `sm`, `md` (default) or `lg`, reflected. The width ceiling (the Figma P, M and G) |
-   | `actions` | `inline` (default) or `stacked`, reflected. `stacked` stacks only below the `md` breakpoint |
+   | `status` | `info`, `success`, `warning` or `error`, reflected; none by default. The highlight icon before the title (amendment of 30/11/2026, DSA-44 D3) |
+   | `actions` | Deprecated since 30/11/2026 (DSA-44 D1, DSA-131): no effect, warns once in development, leaves in 6.0.0. Every dialog stacks its footer below the `md` breakpoint |
    | `hide-close` | Boolean, reflected. Turns off the close button, on by default; the name is inverted because an HTML boolean attribute cannot turn off a default `true` |
    | `close-label` | String. The accessible name of the close button, already localized; required while it is shown |
    | `header-separator`, `footer-separator` | Booleans, reflected. The lines; the footer one is drawn only with a footer |
@@ -3482,7 +3510,8 @@ modal dialog covers the window it opens in, which a page with several examples i
    still does not close it unless `close-on-backdrop` is on.
 
    Invalid input does not render and emits `console.error` in development, one per cause while it
-   lasts (P21): an empty `heading`, a `size` or an `actions` outside the lists. An empty
+   lasts (P21): an empty `heading` or a `size` outside the list. A `status` outside its list renders
+   the dialog with no highlight icon and emits one `console.warn`. An empty
    `close-label` with the button on draws the dialog without the button and says why. A dialog
    opened over another opens and emits `console.warn` ("finish or close the first one").
 
@@ -3569,7 +3598,7 @@ modal dialog covers the window it opens in, which a page with several examples i
    root of the page: 48rem is 768 px at the usual 16 px and grows with a larger default font. The
    evidence names it `core/breakpoint/md`, which does not exist as a token, by that rule.
 
-9. **Stacked actions.** Below the breakpoint, `actions="stacked"` turns the footer into a column in
+9. **Stacked actions.** Below the breakpoint, every dialog (DSA-44 D1, 30/11/2026; before it, `actions="stacked"`) turns the footer into a column in
    reverse order, so the primary, written last, sits on top; the visual order then differs from the
    Tab order, which keeps the order of the markup. Each button fills the line: the host stretches,
    and the native button inside it fills the host by a rule of `nph-button.css`
@@ -3592,22 +3621,19 @@ inert page, the close request and the backdrop — and what is left (focus, scro
 and testable. Redefining the token in the scope of the window keeps P68 and P66 as they are for every
 other use.
 
-**Source.** Board `nph-dialog` (`1368:27`, frame `2277:2`, set `2268:52262`) of the Figma file
+**Source.** Board `nph-dialog` (`1368:27`, frame `2277:2`, set `2268:52262`; the old board no longer exists in Figma, the page is `1368:2` and the highlight icon is the board `8566:74275` with the part `8566:74299`) of the Figma file
 `DS-IA-NEPHOS 5.0`, accepted by Indiane on 21/10/2026, with the textual audit approved, in
 `docs/operacao/evidencias/DSA-44/`. The names, the focus rule, the event, the lock, the breakpoint
 literal, the remapped tokens and the frames are a technical proposal of this implementation, approved
 by Elvys with the plan on 22/10/2026.
 
-**Out of scope.** The highlight icon (`status`), until D3. The `nph-alert-dialog`. A non-modal
+**Out of scope.** The `nph-alert-dialog`. A non-modal
 dialog, a drawer or a side panel. The Usage section of the page (P70, DSA-35), the page lists read
 from the Metadata (P71, DSA-34) and the accessibility gate (P72, DSA-32).
 
-**Pending for Indiane (DSA-44, D1 to D6).** Whether `stacked` is the consumer's choice or what every
-dialog does below `md` (D1); the margin to the edge of a small window (D2); the icon, the size, the
-box and the place of the highlight icon (D3, which keeps `status` out); the extent of the lines and
-the spaces around them and next to the close button (D4); whether a click on the veil closes (D5);
-the minimum height of the content in a window too short for everything (D6). Only D3 holds a part
-back.
+**Answered on 30/11/2026 (DSA-44, D1 to D6; applied by DSA-131).** Indiane confirmed that the six decisions apply while the `nph-dialog` exists in the code (`nph-command` mounts it, P123), all as recommended.
+D1: every dialog stacks its footer buttons by itself below `md`, one per line at full width, the primary on top; `actions` loses its effect, is deprecated and leaves in 6.0.0 (item 9). D2: 16 px between the dialog and the edge of a small window, `layout/margin-compact`. D3: the highlight icon, a new property `status` (`info`, `success`, `warning`, `error`; none by default) that draws a 40 px box (`dialog/highlight-padding` 8 around a solid icon of `dialog/highlight-icon-size` 24, radius `dialog/highlight-radius` 8) before the title, aligned to its top, at `space/inline` from it; the box takes `dialog/highlight-<status>-surface` and the icon `dialog/highlight-<status>-icon`, with `circle-info`, `circle-check`, `triangle-exclamation` and `circle-xmark`; the icon is `aria-hidden`, the title carries the meaning. D4: the header line runs inside the padding. D5: a click on the veil does not close by default (`close-on-backdrop` turns it on). D6: the content keeps one control row and the window scrolls as a whole when it does not fit. D2, D4, D5 and D6 change nothing in the code.
+**Known limit.** Below `md` the primary sits on top by `column-reverse` while the DOM keeps it last, so Tab runs from the bottom line up (audit finding `UX-dialog-1`, WCAG 1.3.2 and 2.4.3, low risk). The answer of D1 does not change it; it is recorded in the sheet.
 
 **Status.** Anatomy and behavior accepted by Indiane on 21/10/2026; the plan approved by Elvys on
 22/10/2026. API and semantics are reviewed in the pull request that brings them; the merge is the
@@ -3918,7 +3944,7 @@ here by its own decision, as in P66, P68, P73 and P76. The names follow P64.
    halo `focus/halo-error`; `disabled` takes `color/muted` and `state/disabled-opacity` on the
    whole field and wins over `invalid`, with no `aria-invalid`. The board does not name the hover
    border, the halo width, the opacity token or which of disabled and error wins: the piece
-   follows `nph-input` (DSA-16, D3 to D5), and D1 of DSA-41 asks Indiane to confirm.
+   follows `nph-input` (DSA-16, D3 to D5); Indiane confirmed it on 30/11/2026 (D1 of DSA-41).
 
 9. **Invalid input.** The piece draws nothing and emits one `console.error` per cause, only in
    development, when `length` is not 4 or 6 and when `size` is not `default` or `large`. The
@@ -4023,7 +4049,8 @@ size. The names follow P64.
    its line breaks. The two divergences:
    1. **Enter writes a new line.** It does not submit the form, so the Enter rule of P80 item 2
       does not apply, and the piece has no `keydown` of its own.
-   2. **`readonly` exists.** P80 left a read-only state out of `nph-input`; the evidence gives
+   2. **`readonly` exists.** P80 left a read-only state out of `nph-input` (it came in on
+      30/11/2026, DSA-131, drawn as this one); the evidence gives
       `state=leitura` here. `readonly` is the native one of the inner `<textarea>`: the field is
       focusable and selectable, stays in the form data and is out of validation, as the native
       one. It draws no hover, no error look and no `aria-invalid`, because the evidence says
@@ -4087,7 +4114,8 @@ size. The names follow P64.
 - **The `actions` slot and no `footer` property**, the footer on by its content.
 - **`field-sizing: content`** for the growth, and its limit.
 - **The padding and the width** (D-1, D-4), the focus in `readonly` (D-2), the arrangement of
-  the footer (D-3) and the opacity of a disabled action (D-5), which wait for Indiane.
+  the footer (D-3) and the opacity of a disabled action (D-5). D-2 was answered on 30/11/2026
+  (DSA-38 D-2): the field shows its focus in `readonly`, as the code does.
 
 **Source.** Frame `nph-textarea` (`1632:24`), documentation `1922:642` and set `1632:22` of the
 Figma file `DS-IA-NEPHOS 5.0`, accepted by Indiane on 16/10/2026, with the Figma UX QA and the
