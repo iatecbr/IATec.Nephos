@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=README.md | source-sha256=b58dc272b2fa5c256fe9bec10b530ce2a2504ff47f5dd2eac745314237f43467 | status=revisado -->
+<!-- i18n: lang=es | source=README.md | source-sha256=ff4ddceefda4ac12cb4317c0c5d22911f5eac62608aeefb61382198fb308015b | status=revisado -->
 
 # Nephos 5.0
 
@@ -175,7 +175,7 @@ en Figma.
 
 Todo pull request lo revisa Copilot en GitHub, con la solicitud hecha al
 abrirse y de nuevo después de cada ronda de correcciones; no se pide revisor
-humano. Elvys hace el merge.
+humano. Elvys o Helielton hace el merge.
 
 ## Primer recorte P0
 

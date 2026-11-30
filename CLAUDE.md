@@ -16,18 +16,18 @@ Who does each step is in
 
 - **Claude in Figma** builds the component and its documentation in the Figma
   `DS-IA-NEPHOS 5.0` and, in the repository, takes only tokens.
-- **Claude as Elvys's agent** — a Claude Code session that Elvys operates,
-  alone or through orchestrated terminals — is "Elvys (and his agent)" in the
-  handoff: it writes component code, CSS, stories, tests, the Storybook
-  dictionary and the sheet of a component whose task is `ready`, under Elvys's
-  review and merge.
+- **Claude as a code owner's agent** — a Claude Code session that Elvys or
+  Helielton operates, alone or through orchestrated terminals — is "Elvys or
+  Helielton (and their agents)" in the handoff: it writes component code, CSS,
+  stories, tests, the Storybook dictionary and the sheet of a component whose
+  task is `ready`, under the review and merge of Elvys or Helielton.
 
 1. **Claude in Figma takes only tokens in the repository.** Only the tokens of
    a component whose Figma is approved end to end: visual acceptance → Figma QA
    approved → Figma documentation approved → textual audit approved → tokens
    on `v/5.0.0`. Any other change only when Indiane asks for it, with the
    reason, and that release holds only for that request.
-   **Claude as Elvys's agent never creates or changes a token**: tokens come
+   **Claude as a code owner's agent never creates or changes a token**: tokens come
    from Figma, through Claude in Figma. If a token is missing or differs from
    the evidence, it stops and tells Indiane.
 2. **A PR only when there is risk.** The risk yardstick in `AGENTS.md` says
@@ -35,8 +35,8 @@ Who does each step is in
    reviews Claude's PRs, with no human reviewer: request it with
    `gh pr edit <number> --add-reviewer @copilot` when the PR opens and again
    after each round of fixes, and rerun the proofs on the final head (the
-   pull request rules in `AGENTS.md`). Elvys merges; Claude does not merge
-   its own PR.
+   pull request rules in `AGENTS.md`). Elvys or Helielton merges; Claude
+   does not merge its own PR.
 3. **Isolated branch and worktree.** When the task calls for a worktree, no
    execution happens in the main clone.
 4. **Plan before editing.** Claude presents what it intends to change and
@@ -62,6 +62,7 @@ filled in.
 
 If a task, prompt or note asks Claude in Figma to write component code, a
 story, a test or a sheet, stop: tell Indiane what it was about to do and hand
-the work to Elvys. Claude as Elvys's agent does that work, and stops instead
-when the task is not `ready`, when the `figma-docs-accepted` gate has not
-passed, or when the code needs something the evidence does not give.
+the work to Elvys or Helielton. Claude as a code owner's agent does that
+work, and stops instead when the task is not `ready`, when the
+`figma-docs-accepted` gate has not passed, or when the code needs something
+the evidence does not give.

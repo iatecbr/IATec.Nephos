@@ -80,8 +80,9 @@ Before analyzing, proposing, editing or implementing:
   merge is the approval: after it, the decision is not left "awaiting review",
   and no review is requested on an already closed pull request.
 - Copilot (`copilot-pull-request-reviewer`) reviews every pull request; no
-  human reviewer is requested. Elvys merges the pull requests, his own and
-  the ones Claude opens; Claude does not merge its own pull request.
+  human reviewer is requested. Elvys or Helielton merges the pull requests,
+  their own and the ones Claude opens; Claude does not merge its own pull
+  request.
 - Whoever opens a pull request requests the Copilot review in the same step:
   `gh pr edit <number> --add-reviewer @copilot`.
 - Every review thread gets a reply. A defect is fixed with a regression
@@ -142,12 +143,13 @@ Before analyzing, proposing, editing or implementing:
 ## The order of a component
 
 **Accepted Figma documentation → local code → final sheet → review and PR.**
-It holds for every agent. Component code and sheets are written by Elvys and
-his agent; Claude in Figma takes only tokens. Who does each step, and what to
-do when Indiane sends a component to code, is in
+It holds for every agent. Component code and sheets are written by Elvys or
+Helielton and their agents; Claude in Figma takes only tokens. Who does each
+step, and what to do when Indiane sends a component to code, is in
 [`docs/operacao/component-handoff.md`](docs/operacao/component-handoff.md).
-A **component task** is one that declares `owner: "elvys"` and a filled-in
-`piece` in `docs/operacao/tarefas/<ID>.md`.
+A **component task** is one that declares `owner: "elvys"` or
+`owner: "helielton"` and a filled-in `piece` in
+`docs/operacao/tarefas/<ID>.md`.
 
 1. **Before any component code**, the documentation of the piece in the Figma
    `DS-IA-NEPHOS 5.0` must be **accepted by whoever accepts its level** —
@@ -178,8 +180,10 @@ tasks with `owner: "claude-code"`. Full contract in
 
 ## Prohibitions
 
-- NEVER implement Nephos with React, Vue, Angular, Svelte or another
-  framework. They are consumption environments, not the authoring technology.
+- NEVER write a component with React, Vue, Angular, Svelte or another
+  framework: a component is written only in Lit. A framework package
+  (`packages/<framework>`, P144) only exposes the custom elements to its
+  framework and carries no markup, CSS or behavior of its own.
 - NEVER use Tailwind or another utility CSS framework.
 - NEVER install shadcn/ui, Radix or another component library. Obra is a
   visual and structural reference, not a code dependency.
@@ -262,7 +266,9 @@ component contract and the validation base (P21). The Azure Pipeline
 package to the private feed (P75); the Storybook has its own pipeline,
 `azure-pipelines.storybook.yml`, which builds it on pull requests and
 publishes it as the private Build artifact `files` on every merge into
-`v/5.0.0` and on `v5.*` tags (P19).
+`v/5.0.0` and on `v5.*` tags (P19). P144 makes the repository an npm
+workspaces monorepo, with `@iatec/nephos` in `packages/web-components`; until
+the move of `DSA-134` lands, the package still lives at the root, in `src/`.
 
 The technical tokens live in `src/tokens/source/*.tokens.json`, in the layers
 `core`, `theme` and `semantic`, with the generated CSS in

@@ -99,6 +99,7 @@ P62.4 subsection for the detail).
 | **P141** | API and semantics of `nph-tree-table`, built on `nph-data-table` | 26/11/2026 | Low now. No piece consumes the tree table yet; a units by region list, an account plan and a project with stages will, and changing the rows (`children`, `branch`, `error`), `nph-row-load`, the cascade of `selected`, the error row and its roles, the Tab stop of the row or the protected members `nph-table` and `nph-data-table` now offer later requires redoing every consumer. | Documentation accepted by the design owner on 22/11/2026; D-1 and D-2 of DSA-102 answered the same day. API and semantics reviewed in the pull request that brings them |
 | **P142** | `nph-button`: the corners at a junction, the focus halo hook and the tooltip of an icon-only menu trigger (extends P116 and P77) | 26/11/2026 | Low now. No piece consumes the hooks yet; `nph-split-button` (DSA-109) will, and renaming a hook or changing the rule of the tooltip later requires redoing the consumer. | Pend. 2, 7, 12 and 13 of the `nph-split-button` accepted by the design owner on 22/11/2026 and kept on 23/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P143** | API and semantics of `nph-rich-text-editor`, Lexical as the editing library and the square `nph-togglebutton` | 30/11/2026 | Low now. No piece consumes it yet; a comment, a task description or a note will, and changing `value` and its clean marks, the `texts` property, the events, the link rule, the editing library or the `shape` of the `nph-togglebutton` later requires redoing every consumer. The editing library was chosen by the code owner on 30/11/2026 | Anatomy and behavior: documentation accepted by Indiane on 22/11/2026 and D-1 answered on 23/11/2026. API and semantics reviewed in the pull request that brings them |
+| **P144** | The repository as an npm workspaces monorepo, with `@iatec/nephos` in `packages/web-components` (amends P03 and P75) | 30/11/2026 | Medium. Every path of the package changes once, in `DSA-134`; changing the folder, the names or the lockstep later moves the package and its documents again, and the framework packages will depend on them | Agreed by Helielton and Elvys on 27/11/2026. Reviewed in the pull request that brings it, where Indiane's confirmation is requested, because she adopted P03 |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -212,6 +213,11 @@ the versioned JSON goes in `source/`, the generated CSS goes in `generated/`.
 includes the stories in `src/components/**/*.stories.ts`, and the structure started
 using TypeScript according to this pattern. The history of this divergence explains the
 scope of P03; it does not authorize future changes.
+
+**Annotation of 30/11/2026.** P144 keeps this pattern and moves it, as it is, into the
+package folder `packages/web-components/`: `src/components/<name>/`, `src/tokens/source/`,
+`src/tokens/generated/`, `src/styles/` and `src/shared/` live under that folder, and `docs/`
+stays at the root. Until the move of `DSA-134` lands, the paths above still hold at the root.
 
 **Status.** Decision adopted by Indiane on 24/08/2026 — reviewed and approved
 by Elvys on 28/08/2026.
@@ -826,8 +832,10 @@ whoever already uses it:
 - the keys of the task, context and evidence JSON, the keys of the token JSON
   and the keys of the specs' YAML;
 - the command-line flags, the script names in `package.json` and the
-  file names cited in a command recorded in `docs/operacao/` (today, only
-  `scripts/verificar-operacao.mjs`);
+  file names cited in a command recorded in `docs/operacao/` (today
+  `scripts/verificar-operacao.mjs`, and `scripts/build-tokens.mjs` and
+  `scripts/test-invariance.mjs`, which the gates of `DSA-81` and `DSA-84` run;
+  the list was completed on 30/11/2026, with P144);
 - the public names, which are already English: `nph-*` tags, properties, custom
   properties and the `data-nph-*` attributes;
 - the text shown to whoever reads: test description, messages and the text of
@@ -1772,6 +1780,13 @@ with `npm publish --tag rc` (run 609226), and Azure Artifacts, like the npm regi
 only exception to "a release candidate never takes `latest`": `5.0.0-rc.2` and later go only to
 `rc`, so `latest` stays on `rc.1` until a stable version is published. A consumer installs a
 release candidate by its exact version or with `@rc`, never without a tag (`docs/release.md`).
+
+**Annotation of 30/11/2026.** P144 moves this package to `packages/web-components` of an npm
+workspaces monorepo. The name, the `exports`, the files and the content of the tarball do not
+change, and the paths of item 11 move with the package. Item 4 holds for this package: it ships
+custom elements only, with no wrapper. A framework package, later, is a separate package,
+`@iatec/nephos-<framework>`, that only exposes these custom elements to its framework; P144
+creates none.
 
 **Status.** Approved by Elvys on 19/10/2026. It amends P70, which Indiane adopted on
 15/10/2026: her confirmation is requested in the review of the pull request that brings
@@ -10840,6 +10855,74 @@ trigger inside the `nph-toolbar`, has `aria-expanded` and a roving `tabindex` on
 human decision.
 **Status.** Documentation accepted on 22/11/2026; D-1 answered on 23/11/2026; the library chosen on 30/11/2026. API and semantics are reviewed in the pull
 request that brings them; the merge is the approval.
+---
+
+## P144 — The repository as an npm workspaces monorepo, with `@iatec/nephos` in `packages/web-components` (amends P03 and P75)
+
+**Technical conflict.** The repository will also hold the Angular, React and Vue packages of Nephos, and three current rules
+stop that: P03 fixes the layout at `src/components/<name>/` at the root, P75 item 4 says "custom elements only", and `AGENTS.md`
+and `design.md` §1 rule 2 forbid frameworks without telling writing a component apart from exposing one. No decision mentions a
+monorepo or workspaces.
+
+**Decision.** Agreed by Helielton and Elvys in the meeting of 27/11/2026, at 11:00. The move is task `DSA-134`.
+
+1. **Layout.** The repository root is a private package, `nephos-monorepo`, with the npm workspaces `["packages/*"]`. The Web
+   Components package lives in `packages/web-components`: its `package.json` (`exports`, `files`, `publishConfig`, the peers and
+   the package scripts), `src/` (`components`, `tokens`, `styles` and `shared`, with the P03 pattern inside), `assets/illustrations/`,
+   the scripts `build-lib`, `test-package` and `test-package.browser.test`, and `vite.config.lib.ts`, `vitest.package.config.ts`,
+   `custom-elements-manifest.config.mjs` and `tsconfig.build.json`. The root keeps `.storybook/`, `stories/`, `docs/`, `fichas/`,
+   `design.md`, `AGENTS.md`, `CLAUDE.md`, `GOVERNANCA.md`, the READMEs, `LICENSE`, the repository scripts in `scripts/`,
+   `tsconfig.json`, `vitest.config.ts`, `cspell.config.yaml`, the two pipelines, `.npmrc.pipeline` and the single `package-lock.json`.
+2. **The folder name is the distribution target**, written in full: `web-components`, next to `angular`, `react` and `vue` later.
+   The public name does not follow the folder.
+3. **The token scripts stay at the root.** `scripts/build-tokens.mjs`, `scripts/test-invariance.mjs` and `scripts/tokens-lib.mjs`
+   do not move: the gates of `DSA-81` and `DSA-84` run the first two, and P64 freezes the file names cited in a command of
+   `docs/operacao/`. Only their default paths change, resolved from the script itself.
+4. **The path rule.** A code comment inside the package names a path from the package. Every other text of the repository names
+   a path from the root.
+5. **Names.** The repository stays `IATec.Nephos`; the root is `nephos-monorepo`, private; the package stays `@iatec/nephos`. The
+   framework packages, later, are `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue`, in `packages/<framework>`.
+6. **Only npm.** npm workspaces give the structure, with no orchestrator, and `npm version` moves the version; no dependency is
+   added. The `devDependencies` stay in the root `package.json`, and the package declares only its `peerDependencies`. The root
+   keeps every `npm run <x>` name: `build:tokens` and `test:tokens` as today, and `build:lib`, `test:package` and `pack:check`
+   passed to `npm run <x> -w @iatec/nephos`. `version:rc` runs
+   `npm version prerelease --preid rc -w @iatec/nephos --no-git-tag-version`.
+7. **Lockstep.** Every package follows the version of `@iatec/nephos`. The tag stays `v5.0.0-rc.N`, on the merge commit, as
+   `docs/release.md` says.
+8. **The published package does not change.** `npm pack -w @iatec/nephos` packs the same files as before the move, with the
+   same name, version, `exports`, `files`, `publishConfig` and peers, and every file of `dist/` byte for byte, except the order
+   of the modules in `custom-elements.json`, which the analyzer does not fix between two runs. The `package.json` in the tarball
+   differs only in `scripts` and `devDependencies`, which item 6 moves. The `prepack` of the package copies the three README
+   files and `LICENSE` from the root (npm packs every `README*`), and `postpack` removes the copies; Git ignores them.
+9. **A framework package is an output of the custom elements.** A component is written only in Lit. A framework package only
+   exposes the custom elements of `@iatec/nephos` to its framework and carries no markup, CSS or behavior of its own.
+
+**The design and task flow does not change.** In `docs/operacao/`: the schema, the six states, the `figma-docs-accepted` gate,
+`DOCS_ACCEPTORS`, the evidence format, V01 to V32, `--proxima`, `--exemplos` and `--gerar-metadata`. The paths of the scripts
+cited in commands: `scripts/verificar-operacao.mjs`, `scripts/build-tokens.mjs` and `scripts/test-invariance.mjs`. `fichas/`,
+`design.md`, the order of `component-handoff.md`, the `npm run` names and the Storybook artifact `files`. What changes is where
+the tokens and the components live: `packages/web-components/src/tokens/source/` and `packages/web-components/src/components/`.
+`CLAUDE.md`, `AGENTS.md` and the documents Claude reads change in the same pull request as the move, and two guards fail a file
+written under the old path: `build-tokens.mjs` if `src/tokens/` comes back at the root, and `test-naming.mjs` if `src/` does.
+`--proxima` and `--exemplos` are compared before and after the move.
+
+**Code owners.** In the same meeting, Elvys named Helielton responsible for the project next to him. Either of them owns a
+component task, writes component code and sheets with his agent, and merges the pull requests, under the rules of `AGENTS.md`;
+`helielton` is a valid task `owner`.
+
+**Reason.** The framework packages expose the custom elements, so they belong next to them: one repository keeps them under the
+same proofs, the same version and the same review. npm workspaces do it with the package manager the repository already uses,
+and a folder per distribution target leaves room for them without moving the package again.
+
+**Out of scope.** Creating or generating a framework package, and how the version moves the dependency between workspaces, which
+is for the task of the framework packages. Adding `@slot`, `@csspart`, `@cssprop` or `@fires` to the components for the manifest.
+Renaming the repository or the pipelines. Rewriting the history: the done tasks, the evidence and `docs/validation/angular-rc2/`
+keep the paths of their time. Creating or changing a token.
+
+**Status.** Agreed by Helielton and Elvys on 27/11/2026, at 11:00. It amends P03, which Indiane adopted on 24/08/2026, and P75:
+her confirmation is requested in the review of the pull request that brings this decision. Reviewed in that pull request; the
+merge is the approval.
+
 ---
 
 ## How to change one of these decisions

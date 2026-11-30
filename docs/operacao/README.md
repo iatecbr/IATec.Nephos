@@ -97,7 +97,7 @@ ignored key.
 | `goal` | string | one sentence; what the task delivers |
 | `phase` | `F0` to `F7` | the phase in the phase plan |
 | `approved_order` | integer ≥ 1 | unique among the tasks that are not `done` |
-| `owner` | enum | `indiane`, `thassila`, `claude-code`, `claude-figma`, `copilot`, `elvys` |
+| `owner` | enum | `indiane`, `thassila`, `claude-code`, `claude-figma`, `copilot`, `elvys`, `helielton` |
 | `state` | enum | the six below |
 | `piece` | string or `null` | `nph-<name>` for a component, `blocos/<name>` for a block; when filled in, requires `fichas/<piece>.md` in `in-review` and `done` — see §2b |
 | `dependencies` | list of IDs | may be empty |
@@ -145,9 +145,9 @@ word `done`: it opens the evidence file.
 
 ## 2b. The documentation lock: Figma → local code → spec → review
 
-A **component task** is one with `piece` filled in; its owner is `elvys`
-(see [`component-handoff.md`](component-handoff.md)). The verifier enforces the
-order below: `V28` and `V31` on every task, `V30` only on tasks with
+A **component task** is one with `piece` filled in; its owner is `elvys` or
+`helielton` (see [`component-handoff.md`](component-handoff.md)). The verifier
+enforces the order below: `V28` and `V31` on every task, `V30` only on tasks with
 `owner: "claude-code"`:
 
 | Moment | What must already exist | Who enforces it |
