@@ -555,9 +555,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the scheduler/* tokens and the event/<color>-* tokens, the colors they point to and the global focus/* tokens"
   decision: "P120 — nph-scheduler: API and semantics"
-  tests: "src/components/nph-scheduler/nph-scheduler.test.ts"
+  tests: "packages/web-components/src/components/nph-scheduler/nph-scheduler.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-scheduler/nph-scheduler.stories.ts and nph-scheduler.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-scheduler/nph-scheduler.stories.ts and nph-scheduler.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-scheduler documentation 6151:11160, sets 6142:1744 and 6141:9258"
 ---
 
@@ -765,9 +765,9 @@ phone; the open event with the popover beside it.
   was accepted in Figma (frame `6151:11160`, sets `6142:1744` and `6141:9258`); the property names,
   the data by property, the events, the slots, the labels and the keyboard order are a technical
   proposal of this implementation.
-- **Tests:** `src/components/nph-scheduler/nph-scheduler.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-scheduler/nph-scheduler.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-scheduler/nph-scheduler.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-scheduler/nph-scheduler.stories.ts` (Validation) and
   `nph-scheduler.docs.stories.ts` (Docs).
 - **Figma:** `nph-scheduler` documentation frame (`6151:11160`), sets `6142:1744` and `6141:9258`,
   in `DS-IA-NEPHOS 5.0`.

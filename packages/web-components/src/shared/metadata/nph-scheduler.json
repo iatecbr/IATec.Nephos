@@ -571,9 +571,9 @@
   "sources": {
     "design_md": "design.md, the scheduler/* tokens and the event/<color>-* tokens, the colors they point to and the global focus/* tokens",
     "decision": "P120 — nph-scheduler: API and semantics",
-    "tests": "src/components/nph-scheduler/nph-scheduler.test.ts",
+    "tests": "packages/web-components/src/components/nph-scheduler/nph-scheduler.test.ts",
     "usage_evidence": "no screen consumes it yet",
-    "storybook": "src/components/nph-scheduler/nph-scheduler.stories.ts and nph-scheduler.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-scheduler/nph-scheduler.stories.ts and nph-scheduler.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-scheduler documentation 6151:11160, sets 6142:1744 and 6141:9258"
   }
 }

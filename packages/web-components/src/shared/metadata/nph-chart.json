@@ -400,9 +400,9 @@
   "sources": {
     "design_md": "design.md, the chart rules and the chart tokens",
     "decision": "P139 — nph-chart: API and semantics",
-    "tests": "src/components/nph-chart/nph-chart.test.ts",
+    "tests": "packages/web-components/src/components/nph-chart/nph-chart.test.ts",
     "usage_evidence": "none yet",
-    "storybook": "src/components/nph-chart/nph-chart.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-chart/nph-chart.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-chart set 7653:286, documentation frame 7817:4454"
   }
 }

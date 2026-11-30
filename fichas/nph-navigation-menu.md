@@ -206,9 +206,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the navigation-menu/* tokens, color/primary-surface, color/accent-foreground, color/popover, color/dropdown-border, elevation/dropdown and the global focus/* tokens"
   decision: "P110 — nph-navigation-menu: API and semantics"
-  tests: "src/components/nph-navigation-menu/nph-navigation-menu.test.ts"
+  tests: "packages/web-components/src/components/nph-navigation-menu/nph-navigation-menu.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-navigation-menu/nph-navigation-menu.stories.ts and nph-navigation-menu.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-navigation-menu/nph-navigation-menu.stories.ts and nph-navigation-menu.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-navigation-menu documentation 3977:7913, sets 3969:7897, 3957:6662 and 3957:6722"
 ---
 
@@ -405,9 +405,9 @@ trigger a collapsed row with its arrow, one row open with its links, the current
 - **The repository `design.md`:** the `navigation-menu/*` tokens, the colors they point to and the
   global `focus/*` tokens.
 - **The decision that originated it:** P110.
-- **Tests:** `src/components/nph-navigation-menu/nph-navigation-menu.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-navigation-menu/nph-navigation-menu.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-navigation-menu/nph-navigation-menu.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-navigation-menu/nph-navigation-menu.stories.ts` and
   `nph-navigation-menu.docs.stories.ts`.
 - **Figma:** the `nph-navigation-menu` documentation frame (`3977:7913`), the sets `3969:7897`,
   `3957:6662` and `3957:6722` in `DS-IA-NEPHOS 5.0`.

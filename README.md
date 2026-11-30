@@ -50,7 +50,7 @@ consume; see [`docs/release.md`](docs/release.md).
 
 ## Tokens
 
-The values audited in Figma live in `src/tokens/source/*.tokens.json`. The CSS is
+The values audited in Figma live in `packages/web-components/src/tokens/source/*.tokens.json`. The CSS is
 **generated** from them and **must never be edited by hand**.
 
 ```bash
@@ -116,7 +116,7 @@ followed in current work, unless later technical guidance replaces them.
 |---|---|---|
 | **P01** | Component encapsulation | Open Shadow DOM |
 | **P02** | Customization and CSS surface | CSS custom properties as the public API; `::part` for internal parts; internal classes are not API |
-| **P03** | Project layout | `src/components/<nome>/` holding implementation, CSS, story and test together; `src/tokens/` with `source` and `generated`; `src/styles/`; `src/shared/`; `docs/` |
+| **P03** | Project layout | `packages/web-components/src/components/<nome>/` holding implementation, CSS, story and test together; `packages/web-components/src/tokens/` with `source` and `generated`; `packages/web-components/src/styles/`; `packages/web-components/src/shared/`; `docs/` |
 | **P17** | Token format and consumption | JSON as the versioned source format; CSS custom properties as the generated format |
 | **P19** | Storybook, tests and publishing | Keep `@storybook/web-components-vite`; build on CI for pull requests, as a private artifact |
 | **P20** | Generation tool and theme contract | Style Dictionary v5; `data-nph-brand` and `data-nph-color-scheme` (`light`/`dark`); `com.iatec.nephos` namespace |
@@ -144,7 +144,7 @@ rings.
 |---|---|
 | Token values and visual decisions | Figma `DS-IA-NEPHOS 5.0` |
 | Technical contract and usage rules | `design.md`, at the root of this repository |
-| Versioned token values | `src/tokens/source/*.tokens.json`; see [`docs/tokens.md`](docs/tokens.md) |
+| Versioned token values | `packages/web-components/src/tokens/source/*.tokens.json`; see [`docs/tokens.md`](docs/tokens.md) |
 | Technical decisions P01, P02, P03, P17, P19, P20 and P21 | [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md) |
 | Governance, precedence and preflight | `GOVERNANCA.md` |
 | Agent instructions | `AGENTS.md` and `CLAUDE.md` |

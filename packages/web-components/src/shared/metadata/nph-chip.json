@@ -318,11 +318,11 @@
     "Using a status severity for something that is not a status."
   ],
   "sources": {
-    "design_md": "design.md, the tokens named in the evidence; the chip/* tokens are in src/tokens/source/semantic.tokens.json",
+    "design_md": "design.md, the tokens named in the evidence; the chip/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json",
     "decision": "P100 — nph-chip: API and semantics",
-    "tests": "src/components/nph-chip/nph-chip.test.ts and nph-chip.docs.test.ts",
+    "tests": "packages/web-components/src/components/nph-chip/nph-chip.test.ts and nph-chip.docs.test.ts",
     "usage_evidence": "the mandatory examples of the nph-chip Docs page and of the Examples story",
-    "storybook": "src/components/nph-chip/nph-chip.stories.ts and nph-chip.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-chip/nph-chip.stories.ts and nph-chip.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page NPH — Chip 1626:40, documentation 3077:2240, set 3076:1439, board 3077:807"
   }
 }

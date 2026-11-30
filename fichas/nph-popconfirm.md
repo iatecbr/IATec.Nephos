@@ -276,9 +276,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the popconfirm/* tokens, color/popover, color/popover-foreground, color/muted-foreground, color/border-subtle, status/info, status/warning, color/destructive-on-surface, radius/inset, focus/border, elevation/dropdown and the text styles"
   decision: "P137 — nph-popconfirm: API and semantics"
-  tests: "src/components/nph-popconfirm/nph-popconfirm.test.ts"
+  tests: "packages/web-components/src/components/nph-popconfirm/nph-popconfirm.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-popconfirm/nph-popconfirm.stories.ts"
+  storybook: "packages/web-components/src/components/nph-popconfirm/nph-popconfirm.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-popconfirm documentation 7389:104, set 7222:3568"
 ---
 
@@ -479,8 +479,8 @@ for approval, default type, `sm`, no arrow.
 - **The repository `design.md`:** the `popconfirm/*` tokens, the colors they point to,
   `elevation/dropdown` and the text styles.
 - **The decision that originated it:** P137.
-- **Tests:** `src/components/nph-popconfirm/nph-popconfirm.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-popconfirm/nph-popconfirm.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-popconfirm/nph-popconfirm.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-popconfirm/nph-popconfirm.stories.ts`.
 - **Figma:** the `nph-popconfirm` documentation frame (`7389:104`) and the set `7222:3568` in
   `DS-IA-NEPHOS 5.0`.

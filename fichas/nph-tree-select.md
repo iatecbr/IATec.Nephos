@@ -400,9 +400,9 @@ anti_patterns:
 sources:
   design_md: "design.md, tree-select/*, layout/input-width, layout/multi-combobox-width, layout/max-list-height, color/popover, color/border-subtle, color/skeleton, skeleton/background, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/background, color/muted, color/muted-foreground, color/foreground, color/accent, color/primary-surface, color/primary-on-surface, status/error, focus/*, state/disabled-opacity, control/height-*, space/control-padding, space/inline, space/inline-tight, radius/control, radius/container, radius/full, border/width, elevation/dropdown, text/body-md and text/label-sm; select/*, combobox/* and multi-combobox/* border and height in the token source"
   decision: "P138 — API and semantics of nph-tree-select; the tree rows are shared with nph-tree as a module (the same path as P95), the form pattern is P80 and the field contract is P83"
-  tests: "src/components/nph-tree-select/nph-tree-select.test.ts"
+  tests: "packages/web-components/src/components/nph-tree-select/nph-tree-select.test.ts"
   usage_evidence: "the Examples story of the nph-tree-select Validation page"
-  storybook: "src/components/nph-tree-select/nph-tree-select.stories.ts"
+  storybook: "packages/web-components/src/components/nph-tree-select/nph-tree-select.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-tree-select documentation frame 7145:9081, root 6339:6323, sets 6339:8107 (field) and 6339:8110 (panel), appendix 7149:38729"
 ---
 
@@ -631,13 +631,13 @@ ancestors.
   `space/control-padding`, `space/inline`, `space/inline-tight`, `radius/control`,
   `radius/container`, `radius/full`, `border/width`, `elevation/dropdown`, `text/body-md` and
   `text/label-sm`. The `border`, `border-bottom` and `height` tokens of `select`, `combobox`
-  and `multi-combobox` are in `src/tokens/source/semantic.tokens.json`.
+  and `multi-combobox` are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P138, the API and semantics of `nph-tree-select`; the
   form pattern is P80, the field contract is P83, the tree is P118 and the shared rows follow
   the path of P95.
-- **Tests:** `src/components/nph-tree-select/nph-tree-select.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-tree-select/nph-tree-select.test.ts`.
 - **Usage evidence:** the Examples story of the `nph-tree-select` Validation page.
-- **Storybook:** `src/components/nph-tree-select/nph-tree-select.stories.ts` (Validation).
+- **Storybook:** `packages/web-components/src/components/nph-tree-select/nph-tree-select.stories.ts` (Validation).
 - **Figma:** the `nph-tree-select` documentation frame (`7145:9081`), root `6339:6323`, sets
   `6339:8107` (field) and `6339:8110` (panel) and appendix `7149:38729` in
   `DS-IA-NEPHOS 5.0`.

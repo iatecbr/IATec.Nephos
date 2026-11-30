@@ -155,9 +155,9 @@ anti_patterns:
 sources:
   design_md: "design.md, section on color/tooltip, color/tooltip-foreground, layout/max-tooltip-width, layout/max-tooltip-height, radius/inner, elevation/dropdown, space/inline and the motion roles"
   decision: "P77 — nph-tooltip: any element, hover and focus, which amends P65 and P62.6, with its amendment of 22/10/2026 (DSA-48) and the amendment of P127 (DSA-82): an element out of the Tab order by tabindex gets the balloon"
-  tests: "src/components/nph-tooltip/nph-tooltip.test.ts"
+  tests: "packages/web-components/src/components/nph-tooltip/nph-tooltip.test.ts"
   usage_evidence: "nph-label, through the info trigger"
-  storybook: "src/components/nph-tooltip/nph-tooltip.stories.ts and nph-tooltip.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-tooltip/nph-tooltip.stories.ts and nph-tooltip.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-tooltip board 1241:3, frame 1237:5 and component 1237:3"
 ---
 
@@ -351,9 +351,9 @@ truncation and without breaking words.
   motion roles.
 - **The decision that originated it:** P65, of 05-10-2026, amended by P77 and by its amendment of
   22-10-2026 (DSA-48).
-- **Tests:** `src/components/nph-tooltip/nph-tooltip.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-tooltip/nph-tooltip.test.ts`.
 - **Usage evidence:** `nph-label`, through the `info` trigger.
-- **Storybook:** `src/components/nph-tooltip/nph-tooltip.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-tooltip/nph-tooltip.stories.ts` and
   `nph-tooltip.docs.stories.ts`.
 - **Figma:** `nph-tooltip` board (`1241:3`), frame (`1237:5`) and component `1237:3` in
   `DS-IA-NEPHOS 5.0`.

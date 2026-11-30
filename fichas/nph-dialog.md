@@ -291,9 +291,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/dialog, color/dialog-foreground, color/dialog-separator, button/secondary-solid-background, icon-button/secondary-solid-background, overlay/scrim, elevation/modal, radius/overlay, space/overlay-padding, space/stack, space/stack-snug, space/inline-loose, layout/dialog-*, the motion roles and the md breakpoint of tokens_breakpoint"
   decision: "P87 — nph-dialog: API and semantics, 22-10-2026; D1 to D6 of DSA-44 answered on 2026-11-30 and applied by DSA-131; DSA-64 D-1 — the solid secondary keeps its own background inside the dialog; P123 — the three options and the close origins brought by nph-command"
-  tests: "src/components/nph-dialog/nph-dialog.test.ts, nph-dialog.options.test.ts and nph-dialog.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-dialog/nph-dialog.test.ts, nph-dialog.options.test.ts and nph-dialog.docs.test.ts"
   usage_evidence: "pending — no approved screen consumes the dialog yet"
-  storybook: "src/components/nph-dialog/nph-dialog.stories.ts and nph-dialog.docs.stories.ts, with the examples in nph-dialog.fixtures.stories.ts"
+  storybook: "packages/web-components/src/components/nph-dialog/nph-dialog.stories.ts and nph-dialog.docs.stories.ts, with the examples in nph-dialog.fixtures.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Dialog 1368:2, highlight icon board 8566:74275 and part .nph-dialog/destaque 8566:74299"
 ---
 
@@ -499,10 +499,10 @@ sets the width; a wide content in `lg`, a list, with both lines on, where only t
   highlight icon (D3) change the code; D2, D4, D5 and D6 confirm it.
 - **The options of the palette:** P123 amends P87 with `hide-heading`, `no-padding`, `close-on-backdrop`
   and `requestClose`; the amendment of DSA-85 adds `top-offset`.
-- **Tests:** `src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts` and
   `nph-dialog.docs.test.ts`.
 - **Usage evidence:** pending — no approved screen consumes the dialog yet.
-- **Storybook:** `src/components/nph-dialog/nph-dialog.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-dialog/nph-dialog.stories.ts` and
   `nph-dialog.docs.stories.ts`, with the examples in `nph-dialog.fixtures.stories.ts`.
 - **Figma:** the highlight icon board `8566:74275` and the part `.nph-dialog/destaque`
   `8566:74299` in `DS-IA-NEPHOS 5.0`, page `NPH — Dialog` (`1368:2`).

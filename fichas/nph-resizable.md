@@ -261,9 +261,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the resizable/* tokens, color/border-strong, focus/border, state/disabled-opacity, control/height-compact, control/height-large and space/container-padding"
   decision: "P128 — API and semantics of nph-resizable, 17-11-2026"
-  tests: "src/components/nph-resizable/nph-resizable.test.ts and nph-resizable.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-resizable/nph-resizable.test.ts and nph-resizable.docs.test.ts"
   usage_evidence: "none in code yet; the accepted frame shows a list and reading pane, a nested group and a collapsed panel with skeleton content"
-  storybook: "src/components/nph-resizable/nph-resizable.stories.ts and nph-resizable.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-resizable/nph-resizable.stories.ts and nph-resizable.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-resizable documentation frame 5123:2641, root 5112:1850, set 5112:1849 and handle set 5099:172"
 ---
 
@@ -446,11 +446,11 @@ its collapsed size, the chevron points away and the button restores it.
   `focus/border`, `state/disabled-opacity`, `control/height-compact`, `control/height-large` and
   `space/container-padding`.
 - **The decision that originated it:** P128, of 17-11-2026.
-- **Tests:** `src/components/nph-resizable/nph-resizable.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-resizable/nph-resizable.test.ts` and
   `nph-resizable.docs.test.ts`.
 - **Usage evidence:** none in code yet. The accepted frame shows a list and reading pane, a nested
   group and a collapsed panel.
-- **Storybook:** `src/components/nph-resizable/nph-resizable.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-resizable/nph-resizable.stories.ts` and
   `nph-resizable.docs.stories.ts`.
 - **Figma:** the documentation frame `5123:2641`, the root `5112:1850`, the set `5112:1849` and
   the handle set `5099:172` in `DS-IA-NEPHOS 5.0`.

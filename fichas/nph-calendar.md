@@ -402,9 +402,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the calendar/* tokens, color/foreground, color/muted-foreground, color/accent, color/accent-foreground, color/primary, color/primary-foreground, color/primary-surface, color/primary-on-surface, color/primary-text, focus/*, state/disabled-opacity, control/height-*, space/container-padding, space/inline, text/body-md, text/label-md and text/label-sm"
   decision: "P133 — nph-date-picker and nph-calendar: API and semantics"
-  tests: "src/components/nph-calendar/nph-calendar.test.ts and nph-calendar.logic.test.ts"
+  tests: "packages/web-components/src/components/nph-calendar/nph-calendar.test.ts and nph-calendar.logic.test.ts"
   usage_evidence: "the panel of nph-date-picker uses it; no other screen consumes it yet"
-  storybook: "src/components/nph-calendar/nph-calendar.stories.ts and nph-calendar.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-calendar/nph-calendar.stories.ts and nph-calendar.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, documentation frame 6673:62837, root 6662:55010, sets 6666:32 and 6662:56378, grid 4015:28204 and day 4015:28020"
 ---
 
@@ -661,9 +661,9 @@ function that says a holiday, and `size` `large` on a touch screen.
   `state/disabled-opacity`, `control/height-*`, `space/container-padding`, `space/inline` and the text
   roles `text/body-md`, `text/label-md` and `text/label-sm`.
 - **The decision that originated it:** P133, `nph-date-picker` and `nph-calendar`: API and semantics.
-- **Tests:** `src/components/nph-calendar/nph-calendar.test.ts` and `nph-calendar.logic.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-calendar/nph-calendar.test.ts` and `nph-calendar.logic.test.ts`.
 - **Usage evidence:** the panel of `nph-date-picker` uses it; no other screen consumes it yet.
-- **Storybook:** `src/components/nph-calendar/nph-calendar.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-calendar/nph-calendar.stories.ts` and
   `nph-calendar.docs.stories.ts`.
 - **Figma:** the documentation frame (`6673:62837`) and the root (`6662:55010`), the sets `6666:32` and
   `6662:56378`, the grid `4015:28204` and the day `4015:28020` in `DS-IA-NEPHOS 5.0`.

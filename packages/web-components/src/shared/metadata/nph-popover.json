@@ -246,9 +246,9 @@
   "sources": {
     "design_md": "design.md, the popover/* tokens, color/popover, color/popover-foreground, color/muted-foreground, color/border-subtle, elevation/dropdown, text/heading-sm, text/body-sm and the motion roles",
     "decision": "P111 — nph-popover: API and semantics",
-    "tests": "src/components/nph-popover/nph-popover.test.ts",
+    "tests": "packages/web-components/src/components/nph-popover/nph-popover.test.ts",
     "usage_evidence": "no screen consumes it yet",
-    "storybook": "src/components/nph-popover/nph-popover.stories.ts and nph-popover.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-popover/nph-popover.stories.ts and nph-popover.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-popover documentation 4749:5857, set 4727:1544"
   }
 }

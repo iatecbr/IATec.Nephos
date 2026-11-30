@@ -229,9 +229,9 @@
   "sources": {
     "design_md": "design.md, the hover-card/* tokens, color/subtle-foreground, color/popover, color/border-subtle, color/link, elevation/dropdown, the text roles and the global focus/* tokens",
     "decision": "P112 — nph-hover-card: API and semantics",
-    "tests": "src/components/nph-hover-card/nph-hover-card.test.ts",
+    "tests": "packages/web-components/src/components/nph-hover-card/nph-hover-card.test.ts",
     "usage_evidence": "no screen consumes it yet",
-    "storybook": "src/components/nph-hover-card/nph-hover-card.stories.ts and nph-hover-card.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-hover-card/nph-hover-card.stories.ts and nph-hover-card.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-hover-card documentation frame 4422:2418 on page 4128:31754, component set 4406:1105, examples 4406:1107, 4406:1130 and 4406:1151"
   }
 }

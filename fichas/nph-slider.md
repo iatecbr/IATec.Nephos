@@ -335,9 +335,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/primary, color/primary-border, status/error, focus/*, state/disabled-opacity, icon/size-sm, control/height-large, layout/input-width, space/*, text/label-md and text/caption"
   decision: "P94 — API and semantics of nph-slider; the form pattern is P80 and the field contract is P83"
-  tests: "src/components/nph-slider/nph-slider.test.ts"
+  tests: "packages/web-components/src/components/nph-slider/nph-slider.test.ts"
   usage_evidence: "the Examples section of the nph-slider Docs page"
-  storybook: "src/components/nph-slider/nph-slider.stories.ts and nph-slider.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-slider/nph-slider.stories.ts and nph-slider.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-slider board 1636:46, frame 1925:642 and set 1636:44"
 ---
 
@@ -524,9 +524,9 @@ height (D3). There is no motion of its own.
   the track, the thumb that minus and plus move in `range`, the vertical length, one mark per
   step and the width of the field — are defaults of this implementation that Indiane answered: D2 on 23/11/2026 and
   D1, D3, D4 and D5 on 26/11/2026.
-- **Tests:** `src/components/nph-slider/nph-slider.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-slider/nph-slider.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-slider` Docs page.
-- **Storybook:** `src/components/nph-slider/nph-slider.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-slider/nph-slider.stories.ts` (Validation) and
   `nph-slider.docs.stories.ts` (Docs).
 - **Figma:** board `nph-slider` (`1636:46`), frame `1925:642` and set `1636:44` in
   `DS-IA-NEPHOS 5.0`.

@@ -290,9 +290,9 @@
   "sources": {
     "design_md": "design.md, color/popover-foreground, color/accent, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity",
     "decision": "P91 — API and semantics of nph-select and nph-option; P96 amends it with marker; P134 adds the rich look",
-    "tests": "src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, src/components/nph-rich-option/nph-rich-option.lists.test.ts and src/components/nph-select/nph-select.test.ts",
+    "tests": "packages/web-components/src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, packages/web-components/src/components/nph-rich-option/nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-select/nph-select.test.ts",
     "usage_evidence": "the Option section of the nph-select Docs page",
-    "storybook": "src/components/nph-select/nph-select.stories.ts (the Option story) and nph-select.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-select/nph-select.stories.ts (the Option story) and nph-select.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, option 1357:136 of the nph-select set, in the nph-select frame 1357:160"
   }
 }

@@ -428,9 +428,9 @@
   "sources": {
     "design_md": "design.md, the file-upload/* and file-upload-item/* tokens, the colors they point to and the global focus/* tokens; the file-lines and file-image icons in `icones_nucleo`",
     "decision": "P119 — nph-file-upload: API and semantics",
-    "tests": "src/components/nph-file-upload/nph-file-upload.test.ts and src/components/nph-file-upload-item/nph-file-upload-item.test.ts",
+    "tests": "packages/web-components/src/components/nph-file-upload/nph-file-upload.test.ts and packages/web-components/src/components/nph-file-upload-item/nph-file-upload-item.test.ts",
     "usage_evidence": "no screen consumes it yet",
-    "storybook": "src/components/nph-file-upload/nph-file-upload.stories.ts and nph-file-upload.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-file-upload/nph-file-upload.stories.ts and nph-file-upload.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-file-upload documentation 5311:8328, sets 5297:7473 and 5298:7669"
   }
 }

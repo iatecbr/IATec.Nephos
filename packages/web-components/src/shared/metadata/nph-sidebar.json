@@ -397,9 +397,9 @@
   "sources": {
     "design_md": "design.md, the sidebar/* tokens, focus/border, overlay/scrim, color/primary-text and color/primary; docs/tokens.md",
     "decision": "P116 — nph-sidebar: API and semantics; P124 — the panel menu navigation of nph-sidebar",
-    "tests": "src/components/nph-sidebar/nph-sidebar.test.ts and nph-sidebar.docs.test.ts",
+    "tests": "packages/web-components/src/components/nph-sidebar/nph-sidebar.test.ts and nph-sidebar.docs.test.ts",
     "usage_evidence": "the required examples of the nph-sidebar Docs page",
-    "storybook": "src/components/nph-sidebar/nph-sidebar.stories.ts and nph-sidebar.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-sidebar/nph-sidebar.stories.ts and nph-sidebar.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page NPH — Sidebar 1367:2, documentation 4633:27036, sets 4605:9647, 4605:9612, 4605:9599, 4605:9589 and 4605:9594; panel menu documentation 5928:2591 (page 4128:29872), sets 5607:97 and 5608:168"
   }
 }

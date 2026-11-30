@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=README.md | source-sha256=ff4ddceefda4ac12cb4317c0c5d22911f5eac62608aeefb61382198fb308015b | status=revisado -->
+<!-- i18n: lang=pt-BR | source=README.md | source-sha256=a59ccc64534e504888952d2b9f5cf3ad6b5cc35201346569b4faed6200fdd0a2 | status=revisado -->
 
 # Nephos 5.0
 
@@ -54,7 +54,7 @@ consumir; veja [`docs/release.md`](docs/release.md).
 
 ## Tokens
 
-Os valores auditados no Figma vivem em `src/tokens/source/*.tokens.json`. O CSS
+Os valores auditados no Figma vivem em `packages/web-components/src/tokens/source/*.tokens.json`. O CSS
 é **gerado** a partir deles e **nunca deve ser editado à mão**.
 
 ```bash
@@ -120,7 +120,7 @@ no trabalho atual, salvo orientação técnica posterior que as substitua.
 |---|---|---|
 | **P01** | Encapsulamento dos componentes | Shadow DOM aberto |
 | **P02** | Personalização e exposição de CSS | CSS custom properties como API pública; `::part` para partes internas; classes internas não são API |
-| **P03** | Organização do projeto | `src/components/<nome>/` com implementação, CSS, story e teste juntos; `src/tokens/` com `source` e `generated`; `src/styles/`; `src/shared/`; `docs/` |
+| **P03** | Organização do projeto | `packages/web-components/src/components/<nome>/` com implementação, CSS, story e teste juntos; `packages/web-components/src/tokens/` com `source` e `generated`; `packages/web-components/src/styles/`; `packages/web-components/src/shared/`; `docs/` |
 | **P17** | Formato e consumo de tokens | JSON como formato-fonte versionado; CSS custom properties como formato gerado |
 | **P19** | Storybook, testes e publicação | Manter `@storybook/web-components-vite`; build no CI em pull requests, como artefato privado |
 | **P20** | Ferramenta de geração e contrato de temas | Style Dictionary v5; `data-nph-brand` e `data-nph-color-scheme` (`light`/`dark`); namespace `com.iatec.nephos` |
@@ -147,7 +147,7 @@ os três anéis de foco.
 |---|---|
 | Valores de token e decisões visuais | Figma `DS-IA-NEPHOS 5.0` |
 | Contrato técnico e regras de uso | `design.md`, na raiz deste repositório |
-| Valores de token versionados | `src/tokens/source/*.tokens.json`; ver [`docs/tokens.pt-BR.md`](docs/tokens.pt-BR.md) |
+| Valores de token versionados | `packages/web-components/src/tokens/source/*.tokens.json`; ver [`docs/tokens.pt-BR.md`](docs/tokens.pt-BR.md) |
 | Decisões técnicas P01, P02, P03, P17, P19, P20 e P21 | [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md) |
 | Governança, precedência e preflight | `GOVERNANCA.md` |
 | Instruções para agentes | `AGENTS.md` e `CLAUDE.md` |

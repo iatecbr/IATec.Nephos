@@ -226,9 +226,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the split-button tokens, space/inline-tight, space/inline, control/height-*, state/disabled-opacity and the focus tokens"
   decision: "DSA-109, with the approval items 1 to 13 and the accepted documentation of nph-split-button; the hooks of nph-button (DSA-110) and the end alignment of nph-dropdown-menu (DSA-111)"
-  tests: "src/components/nph-split-button/nph-split-button.test.ts"
+  tests: "packages/web-components/src/components/nph-split-button/nph-split-button.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-split-button/nph-split-button.stories.ts"
+  storybook: "packages/web-components/src/components/nph-split-button/nph-split-button.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-split-button documentation frame 7995:6038, root 7735:2 and set 7735:338"
 ---
 # nph-split-button
@@ -352,8 +352,8 @@ Delete permanently and Delete and empty the trash in the menu, all destructive.
 - **The decision that originated it:** the accepted documentation of `nph-split-button` and its approval
   items 1 to 13 (DSA-109); the hooks of `nph-button` (DSA-110) and the end alignment of
   `nph-dropdown-menu` (DSA-111).
-- **Tests:** `src/components/nph-split-button/nph-split-button.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-split-button/nph-split-button.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-split-button/nph-split-button.stories.ts` (Validation).
+- **Storybook:** `packages/web-components/src/components/nph-split-button/nph-split-button.stories.ts` (Validation).
 - **Figma:** `nph-split-button` documentation frame (`7995:6038`), root `7735:2` and set `7735:338` in
   `DS-IA-NEPHOS 5.0`.

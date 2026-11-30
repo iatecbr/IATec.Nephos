@@ -276,11 +276,11 @@ anti_patterns:
   - "Marking the selected chip only by color: it also shows the X and the full background."
   - "Using a status severity for something that is not a status."
 sources:
-  design_md: "design.md, the tokens named in the evidence; the chip/* tokens are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, the tokens named in the evidence; the chip/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P100 — nph-chip: API and semantics"
-  tests: "src/components/nph-chip/nph-chip.test.ts and nph-chip.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-chip/nph-chip.test.ts and nph-chip.docs.test.ts"
   usage_evidence: "the mandatory examples of the nph-chip Docs page and of the Examples story"
-  storybook: "src/components/nph-chip/nph-chip.stories.ts and nph-chip.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-chip/nph-chip.stories.ts and nph-chip.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Chip 1626:40, documentation 3077:2240, set 3076:1439, board 3077:807"
 ---
 
@@ -481,14 +481,14 @@ followed by "Clear filters", an `nph-button` secondary, ghost, compact.
 ## Sources and decisions
 
 - **The repository `design.md`:** the tokens named in the evidence. The `chip/*` tokens are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P100.
 - **Decisions:** D-1 to D-5 of the task DSA-57, all answered by Indiane (D-1 and D-3 on 23/11/2026, the others on 26/11/2026): the counter as a pill of its own instead
   of `nph-badge`, the `sm` size of the avatar, the cut label focusable with its balloon, the
   error pair on the X of the invalid chip, and the order icon, text, counter and X.
-- **Tests:** `src/components/nph-chip/nph-chip.test.ts` and `nph-chip.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-chip/nph-chip.test.ts` and `nph-chip.docs.test.ts`.
 - **Usage evidence:** the mandatory examples of the `nph-chip` Docs page and of the Examples
   story.
-- **Storybook:** `src/components/nph-chip/nph-chip.stories.ts` and `nph-chip.docs.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-chip/nph-chip.stories.ts` and `nph-chip.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Chip` `1626:40`, documentation `3077:2240`, set
   `3076:1439`, board `3077:807`.

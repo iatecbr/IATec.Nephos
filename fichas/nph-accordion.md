@@ -342,9 +342,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the accordion/* tokens, the collapsible/* tokens the item uses and the global focus/* tokens"
   decision: "P136 — nph-accordion and nph-accordion-item: API and semantics"
-  tests: "src/components/nph-accordion/nph-accordion.test.ts and src/components/nph-accordion-item/nph-accordion-item.test.ts"
+  tests: "packages/web-components/src/components/nph-accordion/nph-accordion.test.ts and packages/web-components/src/components/nph-accordion-item/nph-accordion-item.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-accordion/nph-accordion.stories.ts"
+  storybook: "packages/web-components/src/components/nph-accordion/nph-accordion.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-accordion documentation 7428:43770, set 7227:26169, item set 7227:26332, start set 7227:26993, root 7227:25867"
 ---
 
@@ -573,9 +573,9 @@ with the indicator at the start and several sections open.
 - **The repository `design.md`:** the `accordion/*` tokens, the `collapsible/*` tokens the item uses and
   the global `focus/*` tokens.
 - **The decision that originated it:** P136.
-- **Tests:** `src/components/nph-accordion/nph-accordion.test.ts` and
-  `src/components/nph-accordion-item/nph-accordion-item.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-accordion/nph-accordion.test.ts` and
+  `packages/web-components/src/components/nph-accordion-item/nph-accordion-item.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-accordion/nph-accordion.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-accordion/nph-accordion.stories.ts`.
 - **Figma:** the `nph-accordion` documentation frame (`7428:43770`), the sets `7227:26169`, `7227:26332`
   and `7227:26993` and the root `7227:25867` in `DS-IA-NEPHOS 5.0`.

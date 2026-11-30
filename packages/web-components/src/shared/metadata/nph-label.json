@@ -172,9 +172,9 @@
   "sources": {
     "design_md": "design.md, in the repository",
     "decision": "P62.1, P62.2 and P62.3, approved in the technical review; P62.6, the information trigger, amended by P77 in how the balloon opens, closes and sits",
-    "tests": "src/components/nph-label/nph-label.test.ts",
+    "tests": "packages/web-components/src/components/nph-label/nph-label.test.ts",
     "usage_evidence": "branch v/3.0.0, PR #10, merge e231eba",
-    "storybook": "src/components/nph-label/nph-label.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-label/nph-label.stories.ts",
     "figma": "page NPH — Label, nph-label frame 1194:1482 and master set 374:6"
   },
   "tags": [

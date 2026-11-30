@@ -216,9 +216,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the toolbar/* tokens, elevation/dropdown and text/label-md"
   decision: "P104 — API and semantics of nph-toolbar"
-  tests: "src/components/nph-toolbar/nph-toolbar.test.ts and nph-toolbar.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-toolbar/nph-toolbar.test.ts and nph-toolbar.docs.test.ts"
   usage_evidence: "the mandatory examples of the nph-toolbar Docs page and of the Examples story"
-  storybook: "src/components/nph-toolbar/nph-toolbar.stories.ts and nph-toolbar.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-toolbar/nph-toolbar.stories.ts and nph-toolbar.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Toolbar 1626:44, documentation 2944:6528, set 2105:426"
 ---
 
@@ -401,16 +401,16 @@ editor, with groups of icon-only actions, the trash apart and More at the end.
 ## Sources and decisions
 
 - **The repository `design.md`:** the `toolbar/*` tokens, `elevation/dropdown` and
-  `text/label-md`. The `toolbar/*` tokens are in `src/tokens/source/semantic.tokens.json`.
+  `text/label-md`. The `toolbar/*` tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P104.
 - **Decisions:** D-1 to D-5 of the task DSA-55, all answered by Indiane (D-2 to D-5 on 23/11/2026 and D-1 on 26/11/2026): the bulk hover on the secondary ghost
   actions only, the arrow keys that wrap with the search out of them, the applied filters
   strip as a group with Tab stops, the announcement of Clear filters, and the narrow bar left
   to the consumer.
-- **Tests:** `src/components/nph-toolbar/nph-toolbar.test.ts` and `nph-toolbar.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-toolbar/nph-toolbar.test.ts` and `nph-toolbar.docs.test.ts`.
 - **Usage evidence:** the mandatory examples of the `nph-toolbar` Docs page and of the
   Examples story.
-- **Storybook:** `src/components/nph-toolbar/nph-toolbar.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-toolbar/nph-toolbar.stories.ts` and
   `nph-toolbar.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Toolbar` `1626:44`, documentation `2944:6528`,
   set `2105:426`.

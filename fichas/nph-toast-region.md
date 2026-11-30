@@ -126,9 +126,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the toast-region/* tokens, space/stack, motion/enter-duration, motion/exit-duration, motion/enter-easing, motion/exit-easing, motion/reduced-duration and overlay/scrim"
   decision: "P140 — nph-toast-region: API, announcement, keyboard and queue (DSA-100)"
-  tests: "src/components/nph-toast-region/nph-toast-region.test.ts"
+  tests: "packages/web-components/src/components/nph-toast-region/nph-toast-region.test.ts"
   usage_evidence: "the three required examples of the nph-toast-region Examples story and the real region of the Live story"
-  storybook: "src/components/nph-toast-region/nph-toast-region.stories.ts"
+  storybook: "packages/web-components/src/components/nph-toast-region/nph-toast-region.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page 5415:32, documentation 7819:4737, root 7689:2, set 7689:288"
 ---
 
@@ -366,13 +366,13 @@ toast that turns from loading into success in place; the stack in right-to-left 
 
 - **The repository `design.md`:** the `toast-region/*` tokens, `space/stack`, `motion/enter-duration`,
   `motion/exit-duration`, `motion/enter-easing`, `motion/exit-easing`, `motion/reduced-duration` and
-  `overlay/scrim`. The tokens are in `src/tokens/source/semantic.tokens.json`.
+  `overlay/scrim`. The tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P140, and the answer to D-1 of DSA-63.
 - **Pending decisions:** none. The ring of the scrolling list is not drawn in Figma: the code uses `color/foreground`, which does not follow the brand, and the design owner can ask for another through Figma. The slide has no token: a fixed distance would need one, and the design
   owner can ask for it through Figma.
-- **Tests:** `src/components/nph-toast-region/nph-toast-region.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-toast-region/nph-toast-region.test.ts`.
 - **Usage evidence:** the three required examples of the `nph-toast-region` Examples story and the real
   region of the Live story.
-- **Storybook:** `src/components/nph-toast-region/nph-toast-region.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-toast-region/nph-toast-region.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `5415:32`, documentation `7819:4737`, root `7689:2`, set
   `7689:288`.

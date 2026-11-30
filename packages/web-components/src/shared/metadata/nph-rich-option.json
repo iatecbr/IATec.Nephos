@@ -266,9 +266,9 @@
   "sources": {
     "design_md": "design.md, the rich-option/* tokens, layout/rich-option-width, core opacity 50, color/border-subtle, color/primary-border and the use of the semantics they alias",
     "decision": "P134 — nph-rich-option and the rich option: API and semantics; P81, P82 and P79 for the three controls; P83 for the field contract",
-    "tests": "src/components/nph-rich-option/nph-rich-option.test.ts, nph-rich-option.lists.test.ts and src/components/nph-option/nph-option.rich.test.ts",
+    "tests": "packages/web-components/src/components/nph-rich-option/nph-rich-option.test.ts, nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-option/nph-option.rich.test.ts",
     "usage_evidence": "none in code yet",
-    "storybook": "src/components/nph-rich-option/nph-rich-option.stories.ts and nph-rich-option.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-rich-option/nph-rich-option.stories.ts and nph-rich-option.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-rich-option documentation frame 6935:11785, card set 6910:6828 and rich option set 6910:7093"
   }
 }

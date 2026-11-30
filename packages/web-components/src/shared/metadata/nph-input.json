@@ -306,9 +306,9 @@
   "sources": {
     "design_md": "design.md, color/input, color/field-border, color/field-border-bottom, color/input-hover, status/error, focus/*, state/disabled-opacity, control/height-*, layout/input-width, text/body-md and rule 6; input/height-compact, input/clear-padding-end, input/border, input/border-bottom, input/height, input/affix-foreground and input/affix-gap in the token source",
     "decision": "P80 — API and semantics of nph-input, the reference of the form controls; its amendment of 28/10/2026 (DSA-59) adds compact",
-    "tests": "src/components/nph-input/nph-input.test.ts",
+    "tests": "packages/web-components/src/components/nph-input/nph-input.test.ts",
     "usage_evidence": "the Examples section of the nph-icon Docs page",
-    "storybook": "src/components/nph-input/nph-input.stories.ts and nph-input.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-input/nph-input.stories.ts and nph-input.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-input frame 1195:532, documentation frame 1211:690 and set 622:18359"
   }
 }

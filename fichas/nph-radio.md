@@ -191,9 +191,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/input-hover, color/primary, color/primary-foreground, color/background, color/foreground, status/error, state/hover-opacity, state/disabled-opacity, focus/border, focus/halo, focus/halo-error, focus/ring-width, radius/full, icon/size-sm, border/width, space/inline-tight, space/inline, text/label-md and motion"
   decision: "P82 — API and semantics of nph-radio; P80 — the form pattern; P83 — the field contract"
-  tests: "src/components/nph-radio/nph-radio.test.ts"
+  tests: "packages/web-components/src/components/nph-radio/nph-radio.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-radio/nph-radio.stories.ts and nph-radio.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-radio/nph-radio.stories.ts and nph-radio.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-radio frame 1196:311 and set 848:66"
 ---
 
@@ -401,8 +401,8 @@ a small group of three, all visible.
   from the accepted set and D4 and D5 answered on 19-10-2026. Open with Indiane: D6 (the
   alignment with the first line) and D7 (`invalid` with `disabled`), and the reduced-motion
   duration, D7 of DSA-22.
-- **Tests:** `src/components/nph-radio/nph-radio.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-radio/nph-radio.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-radio/nph-radio.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-radio/nph-radio.stories.ts` (Validation) and
   `nph-radio.docs.stories.ts` (Docs).
 - **Figma:** `nph-radio` frame (`1196:311`) and set `848:66` in `DS-IA-NEPHOS 5.0`.

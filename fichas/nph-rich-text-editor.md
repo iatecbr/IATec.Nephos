@@ -208,9 +208,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the rich-text-editor tokens, layout/multiline-min-height, layout/multiline-max-height, space/control-padding and the focus tokens"
   decision: "DSA-105, P143 (API and semantics, Lexical, the square nph-togglebutton) and D-1 of the task, answered on 23/11/2026"
-  tests: "src/components/nph-rich-text-editor/nph-rich-text-editor.test.ts and nph-rich-text-editor.value.test.ts"
+  tests: "packages/web-components/src/components/nph-rich-text-editor/nph-rich-text-editor.test.ts and nph-rich-text-editor.value.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-rich-text-editor/nph-rich-text-editor.stories.ts"
+  storybook: "packages/web-components/src/components/nph-rich-text-editor/nph-rich-text-editor.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-rich-text-editor documentation frame 7926:14926, root 7742:1107, field set 7744:282 and toolbar set 7743:137"
 ---
 # nph-rich-text-editor
@@ -310,9 +310,9 @@ with the counter and the actions Cancel and Send; or the same description with a
   `layout/multiline-max-height` and the focus tokens.
 - **The decision that originated it:** the accepted documentation of `nph-rich-text-editor` (DSA-105), P143 and
   D-1, answered on 23/11/2026.
-- **Tests:** `src/components/nph-rich-text-editor/nph-rich-text-editor.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-rich-text-editor/nph-rich-text-editor.test.ts` and
   `nph-rich-text-editor.value.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-rich-text-editor/nph-rich-text-editor.stories.ts` (Validation).
+- **Storybook:** `packages/web-components/src/components/nph-rich-text-editor/nph-rich-text-editor.stories.ts` (Validation).
 - **Figma:** the documentation frame (`7926:14926`), root `7742:1107`, field set `7744:282` and toolbar set
   `7743:137` in `DS-IA-NEPHOS 5.0`.

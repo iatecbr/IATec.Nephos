@@ -130,9 +130,9 @@ anti_patterns:
 sources:
   design_md: "design.md, avatar/overlap, avatar/size-*, avatar/radius-*, color/muted, color/muted-foreground, color/border, border/width, space/inline-tight, text/label-sm and text/label-md"
   decision: "P78 — API and semantics of nph-avatar-stack"
-  tests: "src/components/nph-avatar-stack/nph-avatar-stack.test.ts"
+  tests: "packages/web-components/src/components/nph-avatar-stack/nph-avatar-stack.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-avatar-stack/nph-avatar-stack.stories.ts and nph-avatar-stack.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-avatar-stack/nph-avatar-stack.stories.ts and nph-avatar-stack.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-avatar-stack frame 1579:46 and set 1579:45"
 ---
 
@@ -299,8 +299,8 @@ before the team name.
   DSA-25 answered the count typography, the overlap of the count and the separation. The
   names `count` and `label`, the slot, the semantics of the host and the invalid input and
   composition rules are a technical proposal of this implementation.
-- **Tests:** `src/components/nph-avatar-stack/nph-avatar-stack.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-avatar-stack/nph-avatar-stack.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-avatar-stack/nph-avatar-stack.stories.ts`
+- **Storybook:** `packages/web-components/src/components/nph-avatar-stack/nph-avatar-stack.stories.ts`
   (Validation) and `nph-avatar-stack.docs.stories.ts` (Docs).
 - **Figma:** `nph-avatar-stack` frame (`1579:46`) and set `1579:45` in `DS-IA-NEPHOS 5.0`.

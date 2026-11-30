@@ -365,7 +365,8 @@ step turns them into one ES module, once, at build time.
 
 ## Checking the package
 
-From a clone of the repository, `npm run build:lib` writes `dist/`,
+From a clone of the repository, `npm run build:lib` writes
+`packages/web-components/dist/`,
 `npm run test:package` checks that every import line above resolves, and
 `npm run pack:check` lints the packed tarball. They are the proof that the import
 paths in this guide are real.

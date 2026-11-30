@@ -325,11 +325,11 @@
     "Using the table to lay out the page, or to sort, select, filter or paginate."
   ],
   "sources": {
-    "design_md": "design.md has no entry yet for the table/* tokens (pending decision D8 of DSA-49); they are in src/tokens/source/semantic.tokens.json",
+    "design_md": "design.md has no entry yet for the table/* tokens (pending decision D8 of DSA-49); they are in packages/web-components/src/tokens/source/semantic.tokens.json",
     "decision": "P97 — API and semantics of nph-table, 26-10-2026; P101 — the tree as a treegrid, 28-10-2026",
-    "tests": "src/components/nph-table/nph-table.test.ts",
+    "tests": "packages/web-components/src/components/nph-table/nph-table.test.ts",
     "usage_evidence": "none yet",
-    "storybook": "src/components/nph-table/nph-table.stories.ts and nph-table.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-table/nph-table.stories.ts and nph-table.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-table set 1370:113, documentation frame 2584:66651"
   }
 }

@@ -301,9 +301,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the notification/* tokens, color/inverse, color/inverse-foreground, color/background-subtle, elevation/modal, text/heading-xs, text/body-md, control/height-large and the focus tokens"
   decision: "P108 — nph-notification: API and semantics"
-  tests: "src/components/nph-notification/nph-notification.test.ts and nph-notification.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-notification/nph-notification.test.ts and nph-notification.docs.test.ts"
   usage_evidence: "the mandatory examples of the nph-notification Examples story and Docs page: an error in a form area, an action confirmation and a task in progress"
-  storybook: "src/components/nph-notification/nph-notification.stories.ts and nph-notification.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-notification/nph-notification.stories.ts and nph-notification.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Notification 1369:2, documentation 3442:10163, set 3434:9035, close focus on solid 4207:1146"
 ---
 
@@ -604,15 +604,15 @@ a `solid` toast for a message that needs more weight, with only the close button
 - **The repository `design.md`:** the `notification/*` tokens, `color/inverse`,
   `color/inverse-foreground`, `color/background-subtle`, `elevation/modal`, `text/heading-xs`,
   `text/body-md`, `control/height-large` and the focus tokens. The `notification/*` tokens are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P108.
 - **Pending decisions:** none. D-1 of the task DSA-63, whether the toast region becomes a piece of
   its own, was answered by the `nph-toast-region` (DSA-100, P140).
-- **Tests:** `src/components/nph-notification/nph-notification.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-notification/nph-notification.test.ts` and
   `nph-notification.docs.test.ts`.
 - **Usage evidence:** the mandatory examples of the `nph-notification` Examples story and Docs
   page: an error in a form area, an action confirmation and a task in progress.
-- **Storybook:** `src/components/nph-notification/nph-notification.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-notification/nph-notification.stories.ts` and
   `nph-notification.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Notification` `1369:2`, documentation `3442:10163`,
   set `3434:9035` and the close focus on solid `4207:1146`.

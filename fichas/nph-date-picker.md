@@ -659,9 +659,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the date-picker/* and calendar/* tokens, color/popover, color/popover-foreground, color/border-subtle, color/muted-foreground, color/primary-surface, elevation/dropdown, border/width, space/container-padding, space/inline, space/inline-loose, status/error, status/error-text, state/disabled-opacity, control/height-* and the motion roles"
   decision: "P133 — nph-date-picker and nph-calendar: API and semantics"
-  tests: "src/components/nph-date-picker/nph-date-picker.test.ts and nph-date-picker.logic.test.ts"
+  tests: "packages/web-components/src/components/nph-date-picker/nph-date-picker.test.ts and nph-date-picker.logic.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-date-picker/nph-date-picker.stories.ts and nph-date-picker.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-date-picker/nph-date-picker.stories.ts and nph-date-picker.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, documentation frame 6673:62837, root 6662:55010, sets 6666:32 and 6662:56378, grid 4015:28204 and day 4015:28020"
 ---
 
@@ -917,9 +917,9 @@ typed date, such as 31/02/2026, with the message that says what to fix.
 - **The repository `design.md`:** the `date-picker/*` and `calendar/*` tokens, the colors and focus tokens
   they point to, `elevation/dropdown`, `status/*`, `state/disabled-opacity` and the motion roles.
 - **The decision that originated it:** P133, `nph-date-picker` and `nph-calendar`: API and semantics.
-- **Tests:** `src/components/nph-date-picker/nph-date-picker.test.ts` and `nph-date-picker.logic.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-date-picker/nph-date-picker.test.ts` and `nph-date-picker.logic.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-date-picker/nph-date-picker.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-date-picker/nph-date-picker.stories.ts` and
   `nph-date-picker.docs.stories.ts`.
 - **Figma:** the documentation frame (`6673:62837`), the root (`6662:55010`), the sets `6666:32` and
   `6662:56378`, the grid `4015:28204` and the day `4015:28020` in `DS-IA-NEPHOS 5.0`.

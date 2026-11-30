@@ -222,9 +222,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the popover/* tokens, color/popover, color/popover-foreground, color/muted-foreground, color/border-subtle, elevation/dropdown, text/heading-sm, text/body-sm and the motion roles"
   decision: "P111 — nph-popover: API and semantics"
-  tests: "src/components/nph-popover/nph-popover.test.ts"
+  tests: "packages/web-components/src/components/nph-popover/nph-popover.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-popover/nph-popover.stories.ts and nph-popover.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-popover/nph-popover.stories.ts and nph-popover.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-popover documentation 4749:5857, set 4727:1544"
 ---
 
@@ -405,9 +405,9 @@ and an information popover with the arrow and the close button, no footer.
 - **The repository `design.md`:** the `popover/*` tokens, the colors they point to, `elevation/dropdown`
   and the motion roles.
 - **The decision that originated it:** P111.
-- **Tests:** `src/components/nph-popover/nph-popover.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-popover/nph-popover.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-popover/nph-popover.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-popover/nph-popover.stories.ts` and
   `nph-popover.docs.stories.ts`.
 - **Figma:** the `nph-popover` documentation frame (`4749:5857`) and the set `4727:1544` in
   `DS-IA-NEPHOS 5.0`.

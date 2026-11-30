@@ -223,9 +223,9 @@
   "sources": {
     "design_md": "design.md, the toolbar/* tokens, elevation/dropdown and text/label-md",
     "decision": "P104 — API and semantics of nph-toolbar",
-    "tests": "src/components/nph-toolbar/nph-toolbar.test.ts and nph-toolbar.docs.test.ts",
+    "tests": "packages/web-components/src/components/nph-toolbar/nph-toolbar.test.ts and nph-toolbar.docs.test.ts",
     "usage_evidence": "the mandatory examples of the nph-toolbar Docs page and of the Examples story",
-    "storybook": "src/components/nph-toolbar/nph-toolbar.stories.ts and nph-toolbar.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-toolbar/nph-toolbar.stories.ts and nph-toolbar.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page NPH — Toolbar 1626:44, documentation 2944:6528, set 2105:426"
   }
 }

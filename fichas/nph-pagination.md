@@ -265,11 +265,11 @@ anti_patterns:
   - "Shrinking the buttons on a narrow screen instead of using compact."
   - "Using pagination to filter, to search, to load more or to scroll without end."
 sources:
-  design_md: "design.md, the core icon list (arrow-left-to-line, chevron-left, chevron-right, ellipsis), text/label-md and text/label-md-strong; the pagination/* tokens are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, the core icon list (arrow-left-to-line, chevron-left, chevron-right, ellipsis), text/label-md and text/label-md-strong; the pagination/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P99 — API and semantics of nph-pagination"
-  tests: "src/components/nph-pagination/nph-pagination.test.ts and nph-pagination.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-pagination/nph-pagination.test.ts and nph-pagination.docs.test.ts"
   usage_evidence: "the required examples of the nph-pagination Docs page and of the Examples story"
-  storybook: "src/components/nph-pagination/nph-pagination.stories.ts and nph-pagination.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-pagination/nph-pagination.stories.ts and nph-pagination.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Pagination, documentation 1640:196, set 1640:194, page 2888:87682, ellipsis 2888:87798, go to page 2888:87805"
 ---
 
@@ -442,17 +442,17 @@ last page, type `compact`.
 - **The repository `design.md`:** `icones_nucleo` › `direcao_e_revelacao`
   (`arrow-left-to-line`, `chevron-left`, `chevron-right`, `ellipsis`), `text/label-md` and
   `text/label-md-strong`. The `pagination/*` tokens are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P99.
 - **Decisions:** D-1 to D-4 of the task DSA-54, all answered by Indiane (D-1 on 23/11/2026, the others on 26/11/2026): the native buttons instead of
   `nph-button`, the text role of the numbers and the texts, the previous and next icons, and the
   order of the simple, compact and range types. D-5, where the outline of the bar ends, was
   answered on 2026-11-24: the bar has no outline (DSA-118).
-- **Tests:** `src/components/nph-pagination/nph-pagination.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-pagination/nph-pagination.test.ts` and
   `nph-pagination.docs.test.ts`.
 - **Usage evidence:** the required examples of the `nph-pagination` Docs page and of the
   Examples story.
-- **Storybook:** `src/components/nph-pagination/nph-pagination.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-pagination/nph-pagination.stories.ts` and
   `nph-pagination.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Pagination`, documentation `1640:196`, set
   `1640:194`, page `2888:87682`, ellipsis `2888:87798`, go to page `2888:87805`.

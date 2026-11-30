@@ -80,9 +80,9 @@
   "sources": {
     "design_md": "design.md, text/label-sm, color/muted, color/muted-foreground, color/border, border/width, radius/inner and space/inline-tight",
     "decision": "P66 — API and semantics of nph-spinner, nph-separator and nph-kbd, 05-10-2026",
-    "tests": "src/components/nph-kbd/nph-kbd.test.ts",
+    "tests": "packages/web-components/src/components/nph-kbd/nph-kbd.test.ts",
     "usage_evidence": "nph-rich-option, through the option of showing a shortcut",
-    "storybook": "src/components/nph-kbd/nph-kbd.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-kbd/nph-kbd.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-kbd frame 1193:20 and component 772:3"
   }
 }

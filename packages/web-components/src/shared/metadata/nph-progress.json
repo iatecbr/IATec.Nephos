@@ -233,9 +233,9 @@
   "sources": {
     "design_md": "design.md, the progress/* tokens, motion/loop-long-duration and motion/loop-long-easing",
     "decision": "P107 — API and semantics of nph-progress, 06-11-2026",
-    "tests": "src/components/nph-progress/nph-progress.test.ts",
+    "tests": "packages/web-components/src/components/nph-progress/nph-progress.test.ts",
     "usage_evidence": "none in code yet; the accepted frame shows an upload in progress, a preparing with no percentage and a sign-up in steps",
-    "storybook": "src/components/nph-progress/nph-progress.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-progress/nph-progress.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-progress documentation frame 4385:3186, sets 4368:1532 and 4368:1185"
   }
 }

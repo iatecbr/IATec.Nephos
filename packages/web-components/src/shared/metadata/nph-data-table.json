@@ -544,11 +544,11 @@
     "Using the data table to only read and compare data."
   ],
   "sources": {
-    "design_md": "design.md, the data-table/* and table/* tokens; the data-table/* tokens are in src/tokens/source/semantic.tokens.json",
+    "design_md": "design.md, the data-table/* and table/* tokens; the data-table/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json",
     "decision": "P105 — API and semantics of nph-data-table",
-    "tests": "src/components/nph-data-table/nph-data-table.test.ts and nph-data-table.docs.test.ts",
+    "tests": "packages/web-components/src/components/nph-data-table/nph-data-table.test.ts and nph-data-table.docs.test.ts",
     "usage_evidence": "the mandatory examples of the nph-data-table Docs page and of the Examples story",
-    "storybook": "src/components/nph-data-table/nph-data-table.stories.ts and nph-data-table.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-data-table/nph-data-table.stories.ts and nph-data-table.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page NPH — Data Table 1371:2, board 1371:282, documentation 2875:17577, set 2633:69628"
   }
 }

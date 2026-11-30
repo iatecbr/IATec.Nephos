@@ -200,9 +200,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/popover, color/popover-foreground, color/dropdown-border, color/primary-surface, color/primary-text, color/primary-hover, color/primary-foreground, color/muted-foreground, dropdown/*, layout/input-width, radius/full, elevation/dropdown, space/inline, space/inline-tight, icon/size-md, switch/*, text/body-md, text/caption, text/label-sm, text/label-md, focus/*, state/disabled-opacity and motion/*"
   decision: "P92 — API and semantics of nph-dropdown-menu, 24-10-2026"
-  tests: "src/components/nph-dropdown-menu/nph-dropdown-menu.test.ts"
+  tests: "packages/web-components/src/components/nph-dropdown-menu/nph-dropdown-menu.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-dropdown-menu/nph-dropdown-menu.stories.ts and nph-dropdown-menu.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-dropdown-menu/nph-dropdown-menu.stories.ts and nph-dropdown-menu.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-dropdown-menu board 1365:118, menu 1365:63, item set 1365:57 and parts 1365:58, 1365:60 and 2359:47364"
 ---
 
@@ -410,5 +410,5 @@ Unread, or a list of options with a tag, a switch and a destructive Delete.
   with DSA-69.
 - **The decision that originated it:** P92, of 24-10-2026. The board was accepted by Indiane
   on 21-10-2026, with the solid icon rule of the same day.
-- **Tests:** `src/components/nph-dropdown-menu/nph-dropdown-menu.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-dropdown-menu/nph-dropdown-menu.test.ts`.
 - **Usage evidence:** no screen consumes it yet.

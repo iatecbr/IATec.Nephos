@@ -523,11 +523,11 @@ anti_patterns:
   - "Putting the select-all box in the bulk bar: it stays in the table header."
   - "Using the data table to only read and compare data."
 sources:
-  design_md: "design.md, the data-table/* and table/* tokens; the data-table/* tokens are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, the data-table/* and table/* tokens; the data-table/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P105 — API and semantics of nph-data-table"
-  tests: "src/components/nph-data-table/nph-data-table.test.ts and nph-data-table.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-data-table/nph-data-table.test.ts and nph-data-table.docs.test.ts"
   usage_evidence: "the mandatory examples of the nph-data-table Docs page and of the Examples story"
-  storybook: "src/components/nph-data-table/nph-data-table.stories.ts and nph-data-table.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-data-table/nph-data-table.stories.ts and nph-data-table.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Data Table 1371:2, board 1371:282, documentation 2875:17577, set 2633:69628"
 ---
 
@@ -734,17 +734,17 @@ the button that clears the filter.
 ## Sources and decisions
 
 - **The repository `design.md`:** the `data-table/*` and `table/*` tokens; the
-  `data-table/*` tokens are in `src/tokens/source/semantic.tokens.json`.
+  `data-table/*` tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P105, which also records the extension points of
   `nph-table` the table is drawn through.
 - **Decisions:** D-1 to D-6 of the task DSA-58, all answered by Indiane (23/11/2026 and
   26/11/2026): the footer by width without breakpoint tokens, the sort glyphs, the click
   cycle, the reach of the header box, the skeleton rows and the place of the `ajuste` column.
-- **Tests:** `src/components/nph-data-table/nph-data-table.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-data-table/nph-data-table.test.ts` and
   `nph-data-table.docs.test.ts`.
 - **Usage evidence:** the mandatory examples of the `nph-data-table` Docs page and of the
   Examples story.
-- **Storybook:** `src/components/nph-data-table/nph-data-table.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-data-table/nph-data-table.stories.ts` and
   `nph-data-table.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Data Table` `1371:2`, board `1371:282`,
   documentation `2875:17577`, set `2633:69628`.

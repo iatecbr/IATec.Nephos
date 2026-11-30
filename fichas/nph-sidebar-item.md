@@ -239,11 +239,11 @@ anti_patterns:
   - "Writing text in the counter."
   - "Using the item to choose an option or open actions in a menu."
 sources:
-  design_md: "design.md, focus/border, focus/halo, focus/ring-width, border/width, space/control-padding, space/inline, icon/size-md, icon/size-sm, radius/full, text/body-md, text/label-md, text/label-sm and state/disabled-opacity; the sidebar/* tokens and the focus radii are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, focus/border, focus/halo, focus/ring-width, border/width, space/control-padding, space/inline, icon/size-md, icon/size-sm, radius/full, text/body-md, text/label-md, text/label-sm and state/disabled-opacity; the sidebar/* tokens and the focus radii are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P98 — API and semantics of nph-sidebar-item, nph-sidebar-subitem and nph-sidebar-rail-button; P116 for more actions in secondary, the focus border and controls"
-  tests: "src/components/nph-sidebar-item/nph-sidebar-item.test.ts and nph-sidebar-item.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.test.ts and nph-sidebar-item.docs.test.ts"
   usage_evidence: "the required examples of the nph-sidebar-item Docs page and of the nph-sidebar Docs page"
-  storybook: "src/components/nph-sidebar-item/nph-sidebar-item.stories.ts and nph-sidebar-item.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.stories.ts and nph-sidebar-item.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, board nph-sidebar-item 1366:2, documentation 2723:460, set 2251:51271"
 ---
 
@@ -419,15 +419,15 @@ collapsed menu, with one `nph-sidebar-rail-button` per page.
   `border/width`, `space/control-padding`, `space/inline`, `icon/size-md`, `icon/size-sm`,
   `radius/full`, `text/body-md`, `text/label-md`, `text/label-sm` and
   `state/disabled-opacity`. The `sidebar/*` tokens and the focus radii are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P98, the API and semantics of `nph-sidebar-item`,
   `nph-sidebar-subitem` and `nph-sidebar-rail-button`.
 - **Pending decisions:** none. The answers of D-1 to D-4 of the task DSA-53 are applied in
   P116: more actions is secondary, and the focus border is `focus/border`.
-- **Tests:** `src/components/nph-sidebar-item/nph-sidebar-item.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.test.ts` and
   `nph-sidebar-item.docs.test.ts`.
 - **Usage evidence:** the required examples of the `nph-sidebar-item` Docs page.
-- **Storybook:** `src/components/nph-sidebar-item/nph-sidebar-item.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.stories.ts` and
   `nph-sidebar-item.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, board `nph-sidebar-item` (`1366:2`), documentation
   `2723:460`, set `2251:51271`.

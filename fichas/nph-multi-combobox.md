@@ -320,9 +320,9 @@ anti_patterns:
 sources:
   design_md: "design.md, layout/multi-combobox-width, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/background, color/primary-surface, color/primary-on-surface, color/muted, color/muted-foreground, color/foreground, status/error, focus/*, state/disabled-opacity, control/height-*, space/control-padding, space/inline, space/inline-tight, radius/control, radius/full, text/body-md and text/label-sm; multi-combobox/border, multi-combobox/border-bottom and multi-combobox/height in the token source"
   decision: "P96 — API and semantics of nph-multi-combobox; the form pattern is P80, the field contract is P83, the option is P91 with the marker of P96, the list is P95"
-  tests: "src/components/nph-multi-combobox/nph-multi-combobox.test.ts"
+  tests: "packages/web-components/src/components/nph-multi-combobox/nph-multi-combobox.test.ts"
   usage_evidence: "the Examples section of the nph-multi-combobox Docs page"
-  storybook: "src/components/nph-multi-combobox/nph-multi-combobox.stories.ts and nph-multi-combobox.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-multi-combobox/nph-multi-combobox.stories.ts and nph-multi-combobox.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-multi-combobox board 1467:25660, set 1467:25652, chip 1467:24879, the nph-combobox list 1359:141 and option 1357:136"
 ---
 
@@ -544,13 +544,13 @@ the field grows.
   `space/control-padding`, `space/inline`, `space/inline-tight`, `radius/control`,
   `radius/full`, `text/body-md` and `text/label-sm`. `multi-combobox/border`,
   `multi-combobox/border-bottom` and `multi-combobox/height` are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P96, the API and semantics of `nph-multi-combobox`; the
   form pattern is P80, the field contract is P83, the option is P91 with the marker of P96,
   and the list is P95.
-- **Tests:** `src/components/nph-multi-combobox/nph-multi-combobox.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-multi-combobox/nph-multi-combobox.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-multi-combobox` Docs page.
-- **Storybook:** `src/components/nph-multi-combobox/nph-multi-combobox.stories.ts`
+- **Storybook:** `packages/web-components/src/components/nph-multi-combobox/nph-multi-combobox.stories.ts`
   (Validation) and `nph-multi-combobox.docs.stories.ts` (Docs).
 - **Figma:** `nph-multi-combobox` board (`1467:25660`), set `1467:25652`, chip `1467:24879`,
   the `nph-combobox` list `1359:141` and option `1357:136` in `DS-IA-NEPHOS 5.0`.

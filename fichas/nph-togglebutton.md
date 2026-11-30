@@ -220,11 +220,11 @@ anti_patterns:
   - "Using the piece in a form, where nph-checkbox is the choice."
   - "Putting an error message inside the piece."
 sources:
-  design_md: "design.md, border/width, status/error, text/label-md, color/muted-foreground, color/foreground, color/primary, focus/*, state/disabled-opacity, control/height-compact, control/height-default, control/height-large, radius/control, radius/inner, space/inline-tight, space/control-padding, icon/size-sm, icon/size-md, icon/size-lg and motion/*; the togglebutton/* tokens in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, border/width, status/error, text/label-md, color/muted-foreground, color/foreground, color/primary, focus/*, state/disabled-opacity, control/height-compact, control/height-default, control/height-large, radius/control, radius/inner, space/inline-tight, space/control-padding, icon/size-sm, icon/size-md, icon/size-lg and motion/*; the togglebutton/* tokens in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P73 — API and semantics of nph-togglebutton, 19-10-2026, and its amendment of 29-10-2026 (DSA-61): size, the new states and one icon at most"
-  tests: "src/components/nph-togglebutton/nph-togglebutton.test.ts"
+  tests: "packages/web-components/src/components/nph-togglebutton/nph-togglebutton.test.ts"
   usage_evidence: "nph-toggle-group (DSA-23, PR #92) is made of this piece and consumes nph-change"
-  storybook: "src/components/nph-togglebutton/nph-togglebutton.stories.ts and nph-togglebutton.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-togglebutton/nph-togglebutton.stories.ts and nph-togglebutton.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-togglebutton board 1512:27498 and set 1512:719"
 ---
 
@@ -425,15 +425,15 @@ them pressed, separated by `space/inline`.
   `state/disabled-opacity`, `control/height-compact`, `control/height-default`,
   `control/height-large`, `radius/control`, `radius/inner`, `space/inline-tight`,
   `space/control-padding`, `icon/size-sm`, `icon/size-md`, `icon/size-lg` and `motion/*`.
-  The `togglebutton/*` tokens are in `src/tokens/source/semantic.tokens.json`.
+  The `togglebutton/*` tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P73, of 19-10-2026, amended on 29-10-2026 (DSA-61):
   `size`, the new rest, hover and checked states and one icon at most. The board was
   accepted by Indiane on 07-10-2026; the answer to D6, on motion, of 19-10-2026; the board
   with the size and the new states, on 29-10-2026.
-- **Tests:** `src/components/nph-togglebutton/nph-togglebutton.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-togglebutton/nph-togglebutton.test.ts`.
 - **Usage evidence:** `nph-toggle-group` (DSA-23, PR #92) is made of this piece and
   consumes `nph-change`.
-- **Storybook:** `src/components/nph-togglebutton/nph-togglebutton.stories.ts` (Validation)
+- **Storybook:** `packages/web-components/src/components/nph-togglebutton/nph-togglebutton.stories.ts` (Validation)
   and `nph-togglebutton.docs.stories.ts` (Docs).
 - **Figma:** `nph-togglebutton` board (`1512:27498`) and set `1512:719` in
   `DS-IA-NEPHOS 5.0`.

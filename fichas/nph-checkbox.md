@@ -200,9 +200,9 @@ anti_patterns:
 sources:
   design_md: "design.md, icon/size-sm, radius/inner, border/width, color/input, color/input-hover, color/background, color/primary, color/primary-foreground, color/foreground, status/error, space/inline-tight, space/inline, text/label-md, state/hover-opacity, state/disabled-opacity, focus/*, motion/* and the core icons check and minus"
   decision: "P81 — API, semantics and form participation of nph-checkbox, 22-10-2026; the form pattern of P80 and the field contract of P83"
-  tests: "src/components/nph-checkbox/nph-checkbox.test.ts"
+  tests: "packages/web-components/src/components/nph-checkbox/nph-checkbox.test.ts"
   usage_evidence: "none yet"
-  storybook: "src/components/nph-checkbox/nph-checkbox.stories.ts and nph-checkbox.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-checkbox/nph-checkbox.stories.ts and nph-checkbox.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Checkbox, frame nph-checkbox 1194:1033 and set 740:18776"
 ---
 
@@ -401,9 +401,9 @@ the files below it are checked, kept in step by the page.
 - **The decision that originated it:** P81, of 22-10-2026, with the form pattern of P80 and
   the field contract of P83. The frame was accepted by Indiane on 01-10-2026; D1 to D6 were
   answered on 19-10-2026.
-- **Tests:** `src/components/nph-checkbox/nph-checkbox.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-checkbox/nph-checkbox.test.ts`.
 - **Usage evidence:** none yet.
-- **Storybook:** `src/components/nph-checkbox/nph-checkbox.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-checkbox/nph-checkbox.stories.ts` (Validation) and
   `nph-checkbox.docs.stories.ts` (Docs).
 - **Figma:** page `NPH — Checkbox`, frame `nph-checkbox` (`1194:1033`) and set
   `740:18776` in `DS-IA-NEPHOS 5.0`.

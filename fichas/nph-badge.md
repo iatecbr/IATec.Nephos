@@ -122,9 +122,9 @@ anti_patterns:
 sources:
   design_md: "design.md, text/label-sm, radius/full, space/inline-tight, space/control-padding, icon/size-sm and the color/* and status/* colors of the tokens block"
   decision: "P68 — API and semantics of nph-badge and nph-button, 05-10-2026"
-  tests: "src/components/nph-badge/nph-badge.test.ts and nph-badge.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-badge/nph-badge.test.ts and nph-badge.docs.test.ts"
   usage_evidence: "`pending` — no approved screen consumes the badge yet"
-  storybook: "src/components/nph-badge/nph-badge.stories.ts and nph-badge.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-badge/nph-badge.stories.ts and nph-badge.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-badge frame 1196:1100 and set 878:30"
 ---
 
@@ -264,8 +264,8 @@ with the `circle-xmark` icon reinforcing the word.
   table.
 - **The originating decision:** P68, of 05-10-2026. The frame was accepted and was
   completed on 02-10-2026, when the hover left.
-- **Tests:** `src/components/nph-badge/nph-badge.test.ts` and `nph-badge.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-badge/nph-badge.test.ts` and `nph-badge.docs.test.ts`.
 - **Usage evidence:** `pending` — no approved screen consumes the badge yet.
-- **Storybook:** `src/components/nph-badge/nph-badge.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-badge/nph-badge.stories.ts` (Validation) and
   `nph-badge.docs.stories.ts` (Docs).
 - **Figma:** `nph-badge` frame (`1196:1100`) and set `878:30` in `DS-IA-NEPHOS 5.0`.

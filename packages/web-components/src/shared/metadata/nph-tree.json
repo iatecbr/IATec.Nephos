@@ -320,9 +320,9 @@
   "sources": {
     "design_md": "design.md, the tree/* tokens, the colors they point to and the global focus/* and motion/* tokens",
     "decision": "P118 — nph-tree: API and semantics",
-    "tests": "src/components/nph-tree/nph-tree.test.ts",
+    "tests": "packages/web-components/src/components/nph-tree/nph-tree.test.ts",
     "usage_evidence": "no screen consumes it yet; the Tree Select and the Tree Table will",
-    "storybook": "src/components/nph-tree/nph-tree.stories.ts and nph-tree.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-tree/nph-tree.stories.ts and nph-tree.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-tree documentation 5876:216753, sets 5485:350, 5485:421 and 5485:766"
   }
 }

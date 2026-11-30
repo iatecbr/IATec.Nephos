@@ -215,9 +215,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the hover-card/* tokens, color/subtle-foreground, color/popover, color/border-subtle, color/link, elevation/dropdown, the text roles and the global focus/* tokens"
   decision: "P112 — nph-hover-card: API and semantics"
-  tests: "src/components/nph-hover-card/nph-hover-card.test.ts"
+  tests: "packages/web-components/src/components/nph-hover-card/nph-hover-card.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-hover-card/nph-hover-card.stories.ts and nph-hover-card.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-hover-card/nph-hover-card.stories.ts and nph-hover-card.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-hover-card documentation frame 4422:2418 on page 4128:31754, component set 4406:1105, examples 4406:1107, 4406:1130 and 4406:1151"
 ---
 
@@ -452,9 +452,9 @@ because the preferred one does not fit.
   and the global `focus/*` tokens.
 - **The decision that originated it:** P112, with D-1 (the slot `media`) and D-2 (the alignment of the card to
   the link) pending.
-- **Tests:** `src/components/nph-hover-card/nph-hover-card.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-hover-card/nph-hover-card.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-hover-card/nph-hover-card.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-hover-card/nph-hover-card.stories.ts` and
   `nph-hover-card.docs.stories.ts`.
 - **Figma:** the `nph-hover-card` documentation frame (`4422:2418`) on the page `4128:31754`, the component
   set `4406:1105` and the examples `4406:1107`, `4406:1130` and `4406:1151` in `DS-IA-NEPHOS 5.0`.

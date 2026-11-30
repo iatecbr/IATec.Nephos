@@ -2242,7 +2242,7 @@
     "references": [
       "ficha nph-togglebutton — función, variantes, estados, accesibilidad, tokens y antipatrones.",
       "docs/decisoes-tecnicas.md — P73 (API y semántica), P01, P02 y P03.",
-      "design.md — color/muted-foreground, color/foreground, border/width, status/error, text/label-md, color/primary, focus/*, state/disabled-opacity, control/height-compact, control/height-default, control/height-large, radius/control, radius/inner, space/inline-tight, space/control-padding, icon/size-sm, icon/size-md, icon/size-lg y motion/*. Los tokens togglebutton/* están en src/tokens/source/semantic.tokens.json.",
+      "design.md — color/muted-foreground, color/foreground, border/width, status/error, text/label-md, color/primary, focus/*, state/disabled-opacity, control/height-compact, control/height-default, control/height-large, radius/control, radius/inner, space/inline-tight, space/control-padding, icon/size-sm, icon/size-md, icon/size-lg y motion/*. Los tokens togglebutton/* están en packages/web-components/src/tokens/source/semantic.tokens.json.",
       "Figma DS-IA-NEPHOS 5.0 — página NPH — ToggleButton, marco nph-togglebutton (1512:27498) y conjunto 1512:719.",
       "Storybook — Validación, en la carpeta de al lado."
     ],
@@ -2975,7 +2975,7 @@
     "references": [
       "Ficha del nph-input — propósito, variantes, estados, accesibilidad, tokens y antipatrones.",
       "docs/decisoes-tecnicas.md — P80 (API y semántica, la referencia de los controles de formulario) y su enmienda del 28/10/2026, el tamaño compact, P01, P02 y P03.",
-      "design.md — color/input, color/field-border, color/field-border-bottom, color/input-hover, status/error, focus/*, state/disabled-opacity, color/muted, control/height-large, layout/input-width, radius/control, border/width, space/control-padding, space/inline, space/inline-tight, text/body-md, icon/size-sm, color/foreground y color/muted-foreground. input/height-compact, input/clear-padding-end, input/border, input/border-bottom e input/height están en src/tokens/source/semantic.tokens.json.",
+      "design.md — color/input, color/field-border, color/field-border-bottom, color/input-hover, status/error, focus/*, state/disabled-opacity, color/muted, control/height-large, layout/input-width, radius/control, border/width, space/control-padding, space/inline, space/inline-tight, text/body-md, icon/size-sm, color/foreground y color/muted-foreground. input/height-compact, input/clear-padding-end, input/border, input/border-bottom e input/height están en packages/web-components/src/tokens/source/semantic.tokens.json.",
       "Figma DS-IA-NEPHOS 5.0 — página NPH — Input, frame nph-input (1195:532) y set 622:18359.",
       "Storybook — Validación, en la carpeta de al lado."
     ],
@@ -3876,7 +3876,7 @@
     "references": [
       "Ficha del nph-image — propósito, propiedades, anatomía, accesibilidad y tokens.",
       "docs/decisoes-tecnicas.md — P90 (API y semántica), P66, P01, P02 y P03.",
-      "Tokens — image/*, focus/ring-width y state/disabled-opacity, en src/tokens/source/semantic.tokens.json.",
+      "Tokens — image/*, focus/ring-width y state/disabled-opacity, en packages/web-components/src/tokens/source/semantic.tokens.json.",
       "Figma DS-IA-NEPHOS 5.0 — board nph-image (2573:66090), frame Documentação (2677:465) y set 2573:66089.",
       "Storybook — Validación, en la carpeta de al lado."
     ],

@@ -232,9 +232,9 @@
   "sources": {
     "design_md": "design.md, the tree-table/* tokens, the table/* and data-table/* tokens, focus/border, focus/halo and status/error",
     "decision": "P141 — nph-tree-table: API and semantics (DSA-102)",
-    "tests": "src/components/nph-tree-table/nph-tree-table.test.ts",
+    "tests": "packages/web-components/src/components/nph-tree-table/nph-tree-table.test.ts",
     "usage_evidence": "the three required examples of the nph-tree-table Examples story",
-    "storybook": "src/components/nph-tree-table/nph-tree-table.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-tree-table/nph-tree-table.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page 1626:47, documentation 7812:13461, root 7618:6203, sets 7617:6784 and 7604:167"
   }
 }

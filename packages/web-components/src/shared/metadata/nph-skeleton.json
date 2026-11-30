@@ -108,9 +108,9 @@
   "sources": {
     "design_md": "design.md, skeleton/background, color/skeleton, skeleton/line-box-height, skeleton/line-height, radius/inner, radius/control, avatar/size-* and avatar/radius-*",
     "decision": "P69 — API and semantics of nph-skeleton, 15-10-2026",
-    "tests": "src/components/nph-skeleton/nph-skeleton.test.ts",
+    "tests": "packages/web-components/src/components/nph-skeleton/nph-skeleton.test.ts",
     "usage_evidence": "none in code yet; the accepted frame shows a list of people, a card and a paragraph loading",
-    "storybook": "src/components/nph-skeleton/nph-skeleton.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-skeleton/nph-skeleton.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-skeleton frame 1578:38 and set 1578:37"
   }
 }

@@ -304,11 +304,11 @@
     "Using pagination to filter, to search, to load more or to scroll without end."
   ],
   "sources": {
-    "design_md": "design.md, the core icon list (arrow-left-to-line, chevron-left, chevron-right, ellipsis), text/label-md and text/label-md-strong; the pagination/* tokens are in src/tokens/source/semantic.tokens.json",
+    "design_md": "design.md, the core icon list (arrow-left-to-line, chevron-left, chevron-right, ellipsis), text/label-md and text/label-md-strong; the pagination/* tokens are in packages/web-components/src/tokens/source/semantic.tokens.json",
     "decision": "P99 — API and semantics of nph-pagination",
-    "tests": "src/components/nph-pagination/nph-pagination.test.ts and nph-pagination.docs.test.ts",
+    "tests": "packages/web-components/src/components/nph-pagination/nph-pagination.test.ts and nph-pagination.docs.test.ts",
     "usage_evidence": "the required examples of the nph-pagination Docs page and of the Examples story",
-    "storybook": "src/components/nph-pagination/nph-pagination.stories.ts and nph-pagination.docs.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-pagination/nph-pagination.stories.ts and nph-pagination.docs.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, page NPH — Pagination, documentation 1640:196, set 1640:194, page 2888:87682, ellipsis 2888:87798, go to page 2888:87805"
   }
 }

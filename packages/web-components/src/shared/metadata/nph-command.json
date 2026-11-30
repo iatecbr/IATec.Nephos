@@ -322,9 +322,9 @@
   "sources": {
     "design_md": "design.md, the command group of tokens, color/dialog, color/dialog-separator, text/highlight-weight, radius/overlay, layout/max-list-height, layout/dialog-md, space/inline-tight, space/inline, space/container-padding, elevation/modal",
     "decision": "P123 — nph-command: API and semantics, with the three options and the close origins it brings to nph-dialog; DSA-45, DSA-46, DSA-29 and DSA-44 for what it inherits",
-    "tests": "src/components/nph-command/nph-command.test.ts and nph-command.docs.test.ts; the options of the dialog in src/components/nph-dialog/nph-dialog.options.test.ts",
+    "tests": "packages/web-components/src/components/nph-command/nph-command.test.ts and nph-command.docs.test.ts; the options of the dialog in packages/web-components/src/components/nph-dialog/nph-dialog.options.test.ts",
     "usage_evidence": "pending — no approved screen consumes the palette yet; the first consumer is the search of the side menu",
-    "storybook": "src/components/nph-command/nph-command.stories.ts and nph-command.docs.stories.ts, with the examples in nph-command.fixtures.stories.ts",
+    "storybook": "packages/web-components/src/components/nph-command/nph-command.stories.ts and nph-command.docs.stories.ts, with the examples in nph-command.fixtures.stories.ts",
     "figma": "DS-IA-NEPHOS 5.0, nph-command documentation frame 6076:4910, root 6067:3610 and set 6068:3936"
   }
 }

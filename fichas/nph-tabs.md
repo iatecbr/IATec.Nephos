@@ -271,9 +271,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the tabs/* tokens, text/label-md, text/label-sm, icon/size-sm, elevation/subtle, state/disabled-opacity and the global focus/* tokens"
   decision: "P115 — nph-tabs: API and semantics"
-  tests: "src/components/nph-tabs/nph-tabs.test.ts"
+  tests: "packages/web-components/src/components/nph-tabs/nph-tabs.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-tabs/nph-tabs.stories.ts and nph-tabs.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-tabs/nph-tabs.stories.ts and nph-tabs.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-tabs documentation frame 3483:11200, sets 3472:9192, 3472:8748 and 3472:8747"
 ---
 
@@ -504,9 +504,9 @@ bar on top of a panel, in solid, light or outline.
   `nph-tooltip`; D-2: the two names stay and override a default name; D-3: `99+`; D-4: the cut label
   instead of the scroll in the segmented and tab button styles; D-5: the arrows stay out of the Tab
   order and keep their name. The code of D-1 and D-2 is in DSA-82 and P127.
-- **Tests:** `src/components/nph-tabs/nph-tabs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-tabs/nph-tabs.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-tabs/nph-tabs.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-tabs/nph-tabs.stories.ts` and
   `nph-tabs.docs.stories.ts`.
 - **Figma:** the `nph-tabs` documentation frame (`3483:11200`) and the sets `3472:9192`,
   `3472:8748` and `3472:8747` in `DS-IA-NEPHOS 5.0`.

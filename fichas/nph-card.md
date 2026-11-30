@@ -401,9 +401,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the card/* tokens, the colors they point to, space/surface-padding, radius/inset and the global focus/* tokens"
   decision: "P130 — nph-card: API and semantics"
-  tests: "src/components/nph-card/nph-card.test.ts, src/components/nph-card/nph-card.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-card/nph-card.test.ts, packages/web-components/src/components/nph-card/nph-card.docs.test.ts"
   usage_evidence: "no screen consumes it yet; the accepted frame shows a summary with actions, a navigable collection, a detail block, a profile and a file"
-  storybook: "src/components/nph-card/nph-card.stories.ts, Components/nph-card/Validation (Types, Densities, Media, Start, States, Section, Parts, Collection, Examples, Brands), and src/components/nph-card/nph-card.docs.stories.ts, Components/nph-card/Docs (Documentation)"
+  storybook: "packages/web-components/src/components/nph-card/nph-card.stories.ts, Components/nph-card/Validation (Types, Densities, Media, Start, States, Section, Parts, Collection, Examples, Brands), and packages/web-components/src/components/nph-card/nph-card.docs.stories.ts, Components/nph-card/Docs (Documentation)"
   figma: "DS-IA-NEPHOS 5.0, nph-card documentation frame 6516:13647, root 6478:6670, set 6478:6673 and start set 6478:7282"
 ---
 
@@ -677,12 +677,12 @@ action and no footer. A card while it loads, with `loading` and `loading-label`.
 - **The repository `design.md`:** the `card/*` tokens, the colors they point to, `space/surface-padding`,
   `radius/inset` and the global `focus/*` tokens.
 - **The decision that originated it:** P130.
-- **Tests:** `src/components/nph-card/nph-card.test.ts` and `src/components/nph-card/nph-card.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-card/nph-card.test.ts` and `packages/web-components/src/components/nph-card/nph-card.docs.test.ts`.
 - **Usage evidence:** no screen consumes it yet. The accepted frame shows a summary with actions, a
   navigable collection, a detail block, a profile and a file.
-- **Storybook:** `src/components/nph-card/nph-card.stories.ts`, `Components/nph-card/Validation`
+- **Storybook:** `packages/web-components/src/components/nph-card/nph-card.stories.ts`, `Components/nph-card/Validation`
   (Types, Densities, Media, Start, States, Section, Parts, Collection, Examples and Brands), and
-  `src/components/nph-card/nph-card.docs.stories.ts`, `Components/nph-card/Docs` (Documentation),
-  with `src/components/nph-card/nph-card.docs.test.ts`.
+  `packages/web-components/src/components/nph-card/nph-card.docs.stories.ts`, `Components/nph-card/Docs` (Documentation),
+  with `packages/web-components/src/components/nph-card/nph-card.docs.test.ts`.
 - **Figma:** the documentation frame `6516:13647`, the root `6478:6670`, the set `6478:6673` and the
   start set `6478:7282` in `DS-IA-NEPHOS 5.0`.
