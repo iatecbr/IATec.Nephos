@@ -1,6 +1,19 @@
+```json
+{
+  "task": "DSA-134",
+  "gate": "review-and-merge",
+  "date": "2026-11-30",
+  "owner": "helielton",
+  "command": "npm pack -w @iatec/nephos --json",
+  "exit_code": 0,
+  "sha": "ca94a546",
+  "external_origin": null
+}
+```
+
 # DSA-134 — the move compared against the baseline, 2026-11-30
 
-The comparison that the `review-and-merge` gate asks for, made on branch `chore/monorepo-workspaces` at `2c2ecc67`, over
+The comparison that the `review-and-merge` gate asks for, made on branch `chore/monorepo-workspaces` at `ca94a546`, over
 `docs/monorepo-decision` (PR 1) and `origin/v/5.0.0` at `1bc9f057`, against
 [`baseline-2026-11-30.md`](baseline-2026-11-30.md). Recorded by Kiro, the agent Helielton operates, on the same machine,
 with Node 24.16.0 and npm 12.0.2. **The gate is still `pending`**: it passes when PR 2 is merged into `v/5.0.0` and both
@@ -17,7 +30,7 @@ pipelines pass on it, which this record cannot show.
 | `npm run build:lib` | exit 0 |
 | `npm run test:package` | exit 0, 3852 checks, 70 components, 67 documented import lines: the numbers of the base |
 | `npm run pack:check` | exit 0 |
-| `npm test` | 1474 suites, 11624 tests, 2 failed; see "Tests and stories" |
+| `npm test` | 1474 suites, 11624 tests; 1 failed on this head, the one that fails on the base; see "Tests and stories" |
 | `npm run typecheck` | exit 0 |
 | `npm run build-storybook` | exit 0 |
 | `npm run test:naming` | exit 1, only on the base: 22 Portuguese words in `docs/operacao/tarefas/DSA-133.md` and its evidence, which `v/5.0.0` already has; no other hit, no layout failure, self-test 2395 cases |
@@ -29,8 +42,9 @@ pipelines pass on it, which this record cannot show.
 
 ## The packed tarball
 
-`npm pack -w @iatec/nephos` gives `iatec-nephos-5.0.0-rc.4.tgz`, with the **same 201 files** as the baseline. sha256 of the
-`.tgz`: `bc166d9fb04156e4f9c85d00b8c6ff1e80a7522b3c6f3639f7d5a2f99584beb5`. 196 of the 201 files are byte for byte the
+`npm pack -w @iatec/nephos` gives `iatec-nephos-5.0.0-rc.4.tgz`, with the **same 201 files** as the baseline. The sha256 of the
+`.tgz` is not a stable number: it changes with the module order of `custom-elements.json` on each build (two builds of this
+head gave `bc166d9f...` and `17ae890a...`), so the comparison is file by file. 196 of the 201 files are byte for byte the
 baseline: every `.js`, every `.d.ts`, `tokens.css`, `scrollbar.css` and `LICENSE`. Five differ, and none of them by the move
 of a component or a token:
 
@@ -54,17 +68,19 @@ Awesome packages lose `"dev": true`, because they are now peers of a workspace.
 ## Tests and stories
 
 - **Tests:** 1474 suites and 11624 tests, the same list as the baseline (the sorted `<file> :: <test>`, with the package
-  prefix taken off, is identical). Two fail. `nph-sidebar.test.ts`, "token contract every custom property read exists in
-  tokens.css...", is the failure of the base (`--nph-sidebar-item-radius`). `nph-date-picker.test.ts`, "D-2: the views
-  inside the panel keeps the range panel of the size when both columns switch to the views", failed once in the full run
-  and passed 126 of 126 in three runs of its file alone; it passed in the baseline run. It is a test that depends on the
-  load of the run, not on a path.
+  prefix taken off, is identical). On this head one fails: `nph-sidebar.test.ts`, "token contract every custom property read exists in
+  tokens.css...", the failure of the base (`--nph-sidebar-item-radius`). In the first full run after the move, at
+  `2c2ecc67` before a rebase, `nph-date-picker.test.ts`, "D-2: the views inside the panel keeps the range panel of the
+  size when both columns switch to the views", also failed once; it passed 126 of 126 in three runs of its file alone and
+  passed in the full run on this head. It depends on the load of the run, not on a path.
 - **Stories:** 618, the same IDs as the baseline; 616 come from `packages/web-components/src/components/` and 2 from
   `stories/`.
 
 ## `--proxima` and `--exemplos`
 
-Both outputs are byte for byte the ones of the baseline.
+Both outputs are byte for byte the ones of the baseline, compared with the task still `ready` on both sides. The task
+is `in-review` since the pull requests were prepared, which takes it out of the eligible queue of `--proxima`; nothing else
+in the output changes.
 
 ## The commands recorded in `docs/operacao/`
 
