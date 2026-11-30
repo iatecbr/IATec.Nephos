@@ -1551,8 +1551,9 @@ describe('the token contract: no literal design value in the CSS', () => {
     expect(rems).toEqual(['41.75rem']);
   });
 
-  it('writes the dashed border as the stroke style the token will give, with the gate recorded', () => {
-    expect(css).toContain('border-style: dashed');
+  it('reads the dashed border from the stroke style token, with no literal', () => {
+    expect(css).toContain('border-style: var(--nph-file-upload-border-style)');
+    expect(css).not.toMatch(/border-style:\s*dashed/);
     expect(componentCss).toContain('stroke-style-token');
   });
 });
