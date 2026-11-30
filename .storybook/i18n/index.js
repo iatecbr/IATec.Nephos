@@ -37,7 +37,7 @@
  *   the sheet, item by item (P71): the page shows the Metadata in English and
  *   these lists in `pt-BR` and `es`; `en.json` keeps the Metadata lists. When the
  *   sheet changes an item, the three dictionaries change in the same commit
- *   (`src/shared/docs/sheet-lists.test.ts`).
+ *   (`packages/web-components/src/shared/docs/sheet-lists.test.ts`).
  */
 import en from './en.json';
 import ptBR from './pt-BR.json';

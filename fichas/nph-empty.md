@@ -92,9 +92,9 @@ anti_patterns:
 sources:
   design_md: "design.md, space/container-padding, layout/input-width, space/section, space/inline-tight, text/heading-xs, text/body-sm, color/foreground, color/muted-foreground and tokens_scheme (scheme/is-light, scheme/is-dark)"
   decision: "P84 — API and semantics of nph-empty, 22-10-2026"
-  tests: "src/components/nph-empty/nph-empty.test.ts"
+  tests: "packages/web-components/src/components/nph-empty/nph-empty.test.ts"
   usage_evidence: "none in code yet; the accepted board shows the nph-combobox list in state=vazio"
-  storybook: "src/components/nph-empty/nph-empty.stories.ts"
+  storybook: "packages/web-components/src/components/nph-empty/nph-empty.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-empty board 1463:25260, frame 2003:688 and component 1463:25238"
 ---
 
@@ -236,12 +236,12 @@ another term.
   `color/foreground`, `color/muted-foreground` and `tokens_scheme` (`scheme/is-light`,
   `scheme/is-dark`).
 - **The decision that originated it:** P84, of 22-10-2026.
-- **Tests:** `src/components/nph-empty/nph-empty.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-empty/nph-empty.test.ts`.
 - **Usage evidence:** none in code yet. The accepted board shows the `nph-combobox` list
   in `state=vazio`.
-- **Storybook:** `src/components/nph-empty/nph-empty.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-empty/nph-empty.stories.ts`.
 - **Figma:** `nph-empty` board (`1463:25260`), frame `2003:688` and component `1463:25238`
   in `DS-IA-NEPHOS 5.0`.
-- **Assets:** `assets/illustrations/empty-no-option-found.png` and
+- **Assets:** `packages/web-components/assets/illustrations/empty-no-option-found.png` and
   `empty-no-option-found-dark.png`, both 240 × 174 with the same frame, embedded in the
   package by `?inline`.

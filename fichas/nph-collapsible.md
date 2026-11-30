@@ -267,9 +267,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the collapsible/* tokens, the colors they point to and the global focus/* tokens"
   decision: "P121 — nph-collapsible: API and semantics"
-  tests: "src/components/nph-collapsible/nph-collapsible.test.ts"
+  tests: "packages/web-components/src/components/nph-collapsible/nph-collapsible.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-collapsible/nph-collapsible.stories.ts and nph-collapsible.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-collapsible/nph-collapsible.stories.ts and nph-collapsible.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-collapsible documentation 6014:1688, set 6006:2250, root 6005:482"
 ---
 
@@ -497,9 +497,9 @@ paragraph, with "Show details".
 - **The repository `design.md`:** the `collapsible/*` tokens, the colors they point to and the
   global `focus/*` tokens.
 - **The decision that originated it:** P121.
-- **Tests:** `src/components/nph-collapsible/nph-collapsible.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-collapsible/nph-collapsible.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-collapsible/nph-collapsible.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-collapsible/nph-collapsible.stories.ts` and
   `nph-collapsible.docs.stories.ts`.
 - **Figma:** the `nph-collapsible` documentation frame (`6014:1688`), the set `6006:2250` and the
   root `6005:482` in `DS-IA-NEPHOS 5.0`.

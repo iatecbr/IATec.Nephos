@@ -9,11 +9,16 @@
  * Run with: npm run test:tokens
  */
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { canon, classify, buildIndex, dependents, dimensionProblem, NS } from './tokens-lib.mjs';
 
+/* The paths come from this file, so the proof runs the same from any folder (DSA-134). */
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const TOKENS_SOURCE = join(REPO_ROOT, 'packages/web-components/src/tokens/source');
+const BUILD_TOKENS = join(REPO_ROOT, 'scripts/build-tokens.mjs');
 const MODES = ['light', 'dark'];
 const DEFAULT_MODES = { core: null, theme: 'sistemas', semantic: null };
 
@@ -178,12 +183,12 @@ const unitChecks = [
 function buildCopy(edit) {
   const dir = mkdtempSync(join(tmpdir(), 'nephos-tokens-'));
   try {
-    cpSync('src/tokens/source', join(dir, 'source'), { recursive: true });
+    cpSync(TOKENS_SOURCE, join(dir, 'source'), { recursive: true });
     const corePath = join(dir, 'source', 'core.tokens.json');
     const core = JSON.parse(readFileSync(corePath, 'utf8'));
     edit(core);
     writeFileSync(corePath, JSON.stringify(core, null, 2));
-    const run = spawnSync(process.execPath, ['scripts/build-tokens.mjs'], {
+    const run = spawnSync(process.execPath, [BUILD_TOKENS], {
       encoding: 'utf8',
       env: { ...process.env, NEPHOS_TOKENS_SRC: join(dir, 'source'), NEPHOS_TOKENS_OUT: join(dir, 'tokens.css') },
     });
@@ -242,7 +247,42 @@ for (const [n, ok] of strokeChecks) {
   if (!ok) failures++;
   console.log((ok ? 'PASSED ' : 'FAILED ') + n);
 }
+/*
+ * The old path (DSA-134): the tokens live in `packages/web-components/src/tokens/`. A copy of the repository with the
+ * build script, its sources in the package and nothing else builds; the same copy with a `src/tokens/` at its root
+ * stops before it writes, so a token file written under the old path never goes unnoticed.
+ */
+function buildInCopy(withLegacy) {
+  const dir = mkdtempSync(join(tmpdir(), 'nephos-layout-'));
+  try {
+    mkdirSync(join(dir, 'scripts'));
+    for (const file of ['build-tokens.mjs', 'tokens-lib.mjs']) cpSync(join(REPO_ROOT, 'scripts', file), join(dir, 'scripts', file));
+    cpSync(TOKENS_SOURCE, join(dir, 'packages/web-components/src/tokens/source'), { recursive: true });
+    symlinkSync(join(REPO_ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
+    if (withLegacy) {
+      mkdirSync(join(dir, 'src/tokens/source'), { recursive: true });
+      writeFileSync(join(dir, 'src/tokens/source/core.tokens.json'), '{}');
+    }
+    const run = spawnSync(process.execPath, [join(dir, 'scripts/build-tokens.mjs')], { cwd: dir, encoding: 'utf8' });
+    let written = true;
+    try { readFileSync(join(dir, 'packages/web-components/src/tokens/generated/tokens.css')); } catch { written = false; }
+    return { status: run.status, written, log: run.stdout + run.stderr };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const inPackage = buildInCopy(false);
+const legacy = buildInCopy(true);
+const layoutChecks = [
+  ['the build reads the package sources and writes the package CSS', inPackage.status === 0 && inPackage.written],
+  ['the build stops on a src/tokens/ at the root, names it and writes nothing', legacy.status !== 0 && !legacy.written && /src\/tokens\/ exists at the repository root/.test(legacy.log)],
+];
+console.log('\n=== PROOF: the tokens live in the package ===');
+for (const [n, ok] of layoutChecks) {
+  if (!ok) failures++;
+  console.log((ok ? 'PASSED ' : 'FAILED ') + n);
+}
 console.log('\n' + (failures === 0
-  ? 'RESULT: ' + (Object.keys(EXPECTED).length + Object.keys(EXPECTED_DEPENDENTS).length + guards.length + unitChecks.length + strokeChecks.length) + ' checks, all passed.'
+  ? 'RESULT: ' + (Object.keys(EXPECTED).length + Object.keys(EXPECTED_DEPENDENTS).length + guards.length + unitChecks.length + strokeChecks.length + layoutChecks.length) + ' checks, all passed.'
   : 'RESULT: ' + failures + ' failure(s).'));
 process.exit(failures === 0 ? 0 : 1);

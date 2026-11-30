@@ -68,9 +68,9 @@ anti_patterns:
 sources:
   design_md: "design.md, separator/border, border/width and layout/separator-width and layout/separator-height, which are the length of the master in Figma"
   decision: "P66 — API and semantics of nph-spinner, nph-separator and nph-kbd, 05-10-2026"
-  tests: "src/components/nph-separator/nph-separator.test.ts"
+  tests: "packages/web-components/src/components/nph-separator/nph-separator.test.ts"
   usage_evidence: "none in code yet; the accepted frame shows menu, action bar and card"
-  storybook: "src/components/nph-separator/nph-separator.stories.ts"
+  storybook: "packages/web-components/src/components/nph-separator/nph-separator.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-separator frame 1196:674 and set 762:6"
 ---
 
@@ -181,9 +181,9 @@ the sign-out action.
 - **The repository `design.md`:** `separator/border`, `border/width`,
   `layout/separator-width` and `layout/separator-height`.
 - **The decision that originated it:** P66, of 05-10-2026.
-- **Tests:** `src/components/nph-separator/nph-separator.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-separator/nph-separator.test.ts`.
 - **Usage evidence:** none in code yet. The accepted frame shows the divider
   in a menu, an action bar and a card.
-- **Storybook:** `src/components/nph-separator/nph-separator.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-separator/nph-separator.stories.ts`.
 - **Figma:** `nph-separator` frame (`1196:674`) and set `762:6` in
   `DS-IA-NEPHOS 5.0`.

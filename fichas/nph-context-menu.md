@@ -208,9 +208,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/popover, color/popover-foreground, color/dropdown-border, color/border-subtle, color/primary-surface, color/primary-hover, color/muted-foreground, color/destructive-text, dropdown/*, layout/input-width, elevation/dropdown, space/inline, space/inline-tight, icon/size-md, icon/size-sm, text/body-md, text/caption, text/label-sm, text/label-md, focus/border, focus/ring-width, focus/halo, state/disabled-opacity and motion/*"
   decision: "P113 — API and semantics of nph-context-menu"
-  tests: "src/components/nph-context-menu/nph-context-menu.test.ts"
+  tests: "packages/web-components/src/components/nph-context-menu/nph-context-menu.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-context-menu/nph-context-menu.stories.ts and nph-context-menu.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-context-menu/nph-context-menu.stories.ts and nph-context-menu.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Context Menu (4128:17776), documentation frame 4838:27591, set nph-context-menu 4819:15828"
 ---
 
@@ -406,5 +406,5 @@ when the row is near the end of the window; or a view menu with single choice an
 - **The repository `design.md`:** the tokens of the table above, with `color/destructive-text` and
   the `dropdown/*` tokens, taken with this piece.
 - **The decision that originated it:** P113. The documentation was accepted by Indiane on 06-11-2026.
-- **Tests:** `src/components/nph-context-menu/nph-context-menu.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-context-menu/nph-context-menu.test.ts`.
 - **Usage evidence:** no screen consumes it yet.

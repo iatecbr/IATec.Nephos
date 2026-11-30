@@ -300,9 +300,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/field-border, color/field-border-bottom, color/input-hover, status/error, focus/*, state/disabled-opacity, control/height-*, layout/input-width, text/body-md and rule 6; input/height-compact, input/clear-padding-end, input/border, input/border-bottom, input/height, input/affix-foreground and input/affix-gap in the token source"
   decision: "P80 — API and semantics of nph-input, the reference of the form controls; its amendment of 28/10/2026 (DSA-59) adds compact"
-  tests: "src/components/nph-input/nph-input.test.ts"
+  tests: "packages/web-components/src/components/nph-input/nph-input.test.ts"
   usage_evidence: "the Examples section of the nph-icon Docs page"
-  storybook: "src/components/nph-input/nph-input.stories.ts and nph-input.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-input/nph-input.stories.ts and nph-input.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-input frame 1195:532, documentation frame 1211:690 and set 622:18359"
 ---
 
@@ -482,13 +482,13 @@ with `name` and `autocomplete` for the form.
   `color/field-border-bottom`, `color/input-hover`, `status/error`,
   `focus/*`, `state/disabled-opacity`, `control/height-*`, `layout/input-width`,
   `text/body-md` and rule 6. `input/height-compact`, `input/clear-padding-end`, `input/border`, `input/border-bottom` and
-  `input/height` are in `src/tokens/source/semantic.tokens.json`.
+  `input/height` are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P80, the API and semantics of `nph-input`, the
   reference of the form controls, and its amendment of 28/10/2026 (DSA-59), the size
   `compact`; the field contract is P83.
-- **Tests:** `src/components/nph-input/nph-input.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-input/nph-input.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-icon` Docs page.
-- **Storybook:** `src/components/nph-input/nph-input.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-input/nph-input.stories.ts` (Validation) and
   `nph-input.docs.stories.ts` (Docs).
 - **Figma:** `nph-input` frame (`1195:532`), its documentation frame (`1211:690`) and set
   `622:18359` in `DS-IA-NEPHOS 5.0`.

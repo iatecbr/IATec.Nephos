@@ -31,5 +31,5 @@
      */
     "useDefineForClassFields": false
   },
-  "include": ["src/**/*.ts", "vitest.config.ts"]
+  "include": ["packages/web-components/src/**/*.ts", "vitest.config.ts"]
 }

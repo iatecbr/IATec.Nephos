@@ -84,9 +84,9 @@ anti_patterns:
 sources:
   design_md: "design.md, motion/loop-duration, motion/loop-easing, icon/size-sm, icon/size-md and the circle-notch in `icones_nucleo`"
   decision: "P66 — API and semantics of nph-spinner, nph-separator and nph-kbd, 05-10-2026"
-  tests: "src/components/nph-spinner/nph-spinner.test.ts"
+  tests: "packages/web-components/src/components/nph-spinner/nph-spinner.test.ts"
   usage_evidence: "nph-button, in the `carregando` state, planned in Batch B"
-  storybook: "src/components/nph-spinner/nph-spinner.stories.ts"
+  storybook: "packages/web-components/src/components/nph-spinner/nph-spinner.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-spinner frame 1195:22210 and set 281:11"
 ---
 
@@ -203,8 +203,8 @@ text "Saving…", decorative.
 - **The repository `design.md`:** `motion/loop-duration`, `motion/loop-easing`,
   `icon/size-sm`, `icon/size-md` and the `circle-notch` in the icon core.
 - **The decision that originated it:** P66, of 05-10-2026.
-- **Tests:** `src/components/nph-spinner/nph-spinner.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-spinner/nph-spinner.test.ts`.
 - **Usage evidence:** `nph-button`, in the loading state, planned in Batch B.
-- **Storybook:** `src/components/nph-spinner/nph-spinner.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-spinner/nph-spinner.stories.ts`.
 - **Figma:** `nph-spinner` frame (`1195:22210`) and set `281:11` in
   `DS-IA-NEPHOS 5.0`.

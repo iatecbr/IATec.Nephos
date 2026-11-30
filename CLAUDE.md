@@ -20,15 +20,22 @@ Who does each step is in
   Helielton operates, alone or through orchestrated terminals — is "Elvys or
   Helielton (and their agents)" in the handoff: it writes component code, CSS,
   stories, tests, the Storybook dictionary and the sheet of a component whose
-  task is `ready`, under the review and merge of Elvys or Helielton.
+  task is `ready`, under the review and merge of Elvys or Helielton. The
+  component lives in `packages/web-components/src/components/<name>/`, its
+  sheet in `fichas/<name>.md` and its dictionary in `.storybook/i18n/`.
 
 1. **Claude in Figma takes only tokens in the repository.** Only the tokens of
    a component whose Figma is approved end to end: visual acceptance → Figma QA
    approved → Figma documentation approved → textual audit approved → tokens
-   on `v/5.0.0`. Any other change only when Indiane asks for it, with the
-   reason, and that release holds only for that request.
-   **Claude as a code owner's agent never creates or changes a token**: tokens come
-   from Figma, through Claude in Figma. If a token is missing or differs from
+   on `v/5.0.0`. The tokens live in
+   `packages/web-components/src/tokens/source/*.tokens.json`; a file under the
+   old `src/` at the root fails `npm run build:tokens` and `npm run test:naming`.
+   The commands do not change: every one runs from the root, with the same name
+   (`npm run build:tokens`, `npm run test:tokens`, `npm test`,
+   `node scripts/verificar-operacao.mjs`). Any other change only when Indiane
+   asks for it, with the reason, and that release holds only for that request.
+   **Claude as a code owner's agent never creates or changes a token**: tokens
+   come from Figma, through Claude in Figma. If a token is missing or differs from
    the evidence, it stops and tells Indiane.
 2. **A PR only when there is risk.** The risk yardstick in `AGENTS.md` says
    what goes by direct push to `v/5.0.0` and what requires a PR. Copilot

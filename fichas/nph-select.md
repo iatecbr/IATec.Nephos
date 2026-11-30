@@ -257,9 +257,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/accent, color/popover, status/*, focus/*, state/disabled-opacity, control/height-*, layout/input-width, layout/max-list-height, radius/control-inner, elevation/dropdown and motion/*; select/border, select/border-bottom and select/height in the token source"
   decision: "P91 — API and semantics of nph-select and nph-option; the form pattern is P80 and the field contract is P83"
-  tests: "src/components/nph-select/nph-select.test.ts and src/components/nph-option/nph-option.test.ts"
+  tests: "packages/web-components/src/components/nph-select/nph-select.test.ts and packages/web-components/src/components/nph-option/nph-option.test.ts"
   usage_evidence: "the Examples section of the nph-select Docs page"
-  storybook: "src/components/nph-select/nph-select.stories.ts and nph-select.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-select/nph-select.stories.ts and nph-select.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-select frame 1357:160, documentation 1452:448, set 1357:115, option 1357:136 and list 1357:137"
 ---
 
@@ -442,13 +442,13 @@ writes the error and the select shows `erro`.
   `state/disabled-opacity`, `control/height-*`, `layout/input-width`,
   `layout/max-list-height`, `radius/control-inner`, `elevation/dropdown` and `motion/*`.
   `select/border`, `select/border-bottom` and `select/height` are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P91, the API and semantics of `nph-select` and
   `nph-option`; the form pattern is P80 and the field contract is P83.
-- **Tests:** `src/components/nph-select/nph-select.test.ts` and
-  `src/components/nph-option/nph-option.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-select/nph-select.test.ts` and
+  `packages/web-components/src/components/nph-option/nph-option.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-select` Docs page.
-- **Storybook:** `src/components/nph-select/nph-select.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-select/nph-select.stories.ts` (Validation) and
   `nph-select.docs.stories.ts` (Docs).
 - **Figma:** `nph-select` frame (`1357:160`), documentation `1452:448`, set `1357:115`,
   option `1357:136` and list `1357:137` in `DS-IA-NEPHOS 5.0`.

@@ -175,9 +175,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the breadcrumb/* tokens, color/muted-foreground, color/foreground, color/accent and the global focus/* tokens"
   decision: "P109 — nph-breadcrumb: API and semantics"
-  tests: "src/components/nph-breadcrumb/nph-breadcrumb.test.ts"
+  tests: "packages/web-components/src/components/nph-breadcrumb/nph-breadcrumb.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-breadcrumb/nph-breadcrumb.stories.ts and nph-breadcrumb.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-breadcrumb/nph-breadcrumb.stories.ts and nph-breadcrumb.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-breadcrumb documentation 4512:4741, sets 4490:2886, 4490:2678, 4490:2697, separator 1635:16"
 ---
 
@@ -369,9 +369,9 @@ the menu of the middle levels open.
 - **The repository `design.md`:** the `breadcrumb/*` tokens, the colors they point to and the
   global `focus/*` tokens.
 - **The decision that originated it:** P109.
-- **Tests:** `src/components/nph-breadcrumb/nph-breadcrumb.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-breadcrumb/nph-breadcrumb.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-breadcrumb/nph-breadcrumb.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-breadcrumb/nph-breadcrumb.stories.ts` and
   `nph-breadcrumb.docs.stories.ts`.
 - **Figma:** the `nph-breadcrumb` documentation frame (`4512:4741`), the sets `4490:2886`,
   `4490:2678` and `4490:2697` and the separator `1635:16` in `DS-IA-NEPHOS 5.0`.

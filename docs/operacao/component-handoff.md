@@ -25,7 +25,7 @@ textual audit approved → tokens on `v/5.0.0`.**
 
 So, when Indiane sends a component, there is nothing left to wait for: the
 documentation is final and every token the component needs is already in
-`src/tokens/source/*.tokens.json`.
+`packages/web-components/src/tokens/source/*.tokens.json`.
 
 ## Where the status is
 
@@ -57,7 +57,7 @@ when to use, required examples, do and do not, with the tokens of each part.
    `v/5.0.0`. If a token is missing or its value differs from Figma, **stop**
    and tell Indiane. Do not create or change a token: tokens come from Figma,
    through Claude.
-5. **Code.** `src/components/nph-<name>/` — component, CSS, stories and test
+5. **Code.** `packages/web-components/src/components/nph-<name>/` — component, CSS, stories and test
    (P01, P02, P03).
 6. **Storybook.** Follow the rules below.
 7. **Sheet.** `fichas/nph-<name>.md`, from `fichas/_modelo.md`, filled in from
@@ -84,7 +84,7 @@ The full rules, with source and limit, are in [`../stories.md`](../stories.md),
    real component and is mandatory. `Components/<piece>/Docs` is the reading
    page and is not; it enters when there is something to offer.
 2. **The `Docs` page copies the `nph-badge` page.** It is assembled from the
-   blocks of `src/shared/docs/page.ts` and follows the order and the sections of
+   blocks of `packages/web-components/src/shared/docs/page.ts` and follows the order and the sections of
    the Figma documentation frame: `header`, labelled `matrix`, origin `note`,
    `index`, then When to use (one `useDontUse`), API, Usage, the component's own
    sections (Variants, Sizes, States, others), Anatomy, Accessibility, Examples

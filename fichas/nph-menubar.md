@@ -222,9 +222,9 @@ anti_patterns:
 sources:
   design_md: "design.md, menubar/*, dropdown/submenu-offset, color/foreground, color/primary-surface-hover, color/primary-on-surface-hover, color/popover, color/popover-foreground, color/dropdown-border, color/border-subtle, color/primary-surface, color/primary-text, color/muted-foreground, color/destructive-text, dropdown/*, layout/input-width, elevation/dropdown, space/inline, space/inline-tight, space/control-padding, control/height-default, radius/control, icon/size-md, icon/size-sm, text/body-md, text/caption, text/label-sm, text/label-md, focus/border, focus/ring-width, focus/halo, focus/border-radius-control, focus/radius-control-with-border, state/disabled-opacity and motion/*"
   decision: "P126 — nph-menubar: API and semantics; the focus border and the submenu gap of the dropdown item (amends P92 and P113)"
-  tests: "src/components/nph-menubar/nph-menubar.test.ts and nph-menubar.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-menubar/nph-menubar.test.ts and nph-menubar.docs.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-menubar/nph-menubar.stories.ts and nph-menubar.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-menubar/nph-menubar.stories.ts and nph-menubar.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page 1626:15, documentation frame 6432:8686, root 6410:7413, sets nph-menubar 6410:7769 and nph-menubar top item 6402:4299"
 ---
 
@@ -517,9 +517,9 @@ that has the `bars` icon opening one panel with the menus as submenus.
 - **The decision that originated it:** P126, which also moves the focus border of the `nph-dropdown-menu`
   item to `focus/border` (it reaches `nph-context-menu`) and gives the submenu of `nph-context-menu` the gap
   `dropdown/submenu-offset`. The documentation was accepted by the design owner in Figma.
-- **Tests:** `src/components/nph-menubar/nph-menubar.test.ts` and `nph-menubar.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-menubar/nph-menubar.test.ts` and `nph-menubar.docs.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-menubar/nph-menubar.stories.ts` and `nph-menubar.docs.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-menubar/nph-menubar.stories.ts` and `nph-menubar.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `1626:15`, documentation frame `6432:8686`, root `6410:7413`.
 - **Decisions of the design owner (P126), all answered (D-2 to D-4 on 23/11/2026, D-1 on 26/11/2026):**
   - **D-1 — the open top item in focus.** The arrows switch menus and the focus stays on the top item, so it

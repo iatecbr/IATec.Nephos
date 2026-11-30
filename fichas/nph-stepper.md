@@ -226,9 +226,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the stepper/* tokens, the colors they point to and the global focus/* tokens"
   decision: "P117 — nph-stepper: API and semantics"
-  tests: "src/components/nph-stepper/nph-stepper.test.ts"
+  tests: "packages/web-components/src/components/nph-stepper/nph-stepper.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-stepper/nph-stepper.stories.ts and nph-stepper.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-stepper/nph-stepper.stories.ts and nph-stepper.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-stepper documentation 5569:6530, sets 5541:1622 and 5540:581"
 ---
 
@@ -436,9 +436,9 @@ the linear stepper in three steps, on step 2; the stepper at the top of a form i
 - **The repository `design.md`:** the `stepper/*` tokens, the colors they point to and the global
   `focus/*` tokens.
 - **The decision that originated it:** P117.
-- **Tests:** `src/components/nph-stepper/nph-stepper.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-stepper/nph-stepper.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-stepper/nph-stepper.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-stepper/nph-stepper.stories.ts` and
   `nph-stepper.docs.stories.ts`.
 - **Figma:** the `nph-stepper` documentation frame (`5569:6530`), the sets `5541:1622` and
   `5540:581` in `DS-IA-NEPHOS 5.0`.

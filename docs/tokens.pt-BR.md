@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/tokens.md | source-sha256=5a8e083e66df6b98860cc5d3714f0a614f1a0a4a5b5223266c2e94950512636b | status=revisado -->
+<!-- i18n: lang=pt-BR | source=docs/tokens.md | source-sha256=12ccec47b10a4a323891d8c3e51ee870e18ab7eee2aacf548a03cc44c249bafe | status=revisado -->
 
 # Tokens — fonte, geração e consumo
 
@@ -7,7 +7,7 @@
 > Traduzido da fonte em inglês, [`tokens.md`](tokens.md).
 > Se os dois divergirem, vale o arquivo em inglês.
 
-> **A fonte técnica é `src/tokens/source/*.tokens.json`.** Cada camada declara a
+> **A fonte técnica é `packages/web-components/src/tokens/source/*.tokens.json`.** Cada camada declara a
 > própria contagem em `expectedCount`, e `npm run build:tokens` mostra os
 > totais e reprova quando a camada diverge do que declarou. Esta nota não repete
 > os totais. A migração-base foi concluída em 24/08/2026; os três tokens
@@ -42,13 +42,13 @@ não duplica valores. Os valores nascem no Figma `DS-IA-NEPHOS 5.0`.
 |---|---|
 | **Figma `DS-IA-NEPHOS 5.0`** | Fonte visual. Define e valida valores, modos, aliases e intenção. |
 | **`design.md`** | Contrato humano e agêntico: uso, acessibilidade, nomenclatura, anti-padrões. **Não é o arquivo de geração.** |
-| **`src/tokens/source/*.tokens.json`** | Fonte técnica versionada dos valores auditados. **É o que se edita.** |
-| **`src/tokens/generated/tokens.css`** | Artefato gerado. **NUNCA edite à mão.** |
+| **`packages/web-components/src/tokens/source/*.tokens.json`** | Fonte técnica versionada dos valores auditados. **É o que se edita.** |
+| **`packages/web-components/src/tokens/generated/tokens.css`** | Artefato gerado. **NUNCA edite à mão.** |
 
 ## Arquivos
 
 ```text
-src/tokens/
+packages/web-components/src/tokens/
   source/
     core.tokens.json       primitivos
     theme.tokens.json      variáveis de marca, sete modos
@@ -328,8 +328,8 @@ raiz.
 
 ### Cor da barra de rolagem nativa
 
-Carregue `src/styles/scrollbar.css` logo depois de
-`src/tokens/generated/tokens.css`. Onde o navegador suporta `scrollbar-color`,
+Carregue `packages/web-components/src/styles/scrollbar.css` logo depois de
+`packages/web-components/src/tokens/generated/tokens.css`. Onde o navegador suporta `scrollbar-color`,
 o arquivo colore a barra de rolagem nativa com `scrollbar/thumb` e `scrollbar/track`,
 na raiz e em cada raiz `[data-nph-color-scheme]`. A rolagem continua nativa: sem
 JavaScript, sem barra personalizada. No hover, o navegador pode aplicar o próprio
@@ -401,9 +401,9 @@ validação 6 existe para que essa classe de falha nunca passe silenciosa.
 ## Como alterar um valor
 
 1. Altere no **Figma** — ele é a fonte visual.
-2. Atualize `src/tokens/source/*.tokens.json`.
+2. Atualize `packages/web-components/src/tokens/source/*.tokens.json`.
 3. Rode `npm run build:tokens` e confira que passou.
 4. Registre evidência, data e responsável, conforme o `GOVERNANCA.md`.
 
-Nunca edite `src/tokens/generated/`. Nunca escreva valor literal no CSS de um
+Nunca edite `packages/web-components/src/tokens/generated/`. Nunca escreva valor literal no CSS de um
 componente: componentes consomem **apenas tokens semânticos**.

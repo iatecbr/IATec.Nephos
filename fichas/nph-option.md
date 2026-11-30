@@ -259,9 +259,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/popover-foreground, color/accent, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity"
   decision: "P91 — API and semantics of nph-select and nph-option; P96 amends it with marker; P134 adds the rich look"
-  tests: "src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, src/components/nph-rich-option/nph-rich-option.lists.test.ts and src/components/nph-select/nph-select.test.ts"
+  tests: "packages/web-components/src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, packages/web-components/src/components/nph-rich-option/nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-select/nph-select.test.ts"
   usage_evidence: "the Option section of the nph-select Docs page"
-  storybook: "src/components/nph-select/nph-select.stories.ts (the Option story) and nph-select.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-select/nph-select.stories.ts (the Option story) and nph-select.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, option 1357:136 of the nph-select set, in the nph-select frame 1357:160"
 ---
 
@@ -476,11 +476,11 @@ check says the choice (DSA-124). The option has no motion.
   `icon/size-md` and `state/disabled-opacity`.
 - **The decision that originated it:** P91, the API and semantics of `nph-select` and
   `nph-option`; P96 amends it with `marker`; P134 adds the rich look.
-- **Tests:** `src/components/nph-option/nph-option.test.ts`, `nph-option.rich.test.ts`,
-  `src/components/nph-rich-option/nph-rich-option.lists.test.ts` and
-  `src/components/nph-select/nph-select.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-option/nph-option.test.ts`, `nph-option.rich.test.ts`,
+  `packages/web-components/src/components/nph-rich-option/nph-rich-option.lists.test.ts` and
+  `packages/web-components/src/components/nph-select/nph-select.test.ts`.
 - **Usage evidence:** the Option section of the `nph-select` Docs page.
-- **Storybook:** the `Option` story in `src/components/nph-select/nph-select.stories.ts` and
+- **Storybook:** the `Option` story in `packages/web-components/src/components/nph-select/nph-select.stories.ts` and
   `nph-select.docs.stories.ts`.
 - **Figma:** `nph-select / opção` (`1357:136`), in the `nph-select` frame (`1357:160`) of
   `DS-IA-NEPHOS 5.0`; the rich option, `nph-select / opção rica` (`6910:7093`), in the

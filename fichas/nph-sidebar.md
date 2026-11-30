@@ -394,9 +394,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the sidebar/* tokens, focus/border, overlay/scrim, color/primary-text and color/primary; docs/tokens.md"
   decision: "P116 — nph-sidebar: API and semantics; P124 — the panel menu navigation of nph-sidebar"
-  tests: "src/components/nph-sidebar/nph-sidebar.test.ts and nph-sidebar.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-sidebar/nph-sidebar.test.ts and nph-sidebar.docs.test.ts"
   usage_evidence: "the required examples of the nph-sidebar Docs page"
-  storybook: "src/components/nph-sidebar/nph-sidebar.stories.ts and nph-sidebar.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-sidebar/nph-sidebar.stories.ts and nph-sidebar.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Sidebar 1367:2, documentation 4633:27036, sets 4605:9647, 4605:9612, 4605:9599, 4605:9589 and 4605:9594; panel menu documentation 5928:2591 (page 4128:29872), sets 5607:97 and 5608:168"
 ---
 
@@ -629,9 +629,9 @@ third level next to the option.
 - **Pending decisions:** D-2 of the task DSA-72, with Indiane: the dark logo, provisional until
   the brand team says which version goes on a dark background. The `sidebar` icon in `nph-icon`
   (DSA-72 D-1) is answered and drawn by the collapse button since DSA-85.
-- **Tests:** `src/components/nph-sidebar/nph-sidebar.test.ts` and `nph-sidebar.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-sidebar/nph-sidebar.test.ts` and `nph-sidebar.docs.test.ts`.
 - **Usage evidence:** the required examples of the `nph-sidebar` Docs page.
-- **Storybook:** `src/components/nph-sidebar/nph-sidebar.stories.ts` and
+- **Storybook:** `packages/web-components/src/components/nph-sidebar/nph-sidebar.stories.ts` and
   `nph-sidebar.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `NPH — Sidebar` (`1367:2`), documentation `4633:27036`,
   sets `4605:9647`, `4605:9612`, `4605:9599`, `4605:9589` and `4605:9594`; the panel menu,

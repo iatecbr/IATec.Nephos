@@ -509,7 +509,7 @@
       "src/h.svg": "x",
       "src/i.mdx": "x",
       "src/j.yml": "x",
-      "src/k.png": "x"
+      "src/k.webp": "x"
     },
     "catches": [
       {
@@ -553,7 +553,7 @@
         "role": "extension"
       },
       {
-        "name": "*.png",
+        "name": "*.webp",
         "role": "extension"
       }
     ],
@@ -568,7 +568,7 @@
       "src/h.svg:0 *.svg (extension)",
       "src/i.mdx:0 *.mdx (extension)",
       "src/j.yml:0 *.yml (extension)",
-      "src/k.png:0 *.png (extension)"
+      "src/k.webp:0 *.webp (extension)"
     ]
   },
   {
@@ -3118,10 +3118,11 @@
   {
     "label": "pastas geradas ficam fora",
     "files": {
-      "src/tokens/generated/botao.css": ".botao{}",
-      "src/shared/metadata/nph-botao.json": "{}",
+      "packages/web-components/src/tokens/generated/botao.css": ".botao{}",
+      "packages/web-components/src/shared/metadata/nph-botao.json": "{}",
       "src/node_modules/botao/x.js": "export const botao = 1;",
-      "src/storybook-static/botao.js": "export const botao = 1;"
+      "src/storybook-static/botao.js": "export const botao = 1;",
+      "packages/web-components/dist/botao.js": "export const botao = 1;"
     },
     "catches": [],
     "clean": true
@@ -6328,6 +6329,16 @@
       "design.md:3 para (doc)",
       "design.md:3 cada (doc)",
       "design.md:3 caso (doc)"
+    ]
+  },
+  {
+    "label": "png asset: only the name is read",
+    "files": {
+      "packages/a/assets/imagem-vazia.png": "PNG não é lido",
+      "packages/a/assets/empty-state.png": "PNG"
+    },
+    "exactly": [
+      "packages/a/assets/imagem-vazia.png:0 imagem-vazia (file)"
     ]
   }
 ]

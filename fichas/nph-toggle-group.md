@@ -163,9 +163,9 @@ anti_patterns:
 sources:
   design_md: "design.md, space/inline, control/height-compact, control/height-default, control/height-large and the core icons align-left, align-center, align-right, bold, italic and underline"
   decision: "P76 — API and semantics of nph-toggle-group, and its amendment of 29-10-2026 (DSA-61): size"
-  tests: "src/components/nph-toggle-group/nph-toggle-group.test.ts"
+  tests: "packages/web-components/src/components/nph-toggle-group/nph-toggle-group.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-toggle-group/nph-toggle-group.stories.ts and nph-toggle-group.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-toggle-group/nph-toggle-group.stories.ts and nph-toggle-group.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-toggle-group frame 1580:61 and set 1580:60"
 ---
 
@@ -345,8 +345,8 @@ single selection.
 - **The decision that originated it:** P76, of 20-10-2026, amended on 29-10-2026 (DSA-61):
   `size`. The frame was accepted by Indiane on 08-10-2026; the answers on icons, the number
   of buttons and single selection, on 19-10-2026; the frame with the size, on 29-10-2026.
-- **Tests:** `src/components/nph-toggle-group/nph-toggle-group.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-toggle-group/nph-toggle-group.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-toggle-group/nph-toggle-group.stories.ts` (Validation)
+- **Storybook:** `packages/web-components/src/components/nph-toggle-group/nph-toggle-group.stories.ts` (Validation)
   and `nph-toggle-group.docs.stories.ts` (Docs).
 - **Figma:** `nph-toggle-group` frame (`1580:61`) and set `1580:60` in `DS-IA-NEPHOS 5.0`.

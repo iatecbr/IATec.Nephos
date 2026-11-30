@@ -2,7 +2,7 @@
 
 **English** · [Português (BR)](tokens.pt-BR.md) · [Español](tokens.es.md)
 
-> **The technical source is `src/tokens/source/*.tokens.json`.** Each layer
+> **The technical source is `packages/web-components/src/tokens/source/*.tokens.json`.** Each layer
 > declares its own count in `expectedCount`, and `npm run build:tokens` shows
 > the totals and fails when a layer diverges from what it declared. This note
 > does not repeat the totals. The base migration was completed on 24/08/2026;
@@ -36,13 +36,13 @@ duplicate values. Values originate in Figma `DS-IA-NEPHOS 5.0`.
 |---|---|
 | **Figma `DS-IA-NEPHOS 5.0`** | Visual source. Defines and validates values, modes, aliases and intent. |
 | **`design.md`** | Human and agent-facing contract: usage, accessibility, naming, anti-patterns. **Not the generation file.** |
-| **`src/tokens/source/*.tokens.json`** | Versioned technical source of audited values. **This is what you edit.** |
-| **`src/tokens/generated/tokens.css`** | Generated artifact. **NEVER edit by hand.** |
+| **`packages/web-components/src/tokens/source/*.tokens.json`** | Versioned technical source of audited values. **This is what you edit.** |
+| **`packages/web-components/src/tokens/generated/tokens.css`** | Generated artifact. **NEVER edit by hand.** |
 
 ## Files
 
 ```text
-src/tokens/
+packages/web-components/src/tokens/
   source/
     core.tokens.json       primitives
     theme.tokens.json      brand variables, seven modes
@@ -325,7 +325,7 @@ depend on the brand would keep the root brand.
 
 ### Native scrollbar color
 
-Load `src/styles/scrollbar.css` right after `src/tokens/generated/tokens.css`.
+Load `packages/web-components/src/styles/scrollbar.css` right after `packages/web-components/src/tokens/generated/tokens.css`.
 Where the browser supports `scrollbar-color`, it colors the native scrollbar
 with `scrollbar/thumb` and `scrollbar/track`, on the root and on every
 `[data-nph-color-scheme]` root. Scrolling stays native: no JavaScript, no custom
@@ -400,9 +400,9 @@ Validation 6 exists so that this class of failure never passes silently.
 ## How to change a value
 
 1. Change it in **Figma** — it is the visual source.
-2. Update `src/tokens/source/*.tokens.json`.
+2. Update `packages/web-components/src/tokens/source/*.tokens.json`.
 3. Run `npm run build:tokens` and confirm it passed.
 4. Record evidence, date and owner, as required by `GOVERNANCA.md`.
 
-Never edit `src/tokens/generated/`. Never write a literal value in a component's
+Never edit `packages/web-components/src/tokens/generated/`. Never write a literal value in a component's
 CSS: components consume **semantic tokens only**.

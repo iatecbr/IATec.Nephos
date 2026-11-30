@@ -173,9 +173,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the tree-table/* tokens, the table/* and data-table/* tokens, focus/border, focus/halo and status/error"
   decision: "P141 — nph-tree-table: API and semantics (DSA-102)"
-  tests: "src/components/nph-tree-table/nph-tree-table.test.ts"
+  tests: "packages/web-components/src/components/nph-tree-table/nph-tree-table.test.ts"
   usage_evidence: "the three required examples of the nph-tree-table Examples story"
-  storybook: "src/components/nph-tree-table/nph-tree-table.stories.ts"
+  storybook: "packages/web-components/src/components/nph-tree-table/nph-tree-table.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page 1626:47, documentation 7812:13461, root 7618:6203, sets 7617:6784 and 7604:167"
 ---
 
@@ -441,12 +441,12 @@ level 3 cut with its tooltip; a branch that comes back with no children and beco
 ## Sources and decisions
 
 - **The repository `design.md`:** the `tree-table/*` tokens, `table/*`, `data-table/*`, `focus/border`,
-  `focus/halo` and `status/error`. The tokens are in `src/tokens/source/semantic.tokens.json`.
+  `focus/halo` and `status/error`. The tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P141, which closes the open points of the contract: the API over
   `nph-data-table`, the cascade of the selection, the roles of the error row, the load and Try again.
 - **Pending decisions:** none.
-- **Tests:** `src/components/nph-tree-table/nph-tree-table.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-tree-table/nph-tree-table.test.ts`.
 - **Usage evidence:** the three required examples of the `nph-tree-table` Examples story.
-- **Storybook:** `src/components/nph-tree-table/nph-tree-table.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-tree-table/nph-tree-table.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, page `1626:47`, documentation `7812:13461`, root `7618:6203`, sets
   `7617:6784` and `7604:167`.

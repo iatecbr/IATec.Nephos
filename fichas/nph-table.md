@@ -246,11 +246,11 @@ anti_patterns:
   - "Truncating text without the tooltip and the focus."
   - "Using the table to lay out the page, or to sort, select, filter or paginate."
 sources:
-  design_md: "design.md has no entry yet for the table/* tokens (pending decision D8 of DSA-49); they are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md has no entry yet for the table/* tokens (pending decision D8 of DSA-49); they are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P97 — API and semantics of nph-table, 26-10-2026; P101 — the tree as a treegrid, 28-10-2026"
-  tests: "src/components/nph-table/nph-table.test.ts"
+  tests: "packages/web-components/src/components/nph-table/nph-table.test.ts"
   usage_evidence: "none yet"
-  storybook: "src/components/nph-table/nph-table.stories.ts and nph-table.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-table/nph-table.stories.ts and nph-table.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-table set 1370:113, documentation frame 2584:66651"
 ---
 
@@ -467,13 +467,13 @@ expanding row with the item and its photo.
 ## Sources and decisions
 
 - **The repository `design.md`:** no entry yet for the `table/*` tokens (a pending decision
-  with the design owner); the tokens are in `src/tokens/source/semantic.tokens.json`. The
+  with the design owner); the tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`. The
   typography roles of the header and of the cell are the ones `design.md` names for a table.
 - **The decision that originated it:** P97, and P101 for the tree as a treegrid. The data by property, the names of the API, the
   stripe and the grid on the host, the slot `action`, the scroll area that becomes a region
   only when it overflows and the events are a technical proposal of this implementation.
-- **Tests:** `src/components/nph-table/nph-table.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-table/nph-table.test.ts`.
 - **Usage evidence:** none yet.
-- **Storybook:** `src/components/nph-table/nph-table.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-table/nph-table.stories.ts` (Validation) and
   `nph-table.docs.stories.ts` (Docs).
 - **Figma:** set `1370:113` and frame `Documentação` (`2584:66651`) in `DS-IA-NEPHOS 5.0`.

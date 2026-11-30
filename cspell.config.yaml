@@ -4,17 +4,18 @@ version: '0.2'
 language: en-US
 useGitignore: true
 
-# What P64 puts in English: the code text of scripts/, src/, stories/ and .storybook/, the specs
+# What P64 puts in English: the code text of scripts/, packages/*/src/, packages/*/scripts/, stories/ and .storybook/, the specs
 # and the documentation (the groups of scripts/language-lib.mjs). Only text files are read; a
 # credential file never is.
 files:
-  - 'src/**/*.{ts,js,css,json}'
+  - 'packages/*/src/**/*.{ts,js,css,json}'
+  - 'packages/*/scripts/**/*.mjs'
   - 'stories/**/*.{ts,js}'
   - '.storybook/**/*.{js,json,html}'
   - 'scripts/**/*.{mjs,json}'
   - 'fichas/**/*.md'
   - 'docs/**/*.md'
-  - 'assets/**/*.md'
+  - 'packages/*/assets/**/*.md'
   - '{README,AGENTS,CLAUDE,GOVERNANCA,contributing,design}.md'
 
 ignorePaths:
@@ -32,11 +33,11 @@ ignorePaths:
   - docs/operacao/tarefas/DSA-15.md
   - docs/operacao/tarefas/DSA-30.md
   # Generated: the source (the token JSON, the sheet) is what is checked.
-  - src/tokens/generated/**
-  - src/shared/metadata/**
+  - packages/*/src/tokens/generated/**
+  - packages/*/src/shared/metadata/**
   # The token source changes only through Claude in Figma (CLAUDE.md, rule 1); its keys, modes
   # and brands are contract, and its descriptions are the Figma reading of their date.
-  - src/tokens/source/**
+  - packages/*/src/tokens/source/**
   # Portuguese by design: the test fixtures and the Portuguese vocabulary of the language proof
   # (npm run test:naming). Its exception files stay in, but for the names they list (overrides).
   - scripts/fixtures/**

@@ -179,11 +179,11 @@ anti_patterns:
   - "Writing text in the counter."
   - "Using the rail button as an action button."
 sources:
-  design_md: "design.md, focus/border, focus/halo, focus/ring-width, border/width, space/inline, icon/size-md, radius/container, radius/full, text/label-sm and state/disabled-opacity; the sidebar/* tokens and the focus radii are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, focus/border, focus/halo, focus/ring-width, border/width, space/inline, icon/size-md, radius/container, radius/full, text/label-sm and state/disabled-opacity; the sidebar/* tokens and the focus radii are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P98 — API and semantics of nph-sidebar-item, nph-sidebar-subitem and nph-sidebar-rail-button; P116 for the group, the counter position, its outline and the focus border"
-  tests: "src/components/nph-sidebar-rail-button/nph-sidebar-rail-button.test.ts"
+  tests: "packages/web-components/src/components/nph-sidebar-rail-button/nph-sidebar-rail-button.test.ts"
   usage_evidence: "the Rail button section and the required examples of the nph-sidebar-item Docs page"
-  storybook: "src/components/nph-sidebar-item/nph-sidebar-item.stories.ts (the Rail button story) and nph-sidebar-item.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.stories.ts (the Rail button story) and nph-sidebar-item.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, board nph-sidebar-item 1366:2, documentation 2723:460, set 2251:51328"
 ---
 
@@ -328,15 +328,15 @@ and the inbox with its counter.
 - **The repository `design.md`:** `focus/border`, `focus/halo`, `focus/ring-width`,
   `border/width`, `space/inline`, `icon/size-md`, `radius/container`, `radius/full`,
   `text/label-sm` and `state/disabled-opacity`. The `sidebar/*` tokens and the focus radii
-  are in `src/tokens/source/semantic.tokens.json`.
+  are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P98, amended by P116 for the group, the place of the
   counter, the width of its outline and the focus border in `focus/border`.
 - **Pending decisions:** D-3 of the task DSA-72, the current page inside a collapsed group.
-- **Tests:** `src/components/nph-sidebar-rail-button/nph-sidebar-rail-button.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-sidebar-rail-button/nph-sidebar-rail-button.test.ts`.
 - **Usage evidence:** the Rail button section and the required examples of the
   `nph-sidebar-item` Docs page.
 - **Storybook:** the `Rail button` story in
-  `src/components/nph-sidebar-item/nph-sidebar-item.stories.ts` and
+  `packages/web-components/src/components/nph-sidebar-item/nph-sidebar-item.stories.ts` and
   `nph-sidebar-item.docs.stories.ts`.
 - **Figma:** `DS-IA-NEPHOS 5.0`, board `nph-sidebar-item` (`1366:2`), documentation
   `2723:460`, set `2251:51328`.

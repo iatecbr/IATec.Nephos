@@ -222,9 +222,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the chart rules and the chart tokens"
   decision: "P139 — nph-chart: API and semantics"
-  tests: "src/components/nph-chart/nph-chart.test.ts"
+  tests: "packages/web-components/src/components/nph-chart/nph-chart.test.ts"
   usage_evidence: "none yet"
-  storybook: "src/components/nph-chart/nph-chart.stories.ts"
+  storybook: "packages/web-components/src/components/nph-chart/nph-chart.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-chart set 7653:286, documentation frame 7817:4454"
 ---
 
@@ -329,7 +329,7 @@ sources:
 
 - **The repository `design.md`:** `chart_regras` and `tokens_chart`.
 - **The decision that originated it:** P139.
-- **Tests:** `src/components/nph-chart/nph-chart.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-chart/nph-chart.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-chart/nph-chart.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-chart/nph-chart.stories.ts`.
 - **Figma:** set `7653:286` and frame `7817:4454` in `DS-IA-NEPHOS 5.0`.

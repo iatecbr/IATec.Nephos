@@ -352,9 +352,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the timeline/* tokens, the colors they point to, border/width and the straight aliases to the core"
   decision: "P132 — nph-timeline: API and semantics"
-  tests: "src/components/nph-timeline/nph-timeline.test.ts, src/components/nph-timeline/nph-timeline.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-timeline/nph-timeline.test.ts, packages/web-components/src/components/nph-timeline/nph-timeline.docs.test.ts"
   usage_evidence: "no screen consumes it yet; the accepted frame shows a declined approval process, a history by person with an action and a history by type of event"
-  storybook: "src/components/nph-timeline/nph-timeline.stories.ts and src/components/nph-timeline/nph-timeline.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-timeline/nph-timeline.stories.ts and packages/web-components/src/components/nph-timeline/nph-timeline.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-timeline documentation frame 5237:3423, root 5226:2261, item set 5216:304 and list set 5216:701"
 ---
 
@@ -615,11 +615,11 @@ events, with `empty-heading` and `empty-description`.
 - **The repository `design.md`:** the `timeline/*` tokens, the colors they point to, `border/width` and the
   straight aliases to the core.
 - **The decision that originated it:** P132.
-- **Tests:** `src/components/nph-timeline/nph-timeline.test.ts` and
-  `src/components/nph-timeline/nph-timeline.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-timeline/nph-timeline.test.ts` and
+  `packages/web-components/src/components/nph-timeline/nph-timeline.docs.test.ts`.
 - **Usage evidence:** no screen consumes it yet. The accepted frame shows a declined approval process, a
   history by person with an action and a history by type of event.
-- **Storybook:** `Components/nph-timeline/Validation` (`src/components/nph-timeline/nph-timeline.stories.ts`)
-  and `Components/nph-timeline/Docs` (`src/components/nph-timeline/nph-timeline.docs.stories.ts`).
+- **Storybook:** `Components/nph-timeline/Validation` (`packages/web-components/src/components/nph-timeline/nph-timeline.stories.ts`)
+  and `Components/nph-timeline/Docs` (`packages/web-components/src/components/nph-timeline/nph-timeline.docs.stories.ts`).
 - **Figma:** the documentation frame `5237:3423`, the root `5226:2261`, the item set `5216:304` and the list
   set `5216:701` in `DS-IA-NEPHOS 5.0`.

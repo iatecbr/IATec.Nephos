@@ -238,9 +238,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the carousel/* tokens, focus/border, border/width, focus/halo, focus/ring-width, motion/state-duration, motion/state-easing and text/label-md"
   decision: "P129 — API and semantics of nph-carousel, 18-11-2026"
-  tests: "src/components/nph-carousel/nph-carousel.test.ts and nph-carousel.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-carousel/nph-carousel.test.ts and nph-carousel.docs.test.ts"
   usage_evidence: "none in code yet; the accepted frame shows an image gallery in peek, featured cards in several and a sequence with the counter"
-  storybook: "src/components/nph-carousel/nph-carousel.stories.ts and nph-carousel.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-carousel/nph-carousel.stories.ts and nph-carousel.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-carousel documentation frame 5173:1429, root 5164:663, set 5165:1094, indicators set 5164:771 and indicator set 5164:687"
 ---
 
@@ -413,9 +413,9 @@ more slides than the indicators hold, where the counter says "2 of 8" and, in `s
 - **The repository `design.md`:** the `carousel/*` tokens, `focus/border`, `border/width`, `focus/halo`,
   `focus/ring-width`, `motion/state-duration`, `motion/state-easing` and `text/label-md`.
 - **The decision that originated it:** P129, of 18-11-2026.
-- **Tests:** `src/components/nph-carousel/nph-carousel.test.ts` and `nph-carousel.docs.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-carousel/nph-carousel.test.ts` and `nph-carousel.docs.test.ts`.
 - **Usage evidence:** none in code yet. The accepted frame shows an image gallery in peek, featured cards in
   several and a sequence with the counter.
-- **Storybook:** `src/components/nph-carousel/nph-carousel.stories.ts` and `nph-carousel.docs.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-carousel/nph-carousel.stories.ts` and `nph-carousel.docs.stories.ts`.
 - **Figma:** the documentation frame `5173:1429`, the root `5164:663`, the set `5165:1094`, the indicators set
   `5164:771` and the indicator set `5164:687` in `DS-IA-NEPHOS 5.0`.

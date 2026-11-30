@@ -85,7 +85,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           testTimeout: TEST_TIMEOUT,
-          include: ['src/**/*.test.ts'],
+          include: ['packages/web-components/src/**/*.test.ts'],
           browser: browser(),
         },
       },

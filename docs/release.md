@@ -20,8 +20,9 @@ and SonarQube stages. It runs on the self-hosted pool `IATec-Builds-Agents-Linux
 
 1. **Build**: installs dependencies, checks the generated tokens are committed
    and runs `build:lib`, `test:package` and `pack:check`. On a tag build it
-   asserts that the tag is `v<package.json version>`. It ends with `npm pack`
-   and publishes the tarball as the pipeline artifact `npm-package`. It does
+   asserts that the tag is `v<package.json version>`, read from
+   `packages/web-components/package.json`. It ends with
+   `npm pack -w @iatec/nephos` and publishes the tarball as the pipeline artifact `npm-package`. It does
    not build Storybook (see [The Storybook pipeline](#the-storybook-pipeline)).
 2. **Test** (in parallel with Build): typecheck, `test:naming`,
    `test:operacao`, `test:i18n` and the browser tests (Playwright Chromium).
@@ -112,7 +113,7 @@ reference pipeline.
 `NPM_IATEC_HOST_COMMUNITY` is the feed host and path without scheme, for
 example `sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community`, so that
 `https://<value>/npm/registry/` is the registry URL that `publishConfig` in
-`package.json` also names.
+`packages/web-components/package.json` also names.
 
 ## Prerequisites owned by people (Azure DevOps and GitHub)
 
@@ -155,8 +156,12 @@ pipeline file.
 Azure Artifacts versions are **immutable**: a published version can never be
 replaced, so every attempt needs a new `rc.N`.
 
-1. Open a PR to `v/5.0.0` that bumps `version` in `package.json` to
-   `5.0.0-rc.N`. Copilot reviews it and Elvys or Helielton merges it.
+1. Open a PR to `v/5.0.0` that bumps the version of `@iatec/nephos` to
+   `5.0.0-rc.N`. From the root, `npm run version:rc` moves `rc.N` to the next
+   number in `packages/web-components/package.json` and in
+   `package-lock.json`, with no Git tag; every package of the repository
+   follows that version (lockstep). Copilot reviews it and Elvys or Helielton
+   merges it.
 2. After the merge, tag the **merge commit** and push the tag:
 
    ```bash
@@ -177,7 +182,7 @@ version ever published of a package, whatever `--tag` says (the pipeline ran
 candidate with its exact version or with `@rc`, never without a tag.
 
 If Build fails on the version guard, the tag does not match
-`package.json`: fix the version through a PR and tag again with the right name.
+`packages/web-components/package.json`: fix the version through a PR and tag again with the right name.
 If Publish says the version already exists, bump to the next `rc.N`.
 
 To rerun without a new tag, use **Run pipeline** on the tag (or on `v/5.0.0`)

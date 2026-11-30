@@ -317,9 +317,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the tree/* tokens, the colors they point to and the global focus/* and motion/* tokens"
   decision: "P118 — nph-tree: API and semantics"
-  tests: "src/components/nph-tree/nph-tree.test.ts"
+  tests: "packages/web-components/src/components/nph-tree/nph-tree.test.ts"
   usage_evidence: "no screen consumes it yet; the Tree Select and the Tree Table will"
-  storybook: "src/components/nph-tree/nph-tree.stories.ts and nph-tree.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-tree/nph-tree.stories.ts and nph-tree.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-tree documentation 5876:216753, sets 5485:350, 5485:421 and 5485:766"
 ---
 
@@ -515,8 +515,8 @@ the tree in a card with many items and a scroll; the three selections in light a
 - **The repository `design.md`:** the `tree/*` tokens, the colors they point to and the global
   `focus/*` and `motion/*` tokens.
 - **The decision that originated it:** P118.
-- **Tests:** `src/components/nph-tree/nph-tree.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-tree/nph-tree.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-tree/nph-tree.stories.ts` and `nph-tree.docs.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-tree/nph-tree.stories.ts` and `nph-tree.docs.stories.ts`.
 - **Figma:** the `nph-tree` documentation frame (`5876:216753`), the sets `5485:350`, `5485:421` and
   `5485:766` in `DS-IA-NEPHOS 5.0`.

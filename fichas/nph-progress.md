@@ -216,9 +216,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the progress/* tokens, motion/loop-long-duration and motion/loop-long-easing"
   decision: "P107 — API and semantics of nph-progress, 06-11-2026"
-  tests: "src/components/nph-progress/nph-progress.test.ts"
+  tests: "packages/web-components/src/components/nph-progress/nph-progress.test.ts"
   usage_evidence: "none in code yet; the accepted frame shows an upload in progress, a preparing with no percentage and a sign-up in steps"
-  storybook: "src/components/nph-progress/nph-progress.stories.ts"
+  storybook: "packages/web-components/src/components/nph-progress/nph-progress.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-progress documentation frame 4385:3186, sets 4368:1532 and 4368:1185"
 ---
 
@@ -395,9 +395,9 @@ text.
 - **The repository `design.md`:** the `progress/*` tokens, `motion/loop-long-duration` and
   `motion/loop-long-easing`.
 - **The decision that originated it:** P107, of 06-11-2026.
-- **Tests:** `src/components/nph-progress/nph-progress.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-progress/nph-progress.test.ts`.
 - **Usage evidence:** none in code yet. The accepted frame shows an upload in progress, a
   preparing with no percentage and a sign-up in steps.
-- **Storybook:** `src/components/nph-progress/nph-progress.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-progress/nph-progress.stories.ts`.
 - **Figma:** the `nph-progress` documentation frame (`4385:3186`) and the sets `4368:1532` and
   `4368:1185` in `DS-IA-NEPHOS 5.0`.

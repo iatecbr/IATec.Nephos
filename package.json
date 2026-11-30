@@ -1,35 +1,17 @@
 {
-  "name": "@iatec/nephos",
-  "version": "5.0.0-rc.4",
-  "description": "Nephos, IATec's Design System: Web Components written in Lit, with the design tokens as CSS custom properties.",
+  "name": "nephos-monorepo",
+  "private": true,
+  "description": "Nephos, IATec's Design System: the npm workspaces root. The Web Components package, @iatec/nephos, is in packages/web-components.",
   "license": "Unlicense",
   "type": "module",
-  "exports": {
-    "./nph-*": {
-      "types": "./dist/nph-*/nph-*.d.ts",
-      "import": "./dist/nph-*/nph-*.js"
-    },
-    "./tokens.css": "./dist/tokens.css",
-    "./scrollbar.css": "./dist/scrollbar.css",
-    "./custom-elements.json": "./dist/custom-elements.json",
-    "./package.json": "./package.json"
-  },
-  "customElements": "dist/custom-elements.json",
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
+  "workspaces": [
+    "packages/*"
   ],
-  "sideEffects": true,
-  "publishConfig": {
-    "registry": "https://sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community/npm/registry/",
-    "tag": "rc"
-  },
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "build:tokens": "node scripts/build-tokens.mjs",
-    "build:lib": "node scripts/build-lib.mjs",
+    "build:lib": "npm run build:lib -w @iatec/nephos",
     "test:tokens": "node scripts/test-invariance.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -39,9 +21,9 @@
     "test:naming": "node scripts/test-naming.mjs",
     "test:spelling": "node scripts/test-spelling.mjs",
     "i18n:update": "node scripts/test-i18n.mjs --update",
-    "test:package": "node scripts/test-package.mjs",
-    "pack:check": "publint --strict && attw --pack --profile esm-only --exclude-entrypoints ./tokens.css ./scrollbar.css",
-    "prepublishOnly": "npm run test:package"
+    "test:package": "npm run test:package -w @iatec/nephos",
+    "pack:check": "npm run pack:check -w @iatec/nephos",
+    "version:rc": "npm version prerelease --preid rc -w @iatec/nephos --no-git-tag-version"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
@@ -78,10 +60,5 @@
     "typescript": "^5.9.3",
     "vite": "^8.2.2",
     "vitest": "^5.0.5"
-  },
-  "peerDependencies": {
-    "@fortawesome/pro-light-svg-icons": "^6.7.2",
-    "@fortawesome/pro-solid-svg-icons": "^6.7.2",
-    "lit": "^3.3.3"
   }
 }

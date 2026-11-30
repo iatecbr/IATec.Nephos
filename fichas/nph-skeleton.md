@@ -81,9 +81,9 @@ anti_patterns:
 sources:
   design_md: "design.md, skeleton/background, color/skeleton, skeleton/line-box-height, skeleton/line-height, radius/inner, radius/control, avatar/size-* and avatar/radius-*"
   decision: "P69 — API and semantics of nph-skeleton, 15-10-2026"
-  tests: "src/components/nph-skeleton/nph-skeleton.test.ts"
+  tests: "packages/web-components/src/components/nph-skeleton/nph-skeleton.test.ts"
   usage_evidence: "none in code yet; the accepted frame shows a list of people, a card and a paragraph loading"
-  storybook: "src/components/nph-skeleton/nph-skeleton.stories.ts"
+  storybook: "packages/web-components/src/components/nph-skeleton/nph-skeleton.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-skeleton frame 1578:38 and set 1578:37"
 ---
 
@@ -224,8 +224,8 @@ place of the text. A paragraph loading takes one line per text line.
 - **The repository `design.md`:** `skeleton/background`, `color/skeleton`, `skeleton/line-box-height`, `skeleton/line-height`, `radius/inner`,
   `radius/control`, `avatar/size-*` and `avatar/radius-*`.
 - **The decision that originated it:** P69, of 15-10-2026.
-- **Tests:** `src/components/nph-skeleton/nph-skeleton.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-skeleton/nph-skeleton.test.ts`.
 - **Usage evidence:** none in code yet. The accepted frame shows a list of people, a card
   and a paragraph loading.
-- **Storybook:** `src/components/nph-skeleton/nph-skeleton.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-skeleton/nph-skeleton.stories.ts`.
 - **Figma:** `nph-skeleton` frame (`1578:38`) and set `1578:37` in `DS-IA-NEPHOS 5.0`.

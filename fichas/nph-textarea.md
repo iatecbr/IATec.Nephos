@@ -227,9 +227,9 @@ anti_patterns:
 sources:
   design_md: "design.md, layout/multiline-min-height, layout/multiline-max-height, color/input, color/field-border, color/field-border-bottom, color/input-hover, status/error, focus/*, state/disabled-opacity, layout/input-width, text/body-md, text/caption and rule 6; textarea/border and textarea/border-bottom in the token source"
   decision: "P93 — API and semantics of nph-textarea, on the form shape of P80 and the field contract of P83"
-  tests: "src/components/nph-textarea/nph-textarea.test.ts"
+  tests: "packages/web-components/src/components/nph-textarea/nph-textarea.test.ts"
   usage_evidence: "the Examples section of the nph-textarea Docs page"
-  storybook: "src/components/nph-textarea/nph-textarea.stories.ts and nph-textarea.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-textarea/nph-textarea.stories.ts and nph-textarea.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-textarea frame 1632:24, documentation 1922:642 and set 1632:22"
 ---
 
@@ -398,12 +398,12 @@ and `solid` "Send".
     `color/input`, `color/field-border`, `color/field-border-bottom`, `color/input-hover`,
   `status/error`, `focus/*`, `state/disabled-opacity`, `layout/input-width`, `text/body-md`,
   `text/caption` and rule 6. `textarea/border` and `textarea/border-bottom` are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P93, the API and semantics of `nph-textarea`, on the
   form shape of P80 and the field contract of P83.
-- **Tests:** `src/components/nph-textarea/nph-textarea.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-textarea/nph-textarea.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-textarea` Docs page.
-- **Storybook:** `src/components/nph-textarea/nph-textarea.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-textarea/nph-textarea.stories.ts` (Validation) and
   `nph-textarea.docs.stories.ts` (Docs).
 - **Figma:** `nph-textarea` frame (`1632:24`), documentation `1922:642` and set `1632:22` in
   `DS-IA-NEPHOS 5.0`.

@@ -263,11 +263,11 @@ anti_patterns:
   - "Mixing sizes between a button and a field side by side."
   - "Painting the button by hand or creating a type, emphasis or size outside the matrix."
 sources:
-  design_md: "design.md, control/height-*, space/control-padding, space/inline-tight, radius/control, radius/full, text/label-md, icon/size-*, state/disabled-opacity, focus/* and the color/* and status/* colors of the tokens block; the component tokens button/secondary-solid-*, button/secondary-outline-*, button/secondary-ghost-background-hover and their icon-button/* twins are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md, control/height-*, space/control-padding, space/inline-tight, radius/control, radius/full, text/label-md, icon/size-*, state/disabled-opacity, focus/* and the color/* and status/* colors of the tokens block; the component tokens button/secondary-solid-*, button/secondary-outline-*, button/secondary-ghost-background-hover and their icon-button/* twins are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P68 — API and semantics of nph-badge and nph-button, 05-10-2026; B1, B5 and B6 of the `Registro de decisões` (Decision log); solid hover on the hover tokens, 02-10-2026; default size default and the name label, in P68; P86 — shape and tooltip of the icon-only button, which amends P68; P88 — solid icon in hover-active, 21-10-2026, which amends P68, and its amendment of 27-10-2026 for the icon-only button; the secondary ghost hover on the component tokens, decided in Figma on 27-10-2026 (DSA-60); the secondary solid and outline on the component tokens and the removal of the secondary light emphasis, accepted in Figma on 04-11-2026 (DSA-64); P111 — the trigger of an open popover draws hover-active and hands aria-haspopup and aria-expanded to the native button; P121 — the trigger of a disclosure hands aria-expanded to the native button with no new look, and controls gives it aria-controls; P142 — the corner hooks, the halo hook and the tooltip of an icon-only menu trigger (DSA-110); P127 — description, a text drawn hidden in its own root and pointed to by aria-describedby of the native button, strictly additive (DSA-82)"
-  tests: "src/components/nph-button/nph-button.test.ts, nph-button.first-tooltip.test.ts and nph-button.docs.test.ts"
+  tests: "packages/web-components/src/components/nph-button/nph-button.test.ts, nph-button.first-tooltip.test.ts and nph-button.docs.test.ts"
   usage_evidence: "pending — no approved screen consumes the button yet"
-  storybook: "src/components/nph-button/nph-button.stories.ts and nph-button.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-button/nph-button.stories.ts and nph-button.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-button documentation frame 4178:15028 and nph-icon-button documentation frame 4178:24324, which replace the boards 1197:5449 and 2122:1591; sets 461:13009 and 498:15671"
 ---
 
@@ -477,7 +477,7 @@ circular icon-only button in `primary` `solid`.
   `space/inline-tight`, `radius/control`, `radius/full`, `text/label-md`, `icon/size-*`,
   `state/disabled-opacity`, `focus/*` and the colors `color/*` and `status/*`. The component
   tokens `button/*` (one per type, emphasis and state) and their `icon-button/*` twins, which the
-  icon-only button reads, are in `src/tokens/source/semantic.tokens.json` (DSA-120).
+  icon-only button reads, are in `packages/web-components/src/tokens/source/semantic.tokens.json` (DSA-120).
 - **The decision that originated it:** P68, of 05-10-2026; B1, B5 and B6 of the `Registro de decisões` (Decision log);
   the default `size` `default` and the name `label`, in P68;
   the solid hover on the hover tokens, which supersedes B4. The frame was accepted
@@ -494,10 +494,10 @@ circular icon-only button in `primary` `solid`.
   04-11-2026 she fixed the `secondary` `solid` and `outline` colors on component tokens and made
   `secondary` `solid` the default of the type (DSA-64); on 09-11-2026 she decided that, inside `nph-dialog`, the `secondary` `solid` keeps its own background, with no overlay (DSA-64 D-1). P86 adds the `shape` of the icon-only button and its tooltip, from the
   `nph-icon-button` board accepted in Figma, with the textual audit approved.
-- **Tests:** `src/components/nph-button/nph-button.test.ts`, `nph-button.first-tooltip.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-button/nph-button.test.ts`, `nph-button.first-tooltip.test.ts` and
   `nph-button.docs.test.ts`.
 - **Usage evidence:** pending — no approved screen consumes the button yet.
-- **Storybook:** `src/components/nph-button/nph-button.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-button/nph-button.stories.ts` (Validation) and
   `nph-button.docs.stories.ts` (Docs).
 - **Figma:** `nph-button` documentation frame (`4178:15028`) and `nph-icon-button` documentation
   frame (`4178:24324`), which replace the boards `1197:5449` and `2122:1591`; sets `461:13009`

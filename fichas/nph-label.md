@@ -145,9 +145,9 @@ anti_patterns:
 sources:
   design_md: "design.md, in the repository"
   decision: "P62.1, P62.2 and P62.3, approved in the technical review; P62.6, the information trigger, amended by P77 in how the balloon opens, closes and sits"
-  tests: "src/components/nph-label/nph-label.test.ts"
+  tests: "packages/web-components/src/components/nph-label/nph-label.test.ts"
   usage_evidence: "branch v/3.0.0, PR #10, merge e231eba"
-  storybook: "src/components/nph-label/nph-label.stories.ts"
+  storybook: "packages/web-components/src/components/nph-label/nph-label.stories.ts"
   figma: "page NPH — Label, nph-label frame 1194:1482 and master set 374:6"
 tags: [nephos, ds-agentico, ficha, componente, nph-label]
 ---
@@ -328,7 +328,7 @@ name of the icon, such as `Sobre CPF` (About CPF).
 | What | Evidence |
 |---|---|
 | Implemented and integrated | It is on the default branch `v/3.0.0`, through **PR #10**, merge `e231eba`, on 28-08-2026. **It is the second component available on the default branch** |
-| The code API | `text`, `required` and `for` — **it is P62.3**, checked property by property in `src/components/nph-label/nph-label.ts`. `info` and `info-label` come in through **P62.6** (DSA-04), under review |
+| The code API | `text`, `required` and `for` — **it is P62.3**, checked property by property in `packages/web-components/src/components/nph-label/nph-label.ts`. `info` and `info-label` come in through **P62.6** (DSA-04), under review |
 | `required` and `for` reflect in the DOM | Confirmed in the code |
 | No Shadow DOM | Confirmed, with the reason written in the file itself |
 | Tokens consumed | Checked in `nph-label.css`: `text/label-md` (the properties of the role), `label/foreground`, `label/required-foreground`, `space/inline-tight`; with the trigger, those of the `tokens` block |

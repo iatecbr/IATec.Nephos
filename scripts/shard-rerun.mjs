@@ -139,14 +139,14 @@ export function classify(report, log, root = process.cwd(), reruns = 0) {
   return { rerun: true, reason: parts.join('; ') };
 }
 
-const FILE = '/agent/s/src/components/nph-badge/nph-badge.test.ts';
-const OTHER = '/agent/s/src/components/nph-chip/nph-chip.test.ts';
+const FILE = '/agent/s/packages/web-components/src/components/nph-badge/nph-badge.test.ts';
+const OTHER = '/agent/s/packages/web-components/src/components/nph-chip/nph-chip.test.ts';
 const loadFailed = (name) => ({ name, status: 'failed', message: `Failed to import test file ${name}`, assertionResults: [] });
 const passed = (name) => ({ name, status: 'passed', message: '', assertionResults: [{ status: 'passed' }] });
 const report = (files, numFailedTests = 0) => ({ numFailedTests, testResults: files });
 const ROOT = '/agent/s';
 const SETUP = `${ROOT}/node_modules/@storybook/addon-vitest/dist/vitest-plugin/setup-file-with-project-annotations.js`;
-const STORY = `${ROOT}/src/components/nph-chip/nph-chip.stories.ts`;
+const STORY = `${ROOT}/packages/web-components/src/components/nph-chip/nph-chip.stories.ts`;
 /** The `FAIL` header of a file, by its path from the root, as Vitest prints it. */
 const header = (name) => ` FAIL   unit (chromium)  ${relative(ROOT, name)} [ ${relative(ROOT, name)} ]`;
 /** The error block of a file that failed to import because `module` failed to load. */

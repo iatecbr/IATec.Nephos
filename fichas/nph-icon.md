@@ -120,9 +120,9 @@ anti_patterns:
 sources:
   design_md: "design.md, in the repository"
   decision: "P21; I7, 08-09-2026"
-  tests: "src/components/nph-icon/nph-icon.test.ts"
+  tests: "packages/web-components/src/components/nph-icon/nph-icon.test.ts"
   usage_evidence: "branch v/3.0.0, PR #6, merge 437dd60"
-  storybook: "src/components/nph-icon/nph-icon.stories.ts"
+  storybook: "packages/web-components/src/components/nph-icon/nph-icon.stories.ts"
   figma: "page NPH — Icon (346:2)"
 tags: [nephos, ds-agentico, ficha, componente, nph-icon]
 ---
@@ -282,7 +282,7 @@ another component, instead of new artwork.
 | What | Evidence |
 |---|---|
 | Implemented and integrated | It is on the default branch `v/3.0.0`, through **PR #6**, merge `437dd60`, on 27-08-2026 |
-| The code API | `name`, `variant`, `size` and `label` — **exactly the contract of this spec**, checked property by property in `src/components/nph-icon/nph-icon.ts` |
+| The code API | `name`, `variant`, `size` and `label` — **exactly the contract of this spec**, checked property by property in `packages/web-components/src/components/nph-icon/nph-icon.ts` |
 | The core in the code | `NPH_ICON_NAMES` is the current list of names, all with `light` and `solid` |
 | `size` reflects in the DOM | Confirmed in the code, with the reason written there: the internal CSS selects the box by it |
 | Invalid input error | Confirmed: only in a development environment |
@@ -301,8 +301,8 @@ another component, instead of new artwork.
 | Technical contract | `design.md`, in the repository |
 | The decision that originated it | **P21**, with Lit, open Shadow DOM, inline SVG, a closed map of the core icons and Font Awesome Pro 6.7.2 |
 | Decisions after the technical plan | `size` mandatory · invalid input error only in development · `space/inline-tight` belongs to the container · whitespace-only `label` is decorative · `eye`, `eye-slash` and `star` may overflow |
-| Tests | `src/components/nph-icon/nph-icon.test.ts` |
-| Storybook | `src/components/nph-icon/nph-icon.stories.ts` |
+| Tests | `packages/web-components/src/components/nph-icon/nph-icon.test.ts` |
+| Storybook | `packages/web-components/src/components/nph-icon/nph-icon.stories.ts` |
 | Figma | page `NPH — Icon` (`346:2`), frame `nph-icon` (`1130:956`) and `Raiz — nph-icon` (Root — nph-icon) (`1138:1694`) |
 | Collection, family, size and color rules | `Fundação — ícones` (Foundation — icons) (vault) |
 | The origin spec, now memory | `TRABALHO/DESIGN SYSTEM/02 — Componentes/fichas/nph-icon.md` |

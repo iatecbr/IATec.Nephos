@@ -434,9 +434,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the file-upload/* and file-upload-item/* tokens, the colors they point to and the global focus/* tokens; the file-lines and file-image icons in `icones_nucleo`"
   decision: "P119 — nph-file-upload: API and semantics"
-  tests: "src/components/nph-file-upload/nph-file-upload.test.ts and src/components/nph-file-upload-item/nph-file-upload-item.test.ts"
+  tests: "packages/web-components/src/components/nph-file-upload/nph-file-upload.test.ts and packages/web-components/src/components/nph-file-upload-item/nph-file-upload-item.test.ts"
   usage_evidence: "no screen consumes it yet"
-  storybook: "src/components/nph-file-upload/nph-file-upload.stories.ts and nph-file-upload.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-file-upload/nph-file-upload.stories.ts and nph-file-upload.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-file-upload documentation 5311:8328, sets 5297:7473 and 5298:7669"
 ---
 
@@ -629,10 +629,10 @@ single zone in an error, with the reason in place of the rule.
   (DSA-74): D-2 (decided by Claude by Indiane's delegation), the description of `nph-button`; D-3
   and D-5, nothing changes; D-4, the reason shows once, in the zone (code in DSA-82, P127). D-1, the
   dashed border token, was closed in DSA-74: the zone reads `file-upload/border-style`.
-- **Tests:** `src/components/nph-file-upload/nph-file-upload.test.ts` and
-  `src/components/nph-file-upload-item/nph-file-upload-item.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-file-upload/nph-file-upload.test.ts` and
+  `packages/web-components/src/components/nph-file-upload-item/nph-file-upload-item.test.ts`.
 - **Usage evidence:** no screen consumes it yet.
-- **Storybook:** `src/components/nph-file-upload/nph-file-upload.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-file-upload/nph-file-upload.stories.ts` (Validation) and
   `nph-file-upload.docs.stories.ts` (Docs).
 - **Figma:** `nph-file-upload` documentation frame (`5311:8328`), sets `5297:7473` and `5298:7669`,
   in `DS-IA-NEPHOS 5.0`.

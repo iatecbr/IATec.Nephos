@@ -3,7 +3,7 @@
  * Proof of P64: a technical name in Portuguese fails, and so does Portuguese in
  * comments, messages, test descriptions and documentation (amendment of 06/10/2026).
  *
- * Checks, in src/, stories/, .storybook/ and scripts/:
+ * Checks, in packages/, stories/, .storybook/ and scripts/ (and in a src/ at the root, which fails by itself):
  *   - every code identifier (.ts, .js, .mjs, .cjs), through the TypeScript AST;
  *   - every literal and regex literal without a space (technical value: id, key, state,
  *     path), including templates with ${...};
@@ -79,12 +79,27 @@ const ts = require('typescript');
 /** Repository root: the script runs the same from any folder. */
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const ROOTS = ['src', 'stories', '.storybook', 'scripts'];
+/*
+ * `src` is read only because the self-test cases are written under it: in the repository a `src/` at the root is a file
+ * written under the path the package left (DSA-134), and it fails the layout below.
+ */
+const ROOTS = ['packages', 'src', 'stories', '.storybook', 'scripts'];
+/** Where the components live. A scan that reads none of them passes on nothing, so it fails. */
+const COMPONENTS_DIR = 'packages/web-components/src/components';
+/** The paths the package left. A file under one of them is read by nothing, so it fails. */
+const LEGACY_ROOTS = ['src'];
 /** Generated: the name comes from another source, which is already checked (token JSON, spec). */
-const SKIPPED_DIRS = new Set(['node_modules', 'storybook-static', 'src/tokens/generated', 'src/shared/metadata']);
+const SKIPPED_DIRS = new Set([
+  'node_modules',
+  'storybook-static',
+  'dist',
+  'packages/web-components/src/tokens/generated',
+  'packages/web-components/src/shared/metadata',
+]);
 /** File types this rule can read. Any other type fails until the rule learns it. */
 const CODE_EXTENSIONS = new Set(['ts', 'js', 'mjs', 'cjs']);
-const KNOWN_EXTENSIONS = new Set([...CODE_EXTENSIONS, 'css', 'html', 'json', 'md']);
+/** `png` is an asset of the package (the `nph-empty` illustrations): only its name is read. */
+const KNOWN_EXTENSIONS = new Set([...CODE_EXTENSIONS, 'css', 'html', 'json', 'md', 'png']);
 /** Directories of the checker contract (V28, V30, V31): exempt only in scripts/fixtures/operations/. */
 const CONTRACT_DIRS = new Set(['tarefas', 'evidencias', 'contextos', 'fichas', 'blocos']);
 const OPERATIONS_FIXTURES = 'scripts/fixtures/operations/';
@@ -533,6 +548,17 @@ function visibleTextPieces(rawText, markup) {
   return pieces;
 }
 
+/** The files the scan reads, relative to `root`, as posix paths. */
+function filesOf(root) {
+  const prev = process.cwd();
+  process.chdir(root);
+  try {
+    return ROOTS.filter((r) => fs.existsSync(r)).flatMap((r) => walk(r, []));
+  } finally {
+    process.chdir(prev);
+  }
+}
+
 function scan(root = '.') {
   const prev = process.cwd();
   process.chdir(root);
@@ -693,8 +719,12 @@ function scan(root = '.') {
       for (const t of technicalTokensAt(src, { css: file.endsWith('.css') })) add(file, lineAt(src, t.index), t.value, 'css-html');
     }
 
-    const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-    for (const name of Object.keys(pkg.scripts || {})) add('package.json', 0, name, 'npm-script');
+    /* The script names of the root and of each package. */
+    const manifests = ['package.json', ...files.filter((f) => /^packages\/[^/]+\/package\.json$/.test(f))];
+    for (const manifest of manifests) {
+      const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+      for (const name of Object.keys(pkg.scripts || {})) add(manifest, 0, name, 'npm-script');
+    }
 
     /* Documentation: the running text of each file in scope (scripts/language-lib.mjs). */
     for (const { file, group } of docFiles()) {
@@ -857,7 +887,34 @@ function selfTest() {
     check(isPtWord(word), `vocabulary: "${word}" in the english list would not fail without it (dead entry)`);
     EN_WORDS.add(word);
   }
+  /* Layout: a scan without a component source fails; one with it passes. */
+  const component = `${COMPONENTS_DIR}/nph-a/nph-a.ts`;
+  check(layoutProblems([]).length === 1, 'layout: an empty scan does not fail');
+  check(layoutProblems([`${COMPONENTS_DIR}/nph-a/nph-a.css`]).length === 1, 'layout: a scan without a component source does not fail');
+  check(layoutProblems(['other/nph-a/nph-a.ts']).length === 1, 'layout: a component outside the components folder counts');
+  check(layoutProblems([component]).length === 0, `layout: ${component} is not read as a component source`);
+  check(layoutProblems([component, 'src/components/nph-a/nph-a.ts']).length === 1, 'layout: a file under the old src/ at the root does not fail');
+  check(layoutProblems([component, 'srcx/a.ts', 'stories/src/a.ts']).length === 0, 'layout: a path that only starts with or contains src fails');
   return { failures, total: cases.length + structural };
+}
+
+/**
+ * The layout the scan relies on, from the list of files it read. It fails when no component source
+ * (`<COMPONENTS_DIR>/nph-<name>/nph-<name>.ts`) is among them: a moved or empty folder would leave
+ * the rule green while it reads nothing.
+ */
+function layoutProblems(files) {
+  const componentFile = (file) => {
+    const match = /^(.*)\/(nph-[a-z]+(?:-[a-z]+)*)\/([^/]+)\.ts$/.exec(file);
+    return match !== null && match[1] === COMPONENTS_DIR && match[3] === match[2];
+  };
+  const problems = files.some(componentFile) ? [] : [`no component source under ${COMPONENTS_DIR}/: the scan would pass on nothing`];
+  for (const legacy of LEGACY_ROOTS) {
+    for (const file of files.filter((f) => f.startsWith(`${legacy}/`))) {
+      problems.push(`${file} is under ${legacy}/ at the root, which the package left: it lives in packages/web-components/${file}`);
+    }
+  }
+  return problems;
 }
 
 /** What to do with each story or sidebar finding: the displayed text lives in the dictionary. */
@@ -880,6 +937,7 @@ function main() {
 
   const listAll = process.argv.includes('--list');
   const hits = scan(REPO_ROOT);
+  const scanned = filesOf(REPO_ROOT);
   const list = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, EXCEPTIONS_FILE), 'utf8'));
   const problems = validateExceptions(list);
   const codeHits = hits.filter((h) => h.role !== 'doc');
@@ -912,7 +970,9 @@ function main() {
   }
   for (const p of problems) console.log(`INVALID EXCEPTION ${p}`);
 
-  const ok = failures.length === 0 && unused.length === 0 && problems.length === 0 && docFailures.length === 0 && docUnused.length === 0;
+  const layout = layoutProblems(scanned);
+  for (const l of layout) console.log(`FAILED layout: ${l}`);
+  const ok = layout.length === 0 && failures.length === 0 && unused.length === 0 && problems.length === 0 && docFailures.length === 0 && docUnused.length === 0;
   console.log(
     ok
       ? `\nRESULT: no technical name in Portuguese outside ${EXCEPTIONS_FILE}.`

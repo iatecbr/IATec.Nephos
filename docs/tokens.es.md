@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/tokens.md | source-sha256=5a8e083e66df6b98860cc5d3714f0a614f1a0a4a5b5223266c2e94950512636b | status=revisado -->
+<!-- i18n: lang=es | source=docs/tokens.md | source-sha256=12ccec47b10a4a323891d8c3e51ee870e18ab7eee2aacf548a03cc44c249bafe | status=revisado -->
 
 # Tokens — fuente, generación y consumo
 
@@ -7,7 +7,7 @@
 > Traducido de la fuente en inglés, [`tokens.md`](tokens.md).
 > Si ambos difieren, prevalece el archivo en inglés.
 
-> **La fuente técnica es `src/tokens/source/*.tokens.json`.** Cada capa declara
+> **La fuente técnica es `packages/web-components/src/tokens/source/*.tokens.json`.** Cada capa declara
 > su propio conteo en `expectedCount`, y `npm run build:tokens` muestra los
 > totales y falla cuando una capa difiere de lo que declaró. Esta nota no repite
 > los totales. La migración base se concluyó el 24/08/2026; los tres tokens
@@ -42,13 +42,13 @@ duplica valores. Los valores nacen en Figma `DS-IA-NEPHOS 5.0`.
 |---|---|
 | **Figma `DS-IA-NEPHOS 5.0`** | Fuente visual. Define y valida valores, modos, alias e intención. |
 | **`design.md`** | Contrato humano y para agentes: uso, accesibilidad, nomenclatura, antipatrones. **No es el archivo de generación.** |
-| **`src/tokens/source/*.tokens.json`** | Fuente técnica versionada de los valores auditados. **Es lo que se edita.** |
-| **`src/tokens/generated/tokens.css`** | Artefacto generado. **NUNCA lo edite a mano.** |
+| **`packages/web-components/src/tokens/source/*.tokens.json`** | Fuente técnica versionada de los valores auditados. **Es lo que se edita.** |
+| **`packages/web-components/src/tokens/generated/tokens.css`** | Artefacto generado. **NUNCA lo edite a mano.** |
 
 ## Archivos
 
 ```text
-src/tokens/
+packages/web-components/src/tokens/
   source/
     core.tokens.json       primitivos
     theme.tokens.json      variables de marca, siete modos
@@ -335,8 +335,8 @@ la marca seguirían con la marca de la raíz.
 
 ### Color de la barra de desplazamiento nativa
 
-Cargue `src/styles/scrollbar.css` justo después de
-`src/tokens/generated/tokens.css`. Donde el navegador soporta `scrollbar-color`,
+Cargue `packages/web-components/src/styles/scrollbar.css` justo después de
+`packages/web-components/src/tokens/generated/tokens.css`. Donde el navegador soporta `scrollbar-color`,
 colorea la barra de desplazamiento nativa con `scrollbar/thumb` y
 `scrollbar/track`, en la raíz y en cada raíz `[data-nph-color-scheme]`. El
 desplazamiento sigue siendo nativo: sin JavaScript, sin barra personalizada. Al
@@ -411,9 +411,9 @@ validación 6 existe para que esa clase de fallo nunca pase en silencio.
 ## Cómo cambiar un valor
 
 1. Cámbielo en **Figma** — es la fuente visual.
-2. Actualice `src/tokens/source/*.tokens.json`.
+2. Actualice `packages/web-components/src/tokens/source/*.tokens.json`.
 3. Ejecute `npm run build:tokens` y verifique que pasó.
 4. Registre evidencia, fecha y responsable, conforme al `GOVERNANCA.md`.
 
-Nunca edite `src/tokens/generated/`. Nunca escriba un valor literal en el CSS de
+Nunca edite `packages/web-components/src/tokens/generated/`. Nunca escriba un valor literal en el CSS de
 un componente: los componentes consumen **solo tokens semánticos**.

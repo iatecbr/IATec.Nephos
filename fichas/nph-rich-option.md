@@ -250,9 +250,9 @@ anti_patterns:
 sources:
   design_md: "design.md, the rich-option/* tokens, layout/rich-option-width, core opacity 50, color/border-subtle, color/primary-border and the use of the semantics they alias"
   decision: "P134 — nph-rich-option and the rich option: API and semantics; P81, P82 and P79 for the three controls; P83 for the field contract"
-  tests: "src/components/nph-rich-option/nph-rich-option.test.ts, nph-rich-option.lists.test.ts and src/components/nph-option/nph-option.rich.test.ts"
+  tests: "packages/web-components/src/components/nph-rich-option/nph-rich-option.test.ts, nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-option/nph-option.rich.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-rich-option/nph-rich-option.stories.ts and nph-rich-option.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-rich-option/nph-rich-option.stories.ts and nph-rich-option.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-rich-option documentation frame 6935:11785, card set 6910:6828 and rich option set 6910:7093"
 ---
 
@@ -469,10 +469,10 @@ box.
   the rich option of `nph-option`, with the form pattern of P80, P81, P82 and P79 and the field
   contract of P83. The frame was accepted by the design owner; the open points the code
   closed are in P134.
-- **Tests:** `src/components/nph-rich-option/nph-rich-option.test.ts`,
-  `nph-rich-option.lists.test.ts` and `src/components/nph-option/nph-option.rich.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-rich-option/nph-rich-option.test.ts`,
+  `nph-rich-option.lists.test.ts` and `packages/web-components/src/components/nph-option/nph-option.rich.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-rich-option/nph-rich-option.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-rich-option/nph-rich-option.stories.ts` (Validation) and
   `nph-rich-option.docs.stories.ts` (Docs).
 - **Figma:** the `nph-rich-option` documentation frame (`6935:11785`), the card set
   (`6910:6828`) and the rich option set (`6910:7093`) in `DS-IA-NEPHOS 5.0`.

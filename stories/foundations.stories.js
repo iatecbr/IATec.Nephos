@@ -4,7 +4,7 @@
  * The text comes from the language dictionary, in `../.storybook/i18n/`. The
  * story is SINGLE: it reads `globals.locale` and looks up the translation.
  *
- * Built with the blocks of `src/shared/docs/page.ts`: every text uses a text
+ * Built with the blocks of `packages/web-components/src/shared/docs/page.ts`: every text uses a text
  * role and every value is a `--nph-*` token. A foundation links only where a
  * page about it already exists in Storybook — today, the icon catalog. The
  * link text is the destination's own sidebar label, in the chosen language.
@@ -12,9 +12,9 @@
 import { html } from 'lit';
 
 import { LOCALE_GLOBAL, DEFAULT_LOCALE, sidebarLabel, translations } from '../.storybook/i18n/index.js';
-import { PAGE_FOCUS, body, header, note, textRole } from '../src/shared/docs/page';
-import { goToStory, storyHref } from '../src/shared/docs/story-link';
-import '../src/components/nph-icon/nph-icon';
+import { PAGE_FOCUS, body, header, note, textRole } from '../packages/web-components/src/shared/docs/page';
+import { goToStory, storyHref } from '../packages/web-components/src/shared/docs/story-link';
+import '../packages/web-components/src/components/nph-icon/nph-icon';
 
 export default {
   title: 'Foundations/Overview',

@@ -108,9 +108,9 @@ anti_patterns:
 sources:
   design_md: "design.md, avatar/size-*, avatar/radius-*, color/muted, color/muted-foreground, color/border, border/width and icon/size-*"
   decision: "P74 — API and semantics of nph-avatar, 20-10-2026"
-  tests: "src/components/nph-avatar/nph-avatar.test.ts"
-  usage_evidence: "nph-avatar-stack overlaps a group of them, in src/components/nph-avatar-stack/; nph-select (DSA-29) will take it at the start of the trigger and of the option"
-  storybook: "src/components/nph-avatar/nph-avatar.stories.ts and nph-avatar.docs.stories.ts"
+  tests: "packages/web-components/src/components/nph-avatar/nph-avatar.test.ts"
+  usage_evidence: "nph-avatar-stack overlaps a group of them, in packages/web-components/src/components/nph-avatar-stack/; nph-select (DSA-29) will take it at the start of the trigger and of the option"
+  storybook: "packages/web-components/src/components/nph-avatar/nph-avatar.stories.ts and nph-avatar.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-avatar frame 1434:30 and set 1434:29"
 ---
 
@@ -285,9 +285,9 @@ shows, and the person's name as `label` when the name is not written beside it.
   Indiane on 06-10-2026; the answers to D1 to D4, of 19-10-2026. The names `src` and
   `label` and the derivation of `tipo` from `src` are a technical proposal of this
   implementation.
-- **Tests:** `src/components/nph-avatar/nph-avatar.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-avatar/nph-avatar.test.ts`.
 - **Usage evidence:** `nph-avatar-stack` overlaps a group of avatars
-  (`src/components/nph-avatar-stack/`). `nph-select` (DSA-29, planned) will consume it.
-- **Storybook:** `src/components/nph-avatar/nph-avatar.stories.ts` (Validation) and
+  (`packages/web-components/src/components/nph-avatar-stack/`). `nph-select` (DSA-29, planned) will consume it.
+- **Storybook:** `packages/web-components/src/components/nph-avatar/nph-avatar.stories.ts` (Validation) and
   `nph-avatar.docs.stories.ts` (Docs).
 - **Figma:** `nph-avatar` frame (`1434:30`) and set `1434:29` in `DS-IA-NEPHOS 5.0`.

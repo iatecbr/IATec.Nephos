@@ -160,11 +160,11 @@ anti_patterns:
   - "Mixing sizes in the same list."
   - "Leaving the area blank instead of showing empty or error."
 sources:
-  design_md: "design.md has no entry yet for the image/* tokens, overlay/on-media-strong and overlay/on-media-foreground (pending decision D2); they are in src/tokens/source/semantic.tokens.json"
+  design_md: "design.md has no entry yet for the image/* tokens, overlay/on-media-strong and overlay/on-media-foreground (pending decision D2); they are in packages/web-components/src/tokens/source/semantic.tokens.json"
   decision: "P90 — API and semantics of nph-image, 23-10-2026"
-  tests: "src/components/nph-image/nph-image.test.ts"
+  tests: "packages/web-components/src/components/nph-image/nph-image.test.ts"
   usage_evidence: "nph-table (planned) will take it for the thumbnail and the expanded item"
-  storybook: "src/components/nph-image/nph-image.stories.ts and nph-image.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-image/nph-image.stories.ts and nph-image.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-image board 2573:66090, documentation frame 2677:465 and set 2573:66089"
 ---
 
@@ -348,15 +348,15 @@ cover; an upload still without an image, in `lg` with no `src`, so the empty sta
 
 - **The repository `design.md`:** no entry yet for the `image/*` tokens,
   `overlay/on-media-strong` and `overlay/on-media-foreground` (a pending decision with the
-  design owner); the tokens are in `src/tokens/source/semantic.tokens.json`.
+  design owner); the tokens are in `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P90. The names `ratio`, `alt`, `interactive` and
   `disabled`, the derivation of the content state from `src`, the clickable image as an
   inner button and the sizes of the eye and the spinner are a technical proposal of this
   implementation.
-- **Tests:** `src/components/nph-image/nph-image.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-image/nph-image.test.ts`.
 - **Usage evidence:** `nph-table` (planned) will take it for the thumbnail and the expanded
   item.
-- **Storybook:** `src/components/nph-image/nph-image.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-image/nph-image.stories.ts` (Validation) and
   `nph-image.docs.stories.ts` (Docs).
 - **Figma:** `nph-image` board (`2573:66090`), frame `Documentação` (`2677:465`) and set
   `2573:66089` in `DS-IA-NEPHOS 5.0`.

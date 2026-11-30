@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=f1230928f99d386d33a9b7dcd39b45f8d7dbe98e7b915ffc17e5efe131afd8c4 | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=6f345fcc6520b835c2a532f845fcf452bb3d59794fc99cb452d557484c1d277b | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -367,7 +367,8 @@ compilação.
 
 ## Verificando o pacote
 
-A partir de um clone do repositório, `npm run build:lib` escreve o `dist/`,
+A partir de um clone do repositório, `npm run build:lib` escreve o
+`packages/web-components/dist/`,
 `npm run test:package` confere que cada linha de importação acima resolve, e
 `npm run pack:check` faz o lint do tarball empacotado. Eles são a prova de que os
 caminhos de importação deste guia são reais.

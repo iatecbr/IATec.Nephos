@@ -100,8 +100,8 @@ declare global {
 The guard exists because the story, the test and the consumer may import the
 module more than once on the same page.
 
-**Source:** `src/components/nph-icon/nph-icon.ts` and
-`src/components/nph-label/nph-label.ts`, final blocks;
+**Source:** `packages/web-components/src/components/nph-icon/nph-icon.ts` and
+`packages/web-components/src/components/nph-label/nph-label.ts`, final blocks;
 [`decisoes-tecnicas.md`](decisoes-tecnicas.md), **P03**;
 [`../AGENTS.md`](../AGENTS.md), "Mandatory rules".
 **Limit:** two components. It holds for a public `nph-*` component.
@@ -363,14 +363,14 @@ on a Storybook page.
 export function source(label, origin) { /* ... */ }
 ```
 
-**Source:** `src/shared/docs/page.ts`, `source()` function;
+**Source:** `packages/web-components/src/shared/docs/page.ts`, `source()` function;
 `nph-icon.docs.stories.ts`, where each section closes with `source(...)`.
 **Limit:** one component.
 
 ### 4.10 Content page: the same blocks on every `Docs` page
 
 A component's reading page is assembled from the blocks of
-`src/shared/docs/page.ts`, so that all of them read the same way. The page
+`packages/web-components/src/shared/docs/page.ts`, so that all of them read the same way. The page
 follows the sections of the Figma documentation frame, in the order of the
 model below; the frames keep their own order (decided by Indiane on 16-10-2026,
 DSA-33, D3): the component with its labelled matrix first, no anti-patterns
@@ -387,7 +387,7 @@ by side.
 | `demo` | real instances in an area **without background**, with border only, and a caption below |
 | `table` | with a header; the term in `text/code`, the description in `text/body-sm` |
 | `note` | the exception to the rule becomes a note (`role="note"`), in the `status/*` colors, never a plain paragraph |
-| `useDontUse` | when to use and when not to use side by side, in one block, in the `status/success-*` and `status/error-*` colors; the lists are `use_when` and `do_not_use_when` of the Metadata of the sheet, through `sheetUseDontUse` of `src/shared/docs/sheet-lists.ts`, with the `pt-BR` and `es` translation of each item from the dictionary, and `sheet-lists.test.ts` fails the page that differs from it (decided by Indiane on 15-10-2026, **P71**; DSA-34, D1) |
+| `useDontUse` | when to use and when not to use side by side, in one block, in the `status/success-*` and `status/error-*` colors; the lists are `use_when` and `do_not_use_when` of the Metadata of the sheet, through `sheetUseDontUse` of `packages/web-components/src/shared/docs/sheet-lists.ts`, with the `pt-BR` and `es` translation of each item from the dictionary, and `sheet-lists.test.ts` fails the page that differs from it (decided by Indiane on 15-10-2026, **P71**; DSA-34, D1) |
 | `usage` | right after API: a `table` whose first row is the markup, from `usageMarkup` of the dictionary, with its line breaks, and whose next rows are the import lines, `import '@iatec/nephos/nph-<name>';`, with the package name read from `package.json` by `importLine`; the page's own component first, then each component of the markup that no other line registers; `usage.test.ts` fails the page without it (**P70**; DSA-35) |
 | `source` | the origin footer, in `text/caption`, with a thin line above |
 
@@ -430,7 +430,7 @@ Accessibility, Examples and References stay in the same position on every page.
 The blocks use only `--nph-*`. The page carries no process text: review state,
 names of approvers and pending items stay in the operational record.
 
-**Source:** `src/shared/docs/page.ts` and `page.test.ts`; the Figma
+**Source:** `packages/web-components/src/shared/docs/page.ts` and `page.test.ts`; the Figma
 documentation model (`1134:12862`, DS-IA-NEPHOS 5.0); the `Documentation`
 story of `nph-badge` (the model) and its `nph-badge.docs.test.ts`.
 **Limit:** the Docs pages of the components with code. `nph-avatar`, `nph-avatar-stack`, `nph-badge`,
@@ -528,7 +528,7 @@ is read in that mode.
 
 ### 6.1 The story lives next to the component
 
-`src/components/<name>/<name>.stories.ts`. Storybook's glob points there.
+`packages/web-components/src/components/<name>/<name>.stories.ts`. Storybook's glob points there.
 
 **Source:** `.storybook/main.js`; [`decisoes-tecnicas.md`](decisoes-tecnicas.md),
 **P03** and **P19**.
@@ -538,7 +538,7 @@ is read in that mode.
 
 Without it, a token custom property would resolve empty and no box would have a
 size. The file is **generated** from the JSON: never edit
-`src/tokens/generated/tokens.css` by hand.
+`packages/web-components/src/tokens/generated/tokens.css` by hand.
 
 The preview also loads the Nephos fonts — Noto Sans and IBM Plex Mono — through
 `@fontsource`, with no external call, and applies the page font, background and
@@ -572,11 +572,11 @@ element (§4.6, **P67**).
 The brand matters for every component whose code consumes a token that
 resolves differently across the seven brands, directly or through another
 token (DSA-36, D1, answered by Indiane). Nobody writes that list:
-`src/shared/tokens/brand-validation.test.ts` reads, in the browser, the value
+`packages/web-components/src/shared/tokens/brand-validation.test.ts` reads, in the browser, the value
 each `--nph-*` of the generated CSS resolves to under each brand and scheme,
 keeps the names whose value changes with the brand, and fails a piece whose CSS
 or TypeScript consumes one of them without a `Brands` story in its `Validation`
-file. The story is built with `brandFrames`, from `src/shared/docs/brands.ts`:
+file. The story is built with `brandFrames`, from `packages/web-components/src/shared/docs/brands.ts`:
 the brands in rows, the schemes in columns, the piece inside every frame. A
 piece with no `Validation` file of its own, such as `nph-option`, is proved in
 the file of the piece that owns it. Hover and focus are not forced: they show
@@ -596,8 +596,8 @@ pass the contrast check. The page continues with only `--nph-*`.
 both modes.
 
 **Source:** `.storybook/manager.js`, `.storybook/manager-head.html`,
-`.storybook/preview.js`; `src/shared/docs/brands.ts` and
-`src/shared/tokens/brand-validation.test.ts`;
+`.storybook/preview.js`; `packages/web-components/src/shared/docs/brands.ts` and
+`packages/web-components/src/shared/tokens/brand-validation.test.ts`;
 [`decisoes-tecnicas.md`](decisoes-tecnicas.md), **P20**.
 **Limit:** a Storybook rule; it does not change a component API. The list of
 pieces with the `Brands` story comes out of the test, not out of this guide.
@@ -606,12 +606,12 @@ pieces with the `Brands` story comes out of the test, not out of this guide.
 
 ## 7. What this guide does not cover
 
-**Components without verifiable code in `src/components/` do not support
+**Components without verifiable code in `packages/web-components/src/components/` do not support
 implementation rules in this guide.** Today that holds, for example, for
-`nph-field`: it has no code in `src/components/`, and therefore no rule in this
+`nph-field`: it has no code in `packages/web-components/src/components/`, and therefore no rule in this
 guide rests on it.
 
-**Source:** `git ls-tree --name-only origin/v/5.0.0 src/components/` lists the
+**Source:** `git ls-tree --name-only origin/v/5.0.0 packages/web-components/src/components/` lists the
 pieces with code; a piece that is not in that list has none.
 **Limit:** the statement is about the absence of code in the repository, and
 nothing beyond that.
@@ -624,7 +624,7 @@ The other gaps, named so they do not look like rules:
 | Template for a technical plan | There is only one, **P21**, for `nph-icon`. One case is not a template |
 | PR size, screenshot, preview link | `contributing.md` asks for a small PR **with no number**, and does not address screenshots or previews. **P19** foresees Storybook as a private CI artifact, and **CI does not exist** |
 | The complete battery of validations | The commands are in `package.json` — `build:tokens`, `test:tokens`, `typecheck`, `test`, `test:i18n`, `test:naming`, `test:spelling`, `build-storybook` and `test:operacao`. The obligation to run all of them, and in what order, **has no source in this repository** |
-| `meta.ts` and `metadata.ts` | **Forbidden.** Verifier rule `V27` rejects both names inside `src/components/`. The sheet is the source; the Metadata derives from it, generated in `src/shared/metadata/` by `node scripts/verificar-operacao.mjs --gerar-metadata` (P63) |
+| `meta.ts` and `metadata.ts` | **Forbidden.** Verifier rule `V27` rejects both names inside `packages/web-components/src/components/`. The sheet is the source; the Metadata derives from it, generated in `packages/web-components/src/shared/metadata/` by `node scripts/verificar-operacao.mjs --gerar-metadata` (P63) |
 
 ---
 

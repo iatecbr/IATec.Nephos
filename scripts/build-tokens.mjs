@@ -1,5 +1,6 @@
 /**
- * Generates src/tokens/generated/tokens.css from src/tokens/source/*.tokens.json.
+ * Generates packages/web-components/src/tokens/generated/tokens.css from
+ * packages/web-components/src/tokens/source/*.tokens.json.
  *
  * DTCG does not have native modes yet. Modes live in
  * $extensions["com.iatec.nephos"].modes and are applied here, before Style
@@ -15,17 +16,32 @@
  * ([data-nph-color-scheme]), to resolve the local brand and scheme there (P67).
  * The others stay on :root only, where the consumer can customize them (P02).
  *
- * NEVER edit src/tokens/generated/. Edit the source and run `npm run build:tokens`.
+ * NEVER edit packages/web-components/src/tokens/generated/. Edit the source and run `npm run build:tokens`.
  */
 import StyleDictionary from 'style-dictionary';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { NS, HANDLED_TYPES, aliasOf, dimensionProblem, leaves, refs, buildIndex, classify, dependents } from './tokens-lib.mjs';
 
 /* The two paths can be moved only by the proof of the build (`npm run test:tokens`), which builds a copy of the
    sources with a percentage in it; no script and no pipeline sets them. */
-const SRC = process.env.NEPHOS_TOKENS_SRC || 'src/tokens/source';
-const OUT = process.env.NEPHOS_TOKENS_OUT || 'src/tokens/generated/tokens.css';
+/* The default paths come from this file, so the script runs the same from any folder (DSA-134). */
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TOKENS_ROOT = path.join(REPO_ROOT, 'packages/web-components/src/tokens');
+const SRC = process.env.NEPHOS_TOKENS_SRC || path.join(TOKENS_ROOT, 'source');
+const OUT = process.env.NEPHOS_TOKENS_OUT || path.join(TOKENS_ROOT, 'generated/tokens.css');
+/*
+ * The tokens left the root for the package. A `src/tokens/` that comes back at the root is a file written under the old
+ * path, which nothing would read: the build stops before it writes.
+ */
+const LEGACY_TOKENS = path.join(REPO_ROOT, 'src/tokens');
+if (fs.existsSync(LEGACY_TOKENS)) {
+  console.error(
+    'build:tokens FAILED\n- src/tokens/ exists at the repository root: the tokens live in packages/web-components/src/tokens/ (DSA-134). Move the file there.',
+  );
+  process.exit(1);
+}
 
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -316,6 +332,7 @@ for (const m of sm.modes) parts.push(await block('semantic', m, sel(sm, m, sm.pu
 const header = [
   '/**',
   ' * GENERATED FILE - DO NOT EDIT.',
+  /* A path from the package, which ships this file: `tokens.css` stays byte for byte what it was before the move. */
   ' * Source: src/tokens/source/*.tokens.json',
   ' * Regenerate with: npm run build:tokens',
   ' */',
@@ -411,7 +428,8 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, css, 'utf8');
 
 const count = (f) => leaves(f).length;
-console.log('generated: ' + OUT);
+const shown = path.relative(REPO_ROOT, OUT);
+console.log('generated: ' + (shown.startsWith('..') || path.isAbsolute(shown) ? OUT : shown.split(path.sep).join('/')));
 console.log('source OK: handled types, complete modes, existing references, count per layer');
 console.log('output OK: no pending reference, no [object Object], no flattened alias, correct occurrences per mode');
 console.log('layers: core ' + count(core) + ' + theme ' + count(theme) + ' + semantic ' + count(semantic) +

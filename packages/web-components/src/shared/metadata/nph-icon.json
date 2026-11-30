@@ -1,0 +1,154 @@
+{
+  "piece": "nph-icon",
+  "level": "component",
+  "status": "active",
+  "title": "nph-icon",
+  "type": "component spec",
+  "created": "2026-08-31",
+  "updated": "2026-10-28",
+  "solves": "Provides an icon from the Nephos core with consistent size, family and accessibility, without introducing color or artwork outside the approved collection.",
+  "use_when": [
+    "A control or piece of content needs an icon that exists in the Nephos core.",
+    "The icon reinforces a label, state or direction without replacing the textual information."
+  ],
+  "do_not_use_when": [
+    "The action is domain-specific or has consequences: use a text label alongside the icon.",
+    "The requested icon does not exist in the core: report the gap and wait for a decision.",
+    "The Font Awesome Pro package, files or secret in versioned material.",
+    "A visual variant created just to fill a matrix.",
+    "Duotone outside structural navigation, or Duotone and Classic mixed in the same group.",
+    "Color defined as a property: the icon inherits currentColor from the context."
+  ],
+  "api": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "default": "none",
+      "reflects": false,
+      "constraint": "In kebab-case, and limited to the core names. A name outside the core does not render and emits an error only in development."
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "light",
+        "solid"
+      ],
+      "required": false,
+      "default": "light",
+      "reflects": false,
+      "constraint": "`light` is the default; `solid` is available for every name in the collection. I7 authorized `circle-info` in `solid` because the outline of the default style disappears next to text, especially in light mode. Thin and Sharp do not exist in the contract, and `regular` is not a valid value."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "required": true,
+      "default": "none",
+      "reflects": true,
+      "constraint": "Reflects as an attribute because the internal CSS selects the box by it. It does not accept a free value and has no default — when absent, the icon does not render."
+    },
+    "label": {
+      "type": "string",
+      "required": false,
+      "default": "empty",
+      "reflects": false,
+      "constraint": "Absent, empty or whitespace-only makes the icon decorative and applies `aria-hidden`. A non-empty value becomes the accessible name."
+    },
+    "slots": "none",
+    "events": "none",
+    "color": "It is not a property. It inherits `currentColor` from the context — there is no icon color token."
+  },
+  "variants": {
+    "variant": {
+      "axis": "appearance",
+      "choose_when": "light by default; solid when the context asks for greater visual presence",
+      "do_not_combine_with": [
+        "thin, sharp"
+      ]
+    },
+    "size": {
+      "axis": "size",
+      "choose_when": "sm inside a control and cell; md in menu and tab; lg when the icon carries meaning on its own",
+      "do_not_combine_with": [
+        "free size value"
+      ]
+    }
+  },
+  "states": {
+    "not_applicable": {
+      "token": "not_applicable",
+      "changes_for_user": "The state belongs to the control that consumes the icon, not to the icon"
+    }
+  },
+  "business_rules": [],
+  "domain_errors": [],
+  "tokens": {
+    "size": [
+      "icon/size-sm",
+      "icon/size-md",
+      "icon/size-lg"
+    ],
+    "color": "currentColor"
+  },
+  "ai_hints": [
+    "An action with a consequence never takes an icon alone — add text.",
+    "When in doubt about size, `size=sm`.",
+    "Do not look for a color property: it does not exist, the icon inherits from the context.",
+    "An icon next to text is decorative: leave `label` empty.",
+    "An icon alone in a control: the `label` goes on the control, not on the icon."
+  ],
+  "accessibility": {
+    "semantics": "No role of its own. Decorative by default",
+    "accessible_name": "Comes from `label`; empty marks it as decorative and applies aria-hidden",
+    "keyboard": [],
+    "focus": "It never receives focus. Focus belongs to the enclosing control",
+    "contrast": "Meaningful icon: 3:1 against the background (WCAG 1.4.11)",
+    "color_alternative": "An icon is never the only signal of a state"
+  },
+  "invalid_combinations": [
+    "`size` absent — there is no default",
+    "Duotone outside structural navigation"
+  ],
+  "relations": {
+    "combines_with": [
+      "nph-button",
+      "nph-spinner",
+      "nph-input"
+    ],
+    "parents": [
+      "nph-button",
+      "the controls that contain it"
+    ],
+    "children": [],
+    "complements_block": [
+      "pending"
+    ],
+    "appears_in": [
+      "pending"
+    ]
+  },
+  "anti_patterns": [
+    "An icon alone in an action with a consequence",
+    "Painting the icon with a color other than the context color",
+    "Using a size outside the three tokens",
+    "Simulating Duotone with artwork or an empty variant"
+  ],
+  "sources": {
+    "design_md": "design.md, in the repository",
+    "decision": "P21; I7, 08-09-2026",
+    "tests": "packages/web-components/src/components/nph-icon/nph-icon.test.ts",
+    "usage_evidence": "branch v/3.0.0, PR #6, merge 437dd60",
+    "storybook": "packages/web-components/src/components/nph-icon/nph-icon.stories.ts",
+    "figma": "page NPH — Icon (346:2)"
+  },
+  "tags": [
+    "nephos",
+    "ds-agentico",
+    "ficha",
+    "componente",
+    "nph-icon"
+  ]
+}

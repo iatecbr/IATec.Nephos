@@ -430,9 +430,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/accent, color/border, color/popover, status/*, focus/*, state/disabled-opacity, control/height-*, layout/input-width, layout/max-list-height, radius/control-inner, text/highlight-weight, elevation/dropdown, motion/* and, for free-text, combobox/free-text-padding-end; combobox/border, combobox/border-bottom and combobox/height in the token source"
   decision: "P95 — API and semantics of nph-combobox and its list; the form pattern is P80, the field contract is P83, the option and the layer are P91; P122 — the free text variant"
-  tests: "src/components/nph-combobox/nph-combobox.test.ts and nph-combobox.free-text.test.ts"
+  tests: "packages/web-components/src/components/nph-combobox/nph-combobox.test.ts and nph-combobox.free-text.test.ts"
   usage_evidence: "the Examples section of the nph-combobox Docs page"
-  storybook: "src/components/nph-combobox/nph-combobox.stories.ts and nph-combobox.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-combobox/nph-combobox.stories.ts and nph-combobox.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-combobox board 1359:142, documentation 1766:2400, set 1359:115, list 1359:141 and option 1357:136; free text documentation 6047:3760, root 6040:2120 and set 6040:3286"
 ---
 
@@ -702,17 +702,17 @@ leaving the field.
   `layout/max-list-height`, `radius/control-inner`, `text/highlight-weight`,
   `elevation/dropdown`, `motion/*` and, for `free-text`, `combobox/free-text-padding-end`.
   `combobox/border`, `combobox/border-bottom` and `combobox/height` are in
-  `src/tokens/source/semantic.tokens.json`.
+  `packages/web-components/src/tokens/source/semantic.tokens.json`.
 - **The decision that originated it:** P95, the API and semantics of `nph-combobox` and its
   list; the form pattern is P80, the field contract is P83, and the option and the layer are
   P91. P122 adds the free text variant. The support for "a click on the field does not open the
   list" is GOV.UK accessible-autocomplete, where showing every value on click is an option that is
   off by default; the APG autocomplete example opens the list on click and is not cited for it
   (DSA-79 D-1, confirmed on 2026-11-16; DSA-82).
-- **Tests:** `src/components/nph-combobox/nph-combobox.test.ts` and
+- **Tests:** `packages/web-components/src/components/nph-combobox/nph-combobox.test.ts` and
   `nph-combobox.free-text.test.ts`.
 - **Usage evidence:** the Examples section of the `nph-combobox` Docs page.
-- **Storybook:** `src/components/nph-combobox/nph-combobox.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-combobox/nph-combobox.stories.ts` (Validation) and
   `nph-combobox.docs.stories.ts` (Docs).
 - **Figma:** `nph-combobox` board (`1359:142`), documentation `1766:2400`, set `1359:115`,
   list `1359:141` and option `1357:136` in `DS-IA-NEPHOS 5.0`. Free text: documentation

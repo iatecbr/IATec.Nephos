@@ -199,9 +199,9 @@ anti_patterns:
 sources:
   design_md: "design.md, switch/track-width, switch/track-width-sm, switch/track-height-sm, switch/thumb-size-sm, switch/track-padding-sm, icon/size-lg, icon/size-md, icon/size-sm, radius/full, color/input, color/input-hover, color/primary, color/primary-hover, color/primary-border, color/primary-foreground, color/background, color/foreground, border/width, status/error, space/inline, space/inline-tight, text/label-md, focus/*, state/disabled-opacity and motion/*"
   decision: "P79 — API and semantics of nph-switch, 22-10-2026"
-  tests: "src/components/nph-switch/nph-switch.test.ts"
+  tests: "packages/web-components/src/components/nph-switch/nph-switch.test.ts"
   usage_evidence: "nph-dropdown-menu uses the small size in the switch slot of its item, without a label"
-  storybook: "src/components/nph-switch/nph-switch.stories.ts and nph-switch.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-switch/nph-switch.stories.ts and nph-switch.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-switch frame 1549:2 and set 1548:56"
 ---
 
@@ -398,9 +398,9 @@ track, with `label` naming the row.
   `focus/*`, `state/disabled-opacity` and `motion/*`.
 - **The decision that originated it:** P79, of 22-10-2026. The frame was accepted by Indiane
   on 08-10-2026; the answers D1 to D4, of 19-10-2026.
-- **Tests:** `src/components/nph-switch/nph-switch.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-switch/nph-switch.test.ts`.
 - **Usage evidence:** `nph-dropdown-menu` uses the small size in the switch slot of its item,
   without a label.
-- **Storybook:** `src/components/nph-switch/nph-switch.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-switch/nph-switch.stories.ts` (Validation) and
   `nph-switch.docs.stories.ts` (Docs).
 - **Figma:** `nph-switch` frame (`1549:2`) and set `1548:56` in `DS-IA-NEPHOS 5.0`.

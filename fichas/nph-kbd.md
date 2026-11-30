@@ -61,9 +61,9 @@ anti_patterns:
 sources:
   design_md: "design.md, text/label-sm, color/muted, color/muted-foreground, color/border, border/width, radius/inner and space/inline-tight"
   decision: "P66 — API and semantics of nph-spinner, nph-separator and nph-kbd, 05-10-2026"
-  tests: "src/components/nph-kbd/nph-kbd.test.ts"
+  tests: "packages/web-components/src/components/nph-kbd/nph-kbd.test.ts"
   usage_evidence: "nph-rich-option, through the option of showing a shortcut"
-  storybook: "src/components/nph-kbd/nph-kbd.stories.ts"
+  storybook: "packages/web-components/src/components/nph-kbd/nph-kbd.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-kbd frame 1193:20 and component 772:3"
 ---
 
@@ -167,8 +167,8 @@ option.
   `color/muted-foreground`, `color/border`, `border/width`, `radius/inner` and
   `space/inline-tight`.
 - **The decision that originated it:** P66, of 05-10-2026.
-- **Tests:** `src/components/nph-kbd/nph-kbd.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-kbd/nph-kbd.test.ts`.
 - **Usage evidence:** `nph-rich-option`, through the option of showing a shortcut.
-- **Storybook:** `src/components/nph-kbd/nph-kbd.stories.ts`.
+- **Storybook:** `packages/web-components/src/components/nph-kbd/nph-kbd.stories.ts`.
 - **Figma:** `nph-kbd` frame (`1193:20`) and component `772:3` in
   `DS-IA-NEPHOS 5.0`.

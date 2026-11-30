@@ -346,13 +346,13 @@ The component spec is canonical in `fichas/<nome>.md`, with the template in
 from it** — the Metadata replaces neither the spec nor the code.
 
 That is why the verifier fails `meta.ts` and `metadata.ts` inside
-`src/components/`: a second contract beside the component is exactly the pointer
+`packages/web-components/src/components/`: a second contract beside the component is exactly the pointer
 that breaks silently. The rule covers those two file names, and does not forbid
 stories or variables called `meta`.
 
 **The Metadata is generated at build** (P63). `node scripts/verificar-operacao.mjs
 --gerar-metadata` reads the YAML of each current spec and writes
-`src/shared/metadata/<piece>.json`. The file is never edited by hand: whoever
+`packages/web-components/src/shared/metadata/<piece>.json`. The file is never edited by hand: whoever
 changes the spec generates it again in the same commit, and `V32` fails a copy that
 does not match the spec.
 
@@ -392,9 +392,9 @@ keys, without the six forbidden ones · `V24` at most 60 lines ·
 `start_sha`
 
 **Metadata contract** · `V27` no `meta.ts` or `metadata.ts` in
-`src/components/` · `V28` `piece` filled in requires `fichas/<piece>.md` **in
+`packages/web-components/src/components/` · `V28` `piece` filled in requires `fichas/<piece>.md` **in
 `in-review` and `done`** (a block, `blocos/<name>`, at
-`fichas/blocos/<name>.md`) · `V32` the Metadata in `src/shared/metadata/` is an
+`fichas/blocos/<name>.md`) · `V32` the Metadata in `packages/web-components/src/shared/metadata/` is an
 exact copy of each current spec, there is no JSON without a current spec, and
 the spec fits the grammar of `scripts/spec-lib.mjs` (first level of `fichas/`
 only; block specs in `fichas/blocos/` are not read yet)

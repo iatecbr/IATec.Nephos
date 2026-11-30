@@ -185,9 +185,9 @@ anti_patterns:
 sources:
   design_md: "design.md, layout/field-width, space/stack-tight, space/inline-tight, space/inline, text/caption, text/body-md, color/muted-foreground, status/error-text and state/disabled-opacity"
   decision: "P83 — nph-field: API, semantics and the field–control contract"
-  tests: "src/components/nph-field/nph-field.test.ts"
+  tests: "packages/web-components/src/components/nph-field/nph-field.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-field/nph-field.stories.ts and nph-field.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-field/nph-field.stories.ts and nph-field.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, page NPH — Field, nph-field frame 1194:21863 and set 657:50"
 ---
 
@@ -380,9 +380,9 @@ message below the options.
   `color/muted-foreground`, `status/error-text` and `state/disabled-opacity`.
 - **The decision that originated it:** P83 — `nph-field`: API, semantics and the
   field–control contract; P127 extends it with `nphFieldShowsError` (DSA-82).
-- **Tests:** `src/components/nph-field/nph-field.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-field/nph-field.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-field/nph-field.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-field/nph-field.stories.ts` (Validation) and
   `nph-field.docs.stories.ts` (Docs).
 - **Figma:** `nph-field` frame (`1194:21863`) and set `657:50` in `DS-IA-NEPHOS 5.0`, page
   `NPH — Field`.

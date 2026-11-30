@@ -229,9 +229,9 @@ anti_patterns:
 sources:
   design_md: "design.md, color/input, color/input-hover, color/background, color/foreground, color/muted, status/error, focus/border, focus/halo, focus/halo-error, focus/ring-width, border/width, radius/control, control/height-default, control/height-large, space/inline, text/code and state/disabled-opacity"
   decision: "P85 — API and semantics of nph-input-otp; P80 for the form pattern and P83 for the contract with nph-field"
-  tests: "src/components/nph-input-otp/nph-input-otp.test.ts"
+  tests: "packages/web-components/src/components/nph-input-otp/nph-input-otp.test.ts"
   usage_evidence: "none in code yet"
-  storybook: "src/components/nph-input-otp/nph-input-otp.stories.ts and nph-input-otp.docs.stories.ts"
+  storybook: "packages/web-components/src/components/nph-input-otp/nph-input-otp.stories.ts and nph-input-otp.docs.stories.ts"
   figma: "DS-IA-NEPHOS 5.0, nph-input-otp board 1633:122, set 1633:120 and cell set 1633:29"
 ---
 
@@ -398,9 +398,9 @@ a touch screen, with `size` `large`.
 - **The repository `design.md`:** the tokens of the table above.
 - **The decision that originated it:** P85, with the form pattern of P80 and the contract
   with `nph-field` of P83.
-- **Tests:** `src/components/nph-input-otp/nph-input-otp.test.ts`.
+- **Tests:** `packages/web-components/src/components/nph-input-otp/nph-input-otp.test.ts`.
 - **Usage evidence:** none in code yet.
-- **Storybook:** `src/components/nph-input-otp/nph-input-otp.stories.ts` (Validation) and
+- **Storybook:** `packages/web-components/src/components/nph-input-otp/nph-input-otp.stories.ts` (Validation) and
   `nph-input-otp.docs.stories.ts` (Docs).
 - **Figma:** `nph-input-otp` board (`1633:122`), set `1633:120` and cell set `1633:29` in
   `DS-IA-NEPHOS 5.0`.

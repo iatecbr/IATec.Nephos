@@ -59,7 +59,7 @@
   },
   "git_review": { "branch": "feat/dsa-98-bloco-panel-menu-collapsible", "commit": "1326cd17", "pr": "205" },
   "context": null,
-  "updated_at": "2026-11-29"
+  "updated_at": "2026-11-30"
 }
 ```
 
@@ -77,7 +77,7 @@ The evidence of the `design-decision` gate has the answer, what the code does to
 3. With reduced motion the block opens and closes at once, as today.
 4. The look, the focus halo of the lines inside, `hidden` when closed and `inert` while it closes stay as they are.
 5. The `panel-menu/expand-*` tokens leave the code: the CSS, the tests, the spec `fichas/nph-sidebar.md` (with the metadata generated again by `node scripts/verificar-operacao.mjs --gerar-metadata`), the Storybook texts (`.storybook/i18n`) and `docs/decisoes-tecnicas.md`.
-6. The tokens leave `src/tokens/` in the same pull request, by Claude: when this task is `in-review`, Claude pushes to its branch the removal from the token source and the generated CSS, and from the `motion/expand-*` use texts of `design.md`. Until then, the test that every token of the panel-menu family is read (`nph-sidebar.test.ts`) fails on those two names; that is expected.
+6. The tokens leave `packages/web-components/src/tokens/` in the same pull request, by Claude: when this task is `in-review`, Claude pushes to its branch the removal from the token source and the generated CSS, and from the `motion/expand-*` use texts of `design.md`. Until then, the test that every token of the panel-menu family is read (`nph-sidebar.test.ts`) fails on those two names; that is expected.
 
 ## What is left (2026-11-29)
 Item 6 is done. The pull request was merged before the token part (PR 205, 2026-11-26), so Claude pushed the removal straight to `v/5.0.0`: the two tokens left `semantic.tokens.json` (the same push takes out `notification.stack-gap` of DSA-103 and brings two tokens of DSA-74 and DSA-85, so the semantic count goes from 1846 to 1845) and `tokens.css`, and the `motion/expand-*` texts of `design.md` name `collapsible/expand-*` for the block. The family check of the nph-sidebar contract test passes now. The same test still fails on `--nph-sidebar-item-radius`, which came with DSA-126 and also fails on `origin/v/5.0.0` (blocker B2). The design side removes the two Figma variables (`5951:2614` and `5951:2615`).
@@ -86,7 +86,7 @@ Item 6 is done. The pull request was merged before the token part (PR 205, 2026-
 - `npm run test:operacao`, `npm run test:naming`, `npm run test:tokens`.
 - The block imports the part it shares with the `nph-collapsible`, and the phase tests run on that part.
 - The unit tests of `nph-sidebar` keep passing for the panel menu: open, close, keyboard, reduced motion, and every token of the family read, after the token removal of item 6.
-- At the merge, no `panel-menu/expand-*` reference is left in `src/`, `fichas/`, `.storybook/`, `docs/decisoes-tecnicas.md` or `design.md`.
+- At the merge, no `panel-menu/expand-*` reference is left in `packages/web-components/src/`, `fichas/`, `.storybook/`, `docs/decisoes-tecnicas.md` or `design.md`.
 
 ## What this task does not do
 It does not create a token or change a token value; the removal of item 6 is Claude's. It does not change Figma. It does not change the `nph-collapsible` contract nor the `nph-accordion`, which DSA-97 already specifies to grow as the collapsible.
