@@ -1,0 +1,68 @@
+/**
+ * Internal style of `nph-split-button`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties consumed here: the `split-button/*` ones. Colors, size, padding and text come from
+ * the two `nph-button` of the group; the group binds no color token of its own.
+ *
+ * The junction, the focus border and the halo of each part use the hooks of `nph-button`
+ * (DSA-110): `--nph-button-radius-inline-*`, `--nph-button-focus-border-radius-inline-*`,
+ * `--nph-button-focus-halo-radius-inline-*`, `--nph-button-focus-border` and
+ * `--nph-button-focus-halo`. Each hook is set on the part that needs it and on no host that holds
+ * other buttons: custom properties inherit.
+ *
+ * No literal design value goes in here.
+ */
+
+/* With invalid input, it takes no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+:host([data-nph-rendered]) {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* Horizontal, no background and no border, hugs both parts; both centered on the same height. */
+.shell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nph-split-button-gap);
+}
+
+/* One focus color in every type, danger included. */
+.main,
+.arrow {
+  position: relative;
+  --nph-button-focus-border: var(--nph-split-button-focus-border);
+  --nph-button-focus-halo: var(--nph-split-button-focus-halo);
+}
+
+/* The two corners of the junction: the end side of the main part and the start side of the arrow. */
+.main {
+  --nph-button-radius-inline-end: var(--nph-split-button-inner-radius);
+  --nph-button-focus-border-radius-inline-end: var(--nph-split-button-focus-border-inner-radius);
+  --nph-button-focus-halo-radius-inline-end: var(--nph-split-button-focus-halo-inner-radius);
+}
+
+.arrow {
+  --nph-button-radius-inline-start: var(--nph-split-button-inner-radius);
+  --nph-button-focus-border-radius-inline-start: var(--nph-split-button-focus-border-inner-radius);
+  --nph-button-focus-halo-radius-inline-start: var(--nph-split-button-focus-halo-inner-radius);
+}
+
+/* The part with focus is painted over its neighbor, so the ring shows whole over the gap. */
+.main:focus-within,
+.arrow:focus-within {
+  z-index: 1;
+}
+
+/*
+ * A part that became disabled while it had the focus stays focusable and announced disabled until
+ * it loses the focus; it draws the disabled opacity that the `nph-button` would draw.
+ */
+.main[data-nph-soft],
+.arrow[data-nph-soft] {
+  opacity: var(--nph-state-disabled-opacity);
+}
