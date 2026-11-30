@@ -1,0 +1,310 @@
+/**
+ * Internal style of `nph-rich-text-editor`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom properties
+ * consumed here: the `rich-text-editor/*` ones. The text styles come from the `text/*` tokens, as in
+ * `nph-textarea`. Pieces by instance keep their own tokens.
+ *
+ * No literal design value goes in here. Written box relations and resets: `0`, `100%`, `1` (box and flex
+ * relations), `transparent`, `auto` (the scroll), `calc(-1 * ...)` (focus halo outside, without changing the
+ * size), `none` for a list marker reset, and the resets of the editable area (`margin`, `outline`).
+ *
+ * The order of the state rules is the precedence: hover, then focus, then error, then read only, then
+ * disabled, which wins over everything.
+ */
+
+/* Default width `rich-text-editor/width`; the parent may stretch it, and there is no minimum. */
+:host {
+  display: inline-flex;
+  vertical-align: top;
+  inline-size: var(--nph-rich-text-editor-width);
+  min-inline-size: 0;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+/* Disabled, by the attribute or by a disabled `<fieldset>`: the whole box loses opacity. */
+:host(:disabled) {
+  opacity: var(--nph-rich-text-editor-disabled-opacity);
+}
+
+/* The box: border, radius and background. It does not clip, so the halo stays outside. */
+.box {
+  --_border: var(--nph-rich-text-editor-border);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--nph-rich-text-editor-border-width) solid var(--_border);
+  border-radius: var(--nph-rich-text-editor-radius);
+  background-color: var(--nph-rich-text-editor-background);
+  color: var(--nph-rich-text-editor-foreground);
+}
+
+/*
+ * The toolbar sits inside the outline with none of its own: its top corners take the box radius, and it
+ * paints the editor toolbar background. The `nph-toolbar` reads these custom properties, as P104 item 4 does
+ * in the bulk bar.
+ */
+.toolbar {
+  --nph-toolbar-background: var(--nph-rich-text-editor-toolbar-background);
+  --nph-toolbar-radius: var(--nph-rich-text-editor-radius) var(--nph-rich-text-editor-radius) 0 0;
+  overflow: visible;
+}
+
+/*
+ * The line below the toolbar: `rich-text-editor/divider`. `separator/border` is redefined only on this
+ * separator, with no new value, the path of `nph-dialog` and `nph-command`; the group dividers in the toolbar
+ * keep `color/border`. The width follows `rich-text-editor/divider-width` the same way.
+ */
+.divider {
+  --nph-separator-border: var(--nph-rich-text-editor-divider);
+  --nph-border-width: var(--nph-rich-text-editor-divider-width);
+}
+
+/* The body: the text area and the footer, with the content padding on the sides. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-rich-text-editor-footer-gap);
+  padding-inline: var(--nph-rich-text-editor-content-padding-x);
+}
+
+/*
+ * The text area grows with the text from `content-min-height` and stops at `content-max-height`, then the
+ * text scrolls inside and the toolbar stays in view.
+ */
+.scroll {
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: var(--nph-rich-text-editor-content-min-height);
+  max-block-size: var(--nph-rich-text-editor-content-max-height);
+  padding-block: var(--nph-rich-text-editor-content-padding-y);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.editable {
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  outline: none;
+  color: var(--nph-rich-text-editor-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The placeholder sits over the first line and never takes a click: the person types in the text area. */
+.placeholder {
+  position: absolute;
+  inset-block-start: var(--nph-rich-text-editor-content-padding-y);
+  inset-inline: 0;
+  color: var(--nph-rich-text-editor-placeholder-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  pointer-events: none;
+}
+
+/* The content: blocks `rich-text-editor/block-gap` apart, all aligned to the start. */
+.editable > * {
+  margin: 0;
+}
+
+.editable > * + * {
+  margin-block-start: var(--nph-rich-text-editor-block-gap);
+}
+
+.editable .h1 {
+  font-family: var(--nph-text-heading-md-font-family);
+  font-size: var(--nph-text-heading-md-font-size);
+  font-weight: var(--nph-text-heading-md-font-weight);
+  line-height: var(--nph-text-heading-md-line-height);
+  letter-spacing: var(--nph-text-heading-md-letter-spacing);
+}
+
+.editable .h2 {
+  font-family: var(--nph-text-heading-sm-font-family);
+  font-size: var(--nph-text-heading-sm-font-size);
+  font-weight: var(--nph-text-heading-sm-font-weight);
+  line-height: var(--nph-text-heading-sm-line-height);
+  letter-spacing: var(--nph-text-heading-sm-letter-spacing);
+}
+
+.editable .h3 {
+  font-family: var(--nph-text-heading-xs-font-family);
+  font-size: var(--nph-text-heading-xs-font-size);
+  font-weight: var(--nph-text-heading-xs-font-weight);
+  line-height: var(--nph-text-heading-xs-line-height);
+  letter-spacing: var(--nph-text-heading-xs-letter-spacing);
+}
+
+/* Lists: the marker sits outside the text, and the indent is `list-indent`. */
+.editable .ul,
+.editable .ol {
+  padding-block: 0;
+  padding-inline: var(--nph-rich-text-editor-list-indent) 0;
+  list-style-position: outside;
+}
+
+.editable .ul {
+  list-style-type: disc;
+}
+
+.editable .ol {
+  list-style-type: decimal;
+}
+
+.editable .li.nested {
+  list-style-type: none;
+}
+
+/* Quote: a bar on the start side, then the text `quote-padding-start` after it. */
+.editable .quote {
+  padding-inline-start: var(--nph-rich-text-editor-quote-padding-start);
+  border-inline-start: var(--nph-rich-text-editor-quote-border-width) solid var(--nph-rich-text-editor-quote-border);
+}
+
+/* The link: always underlined, besides its color. */
+.editable .link {
+  color: var(--nph-rich-text-editor-link-foreground);
+  text-decoration: underline;
+}
+
+.editable .bold {
+  font-weight: var(--nph-text-label-md-font-weight);
+}
+
+.editable .underline {
+  text-decoration: underline;
+}
+
+.editable .strikethrough {
+  text-decoration: line-through;
+}
+
+.editable .underline-strikethrough {
+  text-decoration: underline line-through;
+}
+
+.editable .italic {
+  font-style: italic;
+}
+
+/*
+ * The footer: the counter at the start and the actions at the end, `footer-actions-gap` apart, with
+ * `content-padding-y` to the bottom border. Never drawn in read only.
+ */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nph-rich-text-editor-footer-actions-gap);
+  padding-block-end: var(--nph-rich-text-editor-content-padding-y);
+}
+
+.footer[hidden] {
+  display: none;
+}
+
+.counter {
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+  color: var(--nph-rich-text-editor-counter-foreground);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nph-rich-text-editor-footer-actions-gap);
+  margin-inline-start: auto;
+}
+
+/* The two actions of the link surface. */
+.link-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nph-space-inline);
+}
+
+/*
+ * The description: never visible, but in the accessibility tree. It is clipped, not `display: none`, which
+ * the browser does not read; `inset: 0` keeps it inside the box, so a long text adds no scroll.
+ */
+.description {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Hover: the whole border in `border-hover`. */
+.box:hover {
+  --_border: var(--nph-rich-text-editor-border-hover);
+}
+
+/* Focus in the text area: the border takes `focus-border` and the halo is attached outside it. */
+.box:has(.editable:focus) {
+  --_border: var(--nph-rich-text-editor-focus-border);
+}
+
+.box:has(.editable:focus)::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  inset: calc(-1 * (var(--nph-rich-text-editor-border-width) + var(--nph-rich-text-editor-focus-halo-width)));
+  border: var(--nph-rich-text-editor-focus-halo-width) solid var(--nph-rich-text-editor-focus-halo);
+  border-radius: var(--nph-rich-text-editor-focus-halo-radius);
+  pointer-events: none;
+}
+
+/* Error: the border stays `border-error` on hover and on focus; on focus, the halo is the error one. */
+:host([invalid]) .box,
+:host([invalid]) .box:hover,
+:host([invalid]) .box:has(.editable:focus) {
+  --_border: var(--nph-rich-text-editor-border-error);
+}
+
+:host([invalid]) .box:has(.editable:focus)::after {
+  border-color: var(--nph-rich-text-editor-focus-halo-error);
+}
+
+/* Read only: the resting border, also under the pointer, and no error look. The focus stays visible. */
+:host([readonly]) .box,
+:host([readonly]) .box:hover {
+  --_border: var(--nph-rich-text-editor-border);
+}
+
+:host([readonly]) .box:has(.editable:focus) {
+  --_border: var(--nph-rich-text-editor-focus-border);
+}
+
+:host([readonly]) .box:has(.editable:focus)::after {
+  border-color: var(--nph-rich-text-editor-focus-halo);
+}
+
+/* Disabled wins: the resting border, the muted background, no hover and no error look. */
+:host(:disabled) .box,
+:host(:disabled) .box:hover {
+  --_border: var(--nph-rich-text-editor-border);
+  background-color: var(--nph-rich-text-editor-background-disabled);
+}
