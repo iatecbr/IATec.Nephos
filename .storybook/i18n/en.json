@@ -381,6 +381,7 @@
     "components-nph-toolbar-validation--matrix": "Matrix",
     "components-nph-toolbar-validation--options": "Options",
     "components-nph-toolbar-validation--piece-states": "Piece states",
+    "components-nph-toolbar-validation--split-button": "Split button",
     "components-nph-toolbar-validation--applied-filters": "Applied filters",
     "components-nph-toolbar-validation--invalid-input": "Invalid input",
     "components-nph-toolbar-validation--examples": "Examples",
@@ -8811,6 +8812,7 @@
       "components-nph-toolbar-validation--matrix": "The five types in the three sizes, the fifteen variants of the set: bulk, page, tools, floating and the applied filters strip below the page bar. The bar paints background, radius and space; every piece inside it takes the size of the bar, 28, 36 or 44 px high.",
       "components-nph-toolbar-validation--options": "The Figma booleans as composition: the bulk bar with and without the checkbox, with the view switch in the center and with clear as an icon only; the page bar with the center; and the compact floating bar.",
       "components-nph-toolbar-validation--piece-states": "The states belong to the pieces: the main action of the page bar disabled and loading. Hover and focus are interaction states: move the mouse over an action, enter the bar with Tab and move with the arrow keys to see them.",
+      "components-nph-toolbar-validation--split-button": "The split button in the bar: its main part and its arrow are two actions, reached with the arrow keys; Down Arrow on the arrow opens the menu and Esc gives the focus back to it. In the three sizes, light and dark.",
       "components-nph-toolbar-validation--applied-filters": "The applied filters strip below the page bar, in the three sizes. Remove a chip with its X: the focus goes to the next chip, else to the previous one, else to Filter, and the removal is announced. Clear filters takes them all away and sends the focus to Filter.",
       "components-nph-toolbar-validation--invalid-input": "Invalid input draws nothing: a type or a size that does not exist, and a bar with no name, each with one error.",
       "components-nph-toolbar-validation--examples": "The three mandatory examples, each in light and dark mode: a table with checked items and no checkbox in the bar, the top of a list with the view switch in the center, and an editor with actions in groups, the trash apart and More last.",
@@ -10831,7 +10833,7 @@
     "relationsTitle": "Relations and context",
     "relations": [
       "It sits at the top of the area it controls: above the table, the list or the editor. The floating bar sits over the content, near the selection, or pinned to the foot of the area.",
-      "Pieces inside it: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-chip and nph-separator.",
+      "Pieces inside it: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip and nph-separator.",
       "More opens nph-dropdown-menu, where the text of the action always shows.",
       "The pagination is a sibling piece: it stays outside the bar."
     ],
@@ -10878,7 +10880,7 @@
       ],
       [
         "Keyboard",
-        "The actions are one Tab stop. The right and left arrows move between them, wrapping at the ends; Home and End go to the first and the last; a disabled action is skipped. The search keeps its own Tab stop and its arrow keys. In the applied filters strip, each X and Clear filters are Tab stops of their own."
+        "The actions are one Tab stop. The right and left arrows move between them, wrapping at the ends; Home and End go to the first and the last; a disabled action is skipped. A split button is two actions, the main part and the arrow: Down Arrow on the arrow opens its menu and Esc gives the focus back to it. The search keeps its own Tab stop and its arrow keys. In the applied filters strip, each X and Clear filters are Tab stops of their own."
       ],
       [
         "Visible focus",
@@ -10972,6 +10974,10 @@
     "clearFilters": "Clear filters",
     "removed": "Filter removed: {text}",
     "cleared": "All filters removed",
+    "save": "Save",
+    "moreSaveOptions": "More save options",
+    "saveDraft": "Save as draft",
+    "saveCopy": "Save a copy",
     "lightCaption": "Light mode",
     "darkCaption": "Dark mode",
     "exampleTable": "Table with checked items: the checkbox is in the table header, so the bar has none",
@@ -11013,6 +11019,10 @@
     "clearFilters": "Clear filters",
     "removed": "Filter removed: {text}",
     "cleared": "All filters removed",
+    "save": "Save",
+    "moreSaveOptions": "More save options",
+    "saveDraft": "Save as draft",
+    "saveCopy": "Save a copy",
     "lightCaption": "Light mode",
     "darkCaption": "Dark mode",
     "exampleTable": "Table with checked items: the checkbox is in the table header, so the bar has none",

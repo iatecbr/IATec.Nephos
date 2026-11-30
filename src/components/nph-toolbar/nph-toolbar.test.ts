@@ -23,6 +23,8 @@ import '../nph-checkbox/nph-checkbox';
 import '../nph-chip/nph-chip';
 import '../nph-input/nph-input';
 import '../nph-separator/nph-separator';
+import '../nph-split-button/nph-split-button';
+import type { NphSplitButton } from '../nph-split-button/nph-split-button';
 import '../nph-toggle-group/nph-toggle-group';
 import '../nph-togglebutton/nph-togglebutton';
 
@@ -596,6 +598,159 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
   });
 });
 
+describe('the split button inside the bar (DSA-112)', () => {
+  const ITEMS = [
+    { value: 'draft', text: 'Save as draft' },
+    { value: 'copy', text: 'Save a copy' },
+  ];
+  const SPLIT = `<button id="before">before</button>
+<nph-toolbar type="page" label="Document">
+  <nph-button id="open" severity="secondary" emphasis="ghost" text="Open"></nph-button>
+  <nph-split-button id="save" text="Save" menu-label="More save options"></nph-split-button>
+  <nph-button slot="end" id="share" severity="secondary" emphasis="ghost" text="Share"></nph-button>
+</nph-toolbar>
+<button id="after">after</button>`;
+  async function mountSplit(markup = SPLIT): Promise<{ bar: NphToolbar; split: NphSplitButton }> {
+    const bar = await mount(markup);
+    const split = bar.querySelector('nph-split-button') as NphSplitButton;
+    split.items = ITEMS;
+    await settle();
+    return { bar, split };
+  }
+  /** The part of the split that holds the focus: `main`, `arrow` or none. */
+  function focusedPart(split: NphSplitButton): string {
+    const active = split.shadowRoot?.activeElement;
+    return active === null || active === undefined ? '' : active.classList.contains('main') ? 'main' : active.classList.contains('arrow') ? 'arrow' : '';
+  }
+  const parts = (split: NphSplitButton): HTMLElement[] => [...(split.shadowRoot?.querySelectorAll<HTMLElement>('nph-button.main, nph-button.arrow') ?? [])];
+  it('the bar writes its size on the split, which writes it on both parts', async () => {
+    const { bar, split } = await mountSplit(SPLIT.replace('type="page"', 'type="page" size="large"'));
+    expect(split.size).toBe('large');
+    expect(parts(split).map((part) => (part as HTMLElement & { size: string }).size)).toEqual(['large', 'large']);
+    bar.size = 'compact';
+    await settle();
+    expect(split.size).toBe('compact');
+    expect(parts(split).map((part) => (part as HTMLElement & { size: string }).size)).toEqual(['compact', 'compact']);
+  });
+  it('the arrows go across the two parts as two actions, in order, and wrap', async () => {
+    const { split } = await mountSplit();
+    (document.getElementById('open') as HTMLElement).focus();
+    const order: string[] = [];
+    for (let step = 0; step < 4; step += 1) {
+      await userEvent.keyboard('{ArrowRight}');
+      order.push(document.activeElement === split ? `save:${focusedPart(split)}` : focusedId());
+    }
+    expect(order).toEqual(['save:main', 'save:arrow', 'share', 'open']);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(document.getElementById('share'));
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(focusedPart(split)).toBe('arrow');
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(focusedPart(split)).toBe('main');
+  });
+  it('Home and End count the parts: the arrow can be the last action', async () => {
+    const { split } = await mountSplit(SPLIT.replace(/<nph-button slot="end" id="share".*?<\/nph-button>\n/s, ''));
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{End}');
+    expect(focusedPart(split)).toBe('arrow');
+    await userEvent.keyboard('{Home}');
+    expect(document.activeElement).toBe(document.getElementById('open'));
+  });
+  it('the bar is one Tab stop: only the current action holds it, whichever part of the split it is', async () => {
+    const { split } = await mountSplit();
+    const [main, arrow] = parts(split) as [HTMLElement, HTMLElement];
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    expect(arrow.getAttribute('tabindex')).toBe('-1');
+    await userEvent.click(arrow.shadowRoot?.querySelector('button') as HTMLElement);
+    await userEvent.keyboard('{Escape}');
+    expect(arrow.hasAttribute('tabindex')).toBe(false);
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    (document.getElementById('before') as HTMLElement).focus();
+    await userEvent.tab();
+    expect(focusedPart(split)).toBe('arrow');
+    await userEvent.tab();
+    expect(focusedId()).toBe('after');
+  });
+  it('Down Arrow on the arrow opens the menu; Esc closes it and the focus goes back to the arrow, still the current action', async () => {
+    const { split } = await mountSplit();
+    const [main, arrow] = parts(split) as [HTMLElement, HTMLElement];
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    expect(focusedPart(split)).toBe('arrow');
+    await userEvent.keyboard('{ArrowDown}');
+    await settle();
+    expect(arrow.shadowRoot?.querySelector('button')?.getAttribute('aria-expanded')).toBe('true');
+    expect(split.shadowRoot?.querySelector('nph-dropdown-menu')?.hasAttribute('open')).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await settle();
+    expect(arrow.shadowRoot?.querySelector('button')?.getAttribute('aria-expanded')).not.toBe('true');
+    expect(focusedPart(split)).toBe('arrow');
+    expect(arrow.hasAttribute('tabindex')).toBe(false);
+    expect(main.getAttribute('tabindex')).toBe('-1');
+  });
+  it('Down Arrow on the main part does nothing', async () => {
+    const { split } = await mountSplit();
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focusedPart(split)).toBe('main');
+    await userEvent.keyboard('{ArrowDown}');
+    await settle();
+    expect(split.shadowRoot?.querySelector('nph-dropdown-menu')?.hasAttribute('open')).toBe(false);
+    expect(focusedPart(split)).toBe('main');
+  });
+  it('a disabled part is skipped, as any disabled action, and the action that becomes disabled gives the Tab stop away', async () => {
+    const { split } = await mountSplit();
+    split.menuDisabled = true;
+    await settle();
+    (document.getElementById('open') as HTMLElement).focus();
+    const order: string[] = [];
+    for (let step = 0; step < 3; step += 1) {
+      await userEvent.keyboard('{ArrowRight}');
+      order.push(document.activeElement === split ? `save:${focusedPart(split)}` : focusedId());
+    }
+    expect(order).toEqual(['save:main', 'share', 'open']);
+    split.menuDisabled = false;
+    split.mainDisabled = true;
+    await settle();
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focusedPart(split)).toBe('arrow');
+  });
+  it('a disabled split leaves the bar roving: both parts are skipped', async () => {
+    const { split } = await mountSplit();
+    split.disabled = true;
+    await settle();
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(document.getElementById('share'));
+  });
+  it('a loading main part is still an action of the bar; the arrow is skipped while it lasts', async () => {
+    const { split } = await mountSplit();
+    split.loading = true;
+    await settle();
+    (document.getElementById('open') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focusedPart(split)).toBe('main');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(document.getElementById('share'));
+  });
+  it('a split that is the only action keeps one Tab stop on its first part', async () => {
+    const { split } = await mountSplit(`<button id="before">before</button>
+<nph-toolbar type="page" label="Document"><nph-split-button id="save" text="Save"></nph-split-button></nph-toolbar>`);
+    const [main] = parts(split) as [HTMLElement];
+    expect(main.hasAttribute('tabindex')).toBe(false);
+  });
+  it('a split removed from the bar gets the Tab order of its parts back', async () => {
+    const { bar, split } = await mountSplit();
+    const detached = parts(split);
+    split.remove();
+    await settle();
+    for (const part of detached) {
+      expect(part.hasAttribute('tabindex')).toBe(false);
+    }
+    expect(bar.isConnected).toBe(true);
+  });
+});
 describe('the applied filters strip', () => {
   async function remove(id: string): Promise<void> {
     const chip = document.getElementById(id) as HTMLElement;

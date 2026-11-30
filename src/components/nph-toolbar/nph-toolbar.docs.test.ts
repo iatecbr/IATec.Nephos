@@ -220,7 +220,7 @@ describe('nph-toolbar Validation: text only from the dictionary', () => {
 
   it('the stories are the seven pages of the contract', () => {
     expect(stories.map(([name]) => name).sort()).toEqual(
-      ['AppliedFilters', 'Brands', 'Examples', 'InvalidInput', 'Matrix', 'Options', 'PieceStates'],
+      ['AppliedFilters', 'Brands', 'Examples', 'InvalidInput', 'Matrix', 'Options', 'PieceStates', 'SplitButton'],
     );
   });
 
@@ -303,6 +303,12 @@ describe('nph-toolbar Validation: text only from the dictionary', () => {
     expect(create(bars[2])?.hasAttribute('loading')).toBe(true);
   });
 
+  it('SplitButton draws one split in each size, in the bar that writes the size on it (DSA-112)', async () => {
+    const target = draw(validation.SplitButton as unknown as Renderable, 'en');
+    const bars = await ready(target);
+    const sizes = bars.slice(0, 3).map((bar) => (bar.querySelector('nph-split-button') as HTMLElement & { size: string }).size);
+    expect(sizes).toEqual(['compact', 'default', 'large']);
+  });
   it('AppliedFilters: each strip points at the Filter button of its own page bar', async () => {
     const target = draw(validation.AppliedFilters as unknown as Renderable, 'en');
     const strips = (await ready(target)).filter((bar) => bar.type === 'applied-filters');

@@ -381,6 +381,7 @@
     "components-nph-toolbar-validation--matrix": "Matriz",
     "components-nph-toolbar-validation--options": "Opções",
     "components-nph-toolbar-validation--piece-states": "Estados das peças",
+    "components-nph-toolbar-validation--split-button": "Botão dividido",
     "components-nph-toolbar-validation--applied-filters": "Filtros aplicados",
     "components-nph-toolbar-validation--invalid-input": "Entrada inválida",
     "components-nph-toolbar-validation--examples": "Exemplos",
@@ -8811,6 +8812,7 @@
       "components-nph-toolbar-validation--matrix": "Os cinco tipos nos três tamanhos, as quinze variantes do conjunto: em massa, página, ferramentas, flutuante e a faixa de filtros aplicados abaixo da barra de página. A barra pinta fundo, raio e espaço; toda peça dentro dela recebe o tamanho da barra, 28, 36 ou 44 px de altura.",
       "components-nph-toolbar-validation--options": "Os booleanos do Figma como composição: a barra em massa com e sem a caixa de seleção, com a troca de visualização no centro e com limpar só em ícone; a barra de página com o centro; e a barra flutuante compacta.",
       "components-nph-toolbar-validation--piece-states": "Os estados pertencem às peças: a ação principal da barra de página desabilitada e carregando. Hover e foco são estados de interação: passe o mouse sobre uma ação, entre na barra com Tab e ande com as setas para vê-los.",
+      "components-nph-toolbar-validation--split-button": "O botão dividido na barra: a parte principal e a seta são duas ações, alcançadas com as setas do teclado; a seta para baixo na seta abre o menu e Esc devolve o foco a ela. Nos três tamanhos, modo claro e escuro.",
       "components-nph-toolbar-validation--applied-filters": "A faixa de filtros aplicados abaixo da barra de página, nos três tamanhos. Tire um chip pelo X: o foco vai para o próximo chip, senão para o anterior, senão para Filtrar, e a remoção é anunciada. Limpar filtros tira todos e manda o foco para Filtrar.",
       "components-nph-toolbar-validation--invalid-input": "Entrada inválida não desenha nada: um tipo ou um tamanho que não existe, e uma barra sem nome, cada um com um erro.",
       "components-nph-toolbar-validation--examples": "Os três exemplos obrigatórios, cada um no modo claro e escuro: uma tabela com itens marcados e sem caixa de seleção na barra, o topo de uma lista com a troca de visualização no centro e um editor com ações em grupos, a lixeira à parte e Mais por último.",
@@ -10831,7 +10833,7 @@
     "relationsTitle": "Relações e contexto",
     "relations": [
       "Fica no topo da área que controla: acima da tabela, da lista ou do editor. A barra flutuante fica sobre o conteúdo, perto da seleção, ou presa ao pé da área.",
-      "Peças dentro dela: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-chip e nph-separator.",
+      "Peças dentro dela: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip e nph-separator.",
       "Mais abre o nph-dropdown-menu, onde o texto da ação sempre aparece.",
       "A paginação é uma peça irmã: fica fora da barra."
     ],
@@ -10878,7 +10880,7 @@
       ],
       [
         "Teclado",
-        "As ações são uma parada de Tab. As setas direita e esquerda passam entre elas, dando a volta nas pontas; Home e End vão para a primeira e a última; uma ação desabilitada é pulada. A busca mantém a própria parada de Tab e as suas setas. Na faixa de filtros aplicados, cada X e Limpar filtros são paradas de Tab próprias."
+        "As ações são uma parada de Tab. As setas direita e esquerda passam entre elas, dando a volta nas pontas; Home e End vão para a primeira e a última; uma ação desabilitada é pulada. Um botão dividido são duas ações, a parte principal e a seta: a seta para baixo na seta abre o menu dele e Esc devolve o foco a ela. A busca mantém a própria parada de Tab e as suas setas. Na faixa de filtros aplicados, cada X e Limpar filtros são paradas de Tab próprias."
       ],
       [
         "Foco visível",
@@ -10972,6 +10974,10 @@
     "clearFilters": "Limpar filtros",
     "removed": "Filtro removido: {text}",
     "cleared": "Todos os filtros removidos",
+    "save": "Salvar",
+    "moreSaveOptions": "Mais opções de salvamento",
+    "saveDraft": "Salvar como rascunho",
+    "saveCopy": "Salvar uma cópia",
     "lightCaption": "Modo claro",
     "darkCaption": "Modo escuro",
     "exampleTable": "Tabela com itens marcados: a caixa de seleção está no cabeçalho da tabela, então a barra não tem",
@@ -11013,6 +11019,10 @@
     "clearFilters": "Limpar filtros",
     "removed": "Filtro removido: {text}",
     "cleared": "Todos os filtros removidos",
+    "save": "Salvar",
+    "moreSaveOptions": "Mais opções de salvamento",
+    "saveDraft": "Salvar como rascunho",
+    "saveCopy": "Salvar uma cópia",
     "lightCaption": "Modo claro",
     "darkCaption": "Modo escuro",
     "exampleTable": "Tabela com itens marcados: a caixa de seleção está no cabeçalho da tabela, então a barra não tem",

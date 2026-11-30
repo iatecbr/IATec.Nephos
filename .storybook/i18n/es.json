@@ -381,6 +381,7 @@
     "components-nph-toolbar-validation--matrix": "Matriz",
     "components-nph-toolbar-validation--options": "Opciones",
     "components-nph-toolbar-validation--piece-states": "Estados de las piezas",
+    "components-nph-toolbar-validation--split-button": "Botón dividido",
     "components-nph-toolbar-validation--applied-filters": "Filtros aplicados",
     "components-nph-toolbar-validation--invalid-input": "Entrada no válida",
     "components-nph-toolbar-validation--examples": "Ejemplos",
@@ -8811,6 +8812,7 @@
       "components-nph-toolbar-validation--matrix": "Los cinco tipos en los tres tamaños, las quince variantes del conjunto: en masa, página, herramientas, flotante y la franja de filtros aplicados debajo de la barra de página. La barra pinta fondo, radio y espacio; cada pieza dentro de ella toma el tamaño de la barra, 28, 36 o 44 px de alto.",
       "components-nph-toolbar-validation--options": "Los booleanos de Figma como composición: la barra en masa con y sin la casilla, con el cambio de vista en el centro y con limpiar solo en icono; la barra de página con el centro; y la barra flotante compacta.",
       "components-nph-toolbar-validation--piece-states": "Los estados pertenecen a las piezas: la acción principal de la barra de página deshabilitada y cargando. Hover y foco son estados de interacción: pasa el ratón sobre una acción, entra en la barra con Tab y muévete con las flechas para verlos.",
+      "components-nph-toolbar-validation--split-button": "El botón dividido en la barra: su parte principal y su flecha son dos acciones, alcanzadas con las flechas del teclado; Flecha abajo en la flecha abre el menú y Esc le devuelve el foco. En los tres tamaños, modo claro y oscuro.",
       "components-nph-toolbar-validation--applied-filters": "La franja de filtros aplicados debajo de la barra de página, en los tres tamaños. Quita un chip con su X: el foco va al chip siguiente, si no al anterior, si no a Filtrar, y la eliminación se anuncia. Limpiar filtros los quita todos y manda el foco a Filtrar.",
       "components-nph-toolbar-validation--invalid-input": "La entrada no válida no dibuja nada: un tipo o un tamaño que no existe, y una barra sin nombre, cada uno con un error.",
       "components-nph-toolbar-validation--examples": "Los tres ejemplos obligatorios, cada uno en modo claro y oscuro: una tabla con elementos marcados y sin casilla en la barra, la parte superior de una lista con el cambio de vista en el centro y un editor con acciones en grupos, la papelera aparte y Más al final.",
@@ -10831,7 +10833,7 @@
     "relationsTitle": "Relaciones y contexto",
     "relations": [
       "Se ubica en la parte superior del área que controla: sobre la tabla, la lista o el editor. La barra flotante queda sobre el contenido, cerca de la selección, o fija al pie del área.",
-      "Piezas dentro de ella: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-chip y nph-separator.",
+      "Piezas dentro de ella: nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip y nph-separator.",
       "Más abre nph-dropdown-menu, donde el texto de la acción siempre aparece.",
       "La paginación es una pieza hermana: queda fuera de la barra."
     ],
@@ -10878,7 +10880,7 @@
       ],
       [
         "Teclado",
-        "Las acciones son una parada de Tab. Las flechas derecha e izquierda pasan entre ellas, dando la vuelta en los extremos; Home y End van a la primera y la última; una acción deshabilitada se salta. La búsqueda mantiene su propia parada de Tab y sus flechas. En la franja de filtros aplicados, cada X y Limpiar filtros son paradas de Tab propias."
+        "Las acciones son una parada de Tab. Las flechas derecha e izquierda pasan entre ellas, dando la vuelta en los extremos; Home y End van a la primera y la última; una acción deshabilitada se salta. Un botón dividido son dos acciones, la parte principal y la flecha: Flecha abajo en la flecha abre su menú y Esc le devuelve el foco. La búsqueda mantiene su propia parada de Tab y sus flechas. En la franja de filtros aplicados, cada X y Limpiar filtros son paradas de Tab propias."
       ],
       [
         "Foco visible",
@@ -10972,6 +10974,10 @@
     "clearFilters": "Limpiar filtros",
     "removed": "Filtro quitado: {text}",
     "cleared": "Todos los filtros quitados",
+    "save": "Guardar",
+    "moreSaveOptions": "Más opciones de guardado",
+    "saveDraft": "Guardar como borrador",
+    "saveCopy": "Guardar una copia",
     "lightCaption": "Modo claro",
     "darkCaption": "Modo oscuro",
     "exampleTable": "Tabla con elementos marcados: la casilla está en el encabezado de la tabla, así que la barra no la tiene",
@@ -11013,6 +11019,10 @@
     "clearFilters": "Limpiar filtros",
     "removed": "Filtro quitado: {text}",
     "cleared": "Todos los filtros quitados",
+    "save": "Guardar",
+    "moreSaveOptions": "Más opciones de guardado",
+    "saveDraft": "Guardar como borrador",
+    "saveCopy": "Guardar una copia",
     "lightCaption": "Modo claro",
     "darkCaption": "Modo oscuro",
     "exampleTable": "Tabla con elementos marcados: la casilla está en el encabezado de la tabla, así que la barra no la tiene",

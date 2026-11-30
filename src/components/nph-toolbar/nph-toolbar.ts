@@ -10,7 +10,7 @@
  *   because the internal CSS selects the background and the layout by it;
  * - `size` (the Figma `tamanho`): `compact`, `default` (default) or `large`. The bar has no
  *   height of its own: it writes `size` on every direct child that has one (`nph-button`,
- *   `nph-togglebutton`, `nph-toggle-group` and `nph-input`; `nph-chip` takes `compact` in the
+ *   `nph-togglebutton`, `nph-toggle-group`, `nph-split-button` and `nph-input`; `nph-chip` takes `compact` in the
  *   compact bar and `default` in the other two), as `nph-toggle-group` does with its buttons
  *   (P76), so a `size` set on such a child is overwritten. Reflects;
  * - the zones are slots. The default slot is the start; `center` is the middle and shows only
@@ -28,7 +28,9 @@
  *   stop (a roving tabindex on the host of each piece). The left and right arrows move between
  *   them, wrapping at the ends (D-2), and Home and End go to the first and the last. The
  *   actions are `nph-button`, `nph-togglebutton` (also inside an `nph-toggle-group`) and
- *   `nph-checkbox`; a disabled one is skipped. `nph-input` keeps its own Tab stop and its
+ *   `nph-checkbox`; a disabled one is skipped. An `nph-split-button` is two actions, the main
+ *   part and then the arrow (DSA-112): the arrows go from one to the other, Down Arrow on the
+ *   arrow opens its menu, as the APG menu button, and Esc gives the focus back to the arrow. `nph-input` keeps its own Tab stop and its
  *   arrow keys, which edit its text (D-2). The bar draws no focus of its own;
  * - in the bulk bar, the hover of the secondary ghost actions, with text and icon only, uses
  *   `toolbar/bulk-action-background-hover`, so it stays visible over the highlighted
@@ -76,10 +78,18 @@ const COUNTED_TYPES: readonly string[] = ['bulk', 'floating'];
 const CHIP_REMOVE_EVENT = 'nph-remove';
 
 /** The children whose height follows the bar. `nph-chip` has only two sizes, mapped apart. */
-const SIZED_TAGS = ['nph-button', 'nph-togglebutton', 'nph-toggle-group', 'nph-input'];
+const SIZED_TAGS = ['nph-button', 'nph-togglebutton', 'nph-toggle-group', 'nph-input', 'nph-split-button'];
 
 /** The actions of the arrow keys. `nph-toggle-group` lends its buttons. */
 const ACTION_TAGS = ['nph-button', 'nph-togglebutton', 'nph-checkbox'];
+
+/** The piece with two actions: each of its parts, the main one and the arrow, is an action of the bar (DSA-112). */
+const SPLIT_TAG = 'nph-split-button';
+
+/** The two parts of a split, in drawn order, found in its open shadow root (P01). */
+function splitParts(split: Element): Element[] {
+  return [...(split.shadowRoot?.querySelectorAll('nph-button.main, nph-button.arrow') ?? [])];
+}
 
 /** The slots of the bar, in the order they are drawn. */
 const BAR_SLOTS = ['checkbox', '', 'center', 'end'] as const;
@@ -221,6 +231,12 @@ export class NphToolbar extends LitElement {
    * of the bar (`nph-checkbox`) without touching its attribute, and the Tab stop must move on.
    */
   private readonly fieldsetObserver = new MutationObserver(() => this.syncActions());
+  /**
+   * Watches the shadow root of each split in the bar: its parts are drawn there, and a part that
+   * becomes disabled (`disabled`, `main-disabled`, `menu-disabled`, `loading`) or is drawn again
+   * raises nothing in the light DOM of the bar.
+   */
+  private readonly splitObserver = new MutationObserver(() => this.syncActions());
 
   constructor() {
     super();
@@ -271,6 +287,7 @@ export class NphToolbar extends LitElement {
     super.disconnectedCallback();
     this.childObserver.disconnect();
     this.fieldsetObserver.disconnect();
+    this.splitObserver.disconnect();
     this.releaseActions(new Set());
   }
 
@@ -310,6 +327,9 @@ export class NphToolbar extends LitElement {
     return this.orderedChildren().flatMap((child) => {
       if (child.localName === 'nph-toggle-group') {
         return [...child.children].filter((button) => button.localName === 'nph-togglebutton');
+      }
+      if (child.localName === SPLIT_TAG) {
+        return splitParts(child);
       }
       return ACTION_TAGS.includes(child.localName) ? [child] : [];
     });
@@ -367,6 +387,7 @@ export class NphToolbar extends LitElement {
 
   /** The roving tabindex: one action holds the Tab stop, the others take `-1`. */
   private syncActions(): void {
+    this.watchSplits();
     const actions = this.actions();
     const enabled = focusable(actions);
     if (this.activeAction === undefined || !enabled.includes(this.activeAction)) {
@@ -381,6 +402,23 @@ export class NphToolbar extends LitElement {
       this.managedActions.add(action);
     }
     this.releaseActions(new Set(actions));
+  }
+
+  /** Every split of the bar is watched in its shadow root; observing a root again only renews the options. */
+  private watchSplits(): void {
+    if (!this.valid || this.isFilters) {
+      return;
+    }
+    for (const child of this.orderedChildren()) {
+      if (child.localName === SPLIT_TAG && child.shadowRoot !== null) {
+        this.splitObserver.observe(child.shadowRoot, {
+          attributes: true,
+          attributeFilter: ['disabled', RENDERED_ATTRIBUTE, 'data-nph-soft'],
+          childList: true,
+          subtree: true,
+        });
+      }
+    }
   }
 
   /** A piece that left the bar gets its Tab order back. */
