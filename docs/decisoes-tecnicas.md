@@ -88,9 +88,9 @@ P62.4 subsection for the detail).
 | **P130** | API and semantics of `nph-card` | 18/11/2026 | Low now. No piece consumes the card yet; a collection of items, the summary of a record and a detail page will, and changing `type`, `surface`, `media`, `density`, `disabled`, `loading`, `heading`, `heading-level`, `description`, `icon`, `href`, `loading-label`, `hide-divider`, `items`, the slots by zone name, the stretched link, the touch rule, the narrow container rule or the invalid-input rule later requires redoing every consumer. The long key or value of the section list (D-1), the loading card with media (D-2) and the width of the narrow container (D-3) wait for Indiane | Anatomy and behavior: documentation accepted by Indiane on 17/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P131** | Browser tests of the Azure pipeline in a private network namespace (extends P106) | 18/11/2026 | Low. Only the pipeline and one script change; going back is removing the `node scripts/in-private-netns.mjs` prefix from two steps. Where the namespace is not available the tests run as before, with a warning | Not a component decision. Reviewed in the pull request that brings it; the merge is the approval |
 | **P132** | API and semantics of `nph-timeline` | 18/11/2026 | Low now. No piece consumes the timeline yet; the history of a record and the progress of a request and its approval will, and changing `items`, `type`, `label`, `labelledBy`, `has-more`, `loading`, `live`, the texts of the host, the events `nph-timeline-action` and `nph-timeline-more`, the slot named as the `id` of an item, the paint of the connector line, the focus of the last batch of Show more, the announcements or the invalid-input rule later requires redoing every consumer. The number of skeleton rows (D-1), the look of the item that takes the focus (D-2) and the current status on the history (D-3) wait for Indiane | Anatomy and behavior: documentation accepted by Indiane on 17/11/2026. API and semantics reviewed in the pull request that brings them |
-| **P133** | API and semantics of `nph-date-picker` and `nph-calendar` | 18/11/2026 | Low now. No piece consumes the date picker yet; the filters of a report, a due date in a form and the scheduler adjustment (the `nph-calendar` grid replaces its own) will, and changing `mode`, `size`, `value`, `start`, `end`, `min`, `max`, `unavailable`, `month`, `months`, `week-start`, `now`, `labels`, `name`, `start-name`, `end-name`, `open`, the event `change`, the events `nph-pick` and `nph-month-change`, the date text `YYYY-MM-DD`, the internal control row, the seven shortcuts, the typed date rules, the keys or the invalid-input rule later requires redoing every consumer. D-1 to D-11 were answered on 18/11/2026 (P135 changes D-2, D-5, D-6, D-9 and D-10); the measures with no token (D-12), a typed Start or End with the panel closed (D-13) and the page margin of the narrow switch (D-14) wait for Indiane | Anatomy and behavior: documentation accepted by Indiane on 17/11/2026. API and semantics reviewed in the pull request that brings them |
+| **P133** | API and semantics of `nph-date-picker` and `nph-calendar` | 18/11/2026 | Low now. No piece consumes the date picker yet; the filters of a report, a due date in a form and the scheduler adjustment (the `nph-calendar` grid replaces its own) will, and changing `mode`, `size`, `value`, `start`, `end`, `min`, `max`, `unavailable`, `month`, `months`, `week-start`, `now`, `labels`, `name`, `start-name`, `end-name`, `open`, the event `change`, the events `nph-pick` and `nph-month-change`, the date text `YYYY-MM-DD`, the internal control row, the seven shortcuts, the typed date rules, the keys or the invalid-input rule later requires redoing every consumer. D-1 to D-11 were answered on 18/11/2026 (P135 changes D-2, D-5, D-6, D-9 and D-10); the measures with no token (D-12) were decided on 29/11/2026 and read tokens since DSA-130; a typed Start or End with the panel closed (D-13) and the page margin of the narrow switch (D-14) wait for Indiane | Anatomy and behavior: documentation accepted by Indiane on 17/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P134** | API and semantics of `nph-rich-option` and of the rich option of `nph-option` | 18/11/2026 | Low now. No form consumes the card yet; a plan or delivery choice, a list of settings and the people list of a combobox will, and changing `control`, `checked`, `name`, `value`, `text`, `description`, `icon`, `shortcut`, `keyShortcuts`, `invalid`, `disabled`, the events `input` and `change`, the role held by the card, the radio group by `name`, `rich` and `description` on `nph-option`, the `keyboard` property the lists write, the `rich` and `description` of the combobox entries or the invalid-input rule later requires redoing every consumer. D-4 follows the provisional rule of the task and waits for Indiane | Anatomy and behavior: documentation accepted by Indiane on 18/11/2026. API and semantics reviewed in the pull request that brings them |
-| **P135** | `nph-date-picker` and `nph-calendar`: the answers of 18/11/2026 (D-2, D-5, D-6, D-9, D-10 and the header of the large grid) | 19/11/2026 | Low now, as P133: no piece consumes the date picker yet. Changing the property `allowsNonContiguousRanges`, the periods of the shortcuts and when one is disabled, the arrows on the outer edges of the range, the views in two columns, the height of the views or the header of the large grid later requires redoing every consumer. D-15 to D-18 wait for Indiane, with D-12 to D-14 | Answers of the design owner on 18/11/2026 (evidence of DSA-96). API and semantics reviewed in the pull request that brings them |
+| **P135** | `nph-date-picker` and `nph-calendar`: the answers of 18/11/2026 (D-2, D-5, D-6, D-9, D-10 and the header of the large grid) | 19/11/2026 | Low now, as P133: no piece consumes the date picker yet. Changing the property `allowsNonContiguousRanges`, the periods of the shortcuts and when one is disabled, the arrows on the outer edges of the range, the views in two columns, the height of the views or the header of the large grid later requires redoing every consumer. D-15 to D-18 wait for Indiane, with D-13 and D-14 (D-12 was decided on 29/11/2026, DSA-130) | Answers of the design owner on 18/11/2026 (evidence of DSA-96). API and semantics reviewed in the pull request that brings them |
 | **P136** | API and semantics of `nph-accordion` and `nph-accordion-item` | 23/11/2026 | Low now. No piece consumes the accordion yet; the details of a record, frequently asked questions, the steps of a setup and the filters of a side panel will, and changing `appearance`, `expansion`, `size`, `heading-level`, the properties of the item (`label`, `description`, `start`, `icon`, `media-src`, `start-label`, `tag`, `status`, `status-label`, `indicator`, `open`, `disabled`, `persistent`), the event `nph-toggle`, the rules of the single expansion, the region rule or the invalid-input rule later requires redoing every consumer. | Anatomy and behavior: documentation accepted by Indiane on 19/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P137** | API and semantics of `nph-popconfirm` | 23/11/2026 | Low now. No piece consumes the popconfirm yet; deleting a row that goes to the trash, leaving the editing of one item and sending a request for approval will, and changing `type`, `size`, `side`, `align`, `arrow`, `hide-icon`, `confirm-label`, `cancel-label`, `loading`, `return-focus-to`, the events `nph-confirm` and `nph-cancel` with their `source`, the rule that Confirm closes unless `preventDefault` is called, the Tab kept between the two buttons or the initial focus by type later requires redoing every consumer. | Anatomy and behavior: documentation accepted by the design owner on 19/11/2026; D-1, D-2 and D-3 answered on 22/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P138** | API and semantics of `nph-tree-select`, and the rows of `nph-tree` as a module | 24/11/2026 | Low now. No piece consumes the tree select yet; a destination folder, the files of a submission and a contract in a large tree will, and changing `mode`, `value` and `values`, the id as the value, `nph-tree-load` and `nph-tree-toggle` with the detail of `nph-tree`, the rows drawn in the shadow root of the field, or the parent carrying its children in `values` later requires redoing every consumer. | Documentation accepted by the design owner on 18/11/2026; D-1 answered the same day. API and semantics reviewed in the pull request that brings them |
@@ -9994,7 +9994,7 @@ P21. The names follow P64.
    Cancel brings the previous period back (D-8). A third pick starts over; one day is a valid period; Apply stays enabled, applies an empty period when
    nothing is chosen and one day when only the Start is (D-10). The period is announced in a live region (`labels.period`).
    The panel switches to one month with the shortcuts on top when the viewport does not fit the panel of the size in use plus the
-   page margin (D-7): 12 steps of `date-picker/panel-padding` of shortcuts, two grids and the border, plus
+   page margin (D-7): the shortcut column (`date-picker/shortcuts-width`, D-12), two grids and the border, plus
    `space/container-padding` on each side (D-14). The period of each shortcut and when one is disabled are the ones of P135
    (D-6): Last 7 days and Last 30 days end yesterday, and a shortcut with a day outside the min or the max is disabled, except
    This month. The text above that cuts a shortcut by the limit is superseded by it.
@@ -10037,12 +10037,13 @@ A radius semantic for floating layers. Shortcuts of the product. A mask. A read-
 of day, month and year and the slash.
 
 **Pending decisions for the design owner.** D-1 to D-11 were answered on 18/11/2026 (P135). The code added three: D-13 was
-confirmed on 23/11/2026 and D-14 answered on 26/11/2026, and D-12 stays open:
+confirmed on 23/11/2026 and D-14 answered on 26/11/2026, and D-12 was decided on 29/11/2026:
 
-- **D-12 — measures with no token.** The shortcut column is 192 wide, the header 40 high and the month and year cell 84 wide in
-  Figma, and no token carries them. The code derives them from tokens, with no literal: 12 steps of `date-picker/panel-padding`,
-  the default control height plus `space/inline-tight` (the default header; P135 made the large one `control/height-large`), and a third of the week row for the width of the month and year cell (84 on default; the cell height follows the day since P135). The design owner decides whether
-  they get tokens, through Claude in Figma.
+- **D-12 — measures with no token.** *(Decided by the design owner on 29/11/2026, DSA-90, and applied in DSA-130.)* The shortcut
+  column is 192 wide, the header 40 high and the month and year cell 84 wide in Figma. They got five tokens:
+  `date-picker/shortcuts-width` (192), `calendar/header-height` (40) and `calendar/header-height-large` (44),
+  `calendar/period-cell-height` (36) and `calendar/period-cell-height-large` (44). The width of the month and year cell has no
+  token: it is a third of the week row (84 on default). No measure changed.
 - **D-13 — a typed Start or End with the panel closed.** The evidence says how typing works with the panel open and what Apply
   does; it says nothing about the panel closed. The code commits each field when the person leaves it, so a Start without an End
   can stay, and fires `change` for each. **Confirmed by Indiane on 23/11/2026 (DSA-90, D-13).**
@@ -10051,7 +10052,7 @@ confirmed on 23/11/2026 and D-14 answered on 26/11/2026, and D-12 stays open:
   `layout/margin-compact` below 768 and `layout/margin-default` from 768, as `nph-toast-region`; it is not in the code yet.
 
 **Status.** Anatomy and behavior accepted by the design owner on 17/11/2026. D-1 to D-11 were answered on 18/11/2026 (P135);
-D-13 was confirmed on 23/11/2026 and D-14 answered on 26/11/2026; D-12 waits for the design owner and does not block the pull request. API and semantics are reviewed in the pull request that
+D-13 was confirmed on 23/11/2026, D-14 answered on 26/11/2026 and D-12 decided on 29/11/2026. API and semantics are reviewed in the pull request that
 brings them; the merge is the approval.
 
 ---
@@ -10331,7 +10332,8 @@ below; every other rule of P133 stands.
    period may hold unavailable days. *(A typed period and a shortcut were not checked in the first
    version; D-15, answered on 23/11/2026, changes that: see item 7.)*
 6. **The header of the large grid is 44.** 40 on default
-   (`control/height-default` plus `space/inline-tight`) as before, and `control/height-large` on large, the height of its arrows.
+   (`calendar/header-height`, since D-12 of 29/11/2026, DSA-130) as before, and `calendar/header-height-large` on large (the value of
+   `control/height-large`), the height of its arrows.
    The large day view is 340 by 392, the large single panel 342 by 394 and the large range panel 874 by 463.
 
 7. **A shortcut or a typed period across an unavailable day (D-15).** *(Added on 23/11/2026, applied in DSA-115.)* D-15
@@ -10350,7 +10352,7 @@ as soon as a Start is chosen. A `display: flex` on the view rows, or a negative 
 first changes the semantics of the table in some browsers, the second would lay a box of one cell over the header, over the
 clicks of the arrows. Removing the hidden arrow from the layout: the title would leave the center of its grid.
 
-**Pending decisions for the design owner.** D-12 to D-14 stay as in P133 and DSA-90. The code adds four, each with the rule it
+**Pending decisions for the design owner.** D-13 and D-14 stay as in P133 and DSA-90; D-12 was decided on 29/11/2026 (P133). The code adds four, each with the rule it
 follows, recorded in DSA-96:
 
 - **D-15 — a period that is not picked day by day.** *(Answered by Indiane on 23/11/2026, as recommended, and applied in
@@ -10363,10 +10365,10 @@ follows, recorded in DSA-96:
   only for the max.
 - **D-18 — the look of a day that cannot be the End.** *(Answered by Indiane on 26/11/2026, option 1, and drawn in Figma at node 4015:28020.)* It is the disabled look of a day outside the limits.
 
-**Out of scope.** What P133 leaves out, and a token. The `nph-scheduler`, which keeps its own grid until DSA-77 D-1. D-12 to D-14.
+**Out of scope.** What P133 leaves out, and a token. The `nph-scheduler`, which keeps its own grid until DSA-77 D-1. D-13 and D-14.
 
 **Status.** The answers of the design owner on 18/11/2026. API and semantics are reviewed in the pull request that brings them; the
-merge is the approval. D-12 waits for the design owner and does not block the pull request; D-13 and D-15 to D-17 were answered later, by Indiane on 23/11/2026, and D-14 and D-18 on 26/11/2026.
+merge is the approval. D-12 was decided on 29/11/2026; D-13 and D-15 to D-17 were answered later, by Indiane on 23/11/2026, and D-14 and D-18 on 26/11/2026.
 
 ---
 

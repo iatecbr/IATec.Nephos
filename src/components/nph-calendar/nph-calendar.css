@@ -8,10 +8,11 @@
  * and `50%` (box and flex relations, the half of a cell where the band behind the Start and the End begins),
  * `calc(-1 * ...)` (the focus halo, outside the cell), `column`, `collapse`, `fixed`, `separate`, `transparent`, and
  * `inset` with zeros in `box-shadow` (the outline of today is a stroke on the inside, as in `nph-kbd`). The day is
- * `control/height-default` (36) or `control/height-large` (44); the header is the default control height plus
- * `space/inline-tight` (40) on default and `control/height-large` (44) on large, the height of its arrows; the month and year
- * cell is as high as the day and a third of the week row wide (7 days over 3 columns), and the view keeps the height of the day
- * view with the four rows spread over it (decisions D-2 and the header of the large grid, answered on 2026-11-18).
+ * `control/height-default` (36) or `control/height-large` (44); the header is `calendar/header-height` (40) on default and
+ * `calendar/header-height-large` (44) on large, the height of its arrows; the month and year cell is
+ * `calendar/period-cell-height` (36) or `calendar/period-cell-height-large` (44) high and a third of the week row wide
+ * (7 days over 3 columns), and the view keeps the height of the day view with the four rows spread over it (decisions D-2 and
+ * the header of the large grid, answered on 2026-11-18; DSA-90 D-12, answered on 2026-11-29).
  */
 
 /* With invalid input it takes no space: no visual fallback. */
@@ -24,10 +25,12 @@
   inline-size: fit-content;
   color: var(--nph-color-foreground);
   --_cell: var(--nph-control-height-default);
+  --_period-cell: var(--nph-calendar-period-cell-height);
 }
 
 :host([size='large']) {
   --_cell: var(--nph-control-height-large);
+  --_period-cell: var(--nph-calendar-period-cell-height-large);
 }
 
 /* One month, or two side by side, top aligned, no divider between them. */
@@ -47,16 +50,16 @@
 
 /* ----- header -------------------------------------------------------------------- */
 
-/* 40 high on default; on large it is the height of its 44 arrows. */
+/* `calendar/header-height` (40) on default; on large `calendar/header-height-large` (44), the height of its arrows. */
 .header {
   display: flex;
   align-items: center;
   gap: var(--nph-space-inline);
-  block-size: calc(var(--nph-control-height-default) + var(--nph-space-inline-tight));
+  block-size: var(--nph-calendar-header-height);
 }
 
 :host([size='large']) .header {
-  block-size: var(--nph-control-height-large);
+  block-size: var(--nph-calendar-header-height-large);
 }
 
 .arrow {
@@ -307,7 +310,7 @@
 
 /*
  * The view has the width and the height of the day view (D-2), so the panel and the arrows stay where they are when the view
- * changes. A cell is as high as the day and a third of the week row wide. The weekday row and the six weeks are seven cells of
+ * changes. A cell is `calendar/period-cell-height` high (`-large` on large) and a third of the week row wide. The weekday row and the six weeks are seven cells of
  * height; the four rows are four cells, and the three spaces between them are one cell each, so they fill the same seven: the
  * first row is one cell high and each of the other three is two, with its cell at the bottom.
  */
@@ -316,6 +319,10 @@
   inline-size: calc(7 * var(--_cell) + 2 * var(--nph-space-container-padding));
 }
 
+.view-grid .cell,
+.view-grid .item {
+  block-size: var(--_period-cell);
+}
 .view-grid tr + tr {
   block-size: calc(2 * var(--_cell));
 }

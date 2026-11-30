@@ -17446,7 +17446,7 @@
     "onThisPage": "On this page",
     "matrixLabel": "Component matrix",
     "derivedTitle": "This page is derived.",
-    "derivedText": "In case of divergence, the canonical sources prevail: the nph-date-picker and nph-calendar spec sheets, design.md for the tokens and docs/decisoes-tecnicas.md for P133 and P135. The DS-IA-NEPHOS 5.0 Figma holds the visual decisions. The answers of the design owner of 2026-11-18 are in P135; the answers that came after (a shortcut or a typed period across an unavailable day, the views of a range, This month with a min and the day that cannot be the End) are in DSA-96. The measures with no token (D-12 of DSA-90) are still open, with the rule the code follows; the page margin was answered on 2026-11-26 and is not in the code yet.",
+    "derivedText": "In case of divergence, the canonical sources prevail: the nph-date-picker and nph-calendar spec sheets, design.md for the tokens and docs/decisoes-tecnicas.md for P133 and P135. The DS-IA-NEPHOS 5.0 Figma holds the visual decisions. The answers of the design owner of 2026-11-18 are in P135; the answers that came after (a shortcut or a typed period across an unavailable day, the views of a range, This month with a min and the day that cannot be the End) are in DSA-96. The measures with no token (D-12 of DSA-90) were decided on 2026-11-29 and read the tokens date-picker/shortcuts-width, calendar/header-height, calendar/header-height-large, calendar/period-cell-height and calendar/period-cell-height-large; the page margin was answered on 2026-11-26 and is not in the code yet.",
     "sourceLabel": "Source:",
     "whenToUseTitle": "When to use",
     "whenNotToUseTitle": "When not to use",
