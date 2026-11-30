@@ -38,9 +38,10 @@ api:
     reflects: true
     constraint: >-
       The Figma `tamanho`. The day, the weekday cell and the arrows are control/height-default (36)
-      on default and control/height-large (44) on large, for a touch screen. The header is 40 on default
-      and control/height-large (44) on large, the height of its arrows. The month and year cell is as high
-      as the day and a third of the week row wide, and the view keeps the height of the day view (D-2).
+      on default and control/height-large (44) on large, for a touch screen. The header is calendar/header-height (40)
+      on default and calendar/header-height-large (44) on large, the height of its arrows. The month and year
+      cell is calendar/period-cell-height (36) on default and calendar/period-cell-height-large (44) on large,
+      and a third of the week row wide, and the view keeps the height of the day view (D-2, D-12).
       Reflects because the internal CSS selects the measures by it.
       A value outside the list draws nothing and emits console.error in development.
   months:
@@ -334,7 +335,7 @@ business_rules:
   - "The month title opens the month view in place of the days; the year title of the month view, with chevron-down as the month title, opens the year view; the span of twelve years in the year view is plain text. Picking a year opens the months of that year, and picking a month opens the days of that month (D-2 and D-9)."
   - "In a range the title of either month switches both columns together: the month view shows two consecutive years and the year view two consecutive spans of twelve years, anchored on the first month shown. A month or a year chosen in either column comes back on the left, with the next on the right. The two columns are one sequence for the keys, as the two grids of days are, and one Tab stop (D-9)."
   - "In a range Previous month is only on the first month and Next month only on the last; the other arrow keeps its space and is hidden from sight, from the Tab order and from the accessibility tree. The arrows of the views follow the same rule and move one year, or twelve years, per click (D-5)."
-  - "The month and year cell is as high as the day (control/height-default or control/height-large) and a third of the week row wide. The view keeps the height of the day view: the first row is one cell high and the other three are two, with the cell at the bottom, so the gap between rows is one cell and the arrows stay where they are when the view changes (D-2)."
+  - "The month and year cell is calendar/period-cell-height high (calendar/period-cell-height-large on large, the same as the day) and a third of the week row wide. The view keeps the height of the day view: the first row is one cell high and the other three are two, with the cell at the bottom, so the gap between rows is one cell and the arrows stay where they are when the view changes (D-2)."
   - "The header is 40 high on default and control/height-large (44) on large, the height of its arrows; the day view is 284 by 332 on default and 340 by 392 on large."
   - "Esc in the month or the year view goes back to the days, with the focus on the title, and takes the key: the second Esc is for the piece that holds the grid."
   - "Decided (D-1): a month always draws six week rows, filled with days of the previous and the next month, so the height does not jump."
@@ -342,7 +343,7 @@ business_rules:
   - "Decided (D-5): the two months of a range move together and stay consecutive, one month per click; the month of the start opens on the left, the current month when empty, and the focus on the start day, or on today when empty."
   - "Decided (D-9): in the month view the arrows move one year and in the year view twelve years; the year view opens on the block of twelve years that starts at the decade of the shown year, and the arrows then move by whole blocks; the keys inside the 4 by 3 grid are the arrows, Home and End by row, and Page Up and Page Down as the arrows; on opening a view the focus goes to the chosen item, else to the item of the title, else to the nearest enabled item."
   - "Decided (D-11): picking a day outside the month chooses that date; in single the shown month moves to it, in range the two months stay. Each grid is one Tab stop, and with only the end filled the month of the end is on the right and the focus on the end day."
-  - "Open (D-12): the default header is 40 high (control/height-default plus space/inline-tight) and the month and year cell is a third of the week row wide (7 of the default cell over 3): measures the evidence draws and no token holds. The large header and the cell height are control/height-large and the day, which have tokens."
+  - "Decided (D-12, answered on 2026-11-29): the header is 40 high on default (calendar/header-height) and 44 on large (calendar/header-height-large), and the month and year cell is 36 high on default (calendar/period-cell-height) and 44 on large (calendar/period-cell-height-large). Its width has no token: it is a third of the week row (7 of the day cell over 3)."
   - "Decided (D-16, D-18): in the views of a range the first column is the year of the first month shown, the arrows are only on the outer edges and move one unit per click, and the 24 cells are one sequence for the keys; a day that cannot be the End looks like a day outside the limits, disabled at 0.5 opacity and out of focus."
   - "Every text comes from the consumer, already localized, except the names of the months and the weekdays, which come from Intl."
 domain_errors:
@@ -355,7 +356,7 @@ tokens:
   day_focus: "calendar/day-focus-radius, focus/border, focus/halo, focus/ring-width, border/width"
   day_states: "calendar/cell-background-hover, calendar/cell-foreground-hover, calendar/cell-foreground-disabled, calendar/cell-selected-background, calendar/cell-selected-foreground, calendar/range-background, calendar/range-foreground, calendar/cell-current-foreground, calendar/cell-current-border, radius/none, state/disabled-opacity"
   weekday: "text/label-sm, calendar/weekday-foreground"
-  header: "control/height-default, space/inline-tight, control/height-large, space/inline, calendar/title-foreground (color/foreground on the year range), color/secondary-foreground, text/label-md"
+  header: "calendar/header-height, calendar/header-height-large, space/inline, calendar/title-foreground (color/foreground on the year range), color/secondary-foreground, text/label-md"
   grid: "space/container-padding, space/inline"
 ai_hints:
   - "Use nph-calendar when a date or a period is picked in a grid; for a field the person types in and a panel that opens, use nph-date-picker, which already holds this grid."
@@ -455,8 +456,8 @@ The mode is the Figma property `modo`, with `data única` and `intervalo`; the s
 `estado` value `desabilitado foco` is the day unavailable by rule.
 
 **By size and density:** `default` is a day of `control/height-default` and `large` of
-`control/height-large`. The header is 40 on `default` and `control/height-large` (44) on `large`, the
-height of its arrows. The month and year cell is as high as the day, on both sizes (D-2). Density is
+`control/height-large`. The header is `calendar/header-height` (40) on `default` and `calendar/header-height-large` (44) on `large`, the
+height of its arrows. The month and year cell is `calendar/period-cell-height` (36) on `default` and `calendar/period-cell-height-large` (44) on `large`, as high as the day (D-2, D-12). Density is
 `not_applicable`.
 
 **Do not combine with:** a mode, a size, a months or a week-start outside the lists; `compact`, which
@@ -555,7 +556,7 @@ Figma draws the answers (the evidence of DSA-96). What stays open is named in th
 | D-9 | The ladder: month title to months, year title to years, both with `chevron-down`; arrows by one year and by twelve years; the year view opens on the block of twelve that starts at the decade of the shown year; focus on the chosen item; in a range both columns switch together |
 | D-10 | A third pick starts over; one day is a valid period; an end picked before the start reorders; a period does not cross a day unavailable by rule unless `allowsNonContiguousRanges` is on |
 | D-11 | A day outside the month can be picked; in single the shown month moves to it, in range the two months stay; one Tab stop per grid; the arrows cross between the grids |
-| D-12 (open) | The default header is 40 and the month and year cell is a third of the week row wide: measures drawn in Figma that no token holds |
+| D-12 | Decided on 2026-11-29: the header is `calendar/header-height` (40) and `calendar/header-height-large` (44); the month and year cell is `calendar/period-cell-height` (36) and `calendar/period-cell-height-large` (44) high and a third of the week row wide, with no token for the width |
 | D-16, D-18 | The views of a range anchor on the first month shown, with the arrows on the outer edges and one unit per click; a day that cannot be the end looks like a day outside the limits |
 
 **Domain error states:** a mode, a size, a months, a week-start, a date or a month that does not exist
@@ -573,7 +574,7 @@ renders anyway and says which keys.
 | Focus | A border in `focus/border` and a halo in `focus/halo`; a chosen day takes the ring in `calendar/cell-selected-focus-border`. It lands on the chosen date, else today, else the nearest allowed day; on opening a view, on the chosen item, else the item of the title, else the nearest enabled item |
 | Contrast | The day number over the surface passes 4.5:1 in both themes. The weekday names and a day outside the month: 6.69:1 and 6.61:1. The chosen day, the start and the end: 5.37:1 and 7.05:1. The middle of a range: 4.78:1 and 13.79:1. Today and the current month in `calendar/cell-current-foreground`: 8.11:1 and 6.05:1 on the default brand, and at least 5.98:1 in dark in every brand. The focus border carries the 3:1 |
 | Alternative to color | Today has an outline; the chosen day, the start and the end have a fill; the middle has a band; an unavailable day says so in its name; a disabled day fades and takes no choice |
-| Touch target | The day and the arrows are 36 on `default` and 44 on `large`; the month and year cell is as high as the day and a third of the week row wide (84 by 36 on `default`, about 103 by 44 on `large`). All pass the 24 by 24 minimum |
+| Touch target | The day and the arrows are 36 on `default` and 44 on `large`; the month and year cell is `calendar/period-cell-height` (`-large` on large) high, as high as the day, and a third of the week row wide (84 by 36 on `default`, about 103 by 44 on `large`). All pass the 24 by 24 minimum |
 | Known limits | (a) With no `min` or `max`, the year view offers blocks of twelve years without end, from the decade of the shown year. (b) The `unavailable` function runs for each day on each draw. (c) The grid is not form-associated and owns no name or validation. (d) The scheduler keeps its own grid until its adjustment task (DSA-77 D-1) |
 
 ## Relations
@@ -604,7 +605,7 @@ part of this piece.
 | Day size | `control/height-default`, `control/height-large` |
 | Day and month label | `text/body-md`, `text/label-md` where the day is today or chosen |
 | Weekday names | `text/label-sm`, `calendar/weekday-foreground` (D-3) |
-| Header | `control/height-default` plus `space/inline-tight` on default, `control/height-large` on large, `space/inline`, `color/secondary-foreground`, `calendar/title-foreground` on the year range, `text/label-md` |
+| Header | `calendar/header-height` on default, `calendar/header-height-large` on large, `space/inline`, `color/secondary-foreground`, `calendar/title-foreground` on the year range, `text/label-md` |
 | Grid | `space/container-padding`, `space/inline` |
 | Day colors | `calendar/cell-foreground`, `calendar/cell-foreground-disabled`, `calendar/cell-background-hover`, `calendar/cell-foreground-hover`, `calendar/cell-selected-background`, `calendar/cell-selected-foreground`, `calendar/range-background`, `calendar/range-foreground`, `calendar/cell-current-foreground`, `calendar/cell-current-border`, `calendar/cell-selected-focus-border`, `radius/none` |
 | Focus | `focus/border`, `focus/halo`, `focus/ring-width`, `border/width` |

@@ -17446,7 +17446,7 @@
     "onThisPage": "Nesta página",
     "matrixLabel": "Matriz do componente",
     "derivedTitle": "Esta página é derivada.",
-    "derivedText": "Em caso de divergência, prevalecem as fontes canônicas: as fichas de nph-date-picker e nph-calendar, o design.md para os tokens e o docs/decisoes-tecnicas.md para a P133 e a P135. O Figma DS-IA-NEPHOS 5.0 guarda as decisões visuais. As respostas do design de 18-11-2026 estão na P135; as que vieram depois (um atalho ou um período digitado com dia indisponível, as visões do intervalo, Este mês com um min e o dia que não pode ser o fim) estão na DSA-96. As medidas sem token (D-12 da DSA-90) seguem abertas, com a regra que o código segue; a margem da página foi respondida em 26/11/2026 e ainda não está no código.",
+    "derivedText": "Em caso de divergência, prevalecem as fontes canônicas: as fichas de nph-date-picker e nph-calendar, o design.md para os tokens e o docs/decisoes-tecnicas.md para a P133 e a P135. O Figma DS-IA-NEPHOS 5.0 guarda as decisões visuais. As respostas do design de 18-11-2026 estão na P135; as que vieram depois (um atalho ou um período digitado com dia indisponível, as visões do intervalo, Este mês com um min e o dia que não pode ser o fim) estão na DSA-96. As medidas sem token (D-12 da DSA-90) foram decididas em 29/11/2026 e leem os tokens date-picker/shortcuts-width, calendar/header-height, calendar/header-height-large, calendar/period-cell-height e calendar/period-cell-height-large; a margem da página foi respondida em 26/11/2026 e ainda não está no código.",
     "sourceLabel": "Fonte:",
     "whenToUseTitle": "Quando usar",
     "whenNotToUseTitle": "Quando não usar",

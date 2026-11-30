@@ -586,7 +586,7 @@ business_rules:
   - "Decided (D-10): a period picked in the panel does not cross a day unavailable by rule unless allowsNonContiguousRanges is on: while only the start is chosen, the days past the first unavailable day after it, or before the first one before it, cannot be the end and are disabled. Decided (D-15): with the property off, a shortcut whose period holds an unavailable day is disabled, with the disabled look of nph-option and as a shortcut outside the limits, and a typed period that holds an unavailable day shows errorPeriodUnavailable on the field typed and is not committed; an unavailable day itself keeps errorUnavailable. With the property on, both are accepted."
   - "Decided (D-5, D-9, D-11): the two months of a range move together, one month per click, and stay consecutive, with Previous month only on the first month and Next month only on the last; the month of the start opens on the left, the current month when empty, and with only the end the month of the end opens on the right; the focus goes to the start day, the end day or today. The title of either month opens the month or the year view in both columns together."
   - "Decided (D-7): the range shows one month with the shortcuts on top when the width of the window does not fit the panel of the size in use (762 default, 874 large) plus the page margin, not at a fixed breakpoint. It is measured when the panel opens."
-  - "Open (D-12): the shortcut column is 192, which is 12 steps of date-picker/panel-padding; the default header of the grid is 40, which is control/height-default plus space/inline-tight; the month and year cell is a third of the week row wide, which is 84 on default. The evidence draws these measures and no token holds them."
+  - "Decided (D-12, answered on 2026-11-29): the shortcut column is 192 wide (date-picker/shortcuts-width); the header of the grid is 40 high on default (calendar/header-height) and 44 on large (calendar/header-height-large); the month and year cell is 36 high on default (calendar/period-cell-height) and 44 on large (calendar/period-cell-height-large), and a third of the week row wide, which is 84 on default."
   - "Answered (D-14, option 3): the page margin of D-7 follows the breakpoint, layout/margin-compact (16) below 768 and layout/margin-default (24) from 768, as nph-toast-region. The code still takes space/container-padding on each side until that change lands."
   - "Decided (D-16 to D-18): the views of a range anchor on the first month shown, with arrows on the outer edges and one unit per click; This month with a min inside the month is disabled; a day that cannot be the End looks like a day outside the limits, disabled at 0.5 opacity and out of focus."
   - "Decided (D-1, D-2, D-3, D-9): the grid draws six week rows, gives the month and year views the height of the day view and cells as high as the day, uses text/label-sm on the weekday names and climbs from months to years as a ladder with chevron-down on both titles; the rules are in the sheet of nph-calendar."
@@ -607,8 +607,8 @@ tokens:
   divider: "date-picker/divider, border/width"
   footer: "date-picker/footer-gap, date-picker/panel-padding"
   calendar_button_icon: "date-picker/icon"
-  grid: "calendar/day-radius, calendar/day-focus-radius, space/container-padding, space/inline, control/height-default, control/height-large"
-  narrow_rule: "control/height-default, control/height-large, space/container-padding, border/width"
+  grid: "calendar/day-radius, calendar/day-focus-radius, date-picker/shortcuts-width, space/container-padding, space/inline, control/height-default, control/height-large"
+  narrow_rule: "date-picker/shortcuts-width, control/height-default, control/height-large, space/container-padding, border/width"
   motion: "motion/enter-duration, motion/enter-easing, motion/exit-duration, motion/exit-easing, motion/hover-duration"
   field: "layout/field-width, space/stack-tight, status/error-text, color/muted-foreground, color/input, date-picker/border, date-picker/border-bottom, date-picker/height, color/input-hover, status/error, state/disabled-opacity"
 ai_hints:
@@ -808,7 +808,7 @@ press outside leave the focus where it is.
 | D-7 | One month with the shortcuts on top when the width of the window does not fit the panel plus the page margin, measured when the panel opens; the rule is by width, not by a fixed breakpoint |
 | D-8 | Clear empties the panel and the shortcut mark and stays open; the fields empty on Apply |
 | D-10 | A third pick starts over; one day is valid; Apply stays enabled, with an empty period, with the start alone as one day, and with the end alone as one day; a period picked in the panel does not cross a day unavailable by rule unless `allowsNonContiguousRanges` is on |
-| D-12 (open) | The shortcut column is 192 (12 steps of `date-picker/panel-padding`), the default header 40 (`control/height-default` plus `space/inline-tight`) and the month and year cell a third of the week row wide, 84 on default: measures with no token |
+| D-12 | Decided on 2026-11-29: the shortcut column is `date-picker/shortcuts-width` (192), the header of the grid `calendar/header-height` (40) and `calendar/header-height-large` (44), and the month and year cell `calendar/period-cell-height` (36) and `calendar/period-cell-height-large` (44) high, a third of the week row wide |
 | D-13 | A typed Start or End with the panel closed is committed when the field is left, even when the period stays incomplete |
 | D-14 | The page margin of D-7 follows the breakpoint: `layout/margin-compact` (16) below 768 and `layout/margin-default` (24) from 768, as `nph-toast-region`. Answered on 26/11/2026; the code still takes `space/container-padding` until that change lands |
 | D-15 | While a period may not cross an unavailable day, a shortcut that holds one is disabled and a typed period that holds one shows an error on the field typed; with `allowsNonContiguousRanges` on, both are accepted |
@@ -865,8 +865,8 @@ hands it the labels, the limits and the period, and stops its `nph-pick` and `np
 | Divider | `date-picker/divider`, `border/width` |
 | Footer gap | `date-picker/footer-gap` |
 | Calendar icon | `date-picker/icon` |
-| Grid | `calendar/day-radius`, `calendar/day-focus-radius`, `space/container-padding`, `space/inline`, `control/height-default`, `control/height-large` |
-| Narrow rule | `control/height-default`, `control/height-large`, `space/container-padding`, `border/width` |
+| Grid | `calendar/day-radius`, `calendar/day-focus-radius`, `date-picker/shortcuts-width`, `space/container-padding`, `space/inline`, `control/height-default`, `control/height-large` |
+| Narrow rule | `date-picker/shortcuts-width`, `control/height-default`, `control/height-large`, `space/container-padding`, `border/width` |
 | Motion | `motion/enter-duration`, `motion/enter-easing`, `motion/exit-duration`, `motion/exit-easing`, `motion/hover-duration` |
 | Field, by instance | `layout/field-width`, `space/stack-tight`, `status/error-text`, `color/muted-foreground`, `color/input`, `date-picker/border`, `date-picker/border-bottom`, `date-picker/height`, `color/input-hover`, `status/error`, `state/disabled-opacity` |
 

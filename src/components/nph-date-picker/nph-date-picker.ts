@@ -53,7 +53,9 @@
  * cannot be the End looks like one outside the limits), and DSA-90 D-13 (a typed Start or End with the panel closed commits when the field is
  * left). D-14 (the page margin of D-7 follows the breakpoint) was answered on 2026-11-26 and is not in the code yet.
  *
- * STILL OPEN with the design owner: DSA-90 D-12 (the measures with no token).
+ * D-12 (the measures with no token) was answered on 2026-11-29 and applied in DSA-130: the shortcut column reads
+ * `date-picker/shortcuts-width`, the grid header `calendar/header-height(-large)` and the month and year cell
+ * `calendar/period-cell-height(-large)`.
  *
  * Invalid input does not render and emits `console.error` only in development, one per cause while it lasts (the rule of P21): a `mode`,
  * a `size` or a `week-start` outside the lists, a date that does not exist, and `labels` with no key at all. A label missing from a
@@ -790,14 +792,15 @@ export class NphDatePicker extends LitElement {
 
   /**
    * D-7: the range shows one month, the shortcuts on top, when the width available does not fit the panel of the size in use
-   * plus the page margin, not at a fixed breakpoint. The panel is the shortcut column (12 steps of `space/container-padding`) and two
+   * plus the page margin, not at a fixed breakpoint. The panel is the shortcut column (`date-picker/shortcuts-width`) and two
    * grids; the page margin is `space/container-padding` on each side (D-14).
    */
   private computeNarrow(): boolean {
     const cell = this.measure(this.panelSize === 'large' ? '--nph-control-height-large' : '--nph-control-height-default');
     const padding = this.measure('--nph-space-container-padding');
     const border = this.measure('--nph-border-width');
-    const panel = 12 * padding + 2 * (7 * cell + 2 * padding) + 2 * border;
+    const shortcuts = this.measure('--nph-date-picker-shortcuts-width');
+    const panel = shortcuts + 2 * (7 * cell + 2 * padding) + 2 * border;
     return document.documentElement.clientWidth < panel + 2 * padding;
   }
 

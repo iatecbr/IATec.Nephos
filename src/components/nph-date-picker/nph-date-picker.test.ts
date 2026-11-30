@@ -6,7 +6,7 @@
  * evidence of the `figma-docs-accepted` gate of DSA-90, and the answers of the design owner of 2026-11-18 (DSA-96: D-2, D-5, D-6, D-9,
  * D-10 and the header of the large grid): the field, the calendar button, the panel in its three modes and two sizes, the views at the
  * height of the day view, the keyboard, the shortcuts, a period that does not cross an unavailable day, the footer, the typed date,
- * the form, the roles and names the browser computes and the token contract. The rules still open (D-12 to D-18) follow the task.
+ * the form, the roles and names the browser computes and the token contract. The rule still open (D-14, the page margin) follows the task.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -1585,6 +1585,11 @@ describe('the token contract', () => {
     expect(controlCss).toContain('--nph-date-picker-trigger-gap');
   });
 
+  it('reads the shortcut column from date-picker/shortcuts-width and no multiple of the padding', () => {
+    expect(tokensCss).toContain('--nph-date-picker-shortcuts-width:');
+    expect(componentCss).toContain('inline-size: var(--nph-date-picker-shortcuts-width)');
+    expect(componentCss.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/calc\(\s*12\s*\*/);
+  });
   it('never moves the panel by a transition of layout: it animates opacity and translate', () => {
     expect(componentCss).toMatch(/transition-property:\s*opacity,\s*translate/);
   });

@@ -5,8 +5,8 @@
  * variables are internal to the shadow root and are not API. The component exposes no `::part`.
  *
  * No literal design value goes in here. Written box relations and resets (P133): `0`, `1`, `auto`, `none`, `100%`, `fixed`,
- * `column`, `flex-start`, `space-between` and `calc(-1 * ...)` (the 4 px slide of the panel). The shortcut column is 12 steps
- * of `date-picker/panel-padding` (192 with the 16 px step, the measure drawn in Figma, which has no token: DSA-90 D-12). The
+ * `column`, `flex-start`, `space-between` and `calc(-1 * ...)` (the 4 px slide of the panel). The shortcut column is
+ * `date-picker/shortcuts-width` (192, the measure drawn in Figma: DSA-90 D-12, answered on 2026-11-29). The
  * redefinitions in scope use no new value: `separator/border` on the divider (as `nph-popover` does with `popover/divider`) and
  * `color/secondary-foreground` on the calendar button, which draws the `calendar` icon in `color/muted-foreground`.
  */
@@ -115,7 +115,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  inline-size: calc(12 * var(--nph-date-picker-panel-padding));
+  inline-size: var(--nph-date-picker-shortcuts-width);
   padding: var(--nph-date-picker-panel-padding);
   outline: none;
 }

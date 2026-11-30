@@ -39,7 +39,7 @@
       "required": false,
       "default": "default",
       "reflects": true,
-      "constraint": "The Figma `tamanho`. The day, the weekday cell and the arrows are control/height-default (36) on default and control/height-large (44) on large, for a touch screen. The header is 40 on default and control/height-large (44) on large, the height of its arrows. The month and year cell is as high as the day and a third of the week row wide, and the view keeps the height of the day view (D-2). Reflects because the internal CSS selects the measures by it. A value outside the list draws nothing and emits console.error in development."
+      "constraint": "The Figma `tamanho`. The day, the weekday cell and the arrows are control/height-default (36) on default and control/height-large (44) on large, for a touch screen. The header is calendar/header-height (40) on default and calendar/header-height-large (44) on large, the height of its arrows. The month and year cell is calendar/period-cell-height (36) on default and calendar/period-cell-height-large (44) on large, and a third of the week row wide, and the view keeps the height of the day view (D-2, D-12). Reflects because the internal CSS selects the measures by it. A value outside the list draws nothing and emits console.error in development."
     },
     "months": {
       "type": "number",
@@ -319,7 +319,7 @@
     "The month title opens the month view in place of the days; the year title of the month view, with chevron-down as the month title, opens the year view; the span of twelve years in the year view is plain text. Picking a year opens the months of that year, and picking a month opens the days of that month (D-2 and D-9).",
     "In a range the title of either month switches both columns together: the month view shows two consecutive years and the year view two consecutive spans of twelve years, anchored on the first month shown. A month or a year chosen in either column comes back on the left, with the next on the right. The two columns are one sequence for the keys, as the two grids of days are, and one Tab stop (D-9).",
     "In a range Previous month is only on the first month and Next month only on the last; the other arrow keeps its space and is hidden from sight, from the Tab order and from the accessibility tree. The arrows of the views follow the same rule and move one year, or twelve years, per click (D-5).",
-    "The month and year cell is as high as the day (control/height-default or control/height-large) and a third of the week row wide. The view keeps the height of the day view: the first row is one cell high and the other three are two, with the cell at the bottom, so the gap between rows is one cell and the arrows stay where they are when the view changes (D-2).",
+    "The month and year cell is calendar/period-cell-height high (calendar/period-cell-height-large on large, the same as the day) and a third of the week row wide. The view keeps the height of the day view: the first row is one cell high and the other three are two, with the cell at the bottom, so the gap between rows is one cell and the arrows stay where they are when the view changes (D-2).",
     "The header is 40 high on default and control/height-large (44) on large, the height of its arrows; the day view is 284 by 332 on default and 340 by 392 on large.",
     "Esc in the month or the year view goes back to the days, with the focus on the title, and takes the key: the second Esc is for the piece that holds the grid.",
     "Decided (D-1): a month always draws six week rows, filled with days of the previous and the next month, so the height does not jump.",
@@ -327,7 +327,7 @@
     "Decided (D-5): the two months of a range move together and stay consecutive, one month per click; the month of the start opens on the left, the current month when empty, and the focus on the start day, or on today when empty.",
     "Decided (D-9): in the month view the arrows move one year and in the year view twelve years; the year view opens on the block of twelve years that starts at the decade of the shown year, and the arrows then move by whole blocks; the keys inside the 4 by 3 grid are the arrows, Home and End by row, and Page Up and Page Down as the arrows; on opening a view the focus goes to the chosen item, else to the item of the title, else to the nearest enabled item.",
     "Decided (D-11): picking a day outside the month chooses that date; in single the shown month moves to it, in range the two months stay. Each grid is one Tab stop, and with only the end filled the month of the end is on the right and the focus on the end day.",
-    "Open (D-12): the default header is 40 high (control/height-default plus space/inline-tight) and the month and year cell is a third of the week row wide (7 of the default cell over 3): measures the evidence draws and no token holds. The large header and the cell height are control/height-large and the day, which have tokens.",
+    "Decided (D-12, answered on 2026-11-29): the header is 40 high on default (calendar/header-height) and 44 on large (calendar/header-height-large), and the month and year cell is 36 high on default (calendar/period-cell-height) and 44 on large (calendar/period-cell-height-large). Its width has no token: it is a third of the week row (7 of the day cell over 3).",
     "Decided (D-16, D-18): in the views of a range the first column is the year of the first month shown, the arrows are only on the outer edges and move one unit per click, and the 24 cells are one sequence for the keys; a day that cannot be the End looks like a day outside the limits, disabled at 0.5 opacity and out of focus.",
     "Every text comes from the consumer, already localized, except the names of the months and the weekdays, which come from Intl."
   ],
@@ -342,7 +342,7 @@
     "day_focus": "calendar/day-focus-radius, focus/border, focus/halo, focus/ring-width, border/width",
     "day_states": "calendar/cell-background-hover, calendar/cell-foreground-hover, calendar/cell-foreground-disabled, calendar/cell-selected-background, calendar/cell-selected-foreground, calendar/range-background, calendar/range-foreground, calendar/cell-current-foreground, calendar/cell-current-border, radius/none, state/disabled-opacity",
     "weekday": "text/label-sm, calendar/weekday-foreground",
-    "header": "control/height-default, space/inline-tight, control/height-large, space/inline, calendar/title-foreground (color/foreground on the year range), color/secondary-foreground, text/label-md",
+    "header": "calendar/header-height, calendar/header-height-large, space/inline, calendar/title-foreground (color/foreground on the year range), color/secondary-foreground, text/label-md",
     "grid": "space/container-padding, space/inline"
   },
   "ai_hints": [

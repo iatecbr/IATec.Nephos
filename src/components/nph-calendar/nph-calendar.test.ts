@@ -1242,4 +1242,11 @@ describe('the token contract', () => {
     expect(tokensCss).toContain('--nph-calendar-day-radius: var(--nph-core-radius-450)');
     expect(tokensCss).toContain('--nph-calendar-day-focus-radius: var(--nph-core-radius-600)');
   });
+  it('reads the four D-12 tokens for the header and the month and year cell, and no sum for them', () => {
+    for (const name of ['calendar-header-height', 'calendar-header-height-large', 'calendar-period-cell-height', 'calendar-period-cell-height-large']) {
+      expect(tokensCss, name).toContain(`--nph-${name}:`);
+      expect(componentCss, name).toContain(`var(--nph-${name})`);
+    }
+    expect(componentCss.replace(/\/\*[\s\S]*?\*\//g, '')).not.toContain('--nph-space-inline-tight');
+  });
 });
