@@ -3,7 +3,7 @@
  * Proof of P64: a technical name in Portuguese fails, and so does Portuguese in
  * comments, messages, test descriptions and documentation (amendment of 06/10/2026).
  *
- * Checks, in packages/, src/, stories/, .storybook/ and scripts/:
+ * Checks, in packages/, stories/, .storybook/ and scripts/ (and in a src/ at the root, which fails by itself):
  *   - every code identifier (.ts, .js, .mjs, .cjs), through the TypeScript AST;
  *   - every literal and regex literal without a space (technical value: id, key, state,
  *     path), including templates with ${...};
@@ -79,9 +79,15 @@ const ts = require('typescript');
 /** Repository root: the script runs the same from any folder. */
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+/*
+ * `src` is read only because the self-test cases are written under it: in the repository a `src/` at the root is a file
+ * written under the path the package left (DSA-134), and it fails the layout below.
+ */
 const ROOTS = ['packages', 'src', 'stories', '.storybook', 'scripts'];
 /** Where the components live. A scan that reads none of them passes on nothing, so it fails. */
 const COMPONENTS_DIR = 'packages/web-components/src/components';
+/** The paths the package left. A file under one of them is read by nothing, so it fails. */
+const LEGACY_ROOTS = ['src'];
 /** Generated: the name comes from another source, which is already checked (token JSON, spec). */
 const SKIPPED_DIRS = new Set([
   'node_modules',
@@ -887,6 +893,8 @@ function selfTest() {
   check(layoutProblems([`${COMPONENTS_DIR}/nph-a/nph-a.css`]).length === 1, 'layout: a scan without a component source does not fail');
   check(layoutProblems(['other/nph-a/nph-a.ts']).length === 1, 'layout: a component outside the components folder counts');
   check(layoutProblems([component]).length === 0, `layout: ${component} is not read as a component source`);
+  check(layoutProblems([component, 'src/components/nph-a/nph-a.ts']).length === 1, 'layout: a file under the old src/ at the root does not fail');
+  check(layoutProblems([component, 'srcx/a.ts', 'stories/src/a.ts']).length === 0, 'layout: a path that only starts with or contains src fails');
   return { failures, total: cases.length + structural };
 }
 
@@ -901,6 +909,11 @@ function layoutProblems(files) {
     return match !== null && match[1] === COMPONENTS_DIR && match[3] === match[2];
   };
   const problems = files.some(componentFile) ? [] : [`no component source under ${COMPONENTS_DIR}/: the scan would pass on nothing`];
+  for (const legacy of LEGACY_ROOTS) {
+    for (const file of files.filter((f) => f.startsWith(`${legacy}/`))) {
+      problems.push(`${file} is under ${legacy}/ at the root, which the package left: it lives in packages/web-components/${file}`);
+    }
+  }
   return problems;
 }
 

@@ -31,6 +31,17 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const TOKENS_ROOT = path.join(REPO_ROOT, 'packages/web-components/src/tokens');
 const SRC = process.env.NEPHOS_TOKENS_SRC || path.join(TOKENS_ROOT, 'source');
 const OUT = process.env.NEPHOS_TOKENS_OUT || path.join(TOKENS_ROOT, 'generated/tokens.css');
+/*
+ * The tokens left the root for the package. A `src/tokens/` that comes back at the root is a file written under the old
+ * path, which nothing would read: the build stops before it writes.
+ */
+const LEGACY_TOKENS = path.join(REPO_ROOT, 'src/tokens');
+if (fs.existsSync(LEGACY_TOKENS)) {
+  console.error(
+    'build:tokens FAILED\n- src/tokens/ exists at the repository root: the tokens live in packages/web-components/src/tokens/ (DSA-134). Move the file there.',
+  );
+  process.exit(1);
+}
 
 const errors = [];
 const fail = (m) => errors.push(m);

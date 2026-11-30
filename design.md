@@ -3,8 +3,8 @@ sistema: Nephos
 versao: 1.8
 status: working contract of the `v/5.0.0` branch
 fonte_tecnica_dos_valores: >-
-  The audited values live in `src/tokens/source/*.tokens.json`,
-  and the CSS is generated from them in `src/tokens/generated/tokens.css`. This file
+  The audited values live in `packages/web-components/src/tokens/source/*.tokens.json`,
+  and the CSS is generated from them in `packages/web-components/src/tokens/generated/tokens.css`. This file
   remains the USAGE contract — what each token means, when to use it, when
   not to use it and why. If a value here diverges from the JSON, the JSON and Figma prevail.
   See `docs/tokens.md` and decision P20 in `docs/decisoes-tecnicas.md`.
@@ -14,7 +14,7 @@ consumo_de_tema: >-
   `financeiro`, `igrejas`, `rh`) and `data-nph-color-scheme` (`light`, `dark`).
 escopo_migrado_para_json: >-
   The core, theme (in the seven modes) and semantic (in the two modes) layers, in
-  src/tokens/source/*.tokens.json. Each layer declares its own count in
+  packages/web-components/src/tokens/source/*.tokens.json. Each layer declares its own count in
   expectedCount, and npm run build:tokens shows the totals and fails when a
   layer diverges; this contract does not repeat the numbers. The P46 primitives
   were left out by a recorded decision. The other primitives remain deferred —
@@ -700,7 +700,7 @@ tokens_semantic:
     css: '--nph-scrollbar-thumb-hover'
     claro: core/slate/300
     escuro: core/slate/400
-    use: "Reference tone in Figma for the scrollbar thumb with the pointer over it or while dragging. In code, the native scrollbar may show the browser's own hover tone, and src/styles/scrollbar.css does not apply this token. DO NOT USE at rest."
+    use: "Reference tone in Figma for the scrollbar thumb with the pointer over it or while dragging. In code, the native scrollbar may show the browser's own hover tone, and packages/web-components/src/styles/scrollbar.css does not apply this token. DO NOT USE at rest."
   status/info:
     css: '--nph-status-info'
     claro: core/info/600
@@ -3597,7 +3597,7 @@ Before building or modifying a component, **open its metadata file**.
 
 > **Current decision.** The directory organization is in
 > [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md) (P03). The P03
-> directory pattern is already applied in each component of `src/components/`.
+> directory pattern is already applied in each component of `packages/web-components/src/components/`.
 > The corresponding specs are in `fichas/`.
 
 ---
