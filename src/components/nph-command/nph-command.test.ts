@@ -300,6 +300,7 @@ describe('registration and API', () => {
     expect(dialog.noPadding).toBe(true);
     expect(dialog.hideClose).toBe(true);
     expect(dialog.closeOnBackdrop).toBe(true);
+    expect(dialog.topOffset).toBe(true);
     expect(dialog.size).toBe('md');
     expect(dialog.open).toBe(true);
     expect(windowOf(command).matches(':modal')).toBe(true);
@@ -985,6 +986,27 @@ describe('the surface', () => {
     expect(windowOf(command).scrollHeight).toBeLessThanOrEqual(windowOf(command).clientHeight + 1);
   });
 
+  it('opens at command/offset-top from the top of the window, not centered (DSA-85 D-1)', async () => {
+    const command = await mount({ items: Array.from({ length: 3 }, (_, index) => ({ value: `v${index}`, text: `Command ${index}` })) });
+    const panel = windowOf(command).getBoundingClientRect();
+    expect(panel.top).toBeCloseTo(WIDE.height * 0.16, 0);
+    expect(resolved('inset-block-start', '--nph-command-offset-top')).toBe('16%');
+    /* It stays at that distance while the list filters: the search field does not jump. */
+    const before = part(command, '.control').getBoundingClientRect().top;
+    await type(command, 'zzz');
+    expect(windowOf(command).getBoundingClientRect().top).toBeCloseTo(panel.top, 0);
+    expect(part(command, '.control').getBoundingClientRect().top).toBeCloseTo(before, 0);
+  });
+  it('in a short window the surface shrinks in the room left below the offset and the footer stays inside', async () => {
+    await page.viewport(WIDE.width, 360);
+    const many: NphCommandEntry[] = Array.from({ length: 20 }, (_, index) => ({ value: `v${index}`, text: `Command ${index}` }));
+    const command = await mount({ items: many });
+    const panel = windowOf(command).getBoundingClientRect();
+    expect(panel.top).toBeCloseTo(360 * 0.16, 0);
+    expect(panel.bottom).toBeLessThanOrEqual(360 + 1);
+    expect(part(command, '.footer').getBoundingClientRect().bottom).toBeLessThanOrEqual(panel.bottom + 1);
+    expect(windowOf(command).scrollHeight).toBeLessThanOrEqual(windowOf(command).clientHeight + 1);
+  });
   it('in a narrow window it keeps the distance of the dialog from each edge', async () => {
     await page.viewport(NARROW.width, NARROW.height);
     const command = await mount();

@@ -774,6 +774,7 @@ export class NphCommand extends LitElement {
       size="md"
       hide-heading
       no-padding
+      top-offset
       hide-close
       close-on-backdrop
       .open=${this.open}
