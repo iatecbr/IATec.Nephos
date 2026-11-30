@@ -33,11 +33,11 @@
   ],
   "blockers": [
     {
-      "id": "B1",
-      "what_blocks": "The tokens panel-menu/expand-duration and panel-menu/expand-easing are still in the token source and in tokens.css (item 6 of this task is Claude's), and the token contract test of nph-sidebar fails on those two names.",
-      "owner": "claude-figma",
-      "what_resolves": "Claude removes panel-menu/expand-duration and panel-menu/expand-easing from the source, the generated CSS and the motion/expand-* texts of design.md; then the nph-sidebar contract test passes and this task moves to done.",
-      "opened_at": "2026-11-27"
+      "id": "B2",
+      "what_blocks": "With the two panel-menu/expand-* tokens gone (B1 closed on 2026-11-29), the nph-sidebar token contract test passes the panel-menu family but still fails on --nph-sidebar-item-radius: the list of names nph-sidebar.css must read keeps it, and since DSA-126 (2cbfd9ed) the floating option reads sidebar/flyout-item-radius, so nph-sidebar.css reads it no more (nph-sidebar-item and nph-sidebar-subitem still read it). It fails the same way on origin/v/5.0.0 at 211b925f, hidden until now behind the first panel-menu name.",
+      "owner": "elvys",
+      "what_resolves": "The code owner makes the list of the test and nph-sidebar.css agree; then the nph-sidebar contract test passes, the review-and-merge gate is recorded and this task moves to done.",
+      "opened_at": "2026-11-29"
     }
   ],
   "pending_decisions": [],
@@ -46,7 +46,8 @@
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-19.md, the motion exception widened to disclosure content that grows in place, and the block of the panel menu built with the nph-collapsible"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-19.md, the motion exception widened to disclosure content that grows in place, and the block of the panel menu built with the nph-collapsible",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-29.md, lot N7: Claude removed panel-menu/expand-duration and panel-menu/expand-easing from the token source, tokens.css and the motion/expand-* texts of design.md (item 6); the variables were read in Figma first (VariableID 5951:2614 and 5951:2615)"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -58,7 +59,7 @@
   },
   "git_review": { "branch": "feat/dsa-98-bloco-panel-menu-collapsible", "commit": "1326cd17", "pr": "205" },
   "context": null,
-  "updated_at": "2026-11-27"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -77,6 +78,9 @@ The evidence of the `design-decision` gate has the answer, what the code does to
 4. The look, the focus halo of the lines inside, `hidden` when closed and `inert` while it closes stay as they are.
 5. The `panel-menu/expand-*` tokens leave the code: the CSS, the tests, the spec `fichas/nph-sidebar.md` (with the metadata generated again by `node scripts/verificar-operacao.mjs --gerar-metadata`), the Storybook texts (`.storybook/i18n`) and `docs/decisoes-tecnicas.md`.
 6. The tokens leave `src/tokens/` in the same pull request, by Claude: when this task is `in-review`, Claude pushes to its branch the removal from the token source and the generated CSS, and from the `motion/expand-*` use texts of `design.md`. Until then, the test that every token of the panel-menu family is read (`nph-sidebar.test.ts`) fails on those two names; that is expected.
+
+## What is left (2026-11-29)
+Item 6 is done. The pull request was merged before the token part (PR 205, 2026-11-26), so Claude pushed the removal straight to `v/5.0.0`: the two tokens left `semantic.tokens.json` (the same push takes out `notification.stack-gap` of DSA-103 and brings two tokens of DSA-74 and DSA-85, so the semantic count goes from 1846 to 1845) and `tokens.css`, and the `motion/expand-*` texts of `design.md` name `collapsible/expand-*` for the block. The family check of the nph-sidebar contract test passes now. The same test still fails on `--nph-sidebar-item-radius`, which came with DSA-126 and also fails on `origin/v/5.0.0` (blocker B2). The design side removes the two Figma variables (`5951:2614` and `5951:2615`).
 
 ## How it is proved
 - `npm run test:operacao`, `npm run test:naming`, `npm run test:tokens`.

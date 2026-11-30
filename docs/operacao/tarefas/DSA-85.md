@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 840,
   "owner": "elvys",
-  "state": "blocked",
+  "state": "ready",
   "piece": null,
   "dependencies": [
     "DSA-03",
@@ -29,15 +29,7 @@
       "verified_by": null
     }
   ],
-  "blockers": [
-    {
-      "id": "B1",
-      "what_blocks": "The two offset tokens are not in the source.",
-      "owner": "claude-figma",
-      "what_resolves": "Claude brings core.layout-offset.top and command.offset-top; then this task moves to ready.",
-      "opened_at": "2026-11-27"
-    }
-  ],
+  "blockers": [],
   "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-85/review-and-merge-partial-2026-11-17.md"
@@ -48,12 +40,13 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-16.md, Indiane chose the recommended option 1 on the 15 Figma previews (frame 6753:17854, page 988:6952, light and dark) and released recording the answers and opening DSA-84 and DSA-85",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-23.md (15:1x), lot B of the pending decisions of the v1 closing: Indiane answered D-2 in the chat, as recommended, after market research with sources",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, approval round 3 of the pending items (2026-11-26 08:18): the design owner accepted the recommended option of D-1, after market research with sources",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, lot N1: with the two offset tokens in the source, the percentage check of test-invariance.mjs fails, and the test script is code, so the fixture comes first from the code owner and the two tokens from Claude after it (T-2 closed)"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, lot N1: with the two offset tokens in the source, the percentage check of test-invariance.mjs fails, and the test script is code, so the fixture comes first from the code owner and the two tokens from Claude after it (T-2 closed)",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-29.md, lot N7: Claude brought core.layout-offset.top and command.offset-top to the source, read again in Figma (VariableID 6791:109 and 6791:115), and moved this task back to ready"
   ],
   "external_origin": null,
   "git_review": { "branch": "feat/dsa-85-respostas", "commit": "fbe57196cdaa9835820fa70dabf3224820abf7bf", "pr": "179" },
   "context": "docs/operacao/contextos/DSA-85.md",
-  "updated_at": "2026-11-27"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -93,7 +86,7 @@ Indiane answered D-1 on 2026-11-26, in the approval round of the pending items, 
 T-2 is closed. On 2026-11-26 Claude read both tokens in Figma (`core/layout-offset/top`, 16, VariableID `6791:109`; `command/offset-top` pointing to it in light and dark, VariableID `6791:115`) and put them in the source of a work copy: the build passes and writes `--nph-core-layout-offset-top: 16%;` and `--nph-command-offset-top: var(--nph-core-layout-offset-top);`. But `npm run test:tokens` fails three checks: "the build accepts a percentage", "a percentage comes out as 16%, with no conversion" and "a px dimension still comes out in rem next to it". The fixture `addDimension` in `scripts/test-invariance.mjs` adds `core.layout-offset.top` itself and adds 1 to `expectedCount`; with the real token in the source, the token is counted once but the count goes up by one, so the copy build stops. The test script is code, so the order is:
 
 1. **Code owner:** the fixture writes its token in a group that does not exist in the source (for example `core.core['fixture-offset'] = { top: … }`), never replacing the `layout-offset` group: replacing it would erase the real `core.layout-offset.top` of step 2 and break `command.offset-top`. The percentage check looks for `--nph-core-layout-offset-top` no more; it looks for the fixture name, and so does the `vh` check in the log. No other change. Create no token. Then move this task to `blocked`, with one blocker: `what_blocks` "the two offset tokens are not in the source", `owner` `claude-figma`, `what_resolves` "Claude brings core.layout-offset.top and command.offset-top; then this task moves to ready".
-2. **Claude:** brings `core.layout-offset.top` (`{ "$type": "dimension", "$value": { "value": 16, "unit": "%" } }`) and `command.offset-top` (`{ "$type": "dimension", "$value": "{core.layout-offset.top}" }`), with the counts per layer, and moves this task back to `ready`.
+2. **Claude** (done on 2026-11-29: both tokens read again in Figma and in the source; `tokens.css` writes `--nph-core-layout-offset-top: 16%;` and `--nph-command-offset-top: var(--nph-core-layout-offset-top);`, and `npm run test:tokens` passes with the fixture in its own group): brings `core.layout-offset.top` (`{ "$type": "dimension", "$value": { "value": 16, "unit": "%" } }`) and `command.offset-top` (`{ "$type": "dimension", "$value": "{core.layout-offset.top}" }`), with the counts per layer, and moves this task back to `ready`.
 3. **Code owner:** the nph-command panel reads `var(--nph-command-offset-top)` and opens at that distance from the top instead of centered.
 
 ## How it is proved

@@ -26,6 +26,7 @@
   --nph-core-border-width-thick: 0.125rem;
   --nph-core-border-dash-length: 0.5rem;
   --nph-core-border-dash-gap: 0.25rem;
+  --nph-core-border-style-dashed: dashed;
   --nph-core-comercial-50: #ecf3f4;
   --nph-core-comercial-100: #d8e6e9;
   --nph-core-comercial-200: #b2cdd3;
@@ -141,6 +142,7 @@
   --nph-core-layout-height-textarea-max: 13.5rem;
   --nph-core-layout-height-dialog-max: 40rem;
   --nph-core-layout-height-chart: 20rem;
+  --nph-core-layout-offset-top: 16%;
   --nph-core-layout-width-app: 90rem;
   --nph-core-layout-width-reading: 35rem;
   --nph-core-layout-width-sidebar-collapsed: 5rem;
@@ -757,6 +759,7 @@
   --nph-stepper-connector-min-width: var(--nph-core-space-600);
   --nph-stepper-text-max-width: var(--nph-core-layout-width-stepper-text);
   --nph-stepper-item-disabled-opacity: var(--nph-state-disabled-opacity);
+  --nph-file-upload-border-style: var(--nph-core-border-style-dashed);
   --nph-file-upload-padding: var(--nph-core-space-700);
   --nph-file-upload-padding-compact-block: var(--nph-core-space-300);
   --nph-file-upload-gap-compact: var(--nph-core-space-300);
@@ -787,6 +790,7 @@
   --nph-scheduler-day-focus-halo-radius: var(--nph-core-radius-off-scale-15);
   --nph-collapsible-title-gap: var(--nph-core-space-50);
   --nph-collapsible-disabled-opacity: var(--nph-state-disabled-opacity);
+  --nph-command-offset-top: var(--nph-core-layout-offset-top);
   --nph-resizable-focus-border-width: var(--nph-core-focus-width-sm);
   --nph-carousel-indicator-size: var(--nph-core-space-200);
   --nph-carousel-indicator-width-current: var(--nph-core-space-300);
@@ -985,7 +989,6 @@
   --nph-notification-actions-gap: var(--nph-space-inline);
   --nph-notification-actions-padding-top: var(--nph-space-stack-snug);
   --nph-notification-icon-size: var(--nph-icon-size-md);
-  --nph-notification-stack-gap: var(--nph-space-stack-snug);
   --nph-progress-track-gap: var(--nph-space-inline-tight);
   --nph-progress-gap: var(--nph-space-stack-tight);
   --nph-progress-label-gap: var(--nph-space-inline);
@@ -1101,8 +1104,6 @@
   --nph-panel-menu-item-gap: var(--nph-space-inline-tight);
   --nph-panel-menu-section-gap: var(--nph-space-stack);
   --nph-panel-menu-label-gap: var(--nph-space-stack-snug);
-  --nph-panel-menu-expand-duration: var(--nph-motion-expand-duration);
-  --nph-panel-menu-expand-easing: var(--nph-motion-expand-easing);
   --nph-panel-menu-skeleton-row-height: var(--nph-sidebar-item-height);
   --nph-panel-menu-skeleton-row-padding: var(--nph-sidebar-item-padding);
   --nph-panel-menu-skeleton-gap: var(--nph-space-control-padding);

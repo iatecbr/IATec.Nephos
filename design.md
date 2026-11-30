@@ -2311,11 +2311,12 @@ tokens_core_foco:
   core/focus-width/sm:      { valor: 2, css: '--nph-core-focus-width-sm', por_decisao: 'no semantic token; the 2 px focus border drawn inside an item (resizable/focus-border-width, notification/close-focus-border-width) and 2 px indicators' }
 
 tokens_core_borda:
-  regra: 'NEVER consume directly. Use border/width. A component token aliases core/border-width/thick or core/border-dash/* straight only by decision, when no semantic token has the same function.'
+  regra: 'NEVER consume directly. Use border/width. A component token aliases core/border-width/thick, core/border-dash/* or core/border-style/* straight only by decision, when no semantic token has the same function.'
   core/border-width/default: { valor: 1, css: '--nph-core-border-width-default', alias_de: 'border/width' }
   core/border-width/thick:   { valor: 2, css: '--nph-core-border-width-thick', por_decisao: 'the 2 px series stroke of the nph-chart line, area and `sparkline` types (chart/line-width, DSA-101): it keeps the series width apart from the focus ring. A declared exception: the other 2 px strokes and indicators stay on core/focus-width/sm' }
-  core/border-dash/length:   { valor: 8, css: '--nph-core-border-dash-length', por_decisao: 'the dash of the nph-chart goal line (chart/reference-dash, DSA-101); in code, the first number of stroke-dasharray. core/border-style/dashed stays out until the build handles strokeStyle' }
+  core/border-dash/length:   { valor: 8, css: '--nph-core-border-dash-length', por_decisao: 'the dash of the nph-chart goal line (chart/reference-dash, DSA-101); in code, the first number of stroke-dasharray' }
   core/border-dash/gap:      { valor: 4, css: '--nph-core-border-dash-gap', por_decisao: 'the gap between the dashes of the nph-chart goal line (chart/reference-dash-gap, DSA-101); in code, the second number of stroke-dasharray' }
+  core/border-style/dashed:  { valor: 'dashed', css: '--nph-core-border-style-dashed', por_decisao: 'the dashed border of the nph-file-upload drop zone (file-upload/border-style, DSA-74); a strokeStyle token: in CSS the keyword dashed, in Figma a dash of 6 and a gap of 4' }
 
 tokens_core_opacidade:
   regra: 'NEVER consume in component CSS. A component token aliases a core opacity straight only by decision, when no semantic token has the same function: state/disabled-opacity (0.5) is the disabled control and state/hover-opacity (0.95) the old solid button hover.'
@@ -2344,7 +2345,8 @@ tokens_core_control:
   core/control-height/large:   { valor: 44, css: '--nph-core-control-height-large',   alias_de: 'control/height-large' }
 
 tokens_core_layout:
-  regra: 'NEVER consume in component CSS. Use the semantic layout/* tokens or the component token. A component token aliases core/layout-width/* or core/layout-height/* straight only by decision, when no semantic token has the same function.'
+  regra: 'NEVER consume in component CSS. Use the semantic layout/* tokens or the component token. A component token aliases core/layout-width/*, core/layout-height/* or core/layout-offset/* straight only by decision, when no semantic token has the same function.'
+  core/layout-offset/top:              { valor: '16%', css: '--nph-core-layout-offset-top', por_decisao: 'the distance from the top of the window to the nph-command panel, in percent of the window height (command/offset-top, DSA-80 D-1); a percentage, not converted to rem' }
   core/layout-width/app:               { valor: 1440, css: '--nph-core-layout-width-app',               alias_de: 'layout/max-app' }
   core/layout-width/reading:           { valor: 560,  css: '--nph-core-layout-width-reading',           alias_de: 'layout/max-reading' }
   core/layout-width/sidebar-expanded:  { valor: 256,  css: '--nph-core-layout-width-sidebar-expanded',  alias_de: 'layout/sidebar-expanded' }
@@ -2820,12 +2822,12 @@ tokens_motion:
     css: '--nph-motion-expand-duration'
     alias: core/duration/300
     valor: 250
-    use: "Piece that grows or shrinks IN PLACE: accordion, expandable panel, table row that opens. Also the turn of the arrow and the growth of the block of the nph-panel-menu subgroup and group (panel-menu/expand-duration). Also the growth of the nph-collapsible content and the turn of its indicator (collapsible/expand-duration)."
+    use: "Piece that grows or shrinks IN PLACE: accordion, expandable panel, table row that opens. Also the growth of the nph-collapsible content and the turn of its indicator (collapsible/expand-duration), and the block of the nph-panel-menu group and subgroup, which grows with the same part and reads the same token, with the turn of its arrow (DSA-98)."
   motion/expand-easing:
     css: '--nph-motion-expand-easing'
     alias: core/easing/standard
     valor: 'cubic-bezier(0.4, 0, 0.2, 1)'
-    use: "The curve of the expand role. USE always together with motion/expand-duration. Also the curve of the nph-panel-menu expansion (panel-menu/expand-easing). Also the curve of the nph-collapsible growth and turn (collapsible/expand-easing)."
+    use: "The curve of the expand role. USE always together with motion/expand-duration. Also the curve of the nph-collapsible growth and turn (collapsible/expand-easing), which the block of the nph-panel-menu group and subgroup also reads (DSA-98)."
 
   motion/loop-duration:
     css: '--nph-motion-loop-duration'

@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 730,
   "owner": "elvys",
-  "state": "blocked",
+  "state": "ready",
   "piece": "nph-file-upload",
   "dependencies": [
     "DSA-03",
@@ -43,15 +43,7 @@
       "verified_by": "claude-code"
     }
   ],
-  "blockers": [
-    {
-      "id": "B1",
-      "what_blocks": "The two border-style tokens are not in the source.",
-      "owner": "claude-figma",
-      "what_resolves": "Claude brings core.border-style.dashed and file-upload.border-style; then this task moves to ready.",
-      "opened_at": "2026-11-27"
-    }
-  ],
+  "blockers": [],
   "pending_decisions": [],
   "evidence": [
     "docs/operacao/evidencias/DSA-74/figma-docs-accepted-2026-11-10.md",
@@ -62,7 +54,8 @@
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-10.md, nph-file-upload: visual acceptance, Figma UX QA and textual audit approved, documentation accepted (item 1), and items 2 to 11 of the approval page approved (dashed border style token, spacing straight to core, thumbnail radius, the three uploading and done tokens per theme on the primitive, icon box and uploading icon on the primitive, state borders in dark at 40%, dragging icon on color/primary-on-surface, file-lines and file-image in nph-icon, compact format only in a container of 668 px or more, list with no scroll of its own, the other points of the appendix as recommended)",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-16.md, Indiane answered part of the pending decisions in the chat on 2026-11-16 and delegated the technical rest to Claude, with market research and sources; the visual and foundation points wait for previews in Figma; code changes in DSA-82",
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-16.md, Indiane chose the recommended option 1 on the 15 Figma previews (frame 6753:17854, page 988:6952, light and dark) and released recording the answers and opening DSA-84 and DSA-85",
-    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, lot N1: the build refuses the strokeStyle type, and the build script is code, so the type comes first from the code owner and the two tokens from Claude after it (D-1 closed)"
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-26.md, lot N1: the build refuses the strokeStyle type, and the build script is code, so the type comes first from the code owner and the two tokens from Claude after it (D-1 closed)",
+    "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-11-29.md, lot N7: Claude brought core.border-style.dashed and file-upload.border-style to the source, read again in Figma (VariableID 5734:32 and 5734:45), and moved this task back to ready"
   ],
   "external_origin": {
     "classification": "internal-allowed",
@@ -74,7 +67,7 @@
   },
   "git_review": { "branch": "feat/dsa-74-file-upload", "commit": "d261d6c", "pr": 168 },
   "context": null,
-  "updated_at": "2026-11-27"
+  "updated_at": "2026-11-29"
 }
 ```
 
@@ -113,7 +106,7 @@ In the evidence of the `figma-docs-accepted` gate: `docs/operacao/evidencias/DSA
 The size of the `circle-xmark` of the reason and of the icons of the item uses `icon/size-sm`; the width of the focus halo uses `focus/ring-width`; the width of the focus border of the item is the one of `focus/border`'s rule (1 px); `file-upload/list-gap` belongs to the composition (zone and list), not to the zone.
 
 ## Why it is ready
-The 64 tokens (`file-upload/*` 28 and `file-upload-item/*` 36) and the three new primitives `core/alpha/danger-400-40`, `core/alpha/success-400-40` and `core/alpha/warn-400-40` came with this task and are on `v/5.0.0`. Two tokens that exist in Figma wait for the build: `core/border-style/dashed` and `file-upload/border-style` (gate `stroke-style-token`). The pieces inside are done: nph-icon (DSA-03), nph-spinner (DSA-09), nph-button (DSA-13), nph-field (DSA-28) and nph-image (DSA-51).
+The 64 tokens (`file-upload/*` 28 and `file-upload-item/*` 36) and the three new primitives `core/alpha/danger-400-40`, `core/alpha/success-400-40` and `core/alpha/warn-400-40` came with this task and are on `v/5.0.0`. The two tokens of the dashed border, `core/border-style/dashed` and `file-upload/border-style`, came on 2026-11-29, after the build took the `strokeStyle` type; what is left of the gate `stroke-style-token` is step 3 of "What is left". The pieces inside are done: nph-icon (DSA-03), nph-spinner (DSA-09), nph-button (DSA-13), nph-field (DSA-28) and nph-image (DSA-51).
 
 ## Decisions answered on 2026-11-16
 Indiane answered D-4 in the chat on 2026-11-16, after market research with sources. D-2 was decided on that research by Claude, by her delegation. D-3 and D-5 were answered the same day on the previews in Figma: see the next section. D-1 was closed on 2026-11-26: see "What is left".
@@ -135,7 +128,7 @@ Indiane chose the recommended option 1 on the previews in Figma (parent frame `6
 D-1 is closed. On 2026-11-26 Claude read both tokens in Figma (`core/border-style/dashed`, string `dashed`, VariableID `5734:32`; `file-upload/border-style` pointing to it in light and dark, VariableID `5734:45`). The build stops on them: `strokeStyle` is not in `HANDLED_TYPES` (defined in `scripts/tokens-lib.mjs`, checked in `scripts/build-tokens.mjs`, "$type not handled"). The build script is code, so the order is:
 
 1. **Code owner** (done on 2026-11-27, in the batch pull request of DSA-126 and DSA-74): add `strokeStyle` to `HANDLED_TYPES` in `scripts/tokens-lib.mjs`, so the build writes the string as it is (`--nph-core-border-style-dashed: dashed;`), and add its check to `scripts/test-invariance.mjs`. The check writes its fixture in a group that does not exist in the source (for example `core.core['fixture-stroke']`), never replacing the `border-style` group, so it still passes when the real tokens come in (the same trap as the percentage fixture of DSA-85). Create no token. Then move this task to `blocked`, with one blocker: `what_blocks` "the two border-style tokens are not in the source", `owner` `claude-figma`, `what_resolves` "Claude brings core.border-style.dashed and file-upload.border-style; then this task moves to ready".
-2. **Claude:** brings the two tokens to the source, as in Figma: `core.border-style.dashed` (`{ "$type": "strokeStyle", "$value": "dashed" }`) and `file-upload.border-style` (`{ "$type": "strokeStyle", "$value": "{core.border-style.dashed}" }`), with the counts per layer, and moves this task back to `ready`.
+2. **Claude** (done on 2026-11-29: both tokens read again in Figma and in the source; `tokens.css` writes `--nph-core-border-style-dashed: dashed;` and `--nph-file-upload-border-style: var(--nph-core-border-style-dashed);`): brings the two tokens to the source, as in Figma: `core.border-style.dashed` (`{ "$type": "strokeStyle", "$value": "dashed" }`) and `file-upload.border-style` (`{ "$type": "strokeStyle", "$value": "{core.border-style.dashed}" }`), with the counts per layer, and moves this task back to `ready`.
 3. **Code owner:** the drop zone reads `var(--nph-file-upload-border-style)` instead of the literal `dashed`; the gate `stroke-style-token` passes and the task can close.
 
 ## How it is proved
