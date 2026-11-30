@@ -67,6 +67,23 @@
   block-size: var(--nph-control-height-large);
 }
 
+/*
+ * Square, the opt-in of DSA-105: the icon-only piece is as wide as it is high, and the inner area takes no side
+ * padding, so the icon is centered in the box. Unset, the piece hugs its icon.
+ */
+:host([shape='square'][data-nph-icon-only]) .control {
+  inline-size: var(--nph-control-height-default);
+}
+:host([shape='square'][data-nph-icon-only][size='compact']) .control {
+  inline-size: var(--nph-control-height-compact);
+}
+:host([shape='square'][data-nph-icon-only][size='large']) .control {
+  inline-size: var(--nph-control-height-large);
+}
+:host([shape='square'][data-nph-icon-only]) .surface {
+  padding-inline: 0;
+}
+
 /* The inner area holds the icon and the label. It has no background of its own. */
 .surface {
   box-sizing: border-box;

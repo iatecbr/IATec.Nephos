@@ -98,6 +98,7 @@ P62.4 subsection for the detail).
 | **P140** | API, announcement, keyboard and queue of `nph-toast-region` | 25/11/2026 | Low now. Every toast of an application will go through the region, and changing the declarative API (children and `nph-close`), the limit of three and the queue, the `paused` property and the `escape` source of the `nph-notification`, F6 and Esc, or the live regions later requires redoing every consumer and the announcement of every toast. | Documentation accepted by the design owner on 22/11/2026; D-1 of DSA-100 answered the same day. API and semantics reviewed in the pull request that brings them |
 | **P141** | API and semantics of `nph-tree-table`, built on `nph-data-table` | 26/11/2026 | Low now. No piece consumes the tree table yet; a units by region list, an account plan and a project with stages will, and changing the rows (`children`, `branch`, `error`), `nph-row-load`, the cascade of `selected`, the error row and its roles, the Tab stop of the row or the protected members `nph-table` and `nph-data-table` now offer later requires redoing every consumer. | Documentation accepted by the design owner on 22/11/2026; D-1 and D-2 of DSA-102 answered the same day. API and semantics reviewed in the pull request that brings them |
 | **P142** | `nph-button`: the corners at a junction, the focus halo hook and the tooltip of an icon-only menu trigger (extends P116 and P77) | 26/11/2026 | Low now. No piece consumes the hooks yet; `nph-split-button` (DSA-109) will, and renaming a hook or changing the rule of the tooltip later requires redoing the consumer. | Pend. 2, 7, 12 and 13 of the `nph-split-button` accepted by the design owner on 22/11/2026 and kept on 23/11/2026. API and semantics reviewed in the pull request that brings them |
+| **P143** | API and semantics of `nph-rich-text-editor`, Lexical as the editing library and the square `nph-togglebutton` | 30/11/2026 | Low now. No piece consumes it yet; a comment, a task description or a note will, and changing `value` and its clean marks, the `texts` property, the events, the link rule, the editing library or the `shape` of the `nph-togglebutton` later requires redoing every consumer. The editing library was chosen by the code owner on 30/11/2026 | Anatomy and behavior: documentation accepted by Indiane on 22/11/2026 and D-1 answered on 23/11/2026. API and semantics reviewed in the pull request that brings them |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -10758,6 +10759,49 @@ tooltip while the menu is open would drop the name reference, and the new toolti
 
 **Status.** Foundation decision recorded in `docs/operacao/evidencias/DSA-110/`. API and semantics are reviewed in the pull request that brings them; the merge is the approval.
 
+---
+## P143 — `nph-rich-text-editor`: API and semantics, Lexical as the editing library and the square `nph-togglebutton`
+**Technical conflict.** The accepted documentation (frame `7926:14926`, page `1626:45`, root `7742:1107`, sets `7744:282` and `7743:137`) draws a form field
+with formatted text and a toolbar, and leaves to the code which library edits the text, what the value is, how a paste and a link are cleaned, how the
+toolbar chooses between wide and narrow, and what the field hands to a form. Three limits shape the answer: the text area lives in an open shadow root
+(P01), so the selection has to be read across it; the value reaches a server, so the editor cannot trust the markup it receives or produces; and the
+`nph-togglebutton` icon only hugs its icon, while the toolbar draws 28 × 28 squares.
+**Decision.** `nph-rich-text-editor` is one Web Component with **open Shadow DOM** (P01), form associated as `nph-textarea` (P93). **No token is created
+or changed.** No `::part`, no color property and no size. What it rejects renders nothing and emits `console.error` only in development, once per cause: the
+rule of P21; the piece has no enumerated property, so it renders and warns when it has no name or a footer in read only.
+1. **Lexical as the editing library.** `lexical` and the `@lexical/*` packages it needs (`rich-text`, `list`, `link`, `history`, `html`, `selection`,
+   `utils` and `text`) are `devDependencies`, bundled into the component by the library build, so the consumer installs nothing and the package does not
+   depend on the version the application has; they are MIT. Lexical documents an open shadow root out of the box. It was tested here in Chromium, where the
+   selection, the keyboard and the paste work in the shadow root; **Safari and Firefox were not tested** and stay a known limit until someone does.
+2. **Value.** Clean HTML with only the allowed marks: `p`, `h1` to `h3`, `strong`, `em`, `u`, `s`, `ul`, `ol`, `li`, `blockquote`, `a[href]` and `br`. The
+   editor writes its own serializer from the Lexical state and does not use `$generateHtmlFromNodes`, which writes classes and styles. With no visible text
+   the value is the empty string. HTML that arrives by `value` goes through a sanitizer with the same list (a DOM walk in an inert document, so no script
+   runs and no image loads); a paste keeps only what the Lexical nodes registered here can hold, and a style that arrives with it is dropped. The consuming
+   server sanitizes too.
+3. **Link.** Only `https:`, `http:` and `mailto:`; an address with no protocol gets `https://`; `javascript:`, `data:` and any other protocol is refused with
+   an error in the field "Link address". The link opens in a new tab with `rel="noopener noreferrer"`, and the value keeps `a[href]` alone.
+4. **Form.** `ElementInternals.setFormValue` with the value, `valueMissing` through `setValidity` when `required` and empty, `formResetCallback` back to the
+   `value` attribute, and the field contract of P83 (`label`, `description`, `invalid`, `required`, `disabled`). Enter makes a paragraph or a list item and never
+   submits; Shift+Enter breaks the line.
+5. **Counter.** The consumer writes the counter text; the editor has no limit and gives `textLength`, the length of the visible text by grapheme.
+6. **Texts.** The names of the buttons, the menu groups and the link surface are in the `texts` property, already localized, over English defaults.
+7. **Toolbar.** The `nph-toolbar` (P104), compact, with its roving tabindex. Wide when the box has room and narrow otherwise, measured on the box width with a
+   `ResizeObserver`; narrow keeps history, link and More, and More is one flat `nph-dropdown-menu` with three labeled groups, three separators and twelve
+   items (D-1). The elements survive the change, so the link surface keeps its trigger. A press on the toolbar does not take the focus off the text; a command
+   that runs while the focus is elsewhere (a menu that stays open) carries `skip-dom-selection`, so Lexical does not pull the focus back and close the menu.
+8. **Ctrl or Cmd + K.** With the focus in the editor the editor calls `preventDefault` and opens the link; it does not stop the propagation, so `nph-command`
+   hears the key and ignores it, as it ignores any event already handled.
+9. **`nph-togglebutton` `shape`.** `default` (hugs the icon) or `square` (as wide as high), reflects, only for icon only; `square` with text is invalid input.
+   Every other consumer keeps the default.
+**Why not the alternatives.** Tiptap and ProseMirror and Quill had only forum reports of selection problems in a shadow root; a hand-written
+`contenteditable` would repeat years of work on selection, history and paste. `$generateHtmlFromNodes` would put Lexical's classes and styles in the value.
+**Out of scope.** The nested menu of `nph-dropdown-menu`, the change of `nph-textarea` to `layout/multiline-*` (DSA-107), the `nph-toolbar` slot property in
+Figma, and an image, a table, a slash command and the markdown shortcuts (out of the v1).
+**Pending decision.** The Storybook stories carry one accessibility exception, written in the stories file: the More button, an `nph-button` that is a menu
+trigger inside the `nph-toolbar`, has `aria-expanded` and a roving `tabindex` on its host, and axe reports `aria-allowed-attr`. Opening an exception is a
+human decision.
+**Status.** Documentation accepted on 22/11/2026; D-1 answered on 23/11/2026; the library chosen on 30/11/2026. API and semantics are reviewed in the pull
+request that brings them; the merge is the approval.
 ---
 
 ## How to change one of these decisions
