@@ -102,6 +102,13 @@
       "reflects": true,
       "constraint": "A click on the veil asks to close, as Esc does: nph-close with detail.source backdrop, which preventDefault keeps open. The press must start on the veil too, so a drag that begins inside the window and ends over the veil does not close it. Off by default: a click on the veil does not close the dialog. The property is closeOnBackdrop."
     },
+    "top-offset": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "reflects": true,
+      "constraint": "For a piece that mounts the dialog as its own surface, such as nph-command. The window opens at command/offset-top from the top of the window, a percentage of the window height, instead of centered, and its maximum height leaves layout/margin-compact to the bottom edge. The content area becomes a column, so the piece can shrink inside the room that is left. Off by default. The property is topOffset."
+    },
     "open": {
       "type": "boolean",
       "required": false,

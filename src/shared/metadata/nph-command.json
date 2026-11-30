@@ -208,6 +208,7 @@
       "command/background",
       "command/radius",
       "command/max-width",
+      "command/offset-top",
       "elevation/modal"
     ],
     "lines": "command/divider",

@@ -246,6 +246,21 @@
 }
 
 /*
+ * `top-offset` (DSA-85, P123): the window opens at `command/offset-top` from the top of the
+ * window, a percentage of the window height, so `inset-block-start` carries it (a margin
+ * percentage would follow the width). It keeps the room to the bottom edge; the content area
+ * becomes a column so a piece that mounts the dialog can shrink inside the room that is left.
+ */
+:host([top-offset]) .panel {
+  inset-block: var(--nph-command-offset-top) auto;
+  margin-block: 0;
+  max-block-size: min(var(--nph-layout-dialog-max-height), 100% - var(--nph-command-offset-top) - var(--_edge));
+}
+:host([top-offset]) .content {
+  display: flex;
+  flex-direction: column;
+}
+/*
  * Reduced motion: the semantic alias `motion/hover-duration` (100 ms), as in
  * `nph-tooltip` and `nph-togglebutton`. The curve stays: the window still appears and
  * still leaves.

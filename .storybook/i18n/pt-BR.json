@@ -5441,6 +5441,10 @@
         "O clique no véu pede o fechamento, com detail.source backdrop. Desligado por padrão: o clique no véu não fecha o diálogo."
       ],
       [
+        "top-offset",
+        "Para uma peça que monta o diálogo como superfície própria, como o nph-command. A janela abre a command/offset-top do topo da janela, uma porcentagem da altura dela, em vez de centralizada, e mantém espaço até a borda de baixo. Desligado por padrão."
+      ],
+      [
         "open",
         "Booleano, refletido. O único meio de abrir e fechar o diálogo; vira false sozinho quando a pessoa o fecha."
       ],

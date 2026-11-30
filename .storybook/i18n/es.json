@@ -5441,6 +5441,10 @@
         "El clic en el velo pide el cierre, con detail.source backdrop. Desactivado por defecto: el clic en el velo no cierra el diálogo."
       ],
       [
+        "top-offset",
+        "Para una pieza que monta el diálogo como superficie propia, como nph-command. La ventana se abre a command/offset-top del borde superior de la ventana, un porcentaje de su altura, en lugar de centrada, y deja espacio hasta el borde inferior. Desactivado por defecto."
+      ],
+      [
         "open",
         "Booleano, reflejado. El único medio de abrir y cerrar el diálogo; vuelve a false solo cuando la persona lo cierra."
       ],

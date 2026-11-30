@@ -222,7 +222,7 @@ business_rules:
   - "The palette writes no text of its own: every word comes from the consuming application, already localized. The keys of the footer, the arrows, Enter and Esc, are legends of keys."
 domain_errors: []
 tokens:
-  panel: [command/background, command/radius, command/max-width, elevation/modal]
+  panel: [command/background, command/radius, command/max-width, command/offset-top, elevation/modal]
   lines: command/divider
   search_row: command/search-padding
   field: [control/height-large, radius/control, focus/border, focus/halo, color/background]
@@ -367,8 +367,10 @@ palette.open = true;
 - `nph-run` says which command ran. The palette closes after it; do not close it yourself.
 - Who listens to Ctrl+K and Command+K is the application by default. `global-shortcut` turns the listener
   on, and keeps the key from the browser.
-- **Known limits.** The panel is centered in the window: the position near the top that the documentation
-  recommends has no token for its offset. The palette has no submenu, nested pages, multiple selection or
+- The panel opens near the top, at `command/offset-top` (16% of the window height), through the `top-offset`
+  option of the dialog, so the search field does not move while the list filters. In a short window the
+  surface shrinks, with the list, in the room below that distance.
+- **Known limits.** The palette has no submenu, nested pages, multiple selection or
   sizes. It has no scrollbar style of its own.
 
 ## Accessibility
@@ -408,7 +410,7 @@ the `nph-input` element.
 
 | Part | Token |
 |---|---|
-| Panel | `command/background`, `command/radius`, `command/max-width`, `elevation/modal`, no border |
+| Panel | `command/background`, `command/radius`, `command/max-width`, `command/offset-top`, `elevation/modal`, no border |
 | Lines | `nph-separator` in `command/divider` |
 | Search row | `command/search-padding` around the field |
 | Field | `control/height-large`, `radius/control`, `focus/border`, `focus/halo`, `color/background` |

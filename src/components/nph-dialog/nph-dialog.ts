@@ -18,11 +18,13 @@
  *   its accessible name, already localized, and is required while the button is shown;
  * - `header-separator` and `footer-separator`: the lines that separate long content from
  *   the header and the footer;
- * - three options for a piece that mounts the dialog as its own surface, such as `nph-command`
+ * - four options for a piece that mounts the dialog as its own surface, such as `nph-command`
  *   (P123), each off by default, so the dialog of P87 does not change:
  *   `hide-heading` makes the title, and the description, readable by a screen reader only: they
  *   stay the name and the description of the dialog; `no-padding` takes the window padding away,
  *   so the content goes edge to edge; `close-on-backdrop` makes a click on the veil ask to close;
+ *   a fourth, `top-offset`, opens the window at `command/offset-top` from the top of the window
+ *   instead of centered, and keeps it inside the window below that distance (DSA-85);
  * - `open`: the state, the only way to open and close it. The dialog sets it to `false`
  *   itself when the person closes it;
  * - the default slot is the content area (the Figma `mostrar conteúdo` is whether the
@@ -300,6 +302,8 @@ export class NphDialog extends LitElement {
     hideHeading: { type: Boolean, attribute: 'hide-heading', reflect: true },
     noPadding: { type: Boolean, attribute: 'no-padding', reflect: true },
     closeOnBackdrop: { type: Boolean, attribute: 'close-on-backdrop', reflect: true },
+    /* The fourth option (DSA-85): the internal CSS places the window by it. */
+    topOffset: { type: Boolean, attribute: 'top-offset', reflect: true },
     open: { type: Boolean, reflect: true },
   };
 
@@ -333,6 +337,8 @@ export class NphDialog extends LitElement {
 
   /** A click on the veil asks to close, with `source: 'backdrop'`. */
   declare closeOnBackdrop: boolean;
+  /** The window opens at `command/offset-top` from the top of the window, not centered (DSA-85). */
+  declare topOffset: boolean;
 
   /** The dialog is open. */
   declare open: boolean;
@@ -370,6 +376,7 @@ export class NphDialog extends LitElement {
     this.footerSeparator = false;
     this.hideHeading = false;
     this.noPadding = false;
+    this.topOffset = false;
     this.closeOnBackdrop = false;
     this.open = false;
   }

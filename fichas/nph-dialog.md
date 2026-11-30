@@ -122,6 +122,17 @@ api:
       preventDefault keeps open. The press must start on the veil too, so a drag that begins inside the
       window and ends over the veil does not close it. Off by default: a click on the veil does not
       close the dialog. The property is closeOnBackdrop.
+  top-offset:
+    type: boolean
+    required: false
+    default: false
+    reflects: true
+    constraint: >-
+      For a piece that mounts the dialog as its own surface, such as nph-command. The window opens at
+      command/offset-top from the top of the window, a percentage of the window height, instead of
+      centered, and its maximum height leaves layout/margin-compact to the bottom edge. The content area
+      becomes a column, so the piece can shrink inside the room that is left. Off by default. The property
+      is topOffset.
   open:
     type: boolean
     required: false
@@ -332,10 +343,11 @@ duration is the one of `motion/hover-duration`.
 - Esc and the close button ask to close: the dialog fires `nph-close` and closes unless the event
   is canceled. A click on the veil does not close it, unless `close-on-backdrop` is on.
 
-**For a piece that mounts the dialog as its own surface** (`nph-command`, P123): three options, each off
+**For a piece that mounts the dialog as its own surface** (`nph-command`, P123 and its amendment of DSA-85): four options, each off
 by default, and one method. `hide-heading` makes the title and the description readable by the screen
 reader only; `no-padding` takes the window padding away and lets the content go edge to edge;
-`close-on-backdrop` makes a click on the veil ask to close, with `source: 'backdrop'`.
+`close-on-backdrop` makes a click on the veil ask to close, with `source: 'backdrop'`; `top-offset` opens the
+window at `command/offset-top` from the top of the window, not centered.
 `requestClose(source)` asks the dialog to close as Esc does and reports why: the sources are `escape`,
 `close-button`, `backdrop`, `open-key` and `command-run`. A dialog that turns none of them on is the
 dialog of before.
@@ -457,7 +469,7 @@ sets the width; a wide content in `lg`, a list, with both lines on, where only t
 - **The decision that originated it:** P87, of 22-10-2026. D1 to D6 of DSA-44 are pending with
   Indiane; the highlight icon waits for D3.
 - **The options of the palette:** P123 amends P87 with `hide-heading`, `no-padding`, `close-on-backdrop`
-  and `requestClose`.
+  and `requestClose`; the amendment of DSA-85 adds `top-offset`.
 - **Tests:** `src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts` and
   `nph-dialog.docs.test.ts`.
 - **Usage evidence:** pending — no approved screen consumes the dialog yet.

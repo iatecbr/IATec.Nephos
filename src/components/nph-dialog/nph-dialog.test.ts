@@ -263,7 +263,7 @@ describe('registration and API', () => {
     expect(customElements.get('nph-dialog')).toBe(NphDialog);
   });
 
-  it('the public API is exactly the one in P87 and the three options of P123', () => {
+  it('the public API is exactly the one in P87, the three options of P123 and the top-offset of DSA-85', () => {
     const declared = [...(NphDialog as unknown as { elementProperties: Map<string, unknown> }).elementProperties.keys()];
     expect(declared).toEqual([
       'heading',
@@ -277,6 +277,7 @@ describe('registration and API', () => {
       'hideHeading',
       'noPadding',
       'closeOnBackdrop',
+      'topOffset',
       'open',
     ]);
     expect([...NPH_DIALOG_SIZES]).toEqual(['sm', 'md', 'lg']);

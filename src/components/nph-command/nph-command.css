@@ -13,6 +13,9 @@
  * resets of the native field (`margin`, `padding`, `border`, `appearance`), `min(...)` of the
  * maximum height against the window, and the clipping of the status region for the screen reader.
  *
+ * The panel sits at `command/offset-top` from the top of the window: the option `top-offset` of the
+ * dialog places it, and the surface shrinks, with the list, in the room below that distance.
+ *
  * The panel itself, its veil, its entrance and its exit belong to `nph-dialog`, which this piece
  * mounts with no padding (P123). The surface below paints the same panel with the command tokens
  * (`command/background`, `command/radius`, `command/max-width`), whose values match the default
@@ -43,6 +46,9 @@
   flex-direction: column;
   inline-size: var(--nph-command-max-width);
   max-inline-size: 100%;
+  /* The window sits at `command/offset-top` and keeps room below it: the surface shrinks in what is left. */
+  flex: 0 1 auto;
+  min-block-size: 0;
   max-block-size: min(var(--nph-layout-dialog-max-height), 100vh - 2 * var(--nph-layout-margin-compact));
   overflow: hidden;
   border-radius: var(--nph-command-radius);
