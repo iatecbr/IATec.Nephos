@@ -29,9 +29,12 @@ import { createRequire } from 'node:module';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(root, 'dist');
-const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+/** The package: its `package.json`, `src/` and the `dist/` the build wrote. */
+const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** The repository: the documentation whose import lines are checked. */
+const REPO_ROOT = PACKAGE_ROOT;
+const dist = join(PACKAGE_ROOT, 'dist');
+const pkg = JSON.parse(readFileSync(join(PACKAGE_ROOT, 'package.json'), 'utf8'));
 
 const failures = [];
 let checks = 0;
@@ -103,7 +106,7 @@ if (!existsSync(dist)) {
 }
 
 /* 2. Every component folder is reachable. */
-const componentsDir = join(root, 'src/components');
+const componentsDir = join(PACKAGE_ROOT, 'src/components');
 const components = readdirSync(componentsDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
   .map((entry) => entry.name)
@@ -121,10 +124,10 @@ const manifestTags = new Set(
 for (const name of components) {
   const js = resolveExport(`./${name}`, 'import');
   const types = resolveExport(`./${name}`, 'types');
-  check(js !== null && existsSync(join(root, js)), `${name}: "import" does not resolve to a file (${js})`);
-  check(types !== null && existsSync(join(root, types)), `${name}: "types" does not resolve to a file (${types})`);
-  if (types !== null && existsSync(join(root, types))) {
-    const declarations = readFileSync(join(root, types), 'utf8');
+  check(js !== null && existsSync(join(PACKAGE_ROOT, js)), `${name}: "import" does not resolve to a file (${js})`);
+  check(types !== null && existsSync(join(PACKAGE_ROOT, types)), `${name}: "types" does not resolve to a file (${types})`);
+  if (types !== null && existsSync(join(PACKAGE_ROOT, types))) {
+    const declarations = readFileSync(join(PACKAGE_ROOT, types), 'utf8');
     check(
       new RegExp(`['"]${name}['"]\\s*:`).test(declarations),
       `${name}: the declaration file does not add the tag to HTMLElementTagNameMap`,
@@ -151,7 +154,7 @@ const manifestReferences = [];
 })(manifest?.modules ?? []);
 for (const path of [...manifestModules, ...manifestReferences]) {
   check(
-    path.startsWith('dist/') && existsSync(join(root, path)) && (pkg.files ?? []).includes('dist'),
+    path.startsWith('dist/') && existsSync(join(PACKAGE_ROOT, path)) && (pkg.files ?? []).includes('dist'),
     `custom-elements.json names ${path}, which is not a file of the package`,
   );
 }
@@ -166,11 +169,11 @@ for (const tag of manifestTags) {
 
 for (const subpath of ['./tokens.css', './scrollbar.css', './custom-elements.json', './package.json']) {
   const target = resolveExport(subpath, 'import') ?? resolveExport(subpath, 'default');
-  check(target !== null && existsSync(join(root, target)), `exports ${subpath} does not resolve to a file (${target})`);
+  check(target !== null && existsSync(join(PACKAGE_ROOT, target)), `exports ${subpath} does not resolve to a file (${target})`);
 }
 check(
   existsSync(join(dist, 'tokens.css')) &&
-    readFileSync(join(dist, 'tokens.css'), 'utf8') === readFileSync(join(root, 'src/tokens/generated/tokens.css'), 'utf8'),
+    readFileSync(join(dist, 'tokens.css'), 'utf8') === readFileSync(join(PACKAGE_ROOT, 'src/tokens/generated/tokens.css'), 'utf8'),
   'dist/tokens.css is not identical to src/tokens/generated/tokens.css',
 );
 
@@ -178,23 +181,23 @@ check(
 const scoped = /@iatec\/nephos(\/[^'"\s;`,)]*)/g;
 const importLine = /import\s+(?:[^'"\n]*?from\s+)?['"]([^'"]+)['"]/g;
 const documentFiles = [
-  ...walk(join(root, 'src')),
-  ...walk(join(root, '.storybook')),
-  ...walk(join(root, 'docs')).filter((file) => {
+  ...walk(join(PACKAGE_ROOT, 'src')),
+  ...walk(join(REPO_ROOT, '.storybook')),
+  ...walk(join(REPO_ROOT, 'docs')).filter((file) => {
     /* Compared as a posix path, so the filter is the same on Windows. */
-    const posixPath = relative(root, file).split(sep).join('/');
+    const posixPath = relative(REPO_ROOT, file).split(sep).join('/');
     return posixPath !== 'docs/decisoes-tecnicas.md' && !posixPath.startsWith('docs/operacao/');
   }),
-  ...walk(join(root, 'fichas')),
-  join(root, 'README.md'),
-  join(root, 'README.pt-BR.md'),
-  join(root, 'README.es.md'),
+  ...walk(join(REPO_ROOT, 'fichas')),
+  join(REPO_ROOT, 'README.md'),
+  join(REPO_ROOT, 'README.pt-BR.md'),
+  join(REPO_ROOT, 'README.es.md'),
 ].filter((file) => /\.(ts|js|json|md)$/.test(file) && !/\.test\.ts$/.test(file) && existsSync(file));
 
 let documentedLines = 0;
 for (const file of documentFiles) {
   const text = readFileSync(file, 'utf8');
-  const where = relative(root, file);
+  const where = relative(REPO_ROOT, file);
   for (const match of text.matchAll(importLine)) {
     const specifier = match[1];
     /* The unscoped name is the one P70 had before P75. */
@@ -205,14 +208,14 @@ for (const file of documentFiles) {
     documentedLines += 1;
     const subpath = `.${specifier.slice('@iatec/nephos'.length)}`.replace('nph-<name>', `${components[0]}`);
     const js = resolveExport(subpath, 'import') ?? resolveExport(subpath, 'default');
-    check(js !== null && existsSync(join(root, js)), `${where}: "${specifier}" does not resolve through exports`);
+    check(js !== null && existsSync(join(PACKAGE_ROOT, js)), `${where}: "${specifier}" does not resolve through exports`);
   }
   for (const match of text.matchAll(scoped)) {
     const subpath = `.${match[1]}`.replace('nph-<name>', `${components[0]}`).replace('nph-*', `${components[0]}`).replace(/[.:]$/, '');
     /* A path inside the installed package (`node_modules/@iatec/nephos/dist/...`), not an import specifier. */
     if (subpath === './' || subpath.startsWith('./dist/')) continue;
     const js = resolveExport(subpath, 'import') ?? resolveExport(subpath, 'default');
-    check(js !== null && existsSync(join(root, js)), `${where}: "@iatec/nephos${match[1]}" does not resolve through exports`);
+    check(js !== null && existsSync(join(PACKAGE_ROOT, js)), `${where}: "@iatec/nephos${match[1]}" does not resolve through exports`);
   }
 }
 
@@ -220,7 +223,7 @@ for (const file of documentFiles) {
 const distFiles = walk(dist);
 const javascript = distFiles.filter((file) => file.endsWith('.js'));
 for (const file of distFiles) {
-  const where = relative(root, file);
+  const where = relative(PACKAGE_ROOT, file);
   check(!/\.(test|stories|demo)\./.test(where), `${where}: a story, test or demo reached the package`);
   check(statSync(file).size > 0, `${where}: empty file`);
 }
@@ -239,9 +242,9 @@ const INTERNAL_ELEMENTS = ['nph-date-picker-control'];
 const D3_IMPORT = /(?:from|import)\s*["']d3-[a-z-]+["']|import\(["']d3-[a-z-]+["']\)/;
 const D3_TYPE = /\bd3\.|@types\/d3|\bd3-[a-z]+["'`]/;
 for (const file of [...javascript, ...walk(dist).filter((path) => path.endsWith('.d.ts'))]) {
-  if (!/nph-chart/.test(relative(root, file))) continue;
+  if (!/nph-chart/.test(relative(PACKAGE_ROOT, file))) continue;
   const text = readFileSync(file, 'utf8');
-  check(!D3_IMPORT.test(text), `${relative(root, file)}: imports a math module, which must be bundled or not exposed`);
+  check(!D3_IMPORT.test(text), `${relative(PACKAGE_ROOT, file)}: imports a math module, which must be bundled or not exposed`);
 }
 const chartModule = (JSON.parse(readFileSync(join(dist, 'custom-elements.json'), 'utf8')).modules ?? []).filter((entry) =>
   /nph-chart/.test(entry.path ?? ''),
@@ -250,7 +253,7 @@ check(chartModule.length > 0, 'dist/custom-elements.json: no module of nph-chart
 check(!D3_TYPE.test(JSON.stringify(chartModule)), 'dist/custom-elements.json: the nph-chart module exposes a math library type');
 const definitions = new Map();
 for (const file of javascript) {
-  const where = relative(root, file);
+  const where = relative(PACKAGE_ROOT, file);
   const text = readFileSync(file, 'utf8');
   check(!/import\.meta\.env/.test(text), `${where}: still reads import.meta.env, which only a Vite consumer defines`);
   check(!/(?:from|import)\s*["'][^"']*\?inline/.test(text), `${where}: still imports a stylesheet with ?inline`);
@@ -311,7 +314,7 @@ for (const name of components) {
   const source = readFileSync(join(componentsDir, name, `${name}.ts`), 'utf8');
   const expected = new Set([name]);
   for (const match of source.matchAll(/import\s+['"]\.\.\/(nph-[a-z]+(?:-[a-z]+)*)\/\1['"]/g)) expected.add(match[1]);
-  const entry = join(root, resolveExport(`./${name}`, 'import') ?? `dist/${name}/${name}.js`);
+  const entry = join(PACKAGE_ROOT, resolveExport(`./${name}`, 'import') ?? `dist/${name}/${name}.js`);
   if (!existsSync(entry)) continue;
   const reached = reachableTags(entry);
   for (const tag of expected) {
@@ -333,13 +336,13 @@ console.log(
  * same Node that runs this script, from the `bin` of its package, so no `node_modules/.bin`
  * shim is executed (the same way as `scripts/build-lib.mjs`).
  */
-const require = createRequire(join(root, 'package.json'));
+const require = createRequire(join(PACKAGE_ROOT, 'package.json'));
 const vitestManifest = require.resolve('vitest/package.json');
 const vitestBin = require(vitestManifest).bin;
 const vitest = join(dirname(vitestManifest), typeof vitestBin === 'string' ? vitestBin : vitestBin.vitest);
 console.log('\n> import in a browser (vitest.package.config.ts)');
 try {
-  execFileSync(process.execPath, [vitest, 'run', '--config', 'vitest.package.config.ts'], { cwd: root, stdio: 'inherit' });
+  execFileSync(process.execPath, [vitest, 'run', '--config', 'vitest.package.config.ts'], { cwd: PACKAGE_ROOT, stdio: 'inherit' });
 } catch (error) {
   console.error('test:package FAILED: importing a component through the package does not register it with its CSS');
   process.exit(typeof error.status === 'number' && error.status !== 0 ? error.status : 1);

@@ -226,6 +226,8 @@ export function validate(root, options = {}) {
     specs: specsDir = SPECS_ROOT,
     metadata: metadataDir = METADATA_ROOT,
     metadataRequired = true,
+    components: componentsDir = COMPONENTS_ROOT,
+    componentsRequired = true,
   } = options;
   const errors = [];
   const fail = (code, filePath, msg) => errors.push({ code, filePath, msg });
@@ -603,7 +605,11 @@ export function validate(root, options = {}) {
       else if (name === 'meta.ts' || name === 'metadata.ts') forbidden.push(filePath);
     }
   };
-  scanComponents(COMPONENTS_ROOT);
+  /* A real run that finds no components folder would pass V27 on nothing: the folder moved and this path did not. */
+  if (componentsRequired && !existsSync(componentsDir)) {
+    fail('V27', componentsDir, 'the components folder does not exist: the scan for a competing contract would pass on nothing');
+  }
+  scanComponents(componentsDir);
   for (const p of forbidden) {
     fail('V27', p, 'competing contract: the spec in `fichas/<name>.md` is the source, and the Metadata derives from it (PI-01)');
   }
@@ -826,7 +832,13 @@ const INVALID_CASES = {
  * an extra code in every case.
  */
 function caseOptions(dir) {
-  return { specs: join(dir, 'fichas'), metadata: join(dir, 'metadata'), metadataRequired: false };
+  return {
+    specs: join(dir, 'fichas'),
+    metadata: join(dir, 'metadata'),
+    metadataRequired: false,
+    components: join(dir, 'components'),
+    componentsRequired: false,
+  };
 }
 
 function selfTest() {
