@@ -36,7 +36,7 @@ const SPECS_ROOT = 'fichas';
 const METADATA_ROOT = 'src/shared/metadata';
 
 const STATES = ['ready', 'in-progress', 'awaiting-decision', 'blocked', 'in-review', 'done'];
-const OWNERS = ['indiane', 'thassila', 'claude-code', 'claude-figma', 'copilot', 'elvys'];
+const OWNERS = ['indiane', 'thassila', 'claude-code', 'claude-figma', 'copilot', 'elvys', 'helielton'];
 const PHASES = ['F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'];
 const CLASSIFICATIONS = ['public', 'internal-allowed', 'internal-restricted', 'unknown'];
 const GATE_RESULTS = ['pending', 'passed', 'failed'];

@@ -97,7 +97,7 @@ ignored key.
 | `goal` | string | one sentence; what the task delivers |
 | `phase` | `F0` to `F7` | the phase in the phase plan |
 | `approved_order` | integer ≥ 1 | unique among the tasks that are not `done` |
-| `owner` | enum | `indiane`, `thassila`, `claude-code`, `claude-figma`, `copilot`, `elvys` |
+| `owner` | enum | `indiane`, `thassila`, `claude-code`, `claude-figma`, `copilot`, `elvys`, `helielton` |
 | `state` | enum | the six below |
 | `piece` | string or `null` | `nph-<name>` for a component, `blocos/<name>` for a block; when filled in, requires `fichas/<piece>.md` in `in-review` and `done` — see §2b |
 | `dependencies` | list of IDs | may be empty |
