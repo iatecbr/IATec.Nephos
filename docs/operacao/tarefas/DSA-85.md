@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 840,
   "owner": "elvys",
-  "state": "in-review",
+  "state": "done",
   "piece": null,
   "dependencies": [
     "DSA-03",
@@ -22,17 +22,18 @@
     {
       "id": "review-and-merge",
       "description": "Each change in the table of this task is in the code, with tests, stories and specs updated, passes the proof commands and is merged into v/5.0.0.",
-      "command": null,
-      "evidence": null,
-      "result": "pending",
-      "verified_at": null,
-      "verified_by": null
+      "command": "git merge-base --is-ancestor 12cb55d1e58ccaa07321b14d849886f2f62559f4 origin/v/5.0.0",
+      "evidence": "docs/operacao/evidencias/DSA-85/review-and-merge-2026-11-30.md",
+      "result": "passed",
+      "verified_at": "2026-11-30",
+      "verified_by": "elvys"
     }
   ],
   "blockers": [],
   "pending_decisions": [],
   "evidence": [
-    "docs/operacao/evidencias/DSA-85/review-and-merge-partial-2026-11-17.md"
+    "docs/operacao/evidencias/DSA-85/review-and-merge-partial-2026-11-17.md",
+    "docs/operacao/evidencias/DSA-85/review-and-merge-2026-11-30.md"
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
@@ -45,7 +46,7 @@
   ],
   "external_origin": null,
   "git_review": { "branch": "feat/dsa-85-command-offset-top", "commit": "12cb55d1", "pr": "221" },
-  "context": "docs/operacao/contextos/DSA-85.md",
+  "context": null,
   "updated_at": "2026-11-30"
 }
 ```
@@ -87,7 +88,7 @@ T-2 is closed. On 2026-11-26 Claude read both tokens in Figma (`core/layout-offs
 
 1. **Code owner:** the fixture writes its token in a group that does not exist in the source (for example `core.core['fixture-offset'] = { top: … }`), never replacing the `layout-offset` group: replacing it would erase the real `core.layout-offset.top` of step 2 and break `command.offset-top`. The percentage check looks for `--nph-core-layout-offset-top` no more; it looks for the fixture name, and so does the `vh` check in the log. No other change. Create no token. Then move this task to `blocked`, with one blocker: `what_blocks` "the two offset tokens are not in the source", `owner` `claude-figma`, `what_resolves` "Claude brings core.layout-offset.top and command.offset-top; then this task moves to ready".
 2. **Claude** (done on 2026-11-29: both tokens read again in Figma and in the source; `tokens.css` writes `--nph-core-layout-offset-top: 16%;` and `--nph-command-offset-top: var(--nph-core-layout-offset-top);`, and `npm run test:tokens` passes with the fixture in its own group): brings `core.layout-offset.top` (`{ "$type": "dimension", "$value": { "value": 16, "unit": "%" } }`) and `command.offset-top` (`{ "$type": "dimension", "$value": "{core.layout-offset.top}" }`), with the counts per layer, and moves this task back to `ready`.
-3. **Code owner:** the nph-command panel reads `var(--nph-command-offset-top)` and opens at that distance from the top instead of centered. In review on 2026-11-30, PR #221: the panel is the `<dialog>` of `nph-dialog`, out of reach of the CSS of `nph-command`, so `nph-dialog` gains the option `top-offset` (amendment to P123) and `nph-command` turns it on.
+3. **Code owner:** the nph-command panel reads `var(--nph-command-offset-top)` and opens at that distance from the top instead of centered. Merged on 2026-11-30, PR #221 (merge `931b9eb6`): the panel is the `<dialog>` of `nph-dialog`, out of reach of the CSS of `nph-command`, so `nph-dialog` gains the option `top-offset` (amendment to P123) and `nph-command` turns it on.
 
 ## How it is proved
 **`review-and-merge`** passes when each row of the table is in the code, with the tests and stories of each piece updated and its spec in `fichas/` saying the same; the proof commands in `docs/operacao/component-handoff.md` exit 0; and the work is merged into `v/5.0.0`.
