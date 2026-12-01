@@ -9,7 +9,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { readBreakpoints, renderBreakpoints } from './generate.mjs';
+import { existsSync } from 'node:fs';
+import { generateAll, manifestTags, readBreakpoints, renderBreakpoints } from './generate.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repositoryRoot = join(packageRoot, '..', '..');
@@ -56,5 +57,31 @@ describe('the breakpoints', () => {
       assert.match(read(components, tag, `${tag}.css`), /@media \(width < 48rem\)/, tag);
     }
     assert.match(read(packageRoot, 'src', 'platform', 'platform.ts'), /NPH_COMPACT_QUERY = `\(width < \$\{NPH_BREAKPOINTS\.md\}\)`/);
+  });
+});
+
+describe('the directives of the elements', () => {
+  const manifest = JSON.parse(read(repositoryRoot, 'packages', 'web-components', 'dist', 'custom-elements.json'));
+  const tags = manifestTags(manifest);
+  it('exist for every element of the manifest, and for no other', () => {
+    assert.ok(tags.length > 0);
+    for (const tag of tags) {
+      assert.ok(existsSync(join(packageRoot, tag, `${tag}.directive.ts`)), `${tag} has no generated directive`);
+    }
+    const folders = readdirSync(packageRoot, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && existsSync(join(packageRoot, entry.name, `${entry.name}.directive.ts`)))
+      .map((entry) => entry.name)
+      .sort();
+    assert.deepEqual(folders, tags);
+  });
+  it('are the committed output of the generator', () => {
+    for (const [path, text] of generateAll()) {
+      assert.equal(read(packageRoot, path), text, `${path} differs from the output of npm run generate:angular`);
+    }
+  });
+  it('are not used with a schema in the package', () => {
+    for (const file of sourceFiles(join(packageRoot, 'src'))) {
+      assert.doesNotMatch(read(file), /CUSTOM_ELEMENTS_SCHEMA|NO_ERRORS_SCHEMA/, relative(packageRoot, file));
+    }
   });
 });
