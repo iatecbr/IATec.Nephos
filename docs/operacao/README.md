@@ -311,6 +311,20 @@ list there, in the same change that documents it here.
 decision — the requirement that came out of the frame —, not the frame's content.
 It is the same rule as §4, applied to evidence.
 
+**A Figma name quoted in Portuguese goes between backticks.** The documentation
+is in English (P64), and `npm run test:naming` fails on a Portuguese word it finds
+in `docs/`, the strings of the json block of a task included. Figma is in
+Portuguese, so the task and the evidence of a piece often quote a frame, a
+property, a variant value or an interface text as Figma writes it. Write each
+quote as inline code, `estado=carregando`, `Para apagar depois`, `Nenhum resultado`:
+the proof skips what is between backticks (`scripts/language-lib.mjs`). A quote
+that cannot go between backticks gets an entry in `scripts/language-exceptions.json`
+in the same push, with the `file`, the class `contract-term`, the `names` and a
+`reason` in English; an exception no file uses fails too. Run `npm run test:naming`
+before the push: the pipeline runs it first in the test job, and a failure there
+stops every pull request open on `v/5.0.0` (DSA-161, DSA-162 and DSA-163 did,
+fixed by pull requests #240, #241 and #242).
+
 ## 6. Short context
 
 `contextos/<ID>.md`. One per task, tied to a worktree, **rewritten on every

@@ -61,10 +61,10 @@ Before analyzing, proposing, editing or implementing:
 
   | Change | Proof before the push |
   |---|---|
-  | Task and evidence record in `docs/operacao/` | `node scripts/verificar-operacao.mjs` exits 0 |
+  | Task and evidence record in `docs/operacao/` | `node scripts/verificar-operacao.mjs` and `npm run test:naming` exit 0; a Figma name or interface text quoted in Portuguese goes between backticks, or gets its exception in `scripts/language-exceptions.json` in the same push (`docs/operacao/README.md`, §5b) |
   | Token-only: `packages/web-components/src/tokens/source/*.tokens.json`, the generated `tokens.css` and the token and count passages of the documentation | `npm run build:tokens`, `npm run test:tokens`, `npm test`, `npm run typecheck` and `npm run test:i18n` pass |
-  | Text fix that does not change a rule: error, link, count or status | `git diff --check` exits 0; `npm run test:i18n` when the text has a translation |
-  | Record of an already approved technical decision | `node scripts/verificar-operacao.mjs` exits 0 |
+  | Text fix that does not change a rule: error, link, count or status | `git diff --check` and `npm run test:naming` exit 0; `npm run test:i18n` when the text has a translation |
+  | Record of an already approved technical decision | `node scripts/verificar-operacao.mjs` and `npm run test:naming` exit 0 |
 
 - **Pull request from the task branch to `v/5.0.0`**: component code, CSS,
   story and test; `scripts/`, including the token generator and the verifier;
