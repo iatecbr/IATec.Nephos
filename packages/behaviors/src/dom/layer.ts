@@ -3,6 +3,8 @@ export type DismissReason = 'escape' | 'outside';
 export interface LayerOptions {
   /** The surface; it is observed, so a surface that grows is placed again. */
   surface: HTMLElement;
+  /** More elements whose size moves the surface, asked each time the observation starts. */
+  observe?(): Iterable<Element>;
   /** The element the surface is anchored to; observed too. */
   anchor: Element | null;
   /** Where the walk over the scrolling ancestors starts when there is no anchor. */
@@ -68,6 +70,7 @@ export function bindLayer(options: LayerOptions): Layer {
     if (anchor) resize.observe(anchor);
     /* The surface too: inner pieces that render after the first measure make it grow. */
     resize.observe(options.surface);
+    for (const element of options.observe?.() ?? []) resize.observe(element);
   };
   /*
    * Every ancestor of the anchor in the flat tree: the scroll of an element inside a shadow root

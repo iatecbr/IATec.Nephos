@@ -1,4 +1,5 @@
-import { computePosition, flip, offset, shift, type Placement } from '@floating-ui/dom';
+import { computePosition, flip, offset, platform, shift, type Placement } from '@floating-ui/dom';
+import { isRTL } from './direction';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 export type Alignment = 'start' | 'center' | 'end';
@@ -14,6 +15,8 @@ export interface PositionOptions {
   gap: (side: Side) => number;
   /** The width the surface may take, in pixels. Left alone when it is absent. */
   maxWidth?: number;
+  /** Runs after the width is set and the position is reset, and before the surface is measured. */
+  prepare?: () => void;
 }
 
 export interface Position {
@@ -53,6 +56,7 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
   }
   surface.style.top = '0px';
   surface.style.left = '0px';
+  options.prepare?.();
   const { width, height } = surface.getBoundingClientRect();
 
   const placement: Placement = options.align === 'center' ? options.side : `${options.side}-${options.align}`;
@@ -60,6 +64,8 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
   const result = await computePosition(anchor, surface, {
     placement,
     strategy: 'fixed',
+    /* `start` and `end` follow the writing direction of the anchor, not of the surface. */
+    platform: { ...platform, isRTL: () => isRTL(anchor) },
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
       flip({ crossAxis: false, fallbackPlacements: [opposite], fallbackStrategy: 'bestFit' }),
