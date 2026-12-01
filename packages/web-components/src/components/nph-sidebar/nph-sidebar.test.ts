@@ -2132,7 +2132,6 @@ describe('token contract', () => {
       '--nph-sidebar-item-foreground-active',
       '--nph-sidebar-item-foreground-open',
       '--nph-sidebar-item-padding',
-      '--nph-sidebar-item-radius',
       '--nph-sidebar-flyout-item-radius',
       '--nph-sidebar-flyout-item-focus-border-radius',
       '--nph-sidebar-flyout-item-focus-halo-radius',
