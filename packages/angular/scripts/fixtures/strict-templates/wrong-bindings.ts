@@ -2,7 +2,8 @@
  * Templates that must not compile with strictTemplates: `scripts/test-types.mjs` runs the Angular compiler on this
  * file and checks that each line marked `expect:` fails with the message it names, and that nothing else fails.
  */
-import { Component } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Directive, model, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
 import type { NphTogglebuttonChangeDetail } from '@iatec/nephos/nph-togglebutton';
 import { NphButtonDirective } from '../../../nph-button/nph-button.directive';
 import { NphChipDirective } from '../../../nph-chip/nph-chip.directive';
@@ -79,3 +80,31 @@ export class HtmlFor {}
   template: `<nph-chip text="Tag" [readOnly]="true" />`,
 })
 export class WrongReadonly {}
+
+/* A form control of Angular 22.3 (DSA-144): the compiler keeps the names the field owns off its host. */
+@Directive({ selector: 'nph-input[control]' })
+export class Control {
+  readonly value = model('');
+}
+
+@Component({
+  selector: 'field-with-value',
+  imports: [Control, FormField],
+  // expect: Setting the 'value' attribute is not allowed on nodes using the '[formField]' directive
+  template: `<nph-input control value="Ada" [formField]="profile.name" />`,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class FieldWithValue {
+  readonly profile = form(signal({ name: '' }));
+}
+
+@Component({
+  selector: 'field-with-required',
+  imports: [Control, FormField],
+  // expect: Setting the 'required' attribute is not allowed on nodes using the '[formField]' directive
+  template: `<nph-input control required [formField]="profile.name" />`,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class FieldWithRequired {
+  readonly profile = form(signal({ name: '' }));
+}

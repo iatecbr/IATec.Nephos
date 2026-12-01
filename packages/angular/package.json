@@ -16,7 +16,7 @@
     "postbuild": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'dist/nephos-angular/LICENSE')\"",
     "generate": "node scripts/generate.mjs",
     "generate:check": "node scripts/generate.mjs --check",
-    "test": "node --test scripts/generate.test.mjs scripts/package.test.mjs scripts/form-controls.test.mjs && node scripts/test-types.mjs && ng test --no-watch",
+    "test": "node --test scripts/generate.test.mjs scripts/package.test.mjs scripts/form-controls.test.mjs && node scripts/test-types.mjs && node scripts/test-production-forms.mjs && ng test --no-watch",
     "pack:dry": "npm pack ./dist/nephos-angular --dry-run"
   },
   "peerDependencies": {

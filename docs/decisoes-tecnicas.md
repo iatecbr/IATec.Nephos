@@ -11041,7 +11041,7 @@ No decision records the form of any of this, so the next task would be invention
    element that takes part in a form, with the kind of control and the event that carries its value, and the generator checks
    it against the manifest and the source.
 10. **Form controls.** The form of the integration with Angular Forms (a control for Signal Forms only, or a control and an
-    accessor) is decided with tests in `DSA-144` and recorded here in a new annotation. This decision does not choose it. The
+    accessor) was decided with tests in `DSA-144`: see the amendment of 01/12/2026 below. The
     integration never writes `invalid` on a control and sets neither `required`, `label` nor `description`: `nph-field` owns
     them.
 11. **Generated code.** `@lit-labs/gen-wrapper-angular` is not published (404 in the registry on 01/12/2026), so the generator is
@@ -11075,6 +11075,37 @@ Entry points per element keep an application from registering the rich text edit
 Ionic. Custom animation. The alert with inputs. Publishing the package, the version script and the pipeline of publication
 (`DSA-160`; P75 item 4 stays true for `@iatec/nephos`, which ships custom elements only). The form of the form controls
 (`DSA-144`). The event for the end of the entry and of the exit of `nph-dialog` (`DSA-142`). A React or Vue package.
+
+**Amendment of 01/12/2026 (DSA-144): the form of the form controls.** The spike of `DSA-144` (tests in
+`packages/angular/src/form-controls.spike.spec.ts` and `scripts/test-production-forms.mjs`; the table of answers in
+`docs/operacao/evidencias/DSA-144/spike-2026-12-01.md`) ran on Angular 22.3.0 and decided item 10.
+1. **Controls only, with no `ControlValueAccessor`.** A directive on the element whose `value` (or `checked`) is a `model()`, with a
+   `touch` output and the inputs of the field it takes, is found by `[formField]`, `formControl`, `formControlName` and `ngModel` alike,
+   in development and in a production build. An accessor also works with `[formField]`, but it would be a second class per element for
+   no gain, and it would hide `touched` and `disabled` behind callbacks. The spike ran on 22.3.0, the floor of the peer range
+   `^22.3.0`; an older version was not tried.
+2. **One directive per element.** For an element of kind `value`, `checked` or `group` in `scripts/form-controls.json`, the generator
+   writes the control instead of the plain directive, not beside it. Two directives on one host both declare `value`, and the compiler
+   types the field against both (a range slider failed with `Type '{ start, end }' is not assignable to type 'number'`).
+3. **Names the field owns.** The compiler refuses, on a `[formField]` host, any attribute or binding named `errors`, `dirty`,
+   `disabled`, `disabledReasons`, `hidden`, `invalid`, `name`, `pending`, `readonly`, `touched`, `max`, `maxLength`, `min`, `minLength`,
+   `pattern`, `required`, `value` or `checked` (NG8022). So the control declares only the ones it needs to receive (`disabled`, `name`,
+   `min` and `max` of a number control) and never `invalid`, `required`, `errors`, `touched` or `dirty`: Angular writes every declared
+   one, and a declared `invalid` marks the control with no message, which `nph-field` forbids (item 10).
+4. **What the generator builds.** The value rises on `input` when the element fires it and on `change` otherwise, because waiting for
+   `change` leaves the field stale and valid while the person types. `touch` comes from `focusout` of the host. The checkbox keeps
+   `checked` as the model and gives its `value` the input name `submitValue`. A group of `nph-radio` is a directive on the container,
+   with the value of the checked radio. `nph-slider` single mode has a number `value`; range mode needs a `{ start, end }` model and
+   its own directive, and its bounds, `min` and `max`, are banned names: how the bounds enter is a decision of `DSA-148`.
+   `nph-multi-combobox` copies its list on every read, and the control compares nothing by reference. `nph-toggle-group` is not a
+   control (it has no `disabled`).
+5. **The reset.** `form.reset()` of a form with `ngModel` or `formGroup` reaches the model through `NgForm`, and both end empty, not at
+   the literal `value` attribute. With `[formField]` nothing tells the field, so the control reads the element again after the `reset`
+   event of its form. `field.reset()` and `control.reset()` write the element.
+6. **The error stays in the app.** The app derives the message of `nph-field` from the state of the field; the field writes `invalid`.
+   The control never does.
+7. **Without a control.** A directive with inputs only, which is what the generator writes today, fails: `[formField]` throws NG01914
+   and `formControl` throws NG01203 in development and a `TypeError` on `writeValue` in a production build.
 
 **Status.** Brought by `DSA-141` on 01/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
