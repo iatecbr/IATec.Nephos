@@ -1,0 +1,14 @@
+{
+  /*
+   * The core is pure (P145, item 2): it compiles with the ES library only and no ambient types, so
+   * a `document`, an `HTMLElement`, a `KeyboardEvent` or a `setTimeout` in `src/core` fails here.
+   * Its tests import Vitest and are checked by the root configuration.
+   */
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/core/**/*.ts"],
+  "exclude": ["src/core/**/*.test.ts"]
+}

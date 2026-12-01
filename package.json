@@ -15,7 +15,7 @@
     "test:tokens": "node scripts/test-invariance.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --project packages/behaviors/tsconfig.core.json",
     "test:i18n": "node scripts/test-i18n.mjs",
     "test:operacao": "node scripts/verificar-operacao.mjs",
     "test:naming": "node scripts/test-naming.mjs",

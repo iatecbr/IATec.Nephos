@@ -13,7 +13,8 @@
  *     (the decision log keeps P70 as it was written, and `docs/operacao/`
  *     is the record of past tasks; neither is read);
  *   - `dist/` carries no story, test, local path, `import.meta.env` or
- *     `?inline`, imports nothing but `lit`, `@fortawesome/*` and itself, and
+ *     `?inline`, imports nothing but `lit`, `@fortawesome/*` and itself,
+ *     names nothing of the private `@iatec/nephos-behaviors` (P145) and
  *     defines each custom element once;
  *   - the tokens in `dist/tokens.css` are byte for byte the generated ones.
  *
@@ -57,6 +58,14 @@ function walk(folder) {
   }
   return files;
 }
+
+/** `@iatec/nephos` or one of its subpaths, and not another package whose name starts the same way. */
+function isPackageSpecifier(specifier) {
+  return specifier === '@iatec/nephos' || specifier.startsWith('@iatec/nephos/');
+}
+/* A behaviors import in a component source once failed as a subpath of this package (DSA-135). */
+check(isPackageSpecifier('@iatec/nephos/nph-button'), 'isPackageSpecifier: a subpath of the package is the package');
+check(!isPackageSpecifier('@iatec/nephos-behaviors/core'), 'isPackageSpecifier: @iatec/nephos-behaviors is another package');
 
 /** Resolves `./nph-badge` through the `exports` map, with its single `*` pattern. */
 function resolveExport(subpath, condition) {
@@ -204,7 +213,8 @@ for (const file of documentFiles) {
     if (/^nephos(\/|$)/.test(specifier)) {
       check(false, `${where}: import of "${specifier}" uses the old, unscoped package name; use @iatec/nephos`);
     }
-    if (!specifier.startsWith('@iatec/nephos')) continue;
+    /* The package itself or a subpath of it; `@iatec/nephos-behaviors` (P145) is another package. */
+    if (!isPackageSpecifier(specifier)) continue;
     documentedLines += 1;
     const subpath = `.${specifier.slice('@iatec/nephos'.length)}`.replace('nph-<name>', `${components[0]}`);
     const js = resolveExport(subpath, 'import') ?? resolveExport(subpath, 'default');
@@ -251,6 +261,20 @@ const chartModule = (JSON.parse(readFileSync(join(dist, 'custom-elements.json'),
 );
 check(chartModule.length > 0, 'dist/custom-elements.json: no module of nph-chart');
 check(!D3_TYPE.test(JSON.stringify(chartModule)), 'dist/custom-elements.json: the nph-chart module exposes a math library type');
+/*
+ * The behaviors package is private and bundled (P145, item 5): no file of `dist/` imports it, no declaration names it and the
+ * manifest does not either. A comment of the bundled code may carry its path; an import or a type may not.
+ */
+const BEHAVIORS_IMPORT = /(?:from|import)\s*\(?\s*["']@iatec\/nephos-behaviors(?:\/[^"']*)?["']/;
+for (const file of distFiles) {
+  const where = relative(PACKAGE_ROOT, file);
+  if (file.endsWith('.js')) {
+    check(!BEHAVIORS_IMPORT.test(readFileSync(file, 'utf8')), `${where}: imports @iatec/nephos-behaviors, which must be bundled`);
+  } else if (file.endsWith('.d.ts') || file.endsWith('.json')) {
+    check(!readFileSync(file, 'utf8').includes('nephos-behaviors'), `${where}: names @iatec/nephos-behaviors, which is private`);
+  }
+}
+check(BEHAVIORS_IMPORT.test("import { nextIndex } from '@iatec/nephos-behaviors/core'"), 'BEHAVIORS_IMPORT: misses a behaviors import');
 const definitions = new Map();
 for (const file of javascript) {
   const where = relative(PACKAGE_ROOT, file);
