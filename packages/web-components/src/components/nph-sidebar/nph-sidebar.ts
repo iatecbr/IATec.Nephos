@@ -1165,6 +1165,8 @@ export class NphSidebar extends LitElement {
           /* The end side of the opener: the right in a line that runs left to right. */
           side: getComputedStyle(opener).direction === 'rtl' ? 'left' : 'right',
           align: 'start',
+          /* A flyout is clamped to the window, never hidden with its opener. */
+          visibleFor: null,
           gap: () => parseFloat(getComputedStyle(panel).marginTop) || 0,
           /* Top aligned with the opener, and inside the window. */
           along: ({ anchor, height }) => Math.min(Math.max(anchor.y, 0), Math.max(viewHeight() - Math.min(height, viewHeight()), 0)),

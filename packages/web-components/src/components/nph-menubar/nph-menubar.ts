@@ -71,7 +71,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { isComposing } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, isComposing, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 import { keyed } from 'lit/directives/keyed.js';
 
@@ -417,12 +417,11 @@ export class NphMenubar extends LitElement {
   private contentGroups: Group[] = [];
   private subRow: Row | null = null;
   private shown: Record<Level, boolean> = { 0: false, 1: false };
-  private closeTimers: Partial<Record<Level, number>> = {};
-  private frame: number | undefined;
+  /** One exit per panel: the submenu may leave while the panel stays. */
+  private readonly presences: Record<Level, Presence> = { 0: createPresence(), 1: createPresence() };
+  private layer: Layer | undefined;
   private measureFrame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
   private layoutObserver: ResizeObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
   private pendingFocus: 'first' | 'last' | null = null;
   private pendingSubFocus: 'first' | null = null;
   /** The typed search of the open menu (P145). */
@@ -717,29 +716,6 @@ export class NphMenubar extends LitElement {
       scroller.scrollTop += item.bottom - box.bottom;
     }
   }
-
-  /** Esc: the open submenu first, then the panel, which gives the focus back to its top item. */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    /* During the exit the panel is already closed: a second Esc reaches the page. */
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || this.activeKey === '') {
-      return;
-    }
-    /* Esc closes the menu only, not a dialog around it (P77 item 4). */
-    event.stopPropagation();
-    event.preventDefault();
-    if (this.openSubmenu !== '') {
-      this.closeSubmenu(true);
-      return;
-    }
-    this.closeAll(true);
-  };
-
-  /** A press outside the bar closes the panels, without moving the focus. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this)) {
-      this.closeAll(false);
-    }
-  };
 
   /** The focus left the bar and its panels (Tab, a click elsewhere, code): everything closes. */
   private onFocusout(event: FocusEvent): void {
@@ -1295,30 +1271,44 @@ export class NphMenubar extends LitElement {
   /* ----- the layer ------------------------------------------------------------ */
 
   private show(level: Level, panel: HTMLElement): void {
-    const timer = this.closeTimers[level];
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      delete this.closeTimers[level];
-    }
+    this.presences[level].enter(panel);
     if (!this.shown[level]) {
       this.shown[level] = true;
-      panel.inert = false;
       try {
         panel.showPopover();
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
       if (level === 0) {
-        document.addEventListener('keydown', this.onDocumentKeydown, true);
-        document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-        window.addEventListener('scroll', this.onViewportChange, true);
-        window.addEventListener('resize', this.onViewportChange);
-        this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-        /* The panel too: inner pieces that render after the first measure make it grow. */
-        this.resizeObserver.observe(panel);
-        this.updateScrollTargets();
+        this.layer = bindLayer({
+          surface: panel,
+          anchor: null,
+          host: this,
+          /* The submenu is observed while it is shown. */
+          observe: () => (this.shown[1] && this.panel(1) !== null ? [this.panel(1) as HTMLElement] : []),
+          /* Esc closes the menu only, not a dialog around it (P77 item 4). During the exit a second Esc reaches the page. */
+          escape: 'capture',
+          escapeKeys: ['Escape', 'Esc'],
+          isOpen: () => this.activeKey !== '',
+          inside: () => [this],
+          /* A panel scrolling its own items does not move it. */
+          ignoreScroll: (event) => event.target instanceof Element && event.target.classList.contains('panel'),
+          onDismiss: (reason) => {
+            if (reason === 'outside') {
+              this.closeAll(false);
+              return;
+            }
+            /* Esc: the open submenu first, then the panel, which gives the focus back to its top item. */
+            if (this.openSubmenu !== '') {
+              this.closeSubmenu(true);
+              return;
+            }
+            this.closeAll(true);
+          },
+          onReposition: () => this.placeAll(),
+        });
       } else {
-        this.resizeObserver?.observe(panel);
+        this.layer?.retarget(null);
       }
       this.place(level, panel);
       /* The first style is the closed one; the next one starts the enter transition. */
@@ -1326,34 +1316,20 @@ export class NphMenubar extends LitElement {
     } else {
       this.place(level, panel);
       /* New content may still be rendering its inner pieces: measure again on the next frame. */
-      this.onViewportChange();
+      this.layer?.reposition();
     }
     panel.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the panel leaves the top layer when the exit ends. */
   private hide(level: Level, panel: HTMLElement): void {
     panel.removeAttribute('data-open');
-    if (this.closeTimers[level] !== undefined || !this.shown[level]) {
+    if (this.presences[level].leaving || !this.shown[level]) {
       return;
     }
-    const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideLevel(level);
-      return;
-    }
-    this.closeTimers[level] = window.setTimeout(() => {
-      delete this.closeTimers[level];
-      this.hideLevel(level);
-    }, duration);
+    this.presences[level].leave(panel, () => this.hideLevel(level), false);
   }
-
   private hideLevel(level: Level): void {
-    const timer = this.closeTimers[level];
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      delete this.closeTimers[level];
-    }
+    this.presences[level].cancel();
     if (level === 0) {
       this.hideNow();
       return;
@@ -1361,7 +1337,7 @@ export class NphMenubar extends LitElement {
     this.shown[1] = false;
     const panel = this.panel(1);
     if (panel) {
-      this.resizeObserver?.unobserve(panel);
+      this.layer?.retarget(null);
       panel.removeAttribute('data-open');
       try {
         panel.hidePopover();
@@ -1370,23 +1346,12 @@ export class NphMenubar extends LitElement {
       }
     }
   }
-
   private hideNow(): void {
-    for (const level of [0, 1] as const) {
-      const timer = this.closeTimers[level];
-      if (timer !== undefined) {
-        clearTimeout(timer);
-        delete this.closeTimers[level];
-      }
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
+    this.presences[0].cancel();
+    this.presences[1].cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.clearHover();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
     this.shown = { 0: false, 1: false };
     for (const level of [0, 1] as const) {
       const panel = this.panel(level);
@@ -1400,44 +1365,19 @@ export class NphMenubar extends LitElement {
       }
     }
   }
-
-  /**
-   * Every ancestor of the bar in the flat tree, as in `nph-dropdown-menu`: the scroll of an element
-   * inside a shadow root does not reach `window`, so each ancestor and each root listens.
-   */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
+  private placeAll(): void {
+    for (const level of [0, 1] as const) {
+      const panel = this.panel(level);
+      if (panel && this.shown[level]) this.place(level, panel);
     }
   }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void>[] = [];
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await Promise.all(this.placing);
+    return complete;
   }
-
-  private readonly onViewportChange = (event?: unknown): void => {
-    const scrolled = event instanceof Event ? event : undefined;
-    /* A panel scrolling its own items does not move it. */
-    if (scrolled?.type === 'scroll' && scrolled.target instanceof Element && scrolled.target.classList.contains('panel')) return;
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      for (const level of [0, 1] as const) {
-        const panel = this.panel(level);
-        if (panel && this.shown[level]) this.place(level, panel);
-      }
-    });
-  };
-
   /** The distance to the item the panel opens from, carried by the margin of the side that faces it, in pixels. */
   private gap(panel: HTMLElement, side: 'top' | 'bottom' | 'left' | 'right'): number {
     panel.setAttribute('data-side', side);
@@ -1455,77 +1395,70 @@ export class NphMenubar extends LitElement {
   private place(level: Level, panel: HTMLElement): void {
     const trigger = this.triggerElement(this.contentKey);
     if (trigger === null) return;
-    const anchor = trigger.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The bar is scrolled out of the window: the panels go with it, not stuck to the edge over the content below. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    panel.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
     const pad = COLLISION_PADDING;
+    const rtl = this.isRtl();
+    const common = {
+      rtl,
+      padding: pad,
+      /* The bar is scrolled out of the window: the panels go with it, not stuck to the edge over the content below. */
+      visibleFor: trigger,
+      /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
+      maxWidth: Math.max(document.documentElement.clientWidth - 2 * pad, 0),
+    };
     /* Measuring drops the scroll limits; the scroll position comes back after it. */
     const scrollTop = panel.scrollTop;
-    panel.style.maxHeight = '';
-    panel.style.overflowY = '';
-    /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
-    panel.style.maxWidth = `${Math.max(view.width - 2 * pad, 0)}px`;
-    panel.style.top = '0px';
-    panel.style.left = '0px';
-    const { width, height } = panel.getBoundingClientRect();
-    const rtl = this.isRtl();
-    let x: number;
-    let y: number;
-    let shownHeight = height;
-    const limit = (room: number): void => {
+    const reset = (): void => {
+      panel.style.maxHeight = '';
+      panel.style.overflowY = '';
+    };
+    const limit = (room: number, height: number): void => {
       if (height > room) {
         /* Only a panel taller than the room scrolls: a scrolling box clips the focus halo. */
         panel.style.maxHeight = `${Math.max(room, 0)}px`;
         panel.style.overflowY = 'auto';
         panel.scrollTop = scrollTop;
-        shownHeight = panel.getBoundingClientRect().height;
       }
     };
+    let placed: Promise<unknown>;
     if (level === 0) {
-      const roomBelow = view.height - anchor.bottom - this.gap(panel, 'bottom') - pad;
-      const roomAbove = anchor.top - this.gap(panel, 'top') - pad;
-      const side = roomBelow >= height || (roomAbove < height && roomBelow >= roomAbove) ? 'bottom' : 'top';
-      const gap = this.gap(panel, side);
-      limit(side === 'bottom' ? roomBelow : roomAbove);
-      x = rtl ? anchor.right - width : anchor.left;
-      y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - shownHeight;
+      /* Below its top item, aligned to the start edge; above it when it does not fit below and has more room above. */
+      placed = position(trigger, panel, {
+        ...common,
+        side: 'bottom',
+        align: 'start',
+        gap: (candidate) => this.gap(panel, candidate),
+        prepare: reset,
+        fit: ({ room, height }) => limit(room, height),
+      });
     } else {
-      const parentPanel = this.panel(0);
-      const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
-      if (parentPanel === null || parentItem == null) {
-        return;
-      }
-      limit(view.height - 2 * pad);
-      const side = parentPanel.getBoundingClientRect();
-      const item = parentItem.getBoundingClientRect();
-      const style = getComputedStyle(panel);
-      /* The first item sits on the line of the item that opened it: past the border and the padding. */
-      const inset = parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
-      y = item.top - inset;
-      const toEnd = rtl ? 'left' : 'right';
-      const gapEnd = this.gap(panel, toEnd);
-      const edge = toEnd === 'right' ? side.right + gapEnd : side.left - gapEnd - width;
-      const fitsEnd = toEnd === 'right' ? edge + width <= view.width - pad : edge >= pad;
-      if (fitsEnd) {
-        x = edge;
-      } else {
-        const other = toEnd === 'right' ? 'left' : 'right';
-        const gapOther = this.gap(panel, other);
-        x = other === 'left' ? side.left - gapOther - width : side.right + gapOther;
-      }
+      /* Beside the panel, on the line of its item, and on the other side only when there is no room. */
+      placed = Promise.all(this.placing).then(() => {
+        const parentPanel = this.panel(0);
+        const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
+        if (parentPanel === null || parentItem == null || !this.shown[1]) {
+          return undefined;
+        }
+        const side = parentPanel.getBoundingClientRect();
+        const item = parentItem.getBoundingClientRect();
+        const style = getComputedStyle(panel);
+        /* The first item sits on the line of the item that opened it: past the border and the padding. */
+        const inset = parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
+        return position({ getBoundingClientRect: () => new DOMRect(side.left, item.top - inset, side.width, item.height) }, panel, {
+          ...common,
+          side: rtl ? 'left' : 'right',
+          align: 'start',
+          gap: (candidate) => this.gap(panel, candidate),
+          prepare: reset,
+          fit: ({ height }) => limit(document.documentElement.clientHeight - 2 * pad, height),
+        });
+      });
     }
-    x = Math.min(Math.max(x, pad), Math.max(view.width - width - pad, pad));
-    y = Math.min(Math.max(y, pad), Math.max(view.height - shownHeight - pad, pad));
-    const style = getComputedStyle(panel);
-    panel.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    panel.style.top = `${y - parseFloat(style.marginTop)}px`;
+    const tracked = placed.then(() => undefined);
+    this.placing.push(tracked);
+    void tracked.then(() => {
+      this.placing = this.placing.filter((promise) => promise !== tracked);
+    });
   }
-
   /* ----- drawing -------------------------------------------------------------- */
 
   /** The light icon at rest and its solid twin, which the CSS shows on highlight. */

@@ -39,6 +39,8 @@ export interface PositionOptions {
   keepClear?: boolean;
   /** The anchor counts as out of the window when this is true, besides being scrolled out. */
   hidden?: () => boolean;
+  /** The distance the surface keeps from the window edge, in pixels. Default 0. */
+  padding?: number;
   /** The writing direction, when the anchor is not an element that has one. Default: the anchor's. */
   rtl?: boolean;
   /**
@@ -143,10 +145,11 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
     platform: { ...platform, isRTL: () => options.rtl ?? (anchor instanceof Element ? isRTL(anchor) : false) },
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
-      flip({ crossAxis: options.flipAlong === true, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
+      flip({ crossAxis: options.flipAlong === true, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit', padding: options.padding ?? 0 }),
       ...(options.fit
         ? [
             size({
+              padding: options.padding ?? 0,
               apply({ availableHeight, rects, placement: current }) {
                 options.fit!({ room: availableHeight, height: rects.floating.height, side: sideOf(current) });
               },
@@ -155,7 +158,7 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
         : []),
       ...(options.along ? [alongMiddleware()] : []),
       ...(options.keepClear ? [mark()] : []),
-      shift({ crossAxis: true }),
+      shift({ crossAxis: true, padding: options.padding ?? 0 }),
       ...(options.keepClear ? [clear()] : []),
     ],
   });
