@@ -20,6 +20,10 @@ export interface LayerOptions {
    * inside. `capture`: Escape alone, in the capture phase, for this layer whatever the others do.
    */
   escape?: 'stacked' | 'capture';
+  /** The keys that dismiss. Default: `Escape` and `Esc` when stacked, `Escape` alone when captured. */
+  escapeKeys?: readonly string[];
+  /** A scroll that does not move the anchor, such as the surface scrolling its own items. */
+  ignoreScroll?(event: Event): boolean;
   /** A press outside dismisses; false for a layer that only the pointer leaving closes. Default true. */
   outside?: boolean;
   onDismiss(reason: DismissReason): void;
@@ -49,6 +53,10 @@ export function bindLayer(options: LayerOptions): Layer {
   let frame: number | undefined;
   let anchor = options.anchor;
 
+  const onScroll = (event: Event): void => {
+    if (options.ignoreScroll?.(event)) return;
+    reposition();
+  };
   const reposition = (): void => {
     if (frame !== undefined) return;
     frame = requestAnimationFrame(() => {
@@ -57,15 +65,16 @@ export function bindLayer(options: LayerOptions): Layer {
     });
   };
   const capture = options.escape === 'capture';
+  const keys = options.escapeKeys ?? (capture ? ['Escape'] : ['Escape', 'Esc']);
   const onKeydown = (event: KeyboardEvent): void => {
     if (capture) {
-      if (event.key !== 'Escape' || !options.isOpen()) return;
+      if (!keys.includes(event.key) || !options.isOpen()) return;
       options.onDismiss('escape');
       event.stopPropagation();
       event.preventDefault();
       return;
     }
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !options.isOpen() || event.defaultPrevented) {
+    if (!keys.includes(event.key) || !options.isOpen() || event.defaultPrevented) {
       return;
     }
     if (stack.filter((layer) => layer.isOpen()).at(-1) !== options) {
@@ -98,21 +107,21 @@ export function bindLayer(options: LayerOptions): Layer {
     let node: Node | null = anchor ?? options.host;
     while (node !== null) {
       if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', reposition, true);
+        node.addEventListener('scroll', onScroll, true);
         targets.push(node);
       }
       node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
     }
   };
   const clear = (): void => {
-    for (const target of targets) target.removeEventListener('scroll', reposition, true);
+    for (const target of targets) target.removeEventListener('scroll', onScroll, true);
     targets.length = 0;
   };
 
   stack.push(options);
   document.addEventListener('keydown', onKeydown, capture);
   if (options.outside !== false) document.addEventListener('pointerdown', onPointerdown, true);
-  window.addEventListener('scroll', reposition, true);
+  window.addEventListener('scroll', onScroll, true);
   window.addEventListener('resize', reposition);
   watch();
   collect();
@@ -128,7 +137,7 @@ export function bindLayer(options: LayerOptions): Layer {
     release() {
       document.removeEventListener('keydown', onKeydown, capture);
       document.removeEventListener('pointerdown', onPointerdown, true);
-      window.removeEventListener('scroll', reposition, true);
+      window.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('resize', reposition);
       clear();
       resize.disconnect();

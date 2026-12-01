@@ -1,4 +1,4 @@
-import { computePosition, flip, offset, platform, shift, type Middleware, type Placement } from '@floating-ui/dom';
+import { computePosition, flip, offset, platform, shift, size, type Middleware, type Placement } from '@floating-ui/dom';
 import { isRTL } from './direction';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -24,6 +24,11 @@ export interface PositionOptions {
    * pixels. `align` is ignored when this is given.
    */
   along?: (context: { anchor: { x: number; y: number; width: number; height: number }; width: number; height: number; side: Side; rtl: boolean }) => number;
+  /**
+   * Called with the room the side has, so a surface taller than it can limit its height and scroll. The
+   * surface is measured again when its size changes.
+   */
+  fit?: (context: { room: number; height: number; side: Side }) => void;
   /**
    * When the window pushes the surface over the anchor, it stays beside it on the main axis and the
    * window cuts what does not fit, so the anchor can still be clicked.
@@ -120,6 +125,15 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
       flip({ crossAxis: false, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
+      ...(options.fit
+        ? [
+            size({
+              apply({ availableHeight, rects, placement: current }) {
+                options.fit!({ room: availableHeight, height: rects.floating.height, side: sideOf(current) });
+              },
+            }),
+          ]
+        : []),
       ...(options.along ? [alongMiddleware()] : []),
       ...(options.keepClear ? [mark()] : []),
       shift({ crossAxis: true }),
