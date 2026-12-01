@@ -69,6 +69,7 @@ import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
 import '../nph-spinner/nph-spinner';
 import '../nph-switch/nph-switch';
+import { useReference } from '../controllers/reference';
 import menuCss from './nph-dropdown-menu.css?inline';
 
 const TAG = 'nph-dropdown-menu';
@@ -261,9 +262,28 @@ export class NphDropdownMenu extends LitElement {
   declare label: string;
 
   private readonly uid = `nph-dropdown-menu-${(nextId += 1)}`;
-  private trigger: HTMLElement | null = null;
-  private wroteHaspopup = false;
-  private retryFrame: number | undefined;
+  /** The trigger named by `for`, in the same root; one rendered right after the menu is found one frame later (P77 item 10). */
+  private readonly reference = useReference(this, {
+    id: () => (this.for ?? '').trim(),
+    haspopup: 'menu',
+    onAttach: (found) => {
+      found.addEventListener('click', this.onTriggerClick);
+      found.addEventListener('keydown', this.onTriggerKeydown);
+      found.setAttribute('aria-expanded', String(this.open));
+      /* A new trigger while open: the panel follows its size and the scroll of its ancestors. */
+      if (this.shown) {
+        this.layer?.retarget(found);
+      }
+    },
+    onDetach: (trigger) => {
+      trigger.removeEventListener('click', this.onTriggerClick);
+      trigger.removeEventListener('keydown', this.onTriggerKeydown);
+      trigger.removeAttribute('aria-expanded');
+    },
+  });
+  private get trigger(): HTMLElement | null {
+    return this.reference.current;
+  }
   private reported = '';
   private valid = false;
   private groups: Group[] = [];
@@ -290,84 +310,16 @@ export class NphDropdownMenu extends LitElement {
     this.label = '';
   }
 
-  override connectedCallback(): void {
-    super.connectedCallback();
-    this.attach();
-  }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.detach();
     this.hideNow();
-    if (this.retryFrame !== undefined) {
-      cancelAnimationFrame(this.retryFrame);
-      this.retryFrame = undefined;
-    }
   }
 
   /* ----- the trigger ---------------------------------------------------------- */
 
-  private lookUp(): HTMLElement | null {
-    const id = (this.for ?? '').trim();
-    if (id === '') {
-      return null;
-    }
-    const root = this.getRootNode() as Document | ShadowRoot;
-    const found = root.getElementById?.(id) ?? null;
-    return found instanceof HTMLElement && found !== this ? found : null;
-  }
 
-  /** Finds the trigger; an element rendered right after the menu is found one frame later (P77 item 10). */
-  private attach(retry = true): void {
-    if (!this.isConnected) {
-      return;
-    }
-    const found = this.lookUp();
-    if (found !== null && found === this.trigger) {
-      this.requestUpdate();
-      return;
-    }
-    this.detach();
-    if (found === null) {
-      if (retry && (this.for ?? '').trim() !== '') {
-        if (this.retryFrame !== undefined) cancelAnimationFrame(this.retryFrame);
-        this.retryFrame = requestAnimationFrame(() => {
-          this.retryFrame = undefined;
-          this.attach(false);
-        });
-      }
-      this.requestUpdate();
-      return;
-    }
-    this.trigger = found;
-    found.addEventListener('click', this.onTriggerClick);
-    found.addEventListener('keydown', this.onTriggerKeydown);
-    if (!found.hasAttribute('aria-haspopup')) {
-      found.setAttribute('aria-haspopup', 'menu');
-      this.wroteHaspopup = true;
-    }
-    found.setAttribute('aria-expanded', String(this.open));
-    /* A new trigger while open: the panel follows its size and the scroll of its ancestors. */
-    if (this.shown) {
-      this.layer?.retarget(found);
-    }
-    this.requestUpdate();
-  }
 
-  private detach(): void {
-    const trigger = this.trigger;
-    if (trigger === null) {
-      return;
-    }
-    trigger.removeEventListener('click', this.onTriggerClick);
-    trigger.removeEventListener('keydown', this.onTriggerKeydown);
-    trigger.removeAttribute('aria-expanded');
-    if (this.wroteHaspopup) {
-      trigger.removeAttribute('aria-haspopup');
-      this.wroteHaspopup = false;
-    }
-    this.trigger = null;
-  }
 
   /** A disabled or busy trigger opens nothing: `disabled`, `aria-disabled`, or the `loading` of `nph-button`. */
   private get triggerInactive(): boolean {
@@ -693,12 +645,12 @@ export class NphDropdownMenu extends LitElement {
   protected override willUpdate(changed: PropertyValues): void {
     /* Also on the first update: `for` may be set after the menu was connected. */
     if (changed.has('for') && this.isConnected) {
-      this.attach();
+      this.reference.refresh();
     }
     const causes: string[] = [];
     if ((this.for ?? '').trim() === '') {
       causes.push('for is empty: it is the id of the element that opens the menu.');
-    } else if (this.trigger === null && this.retryFrame === undefined) {
+    } else if (this.trigger === null && !this.reference.waiting) {
       causes.push(`for "${this.for}" matches no element in the same root as the menu.`);
     }
     if (!oneOf(NPH_DROPDOWN_MENU_SIZES, this.size)) {
@@ -714,7 +666,7 @@ export class NphDropdownMenu extends LitElement {
     if (this.groups.length === 0) {
       causes.push('items has no valid item: there is nothing to choose.');
     }
-    const waiting = this.trigger === null && this.retryFrame !== undefined;
+    const waiting = this.reference.waiting;
     this.valid = causes.length === 0 && this.groups.length > 0 && !waiting;
     if (!waiting) {
       this.report([...causes, ...entryCauses]);

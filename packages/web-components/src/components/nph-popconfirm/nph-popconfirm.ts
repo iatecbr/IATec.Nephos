@@ -56,6 +56,7 @@ import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
 import { bindLayer, createPresence, type Layer, measureLength, position } from '@iatec/nephos-behaviors/dom';
 import { createPending, findArrowOffset } from '@iatec/nephos-behaviors/core';
+import { useReference } from '../controllers/reference';
 import popconfirmCss from './nph-popconfirm.css?inline';
 
 const TAG = 'nph-popconfirm';
@@ -203,10 +204,41 @@ export class NphPopconfirm extends LitElement {
   declare resolvedSide: NphPopconfirmSide;
 
   private readonly uid = `nph-popconfirm-${(nextId += 1)}`;
-  private trigger: HTMLElement | null = null;
-  private wroteHaspopup = false;
+  /**
+   * The trigger named by `for`, in the same root. One rendered right after the component is found one frame
+   * later (P77 item 10), and the root is watched, so a node that takes its place under the same id, or an id
+   * that moves to another node, is found again.
+   */
+  private readonly reference = useReference(this, {
+    id: () => (this.for ?? '').trim(),
+    watch: true,
+    haspopup: 'dialog',
+    onAttach: (found) => {
+      found.addEventListener('click', this.onTriggerClick);
+      found.addEventListener('focusout', this.onTriggerFocusout);
+      /* A reference to an id: the host, which holds the surface in its shadow root. */
+      this.syncControls();
+      found.setAttribute('aria-expanded', String(this.open));
+      if (this.shown) {
+        this.layer?.retarget(found);
+      }
+    },
+    onDetach: (trigger) => {
+      trigger.removeEventListener('click', this.onTriggerClick);
+      trigger.removeEventListener('focusout', this.onTriggerFocusout);
+      trigger.removeAttribute('aria-expanded');
+      trigger.removeAttribute('aria-controls');
+      if (this.wroteId && this.id === this.uid) {
+        this.removeAttribute('id');
+      }
+      this.wroteId = false;
+    },
+    onUnchanged: () => this.syncControls(),
+  });
+  private get trigger(): HTMLElement | null {
+    return this.reference.current;
+  }
   private wroteId = false;
-  private retryFrame: number | undefined;
   private reported: readonly string[] = [];
   private valid = false;
   private shown = false;
@@ -237,8 +269,6 @@ export class NphPopconfirm extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.attach();
-    this.watchRoot();
     if (this.hasUpdated) {
       /* Moved in the DOM: show again if it was open. */
       this.requestUpdate();
@@ -247,13 +277,7 @@ export class NphPopconfirm extends LitElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.rootWatch.disconnect();
-    this.detach();
     this.hideNow();
-    if (this.retryFrame !== undefined) {
-      cancelAnimationFrame(this.retryFrame);
-      this.retryFrame = undefined;
-    }
   }
 
   private get surface(): HTMLElement | null {
@@ -266,15 +290,6 @@ export class NphPopconfirm extends LitElement {
 
   /* ----- the trigger ---------------------------------------------------------- */
 
-  private lookUp(): HTMLElement | null {
-    const id = (this.for ?? '').trim();
-    if (id === '') {
-      return null;
-    }
-    const root = this.getRootNode() as Document | ShadowRoot;
-    const found = root.getElementById?.(id) ?? null;
-    return found instanceof HTMLElement && found !== this ? found : null;
-  }
 
   /** `aria-controls` names the host. The id the popconfirm generated is the only one it ever removes. */
   private syncControls(): void {
@@ -289,79 +304,9 @@ export class NphPopconfirm extends LitElement {
     trigger.setAttribute('aria-controls', this.id);
   }
 
-  /** The root is watched, so a node that takes the place of the trigger under the same id is found again. */
-  private readonly rootWatch = new MutationObserver(() => {
-    if (!this.isConnected) {
-      return;
-    }
-    if (this.lookUp() !== this.trigger) {
-      this.attach();
-    } else {
-      this.syncControls();
-    }
-  });
 
-  private watchRoot(): void {
-    this.rootWatch.disconnect();
-    this.rootWatch.observe(this.getRootNode(), { childList: true, subtree: true, attributes: true, attributeFilter: ['id'] });
-  }
 
-  /** Finds the trigger; an element rendered right after the popconfirm is found one frame later (P77 item 10). */
-  private attach(retry = true): void {
-    if (!this.isConnected) {
-      return;
-    }
-    const found = this.lookUp();
-    if (found !== null && found === this.trigger) {
-      this.requestUpdate();
-      return;
-    }
-    this.detach();
-    if (found === null) {
-      if (retry && (this.for ?? '').trim() !== '') {
-        if (this.retryFrame !== undefined) cancelAnimationFrame(this.retryFrame);
-        this.retryFrame = requestAnimationFrame(() => {
-          this.retryFrame = undefined;
-          this.attach(false);
-        });
-      }
-      this.requestUpdate();
-      return;
-    }
-    this.trigger = found;
-    found.addEventListener('click', this.onTriggerClick);
-    found.addEventListener('focusout', this.onTriggerFocusout);
-    if (!found.hasAttribute('aria-haspopup')) {
-      found.setAttribute('aria-haspopup', 'dialog');
-      this.wroteHaspopup = true;
-    }
-    this.syncControls();
-    found.setAttribute('aria-expanded', String(this.open));
-    if (this.shown) {
-      this.layer?.retarget(found);
-    }
-    this.requestUpdate();
-  }
 
-  private detach(): void {
-    const trigger = this.trigger;
-    if (trigger === null) {
-      return;
-    }
-    trigger.removeEventListener('click', this.onTriggerClick);
-    trigger.removeEventListener('focusout', this.onTriggerFocusout);
-    trigger.removeAttribute('aria-expanded');
-    trigger.removeAttribute('aria-controls');
-    if (this.wroteHaspopup) {
-      trigger.removeAttribute('aria-haspopup');
-      this.wroteHaspopup = false;
-    }
-    if (this.wroteId && this.id === this.uid) {
-      this.removeAttribute('id');
-    }
-    this.wroteId = false;
-    this.trigger = null;
-  }
 
   /** A disabled or busy trigger opens nothing: `disabled`, `aria-disabled`, or the `loading` of `nph-button`. */
   private get triggerInactive(): boolean {
@@ -488,12 +433,12 @@ export class NphPopconfirm extends LitElement {
   protected override willUpdate(changed: PropertyValues): void {
     /* Also on the first update: `for` may be set after the popconfirm was connected. */
     if (changed.has('for') && this.isConnected) {
-      this.attach();
+      this.reference.refresh();
     }
     const causes: string[] = [];
     if ((this.for ?? '').trim() === '') {
       causes.push('for is empty: it is the id of the element that opens the popconfirm; nothing was drawn.');
-    } else if (this.trigger === null && this.retryFrame === undefined) {
+    } else if (this.trigger === null && !this.reference.waiting) {
       causes.push(`for "${this.for}" matches no element in the same root as the popconfirm; nothing was drawn.`);
     }
     if ((this.heading ?? '').trim() === '') {
@@ -516,7 +461,7 @@ export class NphPopconfirm extends LitElement {
         causes.push(`${name} "${value}" does not exist. Use ${list.join(', ')}; nothing was drawn.`);
       }
     }
-    const waiting = this.trigger === null && this.retryFrame !== undefined;
+    const waiting = this.reference.waiting;
     this.valid = causes.length === 0 && !waiting;
     /* An inactive trigger opens nothing, by the click or by `open` set from code or in the markup. */
     if (this.open && !this.shown && this.trigger !== null && this.triggerInactive) {
