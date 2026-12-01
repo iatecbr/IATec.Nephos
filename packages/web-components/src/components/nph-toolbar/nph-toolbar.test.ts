@@ -11,6 +11,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { expectRovingFocus } from '@iatec/nephos-behaviors/testing';
 
 import '@fontsource/noto-sans/latin-500.css';
 import '../../tokens/generated/tokens.css';
@@ -427,27 +428,12 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
     expect(focusedId()).toBe('filter');
   });
 
-  it('the arrows move between the actions in drawn order, toggle buttons included, and wrap', async () => {
+  it('the actions follow the toolbar pattern, in drawn order with the toggle buttons of a group (P145 contract)', async () => {
     await mount(PAGE);
-    (document.getElementById('filter') as HTMLElement).focus();
-    const order: string[] = [];
-    for (let step = 0; step < 5; step += 1) {
-      await userEvent.keyboard('{ArrowRight}');
-      order.push(focusedId());
-    }
-    expect(order).toEqual(['list', 'grid', 'download', 'create', 'filter']);
-    await userEvent.keyboard('{ArrowLeft}');
-    expect(focusedId()).toBe('create');
+    const ids = ['filter', 'list', 'grid', 'download', 'create'];
+    await expectRovingFocus({ items: () => ids.map((id) => document.getElementById(id) as HTMLElement) });
   });
 
-  it('Home and End go to the first and the last action', async () => {
-    await mount(PAGE);
-    (document.getElementById('grid') as HTMLElement).focus();
-    await userEvent.keyboard('{End}');
-    expect(focusedId()).toBe('create');
-    await userEvent.keyboard('{Home}');
-    expect(focusedId()).toBe('filter');
-  });
 
   it('the Tab stop follows the last action reached', async () => {
     await mount(PAGE);
@@ -564,20 +550,7 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
     expect(focusedId()).toBe('delete');
   });
 
-  it('in a right-to-left page, the arrows follow the reading direction', async () => {
-    document.documentElement.setAttribute('dir', 'rtl');
-    await mount(PAGE);
-    (document.getElementById('filter') as HTMLElement).focus();
-    await userEvent.keyboard('{ArrowLeft}');
-    expect(focusedId()).toBe('list');
-  });
 
-  it('a key with a modifier is left alone', async () => {
-    await mount(PAGE);
-    (document.getElementById('filter') as HTMLElement).focus();
-    await userEvent.keyboard('{Control>}{ArrowRight}{/Control}');
-    expect(focusedId()).toBe('filter');
-  });
 
   it('a piece that leaves the bar gets its Tab order back', async () => {
     const bar = await mount(PAGE);

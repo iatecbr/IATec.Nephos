@@ -811,6 +811,22 @@ describe('keyboard (APG editable combobox)', () => {
     expect(activeOf(element)).toBe(row(element, 'Chile'));
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const element = await mount();
+    await focus(element);
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    const composed = key(229);
+    field(element).dispatchEvent(composed);
+    await settle(element.parentElement ?? document.body);
+    expect(element.open).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key(40);
+    field(element).dispatchEvent(plain);
+    await settle(element.parentElement ?? document.body);
+    expect(element.open).toBe(true);
+    expect(plain.defaultPrevented).toBe(true);
+  });
   it('Alt+ArrowDown opens without moving', async () => {
     const element = await mount();
     await focus(element);

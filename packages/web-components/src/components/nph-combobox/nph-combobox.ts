@@ -73,6 +73,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
+import { isComposing, revealActive } from '@iatec/nephos-behaviors/dom';
 import { live } from 'lit/directives/live.js';
 
 import '../nph-avatar/nph-avatar';
@@ -166,7 +168,7 @@ export interface NphComboboxCreateDetail {
 const SEARCH_ICON = 'magnifying-glass';
 
 /** How many options Page Up and Page Down move, as in `nph-select`. */
-const PAGE_STEP = 10;
+const PAGE_STEP = LISTBOX_PAGE_STEP;
 
 /** The create row, among the rows the keyboard walks. */
 const CREATE = Symbol('create');
@@ -983,15 +985,8 @@ export class NphCombobox extends LitElement {
   /** The row at a step from the active one, among those the person can reach. Never wraps. */
   private step(delta: number): Row | null {
     const reachable = this.availableRows;
-    if (reachable.length === 0) {
-      return null;
-    }
     const index = this.activeRow === null ? -1 : reachable.indexOf(this.activeRow);
-    if (index === -1) {
-      return delta > 0 ? (reachable[0] ?? null) : (reachable.at(-1) ?? null);
-    }
-    const next = Math.min(Math.max(index + delta, 0), reachable.length - 1);
-    return reachable[next] ?? null;
+    return reachable[stepIndex(reachable.length, index, delta)] ?? null;
   }
 
   /**
@@ -1088,7 +1083,7 @@ export class NphCombobox extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing || this.inactive) {
+    if (isComposing(event) || this.inactive) {
       return;
     }
     this.setModality(true);
@@ -1438,15 +1433,8 @@ export class NphCombobox extends LitElement {
     const scroller = this.scroller;
     const index = this.activeRow === null ? -1 : this.renderedRows.indexOf(this.activeRow);
     const row = index === -1 ? null : (this.renderRoot.querySelector(`#${this.uid}-${index}`) as HTMLElement | null);
-    if (scroller === null || row === null) {
-      return;
-    }
-    const box = scroller.getBoundingClientRect();
-    const item = row.getBoundingClientRect();
-    if (item.top < box.top) {
-      scroller.scrollTop -= box.top - item.top;
-    } else if (item.bottom > box.bottom) {
-      scroller.scrollTop += item.bottom - box.bottom;
+    if (scroller !== null && row !== null) {
+      revealActive(scroller, row);
     }
   }
 

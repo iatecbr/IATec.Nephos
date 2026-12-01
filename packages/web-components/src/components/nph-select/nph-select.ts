@@ -60,6 +60,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { LISTBOX_PAGE_STEP, createTypeahead, findTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
+import { isComposing, revealActive } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-avatar/nph-avatar';
 import '../nph-icon/nph-icon';
@@ -87,8 +89,8 @@ const SEARCH_ICON = 'magnifying-glass';
 /** Time that keeps the typed characters together as one search (APG typeahead). */
 const TYPEAHEAD_MS = 500;
 
-/** How many options Page Up and Page Down move. */
-const PAGE_STEP = 10;
+/** How many options Page Up and Page Down move (P91). */
+const PAGE_STEP = LISTBOX_PAGE_STEP;
 
 /** Development error; outside a bundler with `import.meta.env`, it stays silent. */
 function devError(message: string): void {
@@ -201,8 +203,12 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   private shown = false;
   private closeTimer: number | undefined;
   private frame: number | undefined;
-  private typed = '';
-  private typedTimer: number | undefined;
+  /** The typed search, on the timers of the window the select lives in (P145). */
+  private readonly typedSearch = createTypeahead({
+    timeout: TYPEAHEAD_MS,
+    schedule: (run, milliseconds) => this.ownerDocument.defaultView?.setTimeout(run, milliseconds),
+    cancel: (handle) => this.ownerDocument.defaultView?.clearTimeout(handle as number),
+  });
   /** After the first frame, a label rendered by another element has had its chance. */
   private settled = false;
   private warnedNoName = false;
@@ -486,23 +492,12 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   /** The option at a step from the active one, among those the person can reach. Never wraps. */
   private step(delta: number): NphOption | null {
     const reachable = this.availableOptions;
-    if (reachable.length === 0) {
-      return null;
-    }
     const index = this.activeOption === null ? -1 : reachable.indexOf(this.activeOption);
-    if (index === -1) {
-      return delta > 0 ? (reachable[0] ?? null) : (reachable[reachable.length - 1] ?? null);
-    }
-    const next = Math.min(Math.max(index + delta, 0), reachable.length - 1);
-    return reachable[next] ?? null;
+    return reachable[stepIndex(reachable.length, index, delta)] ?? null;
   }
 
   private clearTyped(): void {
-    if (this.typedTimer !== undefined) {
-      this.ownerDocument.defaultView?.clearTimeout(this.typedTimer);
-      this.typedTimer = undefined;
-    }
-    this.typed = '';
+    this.typedSearch.clear();
   }
 
   /**
@@ -511,25 +506,16 @@ export class NphSelect extends LitElement implements NphOptionOwner {
    * options that start with it.
    */
   private typeahead(character: string): NphOption | null {
-    const view = this.ownerDocument.defaultView;
-    if (this.typedTimer !== undefined) {
-      view?.clearTimeout(this.typedTimer);
-    }
-    this.typed += character.toLocaleLowerCase();
-    this.typedTimer = view?.setTimeout(() => {
-      this.typed = '';
-      this.typedTimer = undefined;
-    }, TYPEAHEAD_MS);
-
+    const typed = this.typedSearch.type(character);
     const reachable = this.availableOptions;
-    const repeated = [...this.typed].every((typed) => typed === this.typed[0]);
-    const search = repeated ? (this.typed[0] ?? '') : this.typed;
     const from = this.activeOption ?? this.selectedOption;
-    const index = from === null ? -1 : reachable.indexOf(from);
     /* A new search starts at the current option; a repeated character starts after it. */
-    const first = index === -1 ? 0 : index + (repeated || this.typed.length === 1 ? 1 : 0);
-    const ordered = [...reachable.slice(first), ...reachable.slice(0, first)];
-    return ordered.find((option) => collapsedText(option).toLocaleLowerCase().startsWith(search)) ?? null;
+    const found = findTypeahead(
+      reachable.map((option) => collapsedText(option).toLocaleLowerCase()),
+      typed,
+      from === null ? -1 : reachable.indexOf(from),
+    );
+    return reachable[found] ?? null;
   }
 
   /** Tells the active option whether it got there by the keyboard or by the pointer. */
@@ -550,7 +536,7 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing || this.inactive) {
+    if (isComposing(event) || this.inactive) {
       return;
     }
     const { key, altKey, ctrlKey, metaKey } = event;
@@ -575,7 +561,7 @@ export class NphSelect extends LitElement implements NphOptionOwner {
         handled = false;
       }
     } else if (key === 'Enter' || key === ' ' || (key === 'ArrowUp' && altKey)) {
-      if (key === ' ' && this.typed !== '') {
+      if (key === ' ' && this.typedSearch.buffer !== '') {
         /* A space inside a typed search is part of the search, as in the native list. */
         this.setActive(this.typeahead(key) ?? this.activeOption);
       } else if (this.activeOption !== null) {
@@ -809,15 +795,8 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   private revealActive(): void {
     const scroller = this.scroller;
     const option = this.activeOption;
-    if (scroller === null || option === null) {
-      return;
-    }
-    const box = scroller.getBoundingClientRect();
-    const item = option.getBoundingClientRect();
-    if (item.top < box.top) {
-      scroller.scrollTop -= box.top - item.top;
-    } else if (item.bottom > box.bottom) {
-      scroller.scrollTop += item.bottom - box.bottom;
+    if (scroller !== null && option !== null) {
+      revealActive(scroller, option);
     }
   }
 

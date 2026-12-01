@@ -59,6 +59,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-icon/nph-icon';
 import { isCoreName } from '../nph-icon/nph-icon.icons';
@@ -404,7 +405,7 @@ export class NphInput extends LitElement {
   private onKeydown(event: KeyboardEvent): void {
     const form = this.internals.form;
     const view = this.ownerDocument.defaultView;
-    if (event.key !== 'Enter' || event.isComposing || form === null || view === null) {
+    if (event.key !== 'Enter' || isComposing(event) || form === null || view === null) {
       return;
     }
     view.setTimeout(() => {

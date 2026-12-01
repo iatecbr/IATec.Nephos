@@ -52,6 +52,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { findTypeahead } from '@iatec/nephos-behaviors/core';
+import { isRTL } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-checkbox/nph-checkbox';
 import '../nph-empty/nph-empty';
@@ -695,7 +697,7 @@ export class NphTree extends LitElement {
   /* ----- the keyboard -------------------------------------------------------- */
 
   private get rtl(): boolean {
-    return getComputedStyle(this).direction === 'rtl';
+    return isRTL(this);
   }
 
   /**
@@ -798,15 +800,14 @@ export class NphTree extends LitElement {
   /** A letter: the next drawn item whose label starts with it, from the item after the current one and around. */
   private typeAhead(key: string, index: number): boolean {
     if (key.length !== 1 || key.trim() === '') return false;
-    const letter = key.toLocaleLowerCase();
-    const count = this.visible.length;
-    for (let step = 1; step <= count; step += 1) {
-      const row = this.visible[(index + step) % count] as Row;
-      if (row.kind === 'node' && row.node.label.trim().toLocaleLowerCase().startsWith(letter)) {
-        this.focusRow(row.key);
-        return true;
-      }
-    }
+    /* One letter, with no buffer: the search starts after the current item and goes around (P118). */
+    const found = findTypeahead(
+      this.visible.map((row) => (row.kind === 'node' ? row.node.label.trim().toLocaleLowerCase() : null)),
+      key.toLocaleLowerCase(),
+      index,
+    );
+    const row = this.visible[found];
+    if (row !== undefined) this.focusRow(row.key);
     return true;
   }
 

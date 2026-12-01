@@ -8,6 +8,7 @@
  * - the letter search of the single choice (D-1): the next visible item after the active one that starts with
  *   the typed letters, around the end of the list.
  */
+import { findTypeahead } from '@iatec/nephos-behaviors/core';
 import { matches } from '../nph-combobox/nph-combobox.list';
 import type { CheckState, NphTreeNode, Row } from '../nph-tree/nph-tree.model';
 
@@ -118,14 +119,14 @@ export function firstMatch(visible: readonly Row[], query: string): Row | null {
  */
 export function typeaheadRow(visible: readonly Row[], from: string | null, typed: string): Row | null {
   const nodes = visible.filter((row) => row.kind === 'node');
-  if (nodes.length === 0 || typed === '') return null;
-  const repeated = [...typed].every((letter) => letter === typed[0]);
-  const search = repeated ? (typed[0] ?? '') : typed;
   const index = from === null ? -1 : nodes.findIndex((row) => row.key === from);
-  /* A new search starts after the current item when it is one letter; more letters search from it. */
-  const first = index === -1 ? 0 : index + (repeated || typed.length === 1 ? 1 : 0);
-  const ordered = [...nodes.slice(first), ...nodes.slice(0, first)];
-  return ordered.find((row) => row.node.label.trim().toLocaleLowerCase().startsWith(search)) ?? null;
+  /* A new search starts after the current item when it is one letter; more letters search from it (P145). */
+  const found = findTypeahead(
+    nodes.map((row) => row.node.label.trim().toLocaleLowerCase()),
+    typed,
+    index,
+  );
+  return nodes[found] ?? null;
 }
 
 /** The reason `items` cannot be drawn, or `null`: the same causes as the `nph-tree`. */

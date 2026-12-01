@@ -85,8 +85,20 @@ export default defineConfig({
         test: {
           name: 'unit',
           testTimeout: TEST_TIMEOUT,
-          include: ['packages/web-components/src/**/*.test.ts'],
+          include: ['packages/web-components/src/**/*.test.ts', 'packages/behaviors/src/{dom,testing}/**/*.test.ts'],
           browser: browser(),
+        },
+      },
+      {
+        /*
+         * The pure core of the behaviors (P145, item 6) in Node: P21 item 5 asks for a real browser
+         * because layout and focus need one, and the core has neither. No browser starts for it.
+         */
+        test: {
+          name: 'behaviors',
+          testTimeout: TEST_TIMEOUT,
+          include: ['packages/behaviors/src/core/**/*.test.ts'],
+          environment: 'node',
         },
       },
       {

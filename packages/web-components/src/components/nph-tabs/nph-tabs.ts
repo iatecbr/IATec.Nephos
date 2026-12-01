@@ -46,6 +46,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { hasCommandModifier, nextIndex, pickTabStop } from '@iatec/nephos-behaviors/core';
+import { isRTL } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-badge/nph-badge';
 import '../nph-button/nph-button';
@@ -506,7 +508,7 @@ export class NphTabs extends LitElement {
 
   /** The writing direction, read when it is used: a `dir` that changes after the mount is never stale. */
   private isRtl(): boolean {
-    return getComputedStyle(this).direction === 'rtl';
+    return isRTL(this);
   }
 
   /* ----- state ------------------------------------------------------------- */
@@ -549,13 +551,12 @@ export class NphTabs extends LitElement {
   /** The tab that carries `tabindex="0"`: the active one, or the first enabled tab when it is disabled. */
   private tabStop(): string {
     const active = this.tabs.find((tab) => tab.value === this.value);
-    if (this.stop !== null && this.tabs.some((tab) => tab.value === this.stop && this.isEnabled(tab))) {
-      return this.stop;
-    }
-    if (active !== undefined && this.isEnabled(active)) {
-      return active.value;
-    }
-    return (this.tabs.find((tab) => this.isEnabled(tab)) as NphTab).value;
+    const stop = pickTabStop(
+      this.tabs.filter((tab) => this.isEnabled(tab)),
+      (tab) => this.stop !== null && tab.value === this.stop,
+      (tab) => tab === active,
+    );
+    return (stop as NphTab).value;
   }
 
   private tabButtons(): HTMLButtonElement[] {
@@ -617,7 +618,7 @@ export class NphTabs extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.altKey || event.ctrlKey || event.metaKey) {
+    if (hasCommandModifier(event)) {
       return;
     }
     const button = this.tabOf(event);
@@ -626,20 +627,12 @@ export class NphTabs extends LitElement {
     }
     const from = this.tabButtons().indexOf(button);
     const enabled = this.tabs.map((tab, index) => (this.isEnabled(tab) ? index : -1)).filter((index) => index >= 0);
-    let next: number | undefined;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      /* The arrow that points to the end of the line goes to the next tab, in either writing direction. */
-      const forward = (event.key === 'ArrowRight') !== this.isRtl();
-      const at = enabled.indexOf(from);
-      const step = forward ? 1 : -1;
-      next = enabled[(at + step + enabled.length) % enabled.length];
-    } else if (event.key === 'Home') {
-      next = enabled[0];
-    } else if (event.key === 'End') {
-      next = enabled[enabled.length - 1];
-    } else {
+    /* The arrow that points to the end of the line goes to the next tab, in either writing direction. */
+    const at = nextIndex(enabled.length, enabled.indexOf(from), event, { rtl: this.isRtl() });
+    if (at === undefined) {
       return;
     }
+    const next = enabled[at];
     event.preventDefault();
     if (next !== undefined) {
       this.moveTo(next);

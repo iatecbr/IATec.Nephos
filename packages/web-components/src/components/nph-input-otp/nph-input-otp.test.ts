@@ -1065,6 +1065,19 @@ describe('form (P80)', () => {
     expect(submits).not.toHaveBeenCalled();
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { form, element } = await inForm('<nph-input-otp label="Code" name="code"></nph-input-otp>');
+    const submits = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', submits);
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    await tabInto(element);
+    native(element).dispatchEvent(key(229));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(submits).not.toHaveBeenCalled();
+    native(element).dispatchEvent(key(13));
+    await vi.waitFor(() => expect(submits).toHaveBeenCalledTimes(1));
+  });
   it('Enter submits a form with no submit button, and does nothing with a disabled one', async () => {
     const { form, element } = await inForm('<nph-input-otp label="Code" name="code"></nph-input-otp>');
     const submits = vi.fn((event: Event) => event.preventDefault());

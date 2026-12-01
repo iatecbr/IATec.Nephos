@@ -49,6 +49,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { hasCommandModifier, nextIndex, pickTabStop, type NextIndexOptions } from '@iatec/nephos-behaviors/core';
 
 import radioCss from './nph-radio.css?inline';
 
@@ -60,9 +61,12 @@ const RENDERED_ATTRIBUTE = 'data-nph-rendered';
 /** The value a checked radio submits when it has none, as the native radio does. */
 export const NPH_RADIO_DEFAULT_VALUE = 'on';
 
-/** The arrow keys that move to the next radio of the group, and to the previous one. */
-const NEXT_KEYS = ['ArrowDown', 'ArrowRight'];
-const PREVIOUS_KEYS = ['ArrowUp', 'ArrowLeft'];
+/**
+ * The arrow keys of the group (P82): Down and Right move to the next radio, Up and Left to the previous
+ * one, with wrap. Left and Right do not swap in right-to-left writing, and Home and End are not keys
+ * of the group, as before P145 (DSA-137 records both for the design owner).
+ */
+const RADIO_KEYS: NextIndexOptions = { orientation: 'both', rtl: false, homeEnd: false };
 
 /** Development message; outside a bundler with `import.meta.env`, it stays silent. */
 function devError(message: string): void {
@@ -375,8 +379,10 @@ export class NphRadio extends LitElement {
   /** One Tab stop per group: the checked radio that responds, or the first one that responds. */
   private syncGroup(): void {
     const members = this.group();
-    const responsive = members.filter((radio) => radio.reachable);
-    const stop = responsive.find((radio) => radio.checkedState) ?? responsive[0];
+    const stop = pickTabStop(
+      members.filter((radio) => radio.reachable),
+      (radio) => radio.checkedState,
+    );
     for (const radio of members) {
       if (radio.inactive) {
         radio.removeAttribute('tabindex');
@@ -415,7 +421,7 @@ export class NphRadio extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (this.inactive || event.altKey || event.ctrlKey || event.metaKey) {
+    if (this.inactive || hasCommandModifier(event)) {
       return;
     }
     if (event.key === ' ') {
@@ -423,14 +429,13 @@ export class NphRadio extends LitElement {
       this.checkByPerson();
       return;
     }
-    const step = NEXT_KEYS.includes(event.key) ? 1 : PREVIOUS_KEYS.includes(event.key) ? -1 : 0;
-    if (step === 0) {
+    const responsive = this.group().filter((radio) => radio.reachable);
+    const index = nextIndex(responsive.length, responsive.indexOf(this), event, RADIO_KEYS);
+    if (index === undefined) {
       return;
     }
     event.preventDefault();
-    const responsive = this.group().filter((radio) => radio.reachable);
-    const index = responsive.indexOf(this);
-    const next = responsive[(index + step + responsive.length) % responsive.length];
+    const next = responsive[index];
     if (next === undefined) {
       return;
     }

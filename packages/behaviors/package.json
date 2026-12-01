@@ -1,0 +1,17 @@
+{
+  "name": "@iatec/nephos-behaviors",
+  "version": "5.0.0-rc.4",
+  "private": true,
+  "description": "Nephos behaviors (P145): keyboard, focus and typeahead written once, pure in src/core, bound to the DOM in src/dom, with test contracts in src/testing. Private: bundled into @iatec/nephos and never published.",
+  "license": "Unlicense",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./core": "./src/core/index.ts",
+    "./dom": "./src/dom/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "scripts": {
+    "typecheck:core": "tsc --project tsconfig.core.json"
+  }
+}

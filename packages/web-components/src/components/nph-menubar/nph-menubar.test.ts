@@ -1148,6 +1148,38 @@ describe('keyboard in the panel', () => {
   });
 });
 
+describe('composition', () => {
+  const key = (name: string, keyCode: number): KeyboardEvent =>
+    new KeyboardEvent('keydown', { key: name, keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+  it('the bar ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const bar = await mount();
+    await tabIn(bar);
+    const top = topOf(bar, 'File');
+    const composed = key('ArrowRight', 229);
+    top.dispatchEvent(composed);
+    await settle(bar);
+    expect(active(bar)).toBe(top);
+    expect(composed.defaultPrevented).toBe(false);
+    top.dispatchEvent(key('ArrowRight', 39));
+    await settle(bar);
+    expect(active(bar)).toBe(topOf(bar, 'Edit'));
+  });
+  it('the panel ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const bar = await mount();
+    await openByKeyboard(bar, 'File');
+    const list = items(bar);
+    const composed = key('ArrowDown', 229);
+    list[0]?.dispatchEvent(composed);
+    await settle(bar);
+    expect(active(bar)).toBe(list[0]);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key('ArrowDown', 40);
+    list[0]?.dispatchEvent(plain);
+    await settle(bar);
+    expect(active(bar)).toBe(list[1]);
+    expect(plain.defaultPrevented).toBe(true);
+  });
+});
 describe('closing by keyboard', () => {
   it('Esc closes one level at a time: the submenu, then the panel, and the focus goes back to the item that opened it', async () => {
     const bar = await mount();

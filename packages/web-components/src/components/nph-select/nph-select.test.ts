@@ -552,6 +552,22 @@ describe('keyboard (APG select-only combobox)', () => {
     expect(activeOf(element)).toBe(option(element, 'Finance'));
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const element = await mount();
+    await focusTrigger(element);
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    const composed = key(229);
+    trigger(element).dispatchEvent(composed);
+    await element.updateComplete;
+    expect(element.open).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key(40);
+    trigger(element).dispatchEvent(plain);
+    await element.updateComplete;
+    expect(element.open).toBe(true);
+    expect(plain.defaultPrevented).toBe(true);
+  });
   it('Home and End open on the first and the last option', async () => {
     const element = await mount('label="Department" value="operations"');
     await focusTrigger(element);

@@ -248,6 +248,24 @@ describe('roles and names', () => {
     expect(root(element).activeElement).toBe(control(element));
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const element = await mount();
+    field(element).focus();
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    const composed = key(229);
+    field(element).dispatchEvent(composed);
+    await settle(element);
+    await wait(0);
+    expect(isOpen(element)).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key(40);
+    field(element).dispatchEvent(plain);
+    await settle(element);
+    await wait(0);
+    expect(isOpen(element)).toBe(true);
+    expect(plain.defaultPrevented).toBe(true);
+  });
   it('every item carries its level, its size, its position and its expanded state', async () => {
     const element = await mount({ expanded: ['docs'] });
     await open(element);

@@ -46,6 +46,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
+import { stepIndex } from '@iatec/nephos-behaviors/core';
 
 import '../nph-badge/nph-badge';
 import '../nph-dialog/nph-dialog';
@@ -302,7 +304,7 @@ export class NphCommand extends LitElement {
 
   /** The browser keeps Ctrl+K for its own address bar: the palette takes it, and says so with `preventDefault`. */
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.repeat || event.isComposing || !NphCommand.isOpenKey(event) || !this.valid) {
+    if (event.defaultPrevented || event.repeat || isComposing(event) || !NphCommand.isOpenKey(event) || !this.valid) {
       return;
     }
     event.preventDefault();
@@ -532,16 +534,12 @@ export class NphCommand extends LitElement {
       return;
     }
     const at = this.activeRow === null ? -1 : available.indexOf(this.activeRow);
-    if (at === -1) {
-      this.move(direction === 1 ? (available[0] ?? null) : (available[available.length - 1] ?? null));
-      return;
-    }
     /* No wrap: the last command stops Down and the first stops Up. */
-    this.move(available[at + direction] ?? null);
+    this.move(available[stepIndex(available.length, at, direction)] ?? null);
   }
 
   private readonly onKeydown = (event: KeyboardEvent): void => {
-    if (event.isComposing || this.composing) {
+    if (isComposing(event) || this.composing) {
       return;
     }
     if (NphCommand.isOpenKey(event)) {

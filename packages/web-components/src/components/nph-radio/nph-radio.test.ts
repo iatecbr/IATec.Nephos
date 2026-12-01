@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cdp, userEvent } from 'vitest/browser';
+import { expectRovingFocus } from '@iatec/nephos-behaviors/testing';
 
 import '@fontsource/noto-sans/latin-500.css';
 import '../../tokens/generated/tokens.css';
@@ -603,6 +604,10 @@ describe('keyboard (APG Radio Group)', () => {
     expect(checkedOf(radios)).toEqual([true, false, false]);
   });
 
+  it('the radios follow the radio group pattern as P82 has it: both axes, no Home and End, no mirroring (P145 contract)', async () => {
+    const radios = await mountGroup([SHIFTS[0]!, SHIFTS[1]!, SHIFTS[2]!]);
+    await expectRovingFocus({ items: () => radios, orientation: 'both', homeEnd: false, rtl: 'ignore' });
+  });
   it('the arrow keys skip a disabled radio', async () => {
     const radios = await mountGroup([{ ...SHIFTS[0], checked: true }, { ...SHIFTS[1], disabled: true }, SHIFTS[2]!]);
     radios[0]!.focus();

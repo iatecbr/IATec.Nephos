@@ -71,6 +71,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
+import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 import { keyed } from 'lit/directives/keyed.js';
 
 import '../nph-button/nph-button';
@@ -423,8 +425,12 @@ export class NphMenubar extends LitElement {
   private readonly scrollTargets: EventTarget[] = [];
   private pendingFocus: 'first' | 'last' | null = null;
   private pendingSubFocus: 'first' | null = null;
-  private typed = '';
-  private typedTimer: number | undefined;
+  /** The typed search of the open menu (P145). */
+  private readonly typedSearch = createTypeahead({
+    timeout: TYPEAHEAD_MS,
+    schedule: (run, milliseconds) => window.setTimeout(run, milliseconds),
+    cancel: (handle) => clearTimeout(handle as number),
+  });
   private hoverTimer: number | undefined;
   private warnedDelay = false;
   private warnedOverflow = false;
@@ -588,7 +594,7 @@ export class NphMenubar extends LitElement {
   }
 
   private onTriggerKeydown(event: KeyboardEvent, key: string): void {
-    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) {
+    if (isComposing(event) || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
     const keys = this.triggerKeys();
@@ -749,29 +755,21 @@ export class NphMenubar extends LitElement {
   /* ----- keyboard and pointer in a panel ---------------------------------------- */
 
   private clearTyped(): void {
-    if (this.typedTimer !== undefined) {
-      clearTimeout(this.typedTimer);
-      this.typedTimer = undefined;
-    }
-    this.typed = '';
+    this.typedSearch.clear();
   }
 
   /** The typed characters, kept together for a moment, find the next item that starts with them. */
   private typeahead(level: Level, character: string, from: number): HTMLElement | null {
-    if (this.typedTimer !== undefined) {
-      clearTimeout(this.typedTimer);
-    }
-    this.typed += character.toLocaleLowerCase();
-    this.typedTimer = window.setTimeout(() => {
-      this.typed = '';
-      this.typedTimer = undefined;
-    }, TYPEAHEAD_MS);
+    const typed = this.typedSearch.type(character);
     const elements = this.itemElements(level);
-    const repeated = [...this.typed].every((typed) => typed === this.typed[0]);
-    const search = repeated ? (this.typed[0] ?? '') : this.typed;
-    const first = from + (repeated || this.typed.length === 1 ? 1 : 0);
-    const ordered = [...elements.slice(first), ...elements.slice(0, first)];
-    return ordered.find((element) => (element.querySelector('.text')?.textContent ?? '').trim().toLocaleLowerCase().startsWith(search)) ?? null;
+    /* Counted from the focused item as it is: with none (-1), several letters look at the last item first. */
+    const found = findTypeahead(
+      elements.map((element) => (element.querySelector('.text')?.textContent ?? '').trim().toLocaleLowerCase()),
+      typed,
+      from,
+      { start: 'index' },
+    );
+    return elements[found] ?? null;
   }
 
   private levelOf(event: Event): Level {
@@ -780,7 +778,7 @@ export class NphMenubar extends LitElement {
   }
 
   private onPanelKeydown(event: KeyboardEvent): void {
-    if (event.isComposing) {
+    if (isComposing(event)) {
       return;
     }
     const level = this.levelOf(event);
