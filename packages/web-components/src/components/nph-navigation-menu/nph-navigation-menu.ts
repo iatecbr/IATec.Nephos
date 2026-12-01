@@ -76,6 +76,7 @@ import '../nph-separator/nph-separator';
 import '../nph-tooltip/nph-tooltip';
 import { isCoreName } from '../nph-icon/nph-icon.icons';
 import navigationMenuCss from './nph-navigation-menu.css?inline';
+import { bindLayer, createPresence, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
 
 const TAG = 'nph-navigation-menu';
 
@@ -230,13 +231,12 @@ export class NphNavigationMenu extends LitElement {
   /** True once a click or a key has opened the panel: the pointer leaving no longer closes it. */
   private pinned = false;
   private hoverTimer: number | undefined;
-  private listening = false;
   private pressing = false;
-  private readonly scrollTargets: EventTarget[] = [];
-  private resizeObserver: ResizeObserver | undefined;
+  /** Bound while a panel is shown; it follows the panel that is shown. */
+  private layer: Layer | undefined;
   private lastShown: string | null = null;
   /** The exits that are running: the panel stays in the top layer until its fade ends. */
-  private readonly closeTimers = new Map<HTMLElement, number>();
+  private readonly presences = new Map<HTMLElement, Presence>();
   /** The narrow rows that are open, by trigger value. Internal state: no attribute, no property. */
   private readonly openRows = new Set<string>();
 
@@ -263,11 +263,11 @@ export class NphNavigationMenu extends LitElement {
     this.clearHoverTimer();
     this.stopListening();
     /* The browser closed the popovers with the element: the exits that were running end here. */
-    for (const [panel, timer] of this.closeTimers) {
-      clearTimeout(timer);
+    for (const [panel, presence] of this.presences) {
+      presence.cancel();
       panel.removeAttribute('data-open');
     }
-    this.closeTimers.clear();
+    this.presences.clear();
   }
 
   protected override willUpdate(changed: PropertyValues): void {
@@ -602,67 +602,39 @@ export class NphNavigationMenu extends LitElement {
     }
   };
 
-  private onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) return;
-    /* The Esc is the panel's: it must not also close a dialog around the bar (the dropdown menu does the same). */
-    event.preventDefault();
-    event.stopPropagation();
-    this.closeToControl();
-  };
-
-  private onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!this.open || event.composedPath().includes(this)) return;
-    this.closePanel();
-  };
-
-  private onViewportChange = (): void => {
-    this.placeShown();
-  };
-
-  private startListening(): void {
-    if (this.listening) return;
-    this.listening = true;
-    document.addEventListener('keydown', this.onDocumentKeydown, true);
-    document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.addEventListener('scroll', this.onViewportChange, true);
-    window.addEventListener('resize', this.onViewportChange);
-    this.updateScrollTargets();
-    this.resizeObserver = new ResizeObserver(() => this.placeShown());
+  private startListening(anchor: HTMLElement | null): void {
+    if (this.layer !== undefined) return;
+    this.layer = bindLayer({
+      surface: this,
+      /* The panel that is shown is observed, not the bar: the panel changes with the trigger. */
+      observeSurface: false,
+      observe: () => {
+        const id = this.shownPanelId();
+        const panel = id === null ? null : this.renderRoot.querySelector<HTMLElement>(`#${id}`);
+        return panel === null ? [] : [panel];
+      },
+      anchor,
+      host: this,
+      /* The Esc is the panel's: it must not also close a dialog around the bar (the dropdown menu does the same). */
+      escape: 'capture',
+      isOpen: () => this.open,
+      inside: () => [this],
+      /* The panel scrolling its own items does not move it. */
+      ignoreScroll: (event) => event.target instanceof Element && event.target.closest('.panel') !== null,
+      onDismiss: (reason) => {
+        if (reason === 'escape') {
+          this.closeToControl();
+        } else if (this.open) {
+          this.closePanel();
+        }
+      },
+      onReposition: () => this.placeShown(),
+    });
   }
-
-  /** A `scroll` is not composed: a scroller inside another shadow root is heard only on its own path. */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      /* The flat tree: a slotted node goes through its slot, inside the shadow root around it. */
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
   private stopListening(): void {
-    if (!this.listening) return;
-    this.listening = false;
-    this.clearScrollTargets();
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.layer?.release();
+    this.layer = undefined;
   }
-
   /* ----- the layer ------------------------------------------------------------ */
 
   /** The id of the panel that is shown, or `null`. */
@@ -683,11 +655,10 @@ export class NphNavigationMenu extends LitElement {
       }
     }
     if (shown !== null) {
-      this.startListening();
-      if (shown !== this.lastShown) {
-        this.resizeObserver?.disconnect();
-        const panel = this.renderRoot.querySelector<HTMLElement>(`#${shown}`);
-        if (panel !== null) this.resizeObserver?.observe(panel);
+      if (this.layer === undefined) {
+        this.startListening(this.anchorOf(shown));
+      } else if (shown !== this.lastShown) {
+        this.layer.retarget(this.anchorOf(shown));
       }
       this.placeShown();
     } else {
@@ -698,12 +669,7 @@ export class NphNavigationMenu extends LitElement {
 
   /** Into the top layer, and `data-open` starts the enter. A panel that was still leaving comes back from where it is. */
   private showPanel(panel: HTMLElement): void {
-    const timer = this.closeTimers.get(panel);
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      this.closeTimers.delete(panel);
-    }
-    panel.inert = false;
+    this.presenceOf(panel).enter(panel);
     if (!panel.matches(':popover-open')) {
       try {
         panel.showPopover();
@@ -720,23 +686,22 @@ export class NphNavigationMenu extends LitElement {
   private hidePanel(panel: HTMLElement): void {
     panel.removeAttribute('data-open');
     if (!panel.matches(':popover-open')) return;
+    const presence = this.presenceOf(panel);
+    if (presence.leaving) return;
     /* A panel on its way out takes no focus and no pointer. */
-    panel.inert = true;
-    if (this.closeTimers.has(panel)) return;
-    const duration = Number.parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
-    if (!(duration > 0)) {
+    presence.leave(panel, () => {
+      this.presences.delete(panel);
       this.hideNow(panel);
-      return;
-    }
-    this.closeTimers.set(
-      panel,
-      window.setTimeout(() => {
-        this.closeTimers.delete(panel);
-        this.hideNow(panel);
-      }, duration),
-    );
+    });
   }
-
+  private presenceOf(panel: HTMLElement): Presence {
+    let presence = this.presences.get(panel);
+    if (presence === undefined) {
+      presence = createPresence();
+      this.presences.set(panel, presence);
+    }
+    return presence;
+  }
   private hideNow(panel: HTMLElement): void {
     try {
       panel.hidePopover();
@@ -751,6 +716,13 @@ export class NphNavigationMenu extends LitElement {
     return this.renderRoot.querySelector<HTMLElement>(`#trigger-${panelId.slice('panel-'.length)}`);
   }
 
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /**
    * Below its control, aligned to the start edge, `panel-offset` away (the margin of the panel), and
    * never past the sides of the window. The bar is always at the top, so the panel never turns up.
@@ -759,37 +731,32 @@ export class NphNavigationMenu extends LitElement {
     const id = this.shownPanelId();
     if (id === null) return;
     const panel = this.renderRoot.querySelector<HTMLElement>(`#${id}`);
-    const anchorElement = this.anchorOf(id);
-    if (panel === null || anchorElement === null) return;
-    const anchor = anchorElement.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The control is scrolled out of the window: the panel goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    panel.style.visibility = visible ? '' : 'hidden';
-    if (!visible) return;
+    const anchor = this.anchorOf(id);
+    if (panel === null || anchor === null) return;
     /* Measuring drops the height limit; the scroll position comes back after it. */
     const scrollTop = panel.scrollTop;
-    panel.style.maxHeight = '';
-    panel.style.overflowY = '';
-    panel.style.maxWidth = `${String(view.width)}px`;
-    panel.style.top = '0px';
-    panel.style.left = '0px';
-    const { width, height } = panel.getBoundingClientRect();
-    const style = getComputedStyle(panel);
-    /* Only a panel taller than the room below its control scrolls: a scrolling box clips the focus halo (P92). */
-    const room = view.height - anchor.bottom - (Number.parseFloat(style.marginTop) || 0);
-    if (height > room) {
-      panel.style.maxHeight = `${String(Math.max(room, 0))}px`;
-      panel.style.overflowY = 'auto';
-      panel.scrollTop = scrollTop;
-    }
-    const rtl = getComputedStyle(anchorElement).direction === 'rtl';
-    let x = rtl ? anchor.right - width : anchor.left;
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    panel.style.left = `${String(x - (Number.parseFloat(style.marginLeft) || 0))}px`;
-    panel.style.top = `${String(anchor.bottom)}px`;
+    this.placing = position(anchor, panel, {
+      side: 'bottom',
+      align: 'start',
+      /* The distance to the control is the margin of the panel. */
+      gap: () => Number.parseFloat(getComputedStyle(panel).marginTop) || 0,
+      /* The bar is at the top: the panel never turns up. */
+      fallbacks: [],
+      maxWidth: document.documentElement.clientWidth,
+      prepare: () => {
+        panel.style.maxHeight = '';
+        panel.style.overflowY = '';
+      },
+      fit: ({ room, height }) => {
+        /* Only a panel taller than the room below its control scrolls: a scrolling box clips the focus halo (P92). */
+        if (height > room) {
+          panel.style.maxHeight = `${String(Math.max(room, 0))}px`;
+          panel.style.overflowY = 'auto';
+          panel.scrollTop = scrollTop;
+        }
+      },
+    }).then(() => undefined);
   }
-
   /* ----- drawing -------------------------------------------------------------- */
 
   private renderLink(link: NphNavigationMenuLink): TemplateResult {

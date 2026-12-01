@@ -54,6 +54,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 import '../nph-button/nph-button';
 import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
+import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import popconfirmCss from './nph-popconfirm.css?inline';
 
 const TAG = 'nph-popconfirm';
@@ -87,8 +88,6 @@ const RENDERED_ATTRIBUTE = 'data-nph-rendered';
 
 let nextId = 0;
 
-/** The popconfirms shown right now, in the order they were shown: Esc belongs to the last one. */
-const shownPopconfirms: NphPopconfirm[] = [];
 
 /** Development error; outside a bundler with `import.meta.env`, it stays silent. */
 function devError(message: string): void {
@@ -134,12 +133,6 @@ const ARROW_SHAPE: Readonly<Record<NphPopconfirmSide, { viewBox: string; points:
   left: { viewBox: '0 0 1 2', points: '0,0 1,1 0,2' },
 };
 
-const OPPOSITE: Readonly<Record<NphPopconfirmSide, NphPopconfirmSide>> = {
-  bottom: 'top',
-  top: 'bottom',
-  right: 'left',
-  left: 'right',
-};
 
 /** The icon of each type: a question for a step, an alert for a loss (Figma, "Icon and image"). */
 const TYPE_ICON: Readonly<Record<NphPopconfirmType, 'circle-question' | 'triangle-exclamation'>> = {
@@ -216,10 +209,8 @@ export class NphPopconfirm extends LitElement {
   private reported: readonly string[] = [];
   private valid = false;
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private openings = 0;
   /** The next close leaves the focus where the person put it. */
   private keepFocus = false;
@@ -346,10 +337,7 @@ export class NphPopconfirm extends LitElement {
     this.syncControls();
     found.setAttribute('aria-expanded', String(this.open));
     if (this.shown) {
-      this.resizeObserver?.disconnect();
-      this.observeSizes();
-      this.updateScrollTargets();
-      this.onViewportChange();
+      this.layer?.retarget(found);
     }
     this.requestUpdate();
   }
@@ -437,32 +425,6 @@ export class NphPopconfirm extends LitElement {
 
   private readonly onCancelClick = (): void => {
     this.giveUp('cancel-button');
-  };
-
-  /*
-   * Esc runs in the bubbling phase, after the controls inside: a control that used the key stops it
-   * or prevents its default, and the popconfirm stays open for that press.
-   */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !this.open || event.defaultPrevented) {
-      return;
-    }
-    /* With more than one open, the key is for the last one shown. */
-    if (shownPopconfirms.filter((popconfirm) => popconfirm.open).at(-1) !== this) {
-      return;
-    }
-    /* Esc closes the popconfirm only, not a dialog around it: its default is taken. */
-    event.stopPropagation();
-    event.preventDefault();
-    this.giveUp('escape');
-  };
-
-  /** A press outside the surface and its trigger closes it as Cancel, without moving the focus. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    const path = event.composedPath();
-    if (!path.includes(this) && (this.trigger === null || !path.includes(this.trigger))) {
-      this.giveUp('outside');
-    }
   };
 
   /** The focus went to another layer or to the page by code: it closes. A move to the trigger is its own click. */
@@ -596,31 +558,20 @@ export class NphPopconfirm extends LitElement {
 
   /* ----- the layer ------------------------------------------------------------ */
 
-  private observeSizes(): void {
-    const surface = this.surface;
-    if (this.trigger) this.resizeObserver?.observe(this.trigger);
-    if (surface) {
-      this.resizeObserver?.observe(surface);
-      /* The buttons grow when a label changes or an inner piece renders: the stacking is measured again. */
-      surface.querySelectorAll('.actions > *').forEach((button) => this.resizeObserver?.observe(button));
-    }
+  /** The buttons grow when a label changes or an inner piece renders: the stacking is measured again. */
+  private sizeTargets(): Element[] {
+    return [...(this.surface?.querySelectorAll('.actions > *') ?? [])];
   }
 
   private show(surface: HTMLElement): void {
     /* Opened again while it was leaving: the exit stops, and the focus rule runs again. */
-    const reopening = this.closeTimer !== undefined;
-    surface.inert = false;
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    const reopening = this.presence.enter(surface);
     if (!this.shown) {
       this.shown = true;
       /*
        * One layer at a time, as `nph-popover`: the one that opens takes the focus, and the focus
        * leaving the open one closes it as `other-layer`, also while its Confirm loads.
        */
-      shownPopconfirms.push(this);
       /* A flag left by a close that never reached the exit must not carry over to this opening. */
       this.keepFocus = false;
       try {
@@ -628,13 +579,19 @@ export class NphPopconfirm extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown);
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-      this.observeSizes();
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface,
+        anchor: this.trigger,
+        host: this,
+        observe: () => this.sizeTargets(),
+        isOpen: () => this.open,
+        inside: () => [this, this.trigger],
+        onDismiss: (reason) => this.giveUp(reason),
+        onReposition: () => {
+          const current = this.surface;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(surface);
       void this.focusInitial(surface, ++this.openings);
       /* The first style is the closed one; the next one starts the enter transition. */
@@ -654,21 +611,12 @@ export class NphPopconfirm extends LitElement {
   /** Starts the exit; the surface leaves the top layer when the exit ends. */
   private hide(surface: HTMLElement): void {
     surface.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) {
+    if (this.presence.leaving || !this.shown) {
       return;
     }
     this.returnFocus();
     /* Leaving: the surface is still in the top layer until the exit ends, but nothing in it takes focus or a click. */
-    surface.inert = true;
-    const duration = parseFloat(getComputedStyle(surface).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    this.presence.leave(surface, () => this.hideNow());
   }
 
   /**
@@ -690,20 +638,10 @@ export class NphPopconfirm extends LitElement {
   }
 
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
-    const position = shownPopconfirms.indexOf(this);
-    if (position >= 0) shownPopconfirms.splice(position, 1);
     const surface = this.surface;
     if (surface) {
       surface.removeAttribute('data-open');
@@ -715,35 +653,10 @@ export class NphPopconfirm extends LitElement {
     }
   }
 
-  /** Every ancestor of the trigger in the flat tree: the scroll of an element in a shadow root does not reach `window`. */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.trigger ?? this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
+  /** Placed again on the next frame: a scroll, a resize or a change of the content. */
   private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const surface = this.surface;
-      if (surface && this.shown) this.place(surface);
-    });
+    this.layer?.reposition();
   };
-
   /* ----- position ------------------------------------------------------------- */
 
   /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
@@ -785,6 +698,15 @@ export class NphPopconfirm extends LitElement {
     }
   }
 
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
+
   /**
    * On the side asked for, aligned to the trigger. When it does not fit there and the opposite
    * side has more room, it turns to the opposite one. It never leaves the window, and it is never
@@ -793,72 +715,26 @@ export class NphPopconfirm extends LitElement {
   private place(surface: HTMLElement): void {
     const trigger = this.trigger;
     if (trigger === null) return;
-    const anchor = trigger.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The trigger is scrolled out of the window: the surface goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    surface.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    const requested = oneOf(NPH_POPCONFIRM_SIDES, this.side) ? this.side : 'bottom';
+    const side = oneOf(NPH_POPCONFIRM_SIDES, this.side) ? this.side : 'bottom';
     const align = oneOf(NPH_POPCONFIRM_ALIGNMENTS, this.align) ? this.align : 'center';
     const margin = this.measure(surface, '--nph-layout-margin-compact');
-    surface.style.maxWidth = `${Math.max(view.width - 2 * margin, 0)}px`;
-    surface.style.top = '0px';
-    surface.style.left = '0px';
-    this.layoutActions();
-    const { width, height } = surface.getBoundingClientRect();
-
-    const room = (side: NphPopconfirmSide): number => {
-      const gap = this.gap(surface, side);
-      switch (side) {
-        case 'bottom':
-          return view.height - anchor.bottom - gap;
-        case 'top':
-          return anchor.top - gap;
-        case 'right':
-          return view.width - anchor.right - gap;
-        default:
-          return anchor.left - gap;
+    this.placing = position(trigger, surface, {
+      side,
+      align,
+      maxWidth: Math.max(document.documentElement.clientWidth - 2 * margin, 0),
+      prepare: () => this.layoutActions(),
+      gap: (candidate) => this.gap(surface, candidate),
+    }).then((placed) => {
+      if (!placed.visible || !this.shown || this.surface !== surface) return;
+      const rtl = getComputedStyle(trigger).direction === 'rtl';
+      if (this.arrow) {
+        const horizontalSide = placed.side === 'bottom' || placed.side === 'top';
+        this.placeArrow(surface, placed.side, align, rtl, placed, horizontalSide ? placed.pushed.x : placed.pushed.y);
       }
-    };
-    const need = requested === 'bottom' || requested === 'top' ? height : width;
-    const opposite = OPPOSITE[requested];
-    const roomRequested = room(requested);
-    const roomOpposite = room(opposite);
-    const side = roomRequested >= need || roomOpposite <= roomRequested ? requested : opposite;
-    const gap = this.gap(surface, side);
-
-    const rtl = getComputedStyle(trigger).direction === 'rtl';
-    /* `start` and `end` run along the inline axis on the top and bottom sides, and down the block axis on the others. */
-    const along = (anchorStart: number, anchorEnd: number, size: number, reverse: boolean): number => {
-      if (align === 'center') return anchorStart + (anchorEnd - anchorStart - size) / 2;
-      return (align === 'start') === !reverse ? anchorStart : anchorEnd - size;
-    };
-    const horizontalSide = side === 'bottom' || side === 'top';
-    let x: number;
-    let y: number;
-    if (horizontalSide) {
-      x = along(anchor.left, anchor.right, width, rtl);
-      y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - height;
-    } else {
-      x = side === 'right' ? anchor.right + gap : anchor.left - gap - width;
-      y = along(anchor.top, anchor.bottom, height, false);
-    }
-    const ideal = { x, y };
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    const style = getComputedStyle(surface);
-    surface.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    surface.style.top = `${y - parseFloat(style.marginTop)}px`;
-
-    if (this.arrow) {
-      this.placeArrow(surface, side, align, rtl, { width, height }, horizontalSide ? ideal.x - x : ideal.y - y);
-    }
-    if (this.resolvedSide !== side) {
-      this.resolvedSide = side;
-    }
+      if (this.resolvedSide !== placed.side) {
+        this.resolvedSide = placed.side;
+      }
+    });
   }
 
   /**

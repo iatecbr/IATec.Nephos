@@ -13,5 +13,8 @@
   },
   "scripts": {
     "typecheck:core": "tsc --project tsconfig.core.json"
+  },
+  "devDependencies": {
+    "@floating-ui/dom": "^1.8.0"
   }
 }

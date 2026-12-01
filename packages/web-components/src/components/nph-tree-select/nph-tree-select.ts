@@ -40,7 +40,7 @@ import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { createTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
-import { isComposing, isRTL, revealActive } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, isComposing, isRTL, position, revealActive, type Layer } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-badge/nph-badge';
 import '../nph-icon/nph-icon';
@@ -200,15 +200,13 @@ export class NphTreeSelect extends LitElement {
   private readonly uid = `nts${String(nextUid++)}`;
   private readonly labelObserver = new MutationObserver(() => this.syncName());
   private readonly labelsHeard = new Set<Element>();
-  private readonly scrollTargets: EventTarget[] = [];
-  private resizeObserver: ResizeObserver | undefined;
   private current = '';
   private currentValues: string[] = [];
   private dirty = false;
   private valid = false;
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private reported = '';
   private settled = false;
   private warnedNoName = false;
@@ -629,10 +627,7 @@ export class NphTreeSelect extends LitElement {
   }
 
   private show(panel: HTMLElement): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    this.presence.enter(panel);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -640,12 +635,27 @@ export class NphTreeSelect extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(this.onViewportChange);
-      this.resizeObserver.observe(this);
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface: panel,
+        /* Only the field itself is watched for size, as before. */
+        observeSurface: false,
+        observe: () => [this],
+        anchor: null,
+        host: this,
+        /* The Escape is handled by the field's own keydown, which closes the panel only, not a dialog around the field. */
+        escapeKeys: [],
+        isOpen: () => this.open,
+        /* A press outside the field and the panel closes the panel and keeps the value. */
+        inside: () => [this],
+        onDismiss: () => this.closePanel(),
+        onReposition: () => {
+          const current = this.panel;
+          if (current && this.shown) {
+            this.place(current);
+            this.measureCut();
+          }
+        },
+      });
       this.place(panel);
       /* The first style is the closed one; the next one starts the enter transition. */
       void panel.offsetWidth;
@@ -654,33 +664,16 @@ export class NphTreeSelect extends LitElement {
     }
     panel.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the panel leaves the top layer when the exit ends. */
   private hide(panel: HTMLElement): void {
     panel.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) return;
-    const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    if (this.presence.leaving || !this.shown) return;
+    this.presence.leave(panel, () => this.hideNow(), false);
   }
-
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
     const panel = this.panel;
     if (panel) {
@@ -692,76 +685,33 @@ export class NphTreeSelect extends LitElement {
       }
     }
   }
-
-  /** Every ancestor in the flat tree: the scroll of an element inside a shadow root does not reach `window`. */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) target.removeEventListener('scroll', this.onViewportChange, true);
-    this.scrollTargets.length = 0;
-  }
-
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const panel = this.panel;
-      if (panel && this.shown) {
-        this.place(panel);
-        this.measureCut();
-      }
-    });
-  };
-
   /** The distance to the field, carried by the margin of the side that faces it, in pixels. */
   private gap(panel: HTMLElement, side: 'top' | 'bottom'): number {
     panel.setAttribute('data-side', side);
     const style = getComputedStyle(panel);
     return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
   }
-
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /** Below the field, aligned to its start, with its width (the token is the minimum); above it when it does not fit below. */
   private place(panel: HTMLElement): void {
     const control = this.renderRoot.querySelector<HTMLElement>('.control');
     if (control === null) return;
-    const anchor = control.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    panel.style.visibility = visible ? '' : 'hidden';
-    if (!visible) return;
-    panel.style.width = `${anchor.width}px`;
-    panel.style.top = '0px';
-    panel.style.left = '0px';
-    const { width, height } = panel.getBoundingClientRect();
-    const below = view.height - anchor.bottom - this.gap(panel, 'bottom') - height;
-    const above = anchor.top - this.gap(panel, 'top') - height;
-    const side = below >= 0 || below >= above ? 'bottom' : 'top';
-    const gap = this.gap(panel, side);
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    let x = rtl ? anchor.right - width : anchor.left;
-    let y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - height;
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    const style = getComputedStyle(panel);
-    panel.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    panel.style.top = `${y - parseFloat(style.marginTop)}px`;
+    this.placing = position(control, panel, {
+      side: 'bottom',
+      align: 'start',
+      gap: (candidate) => this.gap(panel, candidate as 'top' | 'bottom'),
+      /* The panel takes the width of the field. */
+      prepare: () => {
+        panel.style.width = `${control.getBoundingClientRect().width}px`;
+      },
+    }).then(() => undefined);
   }
-
-  /** A press outside the field and the panel closes the panel and keeps the value. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this)) this.closePanel();
-  };
-
   /** The focus left the piece (Tab, a click elsewhere, code): the panel closes without choosing. */
   private readonly onFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;

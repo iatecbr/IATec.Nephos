@@ -88,6 +88,7 @@ import type { DisclosurePhase } from '../nph-collapsible/nph-collapsible.disclos
 import { isCoreName } from '../nph-icon/nph-icon.icons';
 import type { NphInput } from '../nph-input/nph-input';
 import sidebarCss from './nph-sidebar.css?inline';
+import { bindLayer, position, type Layer } from '@iatec/nephos-behaviors/dom';
 
 const TAG = 'nph-sidebar';
 
@@ -325,9 +326,8 @@ export class NphSidebar extends LitElement {
   private shown = false;
   private closeTimer: number | undefined;
   private returnFocus: Element | null = null;
-  /* The flyout panels: listeners while any is open. */
-  private listening = false;
-  private frame: number | undefined;
+  /* The flyout panels: bound while any is open. */
+  private layer: Layer | undefined;
   /* After the mode changes, the collapse button is drawn anew: the focus goes back to it. */
   private refocusToggle = false;
   private previousMode: NphSidebarMode | undefined;
@@ -736,54 +736,30 @@ export class NphSidebar extends LitElement {
     }
   };
 
-  /** A press outside the panels and their openers closes them. */
-  private readonly onDocumentPointerdown = (event: Event): void => {
-    const inside = event.composedPath().some((node) => {
-      return node instanceof HTMLElement && (node.classList.contains('flyout') || node.hasAttribute('data-opener'));
-    });
-    if (!inside) {
-      this.closeFlyouts();
-    }
-  };
-
-  private readonly onViewportChange = (event?: Event): void => {
-    /* A panel scrolling its own options does not move it. */
-    if (event?.type === 'scroll' && event.target instanceof HTMLElement && event.target.classList.contains('flyout')) {
-      return;
-    }
-    if (this.frame !== undefined) {
-      return;
-    }
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      this.placeFlyouts();
-    });
-  };
-
   private startListening(): void {
-    if (this.listening) {
+    if (this.layer !== undefined) {
       return;
     }
-    this.listening = true;
-    document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.addEventListener('scroll', this.onViewportChange, true);
-    window.addEventListener('resize', this.onViewportChange);
+    this.layer = bindLayer({
+      surface: this,
+      /* Only the window and the scrolling ancestors move the panels; no element is observed. */
+      observeSurface: false,
+      anchor: null,
+      host: this,
+      /* Esc is not the layer's: `onKeydown` and `onCancel` close the innermost panel and give the focus back to its opener. */
+      isOpen: () => false,
+      /* A press outside the panels and their openers closes them. */
+      inside: () => [...this.flyouts, ...this.renderRoot.querySelectorAll<HTMLElement>('[data-opener]')],
+      /* A panel scrolling its own options does not move it. */
+      ignoreScroll: (event) => event.target instanceof HTMLElement && event.target.classList.contains('flyout'),
+      onDismiss: () => this.closeFlyouts(),
+      onReposition: () => this.placeFlyouts(),
+    });
   }
-
   private stopListening(): void {
-    if (!this.listening) {
-      return;
-    }
-    this.listening = false;
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
-      this.frame = undefined;
-    }
+    this.layer?.release();
+    this.layer = undefined;
   }
-
   /* ----- the panel menu: which blocks are open (DSA-76, P124) ------------------- */
 
   private static groupKey(row: Row & { kind: 'group' }): string {
@@ -1162,46 +1138,54 @@ export class NphSidebar extends LitElement {
     }
   }
 
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panels where they belong. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /**
    * Next to the opener, `space/inline` to the side (the margin of the panel carries it), top
    * aligned; on the other side when it does not fit; always inside the window, and the panel
    * scrolls only when it is taller than the window.
    */
   private placeFlyouts(): void {
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
+    /* One after the other: the opener of a panel may be inside the panel before it, which must be in place first. */
+    let placed: Promise<unknown> = this.placing;
     for (const panel of this.flyouts) {
       const opener = this.opener(panel.getAttribute('data-for') ?? '');
       if (opener === null) {
         continue;
       }
-      const anchor = opener.getBoundingClientRect();
-      const scrollTop = panel.scrollTop;
-      panel.style.maxBlockSize = '';
-      panel.style.overflowY = '';
-      panel.style.top = '0px';
-      panel.style.left = '0px';
-      const { width, height } = panel.getBoundingClientRect();
-      const style = getComputedStyle(panel);
-      const gap = parseFloat(style.marginTop) || 0;
-      const rtl = getComputedStyle(opener).direction === 'rtl';
-      const toEnd = rtl ? anchor.left - gap - width : anchor.right + gap;
-      const toStart = rtl ? anchor.right + gap : anchor.left - gap - width;
-      const fitsEnd = rtl ? toEnd >= 0 : toEnd + width <= view.width;
-      let x = fitsEnd ? toEnd : toStart;
-      let shownHeight = height;
-      if (height > view.height) {
-        panel.style.maxBlockSize = `${view.height}px`;
-        panel.style.overflowY = 'auto';
-        panel.scrollTop = scrollTop;
-        shownHeight = view.height;
-      }
-      x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-      const y = Math.min(Math.max(anchor.top, 0), Math.max(view.height - shownHeight, 0));
-      panel.style.left = `${x - (parseFloat(style.marginLeft) || 0)}px`;
-      panel.style.top = `${y - gap}px`;
+      const viewHeight = (): number => document.documentElement.clientHeight;
+      placed = placed.then(() => {
+        const scrollTop = panel.scrollTop;
+        return position(opener, panel, {
+          /* The end side of the opener: the right in a line that runs left to right. */
+          side: getComputedStyle(opener).direction === 'rtl' ? 'left' : 'right',
+          align: 'start',
+          /* A flyout is clamped to the window, never hidden with its opener. */
+          visibleFor: null,
+          gap: () => parseFloat(getComputedStyle(panel).marginTop) || 0,
+          /* Top aligned with the opener, and inside the window. */
+          along: ({ anchor, height }) => Math.min(Math.max(anchor.y, 0), Math.max(viewHeight() - Math.min(height, viewHeight()), 0)),
+          prepare: () => {
+            panel.style.maxBlockSize = '';
+            panel.style.overflowY = '';
+          },
+          fit: ({ height }) => {
+            if (height > viewHeight()) {
+              panel.style.maxBlockSize = `${viewHeight()}px`;
+              panel.style.overflowY = 'auto';
+              panel.scrollTop = scrollTop;
+            }
+          },
+        });
+      });
     }
+    this.placing = placed.then(() => undefined);
   }
-
   /* ----- drawing --------------------------------------------------------------- */
 
   private renderLogo(collapsed: boolean): TemplateResult | typeof nothing {

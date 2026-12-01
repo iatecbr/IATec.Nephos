@@ -45,6 +45,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 
 import '../nph-icon/nph-icon';
 import { isCoreName } from '../nph-icon/nph-icon.icons';
+import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import styles from './nph-hover-card.css?inline';
 
 const TAG = 'nph-hover-card';
@@ -158,14 +159,12 @@ export class NphHoverCard extends LitElement {
   /** The pointer rests on the link: the card opens when the wait ends. */
   private waitTimer: number | undefined;
   private closeTimer: number | undefined;
-  private exitTimer: number | undefined;
-  private frame: number | undefined;
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private reported = '';
-  private resizeObserver: ResizeObserver | undefined;
   /** Tells when an ancestor with `overflow` clips the link out of sight, which the window check cannot see. */
   private intersectionObserver: IntersectionObserver | undefined;
   private linkClipped = false;
-  private readonly scrollTargets: EventTarget[] = [];
 
   constructor() {
     super();
@@ -198,10 +197,6 @@ export class NphHoverCard extends LitElement {
     this.overCard = false;
     this.hasFocus = false;
     this.dismissed = false;
-    if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
-      this.frame = undefined;
-    }
   }
 
   private get card(): HTMLElement | null {
@@ -423,20 +418,6 @@ export class NphHoverCard extends LitElement {
     this.sync(true);
   };
 
-  /* Esc, only while shown, in the capture phase: the dialog around does not close with it. */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) {
-      return;
-    }
-    /* Dismissed only while something still holds it: Esc during the close delay has nothing to wait out. */
-    this.dismissed = this.present;
-    this.cancelWait();
-    this.cancelClose();
-    this.open = false;
-    event.stopPropagation();
-    event.preventDefault();
-  };
-
   /* ----- showing and hiding ------------------------------------------------ */
 
   private syncVisibility(): void {
@@ -456,10 +437,7 @@ export class NphHoverCard extends LitElement {
   }
 
   private show(card: HTMLElement): void {
-    if (this.exitTimer !== undefined) {
-      clearTimeout(this.exitTimer);
-      this.exitTimer = undefined;
-    }
+    this.presence.enter(card);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -467,13 +445,27 @@ export class NphHoverCard extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(this.onViewportChange);
       const link = this.link;
-      if (link) this.resizeObserver.observe(link);
-      this.resizeObserver.observe(card);
+      /* Esc, only while shown, in the capture phase: the dialog around does not close with it. */
+      this.layer = bindLayer({
+        surface: card,
+        anchor: link,
+        host: this,
+        escape: 'capture',
+        outside: false,
+        isOpen: () => this.open,
+        onDismiss: () => {
+          /* Dismissed only while something still holds it: Esc during the close delay has nothing to wait out. */
+          this.dismissed = this.present;
+          this.cancelWait();
+          this.cancelClose();
+          this.open = false;
+        },
+        onReposition: () => {
+          const current = this.card;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.linkClipped = false;
       if (link && typeof IntersectionObserver !== 'undefined') {
         this.intersectionObserver = new IntersectionObserver((entries) => {
@@ -482,12 +474,11 @@ export class NphHoverCard extends LitElement {
           const clipped = !last.isIntersecting;
           if (clipped !== this.linkClipped) {
             this.linkClipped = clipped;
-            this.onViewportChange();
+            this.layer?.reposition();
           }
         });
         this.intersectionObserver.observe(link);
       }
-      this.updateScrollTargets();
       this.place(card);
       /* The first style is opacity 0; the next one starts the enter transition. */
       void card.offsetWidth;
@@ -496,36 +487,19 @@ export class NphHoverCard extends LitElement {
     }
     card.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the card leaves the top layer when the exit ends. */
   private hide(card: HTMLElement): void {
     card.removeAttribute('data-open');
-    if (this.exitTimer !== undefined) {
+    if (this.presence.leaving) {
       return;
     }
-    const duration = Number.parseFloat(getComputedStyle(card).transitionDuration) * 1000;
-    const finish = (): void => {
-      this.exitTimer = undefined;
-      this.hideNow();
-    };
-    if (!(duration > 0)) {
-      finish();
-      return;
-    }
-    this.exitTimer = window.setTimeout(finish, duration);
+    /* The pointer may still go from the link to the card while it leaves: it is not inert. */
+    this.presence.leave(card, () => this.hideNow(), false);
   }
-
   private hideNow(): void {
-    if (this.exitTimer !== undefined) {
-      clearTimeout(this.exitTimer);
-      this.exitTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.intersectionObserver?.disconnect();
     this.intersectionObserver = undefined;
     this.linkClipped = false;
@@ -540,37 +514,7 @@ export class NphHoverCard extends LitElement {
       }
     }
   }
-
   /* ----- placement ---------------------------------------------------------- */
-
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.link;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      /* The flat tree: a slotted node goes through its slot, inside the shadow root around it. */
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const card = this.card;
-      if (card && this.shown) this.place(card);
-    });
-  };
 
   /** The margin that carries the distance to the link, per side, read back in pixels. */
   private gap(card: HTMLElement, side: NphHoverCardSide): number {
@@ -608,104 +552,66 @@ export class NphHoverCard extends LitElement {
   private place(card: HTMLElement): void {
     const link = this.link;
     if (link === null) return;
-    const anchor = link.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The link is scrolled out of the window, or clipped by a scrolling ancestor: the card goes with it, not stuck to the edge. */
-    const visible =
-      !this.linkClipped && anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    card.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    /* Measure at the origin first: the size does not depend on where it sits. */
-    card.style.top = '0px';
-    card.style.left = '0px';
-    const { width, height } = card.getBoundingClientRect();
-
-    const room = (side: NphHoverCardSide): number => {
-      const needed = (side === 'top' || side === 'bottom' ? height : width) + this.gap(card, side);
-      const free = {
-        top: anchor.top,
-        bottom: view.height - anchor.bottom,
-        left: anchor.left,
-        right: view.width - anchor.right,
-      }[side];
-      return free - needed;
-    };
-
     const preferred = this.side;
-    let side: NphHoverCardSide = preferred;
-    if (room(preferred) < 0) {
-      const opposite = OPPOSITE[preferred];
-      if (room(opposite) >= 0) {
-        side = opposite;
-      } else {
-        /* Neither fits: the side with the most room. */
-        side = NPH_HOVER_CARD_SIDES.reduce((best, next) => (room(next) > room(best) ? next : best), preferred);
-      }
-    }
-
-    const style = getComputedStyle(card);
-    const gap = this.gap(card, side);
     /* The tokens are in `rem`: the probe gives them back in pixels. */
-    const probe = card.querySelector('.probe')?.getBoundingClientRect();
-    const inset = probe?.width ?? 0;
-    const arrowWidth = probe?.height ?? 0;
-    const rtl = style.direction === 'rtl';
-    const cx = anchor.left + anchor.width / 2;
-    const cy = anchor.top + anchor.height / 2;
-    /*
-     * Along the link (D-2 of DSA-68): without the arrow the card centers on the link, like Radix
-     * `align=center`; with the arrow its tip sits on the center of the link, `arrow-inset` from the
-     * card corner, so the corner is `shift` from the center, mirrored in right-to-left writing.
-     */
-    const shiftAlong = (length: number): number => (this.arrow ? inset + arrowWidth / 2 : length / 2);
-    let x: number;
-    let y: number;
-    if (side === 'top' || side === 'bottom') {
-      const shift = shiftAlong(width);
-      x = rtl ? cx + shift - width : cx - shift;
-      y = side === 'top' ? anchor.top - gap - height : anchor.bottom + gap;
-    } else {
-      y = cy - shiftAlong(height);
-      x = side === 'left' ? anchor.left - gap - width : anchor.right + gap;
-    }
-    /* Never outside the window; the margin box starts at `top`/`left`, so add the margin back. */
-    const beside = { x, y };
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    /*
-     * No side fits: the clamp may slide the card over the link, which then cannot be clicked. The link
-     * wins: the card stays beside it and the window cuts what does not fit (D-4 of P112).
-     */
-    const covers = x < anchor.right && x + width > anchor.left && y < anchor.bottom && y + height > anchor.top;
-    if (covers) {
-      if (side === 'top' || side === 'bottom') {
-        y = beside.y;
-      } else {
-        x = beside.x;
-      }
-    }
-    card.style.left = `${String(x - Number.parseFloat(style.marginLeft))}px`;
-    card.style.top = `${String(y - Number.parseFloat(style.marginTop))}px`;
-    card.setAttribute('data-side', side);
-
-    if (this.arrow) {
+    const probe = (): { inset: number; arrowWidth: number } => {
+      const box = card.querySelector('.probe')?.getBoundingClientRect();
+      return { inset: box?.width ?? 0, arrowWidth: box?.height ?? 0 };
+    };
+    this.placing = position(link, card, {
+      side: preferred,
+      align: 'center',
+      fallbacks: [OPPOSITE[preferred], ...NPH_HOVER_CARD_SIDES.filter((side) => side !== preferred && side !== OPPOSITE[preferred])],
+      gap: (candidate) => this.gap(card, candidate),
+      /* The link is scrolled out of the window, or clipped by a scrolling ancestor: the card goes with it, not stuck to the edge. */
+      hidden: () => this.linkClipped,
       /*
-       * The arrow stays on the center of the link when the window pushed the card, inside the
-       * corners. Its box is positioned from the padding edge of the card, so the border comes off.
+       * Along the link (D-2 of DSA-68): without the arrow the card centers on the link, like Radix
+       * `align=center`; with the arrow its tip sits on the center of the link, `arrow-inset` from the
+       * card corner, so the corner is `shift` from the center, mirrored in right-to-left writing.
        */
-      const border = Number.parseFloat(style.borderTopWidth) || 0;
-      const radius = Number.parseFloat(style.borderTopLeftRadius) || 0;
-      const length = side === 'top' || side === 'bottom' ? width : height;
-      const center = side === 'top' || side === 'bottom' ? cx - x : cy - y;
-      const min = Math.max(radius - border, 0);
-      const max = Math.max(length - 2 * border - radius - arrowWidth, min);
-      const along = Math.min(Math.max(center - border - arrowWidth / 2, min), max);
-      this.drawArrow(card, side, along);
-    }
+      along: ({ anchor, width, height, side, rtl }) => {
+        const { inset, arrowWidth } = probe();
+        const shiftAlong = (length: number): number => (this.arrow ? inset + arrowWidth / 2 : length / 2);
+        if (side === 'top' || side === 'bottom') {
+          const cx = anchor.x + anchor.width / 2;
+          const shift = shiftAlong(width);
+          return rtl ? cx + shift - width : cx - shift;
+        }
+        return anchor.y + anchor.height / 2 - shiftAlong(height);
+      },
+      /* No side fits: the link wins, the card stays beside it and the window cuts what does not fit (D-4 of P112). */
+      keepClear: true,
+    }).then((placed) => {
+      if (!placed.visible || !this.shown || this.card !== card) return;
+      card.setAttribute('data-side', placed.side);
+      if (this.arrow) {
+        /*
+         * The arrow stays on the center of the link when the window pushed the card, inside the
+         * corners. Its box is positioned from the padding edge of the card, so the border comes off.
+         */
+        const style = getComputedStyle(card);
+        const { arrowWidth } = probe();
+        const anchor = link.getBoundingClientRect();
+        const border = Number.parseFloat(style.borderTopWidth) || 0;
+        const radius = Number.parseFloat(style.borderTopLeftRadius) || 0;
+        const vertical = placed.side === 'top' || placed.side === 'bottom';
+        const length = vertical ? placed.width : placed.height;
+        const center = vertical ? anchor.left + anchor.width / 2 - placed.x : anchor.top + anchor.height / 2 - placed.y;
+        const min = Math.max(radius - border, 0);
+        const max = Math.max(length - 2 * border - radius - arrowWidth, min);
+        const along = Math.min(Math.max(center - border - arrowWidth / 2, min), max);
+        this.drawArrow(card, placed.side, along);
+      }
+    });
   }
-
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the card where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /* ----- render -------------------------------------------------------------- */
 
   private readonly onMediaChange = (event: Event): void => {

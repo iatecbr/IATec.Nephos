@@ -61,7 +61,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { LISTBOX_PAGE_STEP, createTypeahead, findTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
-import { isComposing, revealActive } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, isComposing, position, revealActive, type Layer } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-avatar/nph-avatar';
 import '../nph-icon/nph-icon';
@@ -188,8 +188,6 @@ export class NphSelect extends LitElement implements NphOptionOwner {
       this.optionsChanged();
     }
   });
-  private readonly scrollTargets: EventTarget[] = [];
-  private resizeObserver: ResizeObserver | undefined;
   private current = '';
   /** Chosen by the person or set by code: the `value` attribute no longer applies. */
   private dirty = false;
@@ -201,8 +199,8 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   private pointerAt: [number, number] | null = null;
   /** The list is in the top layer: from `showPopover()` until the exit transition ends. */
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   /** The typed search, on the timers of the window the select lives in (P145). */
   private readonly typedSearch = createTypeahead({
     timeout: TYPEAHEAD_MS,
@@ -646,20 +644,10 @@ export class NphSelect extends LitElement implements NphOptionOwner {
     this.closeList();
   };
 
-  /** A press outside the select closes the list without choosing. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this)) {
-      this.closeList();
-    }
-  };
-
   /* --- The layer ------------------------------------------------------------------ */
 
   private show(list: HTMLElement): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    this.presence.enter(list);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -667,12 +655,24 @@ export class NphSelect extends LitElement implements NphOptionOwner {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(this.onViewportChange);
-      this.resizeObserver.observe(this);
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface: list,
+        /* Only the select itself is watched for size, as before. */
+        observeSurface: false,
+        observe: () => [this],
+        anchor: null,
+        host: this,
+        /* The Escape is handled by the trigger's own keydown, which closes the list only, not a dialog around the select. */
+        escapeKeys: [],
+        isOpen: () => this.open,
+        /* A press outside the select closes the list without choosing. */
+        inside: () => [this],
+        onDismiss: () => this.closeList(),
+        onReposition: () => {
+          const current = this.list;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(list);
       /* The first style is the closed one; the next one starts the enter transition. */
       void list.offsetWidth;
@@ -681,35 +681,18 @@ export class NphSelect extends LitElement implements NphOptionOwner {
     }
     list.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the list leaves the top layer when the exit ends. */
   private hide(list: HTMLElement): void {
     list.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) {
+    if (this.presence.leaving || !this.shown) {
       return;
     }
-    const duration = parseFloat(getComputedStyle(list).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    this.presence.leave(list, () => this.hideNow(), false);
   }
-
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
     const list = this.list;
     if (list) {
@@ -721,76 +704,33 @@ export class NphSelect extends LitElement implements NphOptionOwner {
       }
     }
   }
-
-  /**
-   * Every ancestor in the flat tree, as in `nph-tooltip`: the scroll of an element inside
-   * a shadow root does not reach `window`, so each ancestor and each root listens.
-   */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      /* The flat tree: a slotted node goes through its slot, inside the shadow root around it. */
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const list = this.list;
-      if (list && this.shown) this.place(list);
-    });
-  };
-
   /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
   private gap(list: HTMLElement, side: 'top' | 'bottom'): number {
     list.setAttribute('data-side', side);
     const style = getComputedStyle(list);
     return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
   }
-
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the list where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /** Below the trigger, with its width; above it when it does not fit below and fits above (P91). */
   private place(list: HTMLElement): void {
     const trigger = this.trigger;
     if (trigger === null) return;
-    const anchor = trigger.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The trigger is scrolled out of the window: the list goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    list.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    list.style.width = `${anchor.width}px`;
-    list.style.top = '0px';
-    list.style.left = '0px';
-    const { height } = list.getBoundingClientRect();
-    const below = view.height - anchor.bottom - this.gap(list, 'bottom') - height;
-    const above = anchor.top - this.gap(list, 'top') - height;
-    const side = below >= 0 || below >= above ? 'bottom' : 'top';
-    const gap = this.gap(list, side);
-    let y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - height;
-    let x = anchor.left;
-    x = Math.min(Math.max(x, 0), Math.max(view.width - anchor.width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    const style = getComputedStyle(list);
-    list.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    list.style.top = `${y - parseFloat(style.marginTop)}px`;
+    this.placing = position(trigger, list, {
+      side: 'bottom',
+      align: 'start',
+      gap: (candidate) => this.gap(list, candidate as 'top' | 'bottom'),
+      /* The list takes the width of the trigger. */
+      prepare: () => {
+        list.style.width = `${trigger.getBoundingClientRect().width}px`;
+      },
+    }).then(() => undefined);
   }
-
   /** The active option comes into the view of the list, without scrolling the page. */
   private revealActive(): void {
     const scroller = this.scroller;

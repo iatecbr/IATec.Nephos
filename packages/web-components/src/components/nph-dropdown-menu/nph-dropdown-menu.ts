@@ -59,7 +59,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { isComposing } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, isComposing, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-avatar/nph-avatar';
@@ -268,10 +268,8 @@ export class NphDropdownMenu extends LitElement {
   private valid = false;
   private groups: Group[] = [];
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   /** Where the focus goes once the panel is shown: the first or the last item. */
   private pendingFocus: 'first' | 'last' | null = null;
   /** The typed search of the open menu (P145). */
@@ -351,12 +349,7 @@ export class NphDropdownMenu extends LitElement {
     found.setAttribute('aria-expanded', String(this.open));
     /* A new trigger while open: the panel follows its size and the scroll of its ancestors. */
     if (this.shown) {
-      this.resizeObserver?.disconnect();
-      this.resizeObserver?.observe(found);
-      const panel = this.panel;
-      if (panel) this.resizeObserver?.observe(panel);
-      this.updateScrollTargets();
-      this.onViewportChange();
+      this.layer?.retarget(found);
     }
     this.requestUpdate();
   }
@@ -463,26 +456,6 @@ export class NphDropdownMenu extends LitElement {
       scroller.scrollTop += item.bottom - box.bottom;
     }
   }
-
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    /* During the exit the menu is already closed: a second Esc reaches the page. */
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !this.open) {
-      return;
-    }
-    /* Esc closes the menu only, not a dialog around it (P77 item 4). */
-    event.stopPropagation();
-    event.preventDefault();
-    const inside = this.renderRoot.contains(this.shadowRoot?.activeElement ?? null);
-    this.close(inside);
-  };
-
-  /** A press outside the menu and its trigger closes it, without moving the focus. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    const path = event.composedPath();
-    if (!path.includes(this) && (this.trigger === null || !path.includes(this.trigger))) {
-      this.close(false);
-    }
-  };
 
   /** The focus left the menu (Tab, a click elsewhere, code): it closes. A move to the trigger is its click. */
   private onFocusout(event: FocusEvent): void {
@@ -784,10 +757,7 @@ export class NphDropdownMenu extends LitElement {
   /* ----- the layer ------------------------------------------------------------ */
 
   private show(panel: HTMLElement): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    this.presence.enter(panel);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -795,55 +765,52 @@ export class NphDropdownMenu extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown, true);
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-      if (this.trigger) this.resizeObserver.observe(this.trigger);
-      /* The panel too: inner pieces that render after the first measure make it grow. */
-      this.resizeObserver.observe(panel);
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface: panel,
+        anchor: this.trigger,
+        host: this,
+        /* Esc closes the menu only, not a dialog around it (P77 item 4). During the exit a second Esc reaches the page. */
+        escape: 'capture',
+        escapeKeys: ['Escape', 'Esc'],
+        isOpen: () => this.open,
+        inside: () => [this, this.trigger],
+        /* The panel scrolling its own items does not move it. */
+        ignoreScroll: (event) => event.type === 'scroll' && event.target === this.panel,
+        onDismiss: (reason) => {
+          if (reason === 'outside') {
+            this.close(false);
+            return;
+          }
+          const inside = this.renderRoot.contains(this.shadowRoot?.activeElement ?? null);
+          this.close(inside);
+        },
+        onReposition: () => {
+          const current = this.panel;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(panel);
       /* The first style is the closed one; the next one starts the enter transition. */
       void panel.offsetWidth;
     } else {
       this.place(panel);
       /* New content may still be rendering its inner pieces: measure again on the next frame. */
-      this.onViewportChange();
+      this.layer?.reposition();
     }
     panel.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the panel leaves the top layer when the exit ends. */
   private hide(panel: HTMLElement): void {
     panel.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) {
+    if (this.presence.leaving || !this.shown) {
       return;
     }
-    const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    this.presence.leave(panel, () => this.hideNow(), false);
   }
-
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
     const panel = this.panel;
     if (panel) {
@@ -855,49 +822,19 @@ export class NphDropdownMenu extends LitElement {
       }
     }
   }
-
-  /**
-   * Every ancestor of the trigger in the flat tree, as in `nph-tooltip`: the scroll of an
-   * element inside a shadow root does not reach `window`, so each ancestor and each root listens.
-   */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.trigger ?? this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
-  private readonly onViewportChange = (event?: unknown): void => {
-    const scrolled = event instanceof Event ? event : undefined;
-    /* The panel scrolling its own items does not move it. */
-    if (scrolled?.type === 'scroll' && scrolled.target === this.panel) return;
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const panel = this.panel;
-      if (panel && this.shown) this.place(panel);
-    });
-  };
-
   /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
   private gap(panel: HTMLElement, side: 'top' | 'bottom'): number {
     panel.setAttribute('data-side', side);
     const style = getComputedStyle(panel);
     return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
   }
-
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
   /**
    * Below the trigger, aligned to its start edge or, with `align="end"`, to its end edge; above it when it does not fit below and
    * fits above. When it fits on neither side, it takes the side with more room and scrolls.
@@ -905,48 +842,28 @@ export class NphDropdownMenu extends LitElement {
   private place(panel: HTMLElement): void {
     const trigger = this.trigger;
     if (trigger === null) return;
-    const anchor = trigger.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The trigger is scrolled out of the window: the panel goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    panel.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
     /* Measuring drops the scroll limits; the scroll position comes back after it. */
     const scrollTop = panel.scrollTop;
-    panel.style.maxHeight = '';
-    panel.style.overflowY = '';
-    /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
-    panel.style.maxWidth = `${view.width}px`;
-    panel.style.top = '0px';
-    panel.style.left = '0px';
-    const { width, height } = panel.getBoundingClientRect();
-    const roomBelow = view.height - anchor.bottom - this.gap(panel, 'bottom');
-    const roomAbove = anchor.top - this.gap(panel, 'top');
-    const side = roomBelow >= height || (roomAbove < height && roomBelow >= roomAbove) ? 'bottom' : 'top';
-    const room = side === 'bottom' ? roomBelow : roomAbove;
-    const gap = this.gap(panel, side);
-    let shownHeight = height;
-    if (height > room) {
-      /* Only a menu taller than the room scrolls: a scrolling box clips the focus halo (P92). */
-      panel.style.maxHeight = `${Math.max(room, 0)}px`;
-      panel.style.overflowY = 'auto';
-      panel.scrollTop = scrollTop;
-      shownHeight = panel.getBoundingClientRect().height;
-    }
-    const rtl = getComputedStyle(trigger).direction === 'rtl';
-    /* The edges are logical: the start is the left in left-to-right writing and the right in right-to-left. */
-    const fromLeft = (this.align === 'end') === rtl;
-    let x = fromLeft ? anchor.left : anchor.right - width;
-    let y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - shownHeight;
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - shownHeight, 0));
-    const style = getComputedStyle(panel);
-    panel.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    panel.style.top = `${y - parseFloat(style.marginTop)}px`;
+    this.placing = position(trigger, panel, {
+      side: 'bottom',
+      align: this.align === 'end' ? 'end' : 'start',
+      gap: (candidate) => this.gap(panel, candidate as 'top' | 'bottom'),
+      /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
+      maxWidth: document.documentElement.clientWidth,
+      prepare: () => {
+        panel.style.maxHeight = '';
+        panel.style.overflowY = '';
+      },
+      fit: ({ room, height }) => {
+        if (height > room) {
+          /* Only a menu taller than the room scrolls: a scrolling box clips the focus halo (P92). */
+          panel.style.maxHeight = `${Math.max(room, 0)}px`;
+          panel.style.overflowY = 'auto';
+          panel.scrollTop = scrollTop;
+        }
+      },
+    }).then(() => undefined);
   }
-
   /* ----- drawing -------------------------------------------------------------- */
 
   /** The light icon at rest and its solid twin, which the CSS shows on hover (rule of 21-10-2026). */
