@@ -4,7 +4,8 @@
  * First it checks the configuration itself: each probe below is fed to cspell
  * on stdin under the path it names, so `cspell.config.yaml` applies to it as
  * to a real file. A probe with `expect` must report those words; a probe
- * without it must pass. The probes guard the exclusions: code and quotations
+ * without it must pass; one with `ignored` must be skipped by `ignorePaths`, which cspell
+ * answers with "No files found to check (1 skipped)". The probes guard the exclusions: code and quotations
  * stay out, while the text of a template literal, of a json block of a task
  * and of a design.md list item with a space stays in.
  *
@@ -146,6 +147,20 @@ const PROBES = [
     text: 'x:\n  use: "Choose {colour: red} for the text."\n  note: \'A {centre: top} rule.\'\n',
     expect: ['colour', 'centre'],
   },
+  { name: 'Angular package, hand-written code', path: 'packages/angular/src/probe.ts', text: 'console.error(`Invalid colour: ${value}`);\n', expect: ['colour'] },
+  {
+    name: 'Angular package, generated directive',
+    path: 'packages/angular/nph-button/probe.ts',
+    text: 'console.error(`Invalid colour: ${value}`);\n',
+    ignored: true,
+  },
+  { name: 'Angular proof app, code', path: 'apps/angular-poc/src/app/probe.ts', text: 'console.error(`Invalid colour: ${value}`);\n', expect: ['colour'] },
+  {
+    name: 'Angular proof app, Portuguese dictionary',
+    path: 'apps/angular-poc/src/app/core/messages/messages.pt-BR.ts',
+    text: "export const messages = { save: 'Salvar o pedido', cancel: 'Cancelar' };\n",
+    ignored: true,
+  },
   {
     name: 'design.md keys and values without a space',
     path: 'design.md',
@@ -165,6 +180,10 @@ for (const probe of PROBES) {
   const result = cspell(['--no-progress', '--no-summary', `stdin://${probe.path}`], probe.text);
   const reported = [...result.stdout.matchAll(/\(([^)]+)\)/g)].map((m) => m[1].toLowerCase());
   const expect = probe.expect ?? [];
+  if (probe.ignored) {
+    if (!/\(1 skipped\)/.test(`${result.stdout}${result.stderr}`)) failures.push(`${probe.name}: expected the path to be ignored, cspell read it`);
+    continue;
+  }
   const missing = expect.filter((word) => !reported.includes(word));
   if (missing.length > 0) failures.push(`${probe.name}: cspell did not report ${missing.join(', ')}`);
   if (expect.length === 0 && result.status !== 0) {

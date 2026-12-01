@@ -76,15 +76,19 @@ export function createDetector(vocabulary) {
 
 /** Documentation in scope, by group. Translations (*.es.md, *.pt-BR.md, *.en.md) stay out. */
 export const DOC_GROUPS = {
-  docs: { files: ['README.md', 'AGENTS.md', 'CLAUDE.md', 'GOVERNANCA.md', 'contributing.md', 'design.md'], dirs: ['docs'] },
+  docs: { files: ['README.md', 'AGENTS.md', 'CLAUDE.md', 'GOVERNANCA.md', 'contributing.md', 'design.md'], dirs: ['docs', 'packages/angular', 'apps/angular-poc'] },
   specs: { files: [], dirs: ['fichas'] },
 };
 const TRANSLATION = /\.(?:es|pt-BR|en)\.md$/;
 
+/** Folders of a package or an app that hold no source of the repository: installed, built or cached. */
+const BUILD_DIRS = new Set(['node_modules', 'dist', '.angular']);
 function walkMarkdown(dir, acc) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const rel = path.posix.join(dir, entry.name);
-    if (entry.isDirectory()) walkMarkdown(rel, acc);
+    if (entry.isDirectory()) {
+      if (!BUILD_DIRS.has(entry.name)) walkMarkdown(rel, acc);
+    }
     else if (rel.endsWith('.md') && !TRANSLATION.test(rel)) acc.push(rel);
   }
   return acc;
