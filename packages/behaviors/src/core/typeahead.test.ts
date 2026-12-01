@@ -3,7 +3,7 @@
  * test moves time by hand. The comparison with the copies proves each search is identical.
  */
 import { describe, expect, it } from 'vitest';
-import { createTypeahead, findTypeahead } from './typeahead';
+import { TYPEAHEAD_TIMEOUT, createTypeahead, findTypeahead } from './typeahead';
 
 const FRUITS = ['apple', 'apricot', 'banana', 'blueberry', 'cherry', 'avocado'];
 
@@ -152,6 +152,23 @@ describe('createTypeahead', () => {
     clock.advance(1);
     expect(typeahead.buffer).toBe('');
     expect(clock.pending).toBe(0);
+  });
+
+  it('waits 500 ms when no timeout is given, and the one given otherwise', () => {
+    expect(TYPEAHEAD_TIMEOUT).toBe(500);
+    const clock = manualClock();
+    const typeahead = createTypeahead({ ...clock });
+    typeahead.type('a');
+    clock.advance(499);
+    expect(typeahead.buffer).toBe('a');
+    clock.advance(1);
+    expect(typeahead.buffer).toBe('');
+    const slow = createTypeahead({ timeout: 1000, ...clock });
+    slow.type('a');
+    clock.advance(999);
+    expect(slow.buffer).toBe('a');
+    clock.advance(1);
+    expect(slow.buffer).toBe('');
   });
 
   it('keeps one timer at a time, and clear stops it', () => {

@@ -6,6 +6,7 @@ export { hasCommandModifier, type KeyInput } from './keys';
 export { LISTBOX_PAGE_STEP, stepIndex } from './listbox';
 export { nextIndex, pickTabStop, type NextIndexOptions, type Orientation } from './roving';
 export {
+  TYPEAHEAD_TIMEOUT,
   createTypeahead,
   findTypeahead,
   type Cancel,

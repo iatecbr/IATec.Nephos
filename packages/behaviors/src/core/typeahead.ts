@@ -51,9 +51,12 @@ export type Schedule = (run: () => void, milliseconds: number) => unknown;
 /** Stops a timer by its handle. */
 export type Cancel = (handle: unknown) => void;
 
+/** How long typed characters stay together when the caller gives no `timeout`, in milliseconds (P91). */
+export const TYPEAHEAD_TIMEOUT = 500;
+
 export interface TypeaheadOptions {
-  /** How long typed characters stay together, in milliseconds. */
-  readonly timeout: number;
+  /** How long typed characters stay together, in milliseconds. Default `TYPEAHEAD_TIMEOUT`. */
+  readonly timeout?: number;
   readonly schedule: Schedule;
   readonly cancel: Cancel;
 }
@@ -87,7 +90,7 @@ export function createTypeahead(options: TypeaheadOptions): Typeahead {
       handle = options.schedule(() => {
         buffer = '';
         handle = undefined;
-      }, options.timeout);
+      }, options.timeout ?? TYPEAHEAD_TIMEOUT);
       return buffer;
     },
     clear() {
