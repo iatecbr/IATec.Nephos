@@ -39,6 +39,8 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { live } from 'lit/directives/live.js';
+import { createTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
+import { isRTL, revealActive } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-badge/nph-badge';
 import '../nph-icon/nph-icon';
@@ -211,8 +213,12 @@ export class NphTreeSelect extends LitElement {
   private settled = false;
   private warnedNoName = false;
   private pending: Pending | null = null;
-  private quick = '';
-  private quickTimer: number | undefined;
+  /** The letters of a quick search (D-1), kept together for a moment (P145). */
+  private readonly quick = createTypeahead({
+    timeout: TYPEAHEAD_MS,
+    schedule: (run, milliseconds) => window.setTimeout(run, milliseconds),
+    cancel: (handle) => window.clearTimeout(handle as number),
+  });
   /** Alt+ArrowDown opened the panel on purpose with no active item, until the person moves. */
   private noActive = false;
 
@@ -597,11 +603,7 @@ export class NphTreeSelect extends LitElement {
   private revealActive(): void {
     const scroller = this.scroller;
     const item = this.activeKey === null ? null : this.rowElement(this.activeKey);
-    if (scroller === null || item === null) return;
-    const box = scroller.getBoundingClientRect();
-    const row = item.getBoundingClientRect();
-    if (row.top < box.top) scroller.scrollTop -= box.top - row.top;
-    else if (row.bottom > box.bottom) scroller.scrollTop += row.bottom - box.bottom;
+    if (scroller !== null && item !== null) revealActive(scroller, item);
   }
 
   /* --- Opening and closing ----------------------------------------------------------- */
@@ -885,26 +887,16 @@ export class NphTreeSelect extends LitElement {
   /* --- The keyboard ------------------------------------------------------------------- */
 
   private get rtl(): boolean {
-    return getComputedStyle(this).direction === 'rtl';
+    return isRTL(this);
   }
 
   private clearQuick(): void {
-    if (this.quickTimer !== undefined) {
-      window.clearTimeout(this.quickTimer);
-      this.quickTimer = undefined;
-    }
-    this.quick = '';
+    this.quick.clear();
   }
 
   /** The letters of a quick search (D-1), kept together for a moment: the row they point to, or `null`. */
   private quickSearch(character: string, visible: readonly Row[], from: string | null): Row | null {
-    if (this.quickTimer !== undefined) window.clearTimeout(this.quickTimer);
-    this.quick += character.toLocaleLowerCase();
-    this.quickTimer = window.setTimeout(() => {
-      this.quick = '';
-      this.quickTimer = undefined;
-    }, TYPEAHEAD_MS);
-    return typeaheadRow(visible, from, this.quick);
+    return typeaheadRow(visible, from, this.quick.type(character));
   }
 
   /** The tree as it will open: the rows with the path to the chosen item open, for the letter search of a closed field. */
@@ -917,8 +909,7 @@ export class NphTreeSelect extends LitElement {
     const visible = this.model.visible;
     if (visible.length === 0) return;
     const index = this.activeKey === null ? -1 : visible.findIndex((row) => row.key === this.activeKey);
-    const next = index === -1 ? (delta > 0 ? 0 : visible.length - 1) : Math.min(Math.max(index + delta, 0), visible.length - 1);
-    this.activeKey = visible[next]?.key ?? null;
+    this.activeKey = visible[stepIndex(visible.length, index, delta)]?.key ?? null;
   }
 
   private activeRow(): Row | null {
@@ -1044,7 +1035,7 @@ export class NphTreeSelect extends LitElement {
         return true;
       case ' ':
         if (this.mode !== 'single') return false;
-        if (this.quick !== '') {
+        if (this.quick.buffer !== '') {
           const found = this.quickSearch(key, this.model.visible, this.activeKey);
           if (found !== null) this.activeKey = found.key;
           return true;

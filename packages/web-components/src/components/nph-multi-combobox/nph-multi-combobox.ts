@@ -61,6 +61,8 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
+import { revealActive } from '@iatec/nephos-behaviors/dom';
 import { live } from 'lit/directives/live.js';
 
 import '../nph-badge/nph-badge';
@@ -89,7 +91,7 @@ export const NPH_MULTI_COMBOBOX_CHIP_ICON = 'tag';
 const INTERACTIVE = 'a[href], button, input, select, textarea, details, summary, iframe, embed, [tabindex], [contenteditable=""], [contenteditable="true"]';
 
 /** How many options Page Up and Page Down move, as in `nph-combobox`. */
-const PAGE_STEP = 10;
+const PAGE_STEP = LISTBOX_PAGE_STEP;
 
 let nextId = 0;
 
@@ -664,15 +666,8 @@ export class NphMultiCombobox extends LitElement {
   /** The option at a step from the active one, among those the person can reach. Never wraps. */
   private step(delta: number): NphComboboxOption | null {
     const reachable = this.availableRows;
-    if (reachable.length === 0) {
-      return null;
-    }
     const index = this.activeRow === null ? -1 : reachable.indexOf(this.activeRow);
-    if (index === -1) {
-      return delta > 0 ? (reachable[0] ?? null) : (reachable.at(-1) ?? null);
-    }
-    const next = Math.min(Math.max(index + delta, 0), reachable.length - 1);
-    return reachable[next] ?? null;
+    return reachable[stepIndex(reachable.length, index, delta)] ?? null;
   }
 
   /**
@@ -1051,15 +1046,8 @@ export class NphMultiCombobox extends LitElement {
     const scroller = this.scroller;
     const index = this.activeRow === null ? -1 : this.renderedRows.indexOf(this.activeRow);
     const row = index === -1 ? null : (this.renderRoot.querySelector(`#${this.uid}-${index}`) as HTMLElement | null);
-    if (scroller === null || row === null) {
-      return;
-    }
-    const box = scroller.getBoundingClientRect();
-    const item = row.getBoundingClientRect();
-    if (item.top < box.top) {
-      scroller.scrollTop -= box.top - item.top;
-    } else if (item.bottom > box.bottom) {
-      scroller.scrollTop += item.bottom - box.bottom;
+    if (scroller !== null && row !== null) {
+      revealActive(scroller, row);
     }
   }
 

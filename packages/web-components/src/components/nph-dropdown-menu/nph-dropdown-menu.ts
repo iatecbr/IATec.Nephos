@@ -59,6 +59,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-avatar/nph-avatar';
 import '../nph-badge/nph-badge';
@@ -272,8 +273,12 @@ export class NphDropdownMenu extends LitElement {
   private readonly scrollTargets: EventTarget[] = [];
   /** Where the focus goes once the panel is shown: the first or the last item. */
   private pendingFocus: 'first' | 'last' | null = null;
-  private typed = '';
-  private typedTimer: number | undefined;
+  /** The typed search of the open menu (P145). */
+  private readonly typedSearch = createTypeahead({
+    timeout: TYPEAHEAD_MS,
+    schedule: (run, milliseconds) => window.setTimeout(run, milliseconds),
+    cancel: (handle) => clearTimeout(handle as number),
+  });
 
   constructor() {
     super();
@@ -495,29 +500,21 @@ export class NphDropdownMenu extends LitElement {
   /* ----- keyboard and pointer in the menu --------------------------------------- */
 
   private clearTyped(): void {
-    if (this.typedTimer !== undefined) {
-      clearTimeout(this.typedTimer);
-      this.typedTimer = undefined;
-    }
-    this.typed = '';
+    this.typedSearch.clear();
   }
 
   /** The typed characters, kept together for a moment, find the next item that starts with them. */
   private typeahead(character: string, from: number): HTMLElement | null {
-    if (this.typedTimer !== undefined) {
-      clearTimeout(this.typedTimer);
-    }
-    this.typed += character.toLocaleLowerCase();
-    this.typedTimer = window.setTimeout(() => {
-      this.typed = '';
-      this.typedTimer = undefined;
-    }, TYPEAHEAD_MS);
+    const typed = this.typedSearch.type(character);
     const elements = this.itemElements;
-    const repeated = [...this.typed].every((typed) => typed === this.typed[0]);
-    const search = repeated ? (this.typed[0] ?? '') : this.typed;
-    const first = from + (repeated || this.typed.length === 1 ? 1 : 0);
-    const ordered = [...elements.slice(first), ...elements.slice(0, first)];
-    return ordered.find((element) => (element.querySelector('.text')?.textContent ?? '').trim().toLocaleLowerCase().startsWith(search)) ?? null;
+    /* Counted from the focused item as it is: with none (-1), several letters look at the last item first. */
+    const found = findTypeahead(
+      elements.map((element) => (element.querySelector('.text')?.textContent ?? '').trim().toLocaleLowerCase()),
+      typed,
+      from,
+      { start: 'index' },
+    );
+    return elements[found] ?? null;
   }
 
   private onKeydown(event: KeyboardEvent): void {
