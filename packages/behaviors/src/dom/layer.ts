@@ -1,0 +1,123 @@
+export type DismissReason = 'escape' | 'outside';
+
+export interface LayerOptions {
+  /** The surface; it is observed, so a surface that grows is placed again. */
+  surface: HTMLElement;
+  /** The element the surface is anchored to; observed too. */
+  anchor: Element | null;
+  /** Where the walk over the scrolling ancestors starts when there is no anchor. */
+  host: Element;
+  /** The layer is open now: during the exit it is not, and Escape belongs to the one below. */
+  isOpen(): boolean;
+  /** A press whose path holds none of these is outside. */
+  inside(): readonly (Node | null)[];
+  onDismiss(reason: DismissReason): void;
+  /** The window, an ancestor or the surface changed: the surface is to be placed again. */
+  onReposition(): void;
+}
+
+export interface Layer {
+  /** Places again on the next frame; many calls in a frame make one. */
+  reposition(): void;
+  /** The anchor changed while the layer is open. */
+  retarget(anchor: Element | null): void;
+  release(): void;
+}
+
+/** The layers bound right now, in the order they were bound: Escape belongs to the last one that is open. */
+const stack: LayerOptions[] = [];
+
+/**
+ * What an open floating surface listens to while it is shown: Escape, a press outside, and the
+ * scroll and resize that move its anchor. Escape closes the last layer opened and stops there,
+ * so a dialog or a layer below does not take the same key. It runs in the bubbling phase, after
+ * the controls inside: one that used the key prevents its default and the layer stays open.
+ */
+export function bindLayer(options: LayerOptions): Layer {
+  const targets: EventTarget[] = [];
+  let frame: number | undefined;
+  let anchor = options.anchor;
+
+  const reposition = (): void => {
+    if (frame !== undefined) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      options.onReposition();
+    });
+  };
+  const onKeydown = (event: KeyboardEvent): void => {
+    if ((event.key !== 'Escape' && event.key !== 'Esc') || !options.isOpen() || event.defaultPrevented) {
+      return;
+    }
+    if (stack.filter((layer) => layer.isOpen()).at(-1) !== options) {
+      return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
+    options.onDismiss('escape');
+  };
+  const onPointerdown = (event: PointerEvent): void => {
+    const path = event.composedPath();
+    if (!options.inside().some((node) => node !== null && path.includes(node))) {
+      options.onDismiss('outside');
+    }
+  };
+  const resize = new ResizeObserver(reposition);
+  const watch = (): void => {
+    resize.disconnect();
+    if (anchor) resize.observe(anchor);
+    /* The surface too: inner pieces that render after the first measure make it grow. */
+    resize.observe(options.surface);
+  };
+  /*
+   * Every ancestor of the anchor in the flat tree: the scroll of an element inside a shadow root
+   * does not reach `window`, so each ancestor and each root listens.
+   */
+  const collect = (): void => {
+    clear();
+    let node: Node | null = anchor ?? options.host;
+    while (node !== null) {
+      if (node instanceof Element || node instanceof ShadowRoot) {
+        node.addEventListener('scroll', reposition, true);
+        targets.push(node);
+      }
+      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
+    }
+  };
+  const clear = (): void => {
+    for (const target of targets) target.removeEventListener('scroll', reposition, true);
+    targets.length = 0;
+  };
+
+  stack.push(options);
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('pointerdown', onPointerdown, true);
+  window.addEventListener('scroll', reposition, true);
+  window.addEventListener('resize', reposition);
+  watch();
+  collect();
+
+  return {
+    reposition,
+    retarget(next) {
+      anchor = next;
+      watch();
+      collect();
+      reposition();
+    },
+    release() {
+      document.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('pointerdown', onPointerdown, true);
+      window.removeEventListener('scroll', reposition, true);
+      window.removeEventListener('resize', reposition);
+      clear();
+      resize.disconnect();
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+      }
+      const at = stack.indexOf(options);
+      if (at >= 0) stack.splice(at, 1);
+    },
+  };
+}

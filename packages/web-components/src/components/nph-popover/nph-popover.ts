@@ -51,6 +51,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 
 import '../nph-button/nph-button';
 import '../nph-separator/nph-separator';
+import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import popoverCss from './nph-popover.css?inline';
 
 const TAG = 'nph-popover';
@@ -82,9 +83,6 @@ const FOCUSABLE =
 const RENDERED_ATTRIBUTE = 'data-nph-rendered';
 
 let nextId = 0;
-
-/** The popovers shown right now, in the order they were shown: Esc belongs to the last one that is open. */
-const shownPopovers: NphPopover[] = [];
 
 /** Development error; outside a bundler with `import.meta.env`, it stays silent. */
 function devError(message: string): void {
@@ -194,12 +192,6 @@ const ARROW_SHAPE: Readonly<Record<NphPopoverSide, { viewBox: string; points: st
   left: { viewBox: '0 0 1 2', points: '0,0 1,1 0,2' },
 };
 
-const OPPOSITE: Readonly<Record<NphPopoverSide, NphPopoverSide>> = {
-  bottom: 'top',
-  top: 'bottom',
-  right: 'left',
-  left: 'right',
-};
 
 export class NphPopover extends LitElement {
   static override styles = unsafeCSS(popoverCss);
@@ -251,10 +243,8 @@ export class NphPopover extends LitElement {
   private valid = false;
   private closeShown = false;
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private openings = 0;
   private initialFocus: Element | null = null;
   /** The next close leaves the focus where the person put it. */
@@ -384,12 +374,7 @@ export class NphPopover extends LitElement {
     this.syncControls();
     found.setAttribute('aria-expanded', String(this.open));
     if (this.shown) {
-      this.resizeObserver?.disconnect();
-      this.resizeObserver?.observe(found);
-      const surface = this.surface;
-      if (surface) this.resizeObserver?.observe(surface);
-      this.updateScrollTargets();
-      this.onViewportChange();
+      this.layer?.retarget(found);
     }
     this.requestUpdate();
   }
@@ -456,33 +441,6 @@ export class NphPopover extends LitElement {
     this.keepFocus = source === 'outside' || source === 'focus-out';
     this.open = false;
   }
-
-  /*
-   * Esc runs in the bubbling phase, after the controls inside the body: a control that used the key,
-   * such as an open `nph-select` list, stops it or prevents its default, and the popover stays open
-   * for that press. During the exit the popover is already closed: a second Esc reaches the page.
-   */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !this.open || event.defaultPrevented) {
-      return;
-    }
-    /* With more than one open, the key is for the last one shown, so the first listener does not take it for all. */
-    if (shownPopovers.filter((popover) => popover.open).at(-1) !== this) {
-      return;
-    }
-    /* Esc closes the popover only, not a dialog around it (P77 item 4): its default is taken. */
-    event.stopPropagation();
-    event.preventDefault();
-    this.close('escape');
-  };
-
-  /** A press outside the surface and its trigger closes it, without moving the focus. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    const path = event.composedPath();
-    if (!path.includes(this) && (this.trigger === null || !path.includes(this.trigger))) {
-      this.close('outside');
-    }
-  };
 
   /** The focus left the popover (Tab, code): it closes. A move to the trigger is its own click. */
   private readonly onFocusout = (event: FocusEvent): void => {
@@ -634,15 +592,9 @@ export class NphPopover extends LitElement {
 
   private show(surface: HTMLElement): void {
     /* Opened again while it was leaving: the exit stops, and the focus rule runs again, since `hide` gave it back. */
-    const reopening = this.closeTimer !== undefined;
-    surface.inert = false;
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    const reopening = this.presence.enter(surface);
     if (!this.shown) {
       this.shown = true;
-      shownPopovers.push(this);
       /* A flag left by a close that never reached the exit must not carry over to this opening. */
       this.keepFocus = false;
       try {
@@ -650,15 +602,18 @@ export class NphPopover extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown);
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-      if (this.trigger) this.resizeObserver.observe(this.trigger);
-      /* The surface too: inner pieces that render after the first measure make it grow. */
-      this.resizeObserver.observe(surface);
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface,
+        anchor: this.trigger,
+        host: this,
+        isOpen: () => this.open,
+        inside: () => [this, this.trigger],
+        onDismiss: (reason) => this.close(reason),
+        onReposition: () => {
+          const current = this.surface;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(surface);
       this.moveFocusIn(surface);
       void this.refocusWhenDrawn(surface, ++this.openings);
@@ -680,21 +635,12 @@ export class NphPopover extends LitElement {
   /** Starts the exit; the surface leaves the top layer when the exit ends. */
   private hide(surface: HTMLElement): void {
     surface.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) {
+    if (this.presence.leaving || !this.shown) {
       return;
     }
     this.returnFocus();
     /* Leaving: the surface is still in the top layer until the exit ends, but nothing in it takes focus or a click. */
-    surface.inert = true;
-    const duration = parseFloat(getComputedStyle(surface).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    this.presence.leave(surface, () => this.hideNow());
   }
 
   /** On close the focus goes back to the trigger, if it was inside the popover and the person did not move it. */
@@ -710,21 +656,11 @@ export class NphPopover extends LitElement {
   }
 
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
     this.initialFocus = null;
-    const position = shownPopovers.indexOf(this);
-    if (position >= 0) shownPopovers.splice(position, 1);
     const surface = this.surface;
     if (surface) {
       surface.removeAttribute('data-open');
@@ -736,38 +672,6 @@ export class NphPopover extends LitElement {
     }
   }
 
-  /**
-   * Every ancestor of the trigger in the flat tree, as in `nph-tooltip`: the scroll of an element
-   * inside a shadow root does not reach `window`, so each ancestor and each root listens.
-   */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.trigger ?? this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const surface = this.surface;
-      if (surface && this.shown) this.place(surface);
-    });
-  };
-
   /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
   private gap(surface: HTMLElement, side: NphPopoverSide): number {
     surface.setAttribute('data-side', side);
@@ -776,6 +680,11 @@ export class NphPopover extends LitElement {
     return parseFloat(margin) || 0;
   }
 
+  /** Placed again on the next frame: a scroll, a resize or a change of the content. */
+  private readonly onViewportChange = (): void => {
+    this.layer?.reposition();
+  };
+
   /**
    * On the side asked for, aligned to the trigger. When it does not fit there and the opposite
    * side has more room, it turns to the opposite one. It never leaves the window.
@@ -783,72 +692,25 @@ export class NphPopover extends LitElement {
   private place(surface: HTMLElement): void {
     const trigger = this.trigger;
     if (trigger === null) return;
-    const anchor = trigger.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The trigger is scrolled out of the window: the surface goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    surface.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    const requested = oneOf(NPH_POPOVER_SIDES, this.side) ? this.side : 'bottom';
+    const side = oneOf(NPH_POPOVER_SIDES, this.side) ? this.side : 'bottom';
     const align = oneOf(NPH_POPOVER_ALIGNMENTS, this.align) ? this.align : 'center';
-    /* The width is the token's; a narrower window holds it. */
-    surface.style.maxWidth = `${view.width}px`;
-    surface.style.top = '0px';
-    surface.style.left = '0px';
-    const { width, height } = surface.getBoundingClientRect();
-
-    const room = (side: NphPopoverSide): number => {
-      const gap = this.gap(surface, side);
-      switch (side) {
-        case 'bottom':
-          return view.height - anchor.bottom - gap;
-        case 'top':
-          return anchor.top - gap;
-        case 'right':
-          return view.width - anchor.right - gap;
-        default:
-          return anchor.left - gap;
+    void position(trigger, surface, {
+      side,
+      align,
+      /* The width is the token's; a narrower window holds it. */
+      maxWidth: document.documentElement.clientWidth,
+      gap: (candidate) => this.gap(surface, candidate),
+    }).then((placed) => {
+      if (!placed.visible || !this.shown || this.surface !== surface) return;
+      const rtl = getComputedStyle(trigger).direction === 'rtl';
+      if (this.arrow) {
+        const horizontalSide = placed.side === 'bottom' || placed.side === 'top';
+        this.placeArrow(surface, placed.side, align, rtl, placed, horizontalSide ? placed.pushed.x : placed.pushed.y);
       }
-    };
-    const need = requested === 'bottom' || requested === 'top' ? height : width;
-    const opposite = OPPOSITE[requested];
-    const roomRequested = room(requested);
-    const roomOpposite = room(opposite);
-    const side = roomRequested >= need || roomOpposite <= roomRequested ? requested : opposite;
-    const gap = this.gap(surface, side);
-
-    const rtl = getComputedStyle(trigger).direction === 'rtl';
-    /* `start` and `end` run along the inline axis on the top and bottom sides, and down the block axis on the others. */
-    const along = (anchorStart: number, anchorEnd: number, size: number, reverse: boolean): number => {
-      const startFirst = !reverse;
-      if (align === 'center') return anchorStart + (anchorEnd - anchorStart - size) / 2;
-      return (align === 'start') === startFirst ? anchorStart : anchorEnd - size;
-    };
-    const horizontalSide = side === 'bottom' || side === 'top';
-    let x: number;
-    let y: number;
-    if (horizontalSide) {
-      x = along(anchor.left, anchor.right, width, rtl);
-      y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - height;
-    } else {
-      x = side === 'right' ? anchor.right + gap : anchor.left - gap - width;
-      y = along(anchor.top, anchor.bottom, height, false);
-    }
-    const ideal = { x, y };
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    const style = getComputedStyle(surface);
-    surface.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    surface.style.top = `${y - parseFloat(style.marginTop)}px`;
-
-    if (this.arrow) {
-      this.placeArrow(surface, side, align, rtl, { width, height }, horizontalSide ? ideal.x - x : ideal.y - y);
-    }
-    if (this.resolvedSide !== side) {
-      this.resolvedSide = side;
-    }
+      if (this.resolvedSide !== placed.side) {
+        this.resolvedSide = placed.side;
+      }
+    });
   }
 
   /**
