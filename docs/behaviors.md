@@ -11,13 +11,16 @@ The interaction behavior that several Nephos components share lives once, in the
 |---|---|---|---|
 | Core | `packages/behaviors/src/core/` | ES2022 only: no DOM type, no global, no clock, no randomness | Vitest `behaviors` project, `node` environment |
 | DOM | `packages/behaviors/src/dom/` | The DOM; later `@floating-ui/dom` (DSA-136) | Vitest `unit` project, Chromium |
-| Lit | `packages/behaviors/src/lit/` | The types of `lit` (`ReactiveControllerHost`) | Vitest `unit` project, Chromium |
+| Adapter | `packages/web-components/src/components/controllers/` | `lit` (`ReactiveControllerHost`) and the layers above | Vitest `unit` project, Chromium |
 | Testing | `packages/behaviors/src/testing/` | The DOM and Vitest | Used by the component tests |
 
-A component imports a layer by the package name, `@iatec/nephos-behaviors/core`, `/dom`, `/lit` or `/testing`. The
-package name matters: the declaration build of `@iatec/nephos` emits nothing it reaches that way, while a relative import of
-a file outside `src/components` fails it with TS6059. That is why the adapters of Lit live in this package and not in
-`packages/web-components/src/shared/` (P145, item 3).
+A component imports a layer by the package name, `@iatec/nephos-behaviors/core`, `/dom` or `/testing`.
+
+The package has no `lit`: a framework adapter is code of the framework package, so the adapters of Lit live in
+`packages/web-components/src/components/controllers/` and a component imports them by a relative path. The folder is inside
+`src/components` because the declaration build of `@iatec/nephos` has `rootDir: "src/components"`, and a relative import
+of a file outside it fails with TS6059; `src/shared/` is outside it. An adapter declares its own return type, so no type of
+the behaviors package reaches a published declaration (P145, item 3).
 
 The core receives a key as data, a `KeyInput` (`key` and the four modifiers), never a `KeyboardEvent`, and the
 items as a count or a list of labels, never elements. A timer or a clock enters as a parameter. That is what lets it run
@@ -74,7 +77,7 @@ What the guides said for the first family (`toolbar`, `tabs`, `menu` and `access
 | `isRTL` | dom | The writing direction of an element, read now | — | `nph-toggle-group`, `nph-toolbar`, `nph-tabs`, `nph-tree`, `nph-tree-select` | P145 |
 | `createTabStops` | dom | One Tab stop over elements the component does not render, and the attributes given back | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
 | `revealActive` | dom | Scrolls the active option into its list, not the page | Listbox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select` | P91, P95, P96, P138 |
-| `useTabStops` | lit | `createTabStops` that gives every element back when the host leaves | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
+| `useTabStops` | adapter | `createTabStops` that gives every element back when the host leaves | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
 | `expectRovingFocus` | testing | The roving focus contract with real keys: wrap, the other axis, Home and End, Control, right to left | Toolbar, Radio Group, Tabs | the tests of `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P145 |
 | `holdsFocus`, `focusedItem` | testing | Which element holds the focus, through shadow roots | — | `expectRovingFocus` | P145 |
 

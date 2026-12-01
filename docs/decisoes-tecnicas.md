@@ -10941,17 +10941,19 @@ repeat the same keyboard checks in each component, all in a browser. P03 fixes t
    never published and is never a dependency of a published package: `@iatec/nephos` does not list it in `dependencies`
    or `peerDependencies`. Its `exports` point to the TypeScript source, and the library build of `@iatec/nephos` inlines
    it, as it inlines `d3` in `nph-chart` (DSA-101).
-2. **Four layers.** `src/core/` is pure: it compiles with `lib: ["ES2022"]` and no DOM types, so a `document`,
+2. **Three layers.** `src/core/` is pure: it compiles with `lib: ["ES2022"]` and no DOM types, so a `document`,
    `HTMLElement`, `KeyboardEvent` or `setTimeout` there fails the typecheck. It receives keys as data (`KeyInput`) and the
    clock and the timers as parameters, and it reads no global, clock or randomness of its own. `src/dom/` holds the thin
-   bindings that need the browser. `src/lit/` holds the adapters of Lit. `src/testing/` holds the test helpers and the
-   contracts by WAI-ARIA pattern.
-3. **The adapter of Lit** lives in `packages/behaviors/src/lit/` and reads `lit` for its types only. It cannot live in
-   `packages/web-components/src/shared/`: the declaration build of `@iatec/nephos` has `rootDir: "src/components"`, and a
-   component that imports a module outside it by a relative path fails with TS6059, while a module reached through the
-   package name is not emitted. An adapter is a function that registers a plain object with `host.addController(...)`;
-   it exists only where a behavior has a lifecycle to clean, such as a set of managed elements. A behavior with no
-   lifecycle is a function the component calls.
+   bindings that need the browser. `src/testing/` holds the test helpers and the contracts by WAI-ARIA pattern. The package
+   has no `lit` and no other framework: it is framework-free, as the core of ui-sdk is.
+3. **The adapter of Lit** is code of the Web Components package, in
+   `packages/web-components/src/components/controllers/`, and a component imports it by a relative path. It is inside
+   `src/components` on purpose: the declaration build of `@iatec/nephos` has `rootDir: "src/components"`, and a relative
+   import of a file outside it, such as `src/shared/`, fails with TS6059. The folder has no `nph-` prefix, so the library
+   build, the package proof and the manifest do not take it for a component; its declaration is emitted next to the
+   others. An adapter is a function that registers a plain object with `host.addController(...)`; it exists only where a
+   behavior has a lifecycle to clean, such as a set of managed elements, and it declares its own return type, so no type of
+   the behaviors package reaches a published declaration. A behavior with no lifecycle is a function the component calls.
 4. **Style of the code.** Functions composed, not classes or mixins. Iteration with an explicit stack, not recursion. No
    effect when a module is imported: a document listener is installed lazily and counted. Each behavior stands alone and
    does not import another; the component composes them. The names follow the vocabulary of ui-sdk (`create*` for a
