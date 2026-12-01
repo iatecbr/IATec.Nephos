@@ -5,7 +5,7 @@
   "phase": "F4",
   "approved_order": 970,
   "owner": "elvys",
-  "state": "blocked",
+  "state": "done",
   "piece": "nph-sidebar",
   "dependencies": [
     "DSA-76",
@@ -24,25 +24,18 @@
     {
       "id": "review-and-merge",
       "description": "The component, the CSS, the tests, the spec and the stories change together, pass the proof commands and are merged into v/5.0.0.",
-      "command": null,
-      "evidence": null,
-      "result": "pending",
-      "verified_at": null,
-      "verified_by": null
+      "command": "git merge-base --is-ancestor e8af48544ec50fcad479fd70c65c86a6cd90db46 origin/v/5.0.0",
+      "evidence": "docs/operacao/evidencias/DSA-98/review-and-merge-2026-12-01.md",
+      "result": "passed",
+      "verified_at": "2026-12-01",
+      "verified_by": "helifiora"
     }
   ],
-  "blockers": [
-    {
-      "id": "B2",
-      "what_blocks": "With the two panel-menu/expand-* tokens gone (B1 closed on 2026-11-29), the nph-sidebar token contract test passes the panel-menu family but still fails on --nph-sidebar-item-radius: the list of names nph-sidebar.css must read keeps it, and since DSA-126 (2cbfd9ed) the floating option reads sidebar/flyout-item-radius, so nph-sidebar.css reads it no more (nph-sidebar-item and nph-sidebar-subitem still read it). It fails the same way on origin/v/5.0.0 at 211b925f, hidden until now behind the first panel-menu name.",
-      "owner": "elvys",
-      "what_resolves": "The code owner makes the list of the test and nph-sidebar.css agree; then the nph-sidebar contract test passes, the review-and-merge gate is recorded and this task moves to done.",
-      "opened_at": "2026-11-29"
-    }
-  ],
+  "blockers": [],
   "pending_decisions": [],
   "evidence": [
-    "docs/operacao/evidencias/DSA-98/design-decision-2026-11-19.md"
+    "docs/operacao/evidencias/DSA-98/design-decision-2026-11-19.md",
+    "docs/operacao/evidencias/DSA-98/review-and-merge-2026-12-01.md"
   ],
   "decision_refs": [
     "WORK BRAIN — 03 MEMÓRIA/diario/2026/2026-10-08.md, component code and specs belong to the code owner; Claude takes only tokens",
@@ -57,9 +50,13 @@
     "excerpt": null,
     "converted_decision": "The motion exception of DSA-78 D-3 covers disclosure content that grows in place. The block of the nph-panel-menu is built with the nph-collapsible and its panel-menu/expand-* tokens leave. The decision and its sources are in the evidence of the design-decision gate."
   },
-  "git_review": { "branch": "feat/dsa-98-bloco-panel-menu-collapsible", "commit": "1326cd17", "pr": "205" },
+  "git_review": {
+    "branch": "feat/dsa-98-bloco-panel-menu-collapsible",
+    "commit": "e8af485",
+    "pr": "205"
+  },
   "context": null,
-  "updated_at": "2026-11-30"
+  "updated_at": "2026-12-01"
 }
 ```
 
