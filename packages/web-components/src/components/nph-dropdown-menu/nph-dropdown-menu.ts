@@ -59,6 +59,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-avatar/nph-avatar';
@@ -399,7 +400,7 @@ export class NphDropdownMenu extends LitElement {
   };
 
   private readonly onTriggerKeydown = (event: KeyboardEvent): void => {
-    if (!this.valid || event.isComposing || this.triggerInactive) {
+    if (!this.valid || isComposing(event) || this.triggerInactive) {
       return;
     }
     /* Enter and Space reach the trigger as a click; the arrows open the menu here. */
@@ -518,7 +519,7 @@ export class NphDropdownMenu extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing) {
+    if (isComposing(event)) {
       return;
     }
     const elements = this.itemElements;

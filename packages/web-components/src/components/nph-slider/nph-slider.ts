@@ -52,6 +52,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-button/nph-button';
 import '../nph-input/nph-input';
@@ -739,7 +740,7 @@ export class NphSlider extends LitElement {
 
   /** Enter applies the typed number: the inner field has no form in this root to submit. */
   private onFieldKeydown(index: Index, event: KeyboardEvent): void {
-    if (event.key !== 'Enter' || event.isComposing || event.defaultPrevented) {
+    if (event.key !== 'Enter' || isComposing(event) || event.defaultPrevented) {
       return;
     }
     this.onFieldChange(index, event);

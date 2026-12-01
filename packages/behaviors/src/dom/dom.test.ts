@@ -1,6 +1,7 @@
 /** The DOM bindings of the behaviors, in a real browser (P21, item 5; P145, item 6). */
 import { afterEach, describe, expect, it } from 'vitest';
 import { createTabStops } from './tab-stops';
+import { isComposing } from './composition';
 import { isRTL } from './direction';
 import { revealActive } from './reveal';
 
@@ -106,5 +107,22 @@ describe('revealActive', () => {
     revealActive(scroller, rows[1] as HTMLElement);
     expect(scroller.scrollTop).toBe(0);
     expect(document.scrollingElement?.scrollTop ?? 0).toBe(page);
+  });
+});
+
+describe('isComposing', () => {
+  const key = (init: KeyboardEventInit): KeyboardEvent => new KeyboardEvent('keydown', { key: 'Enter', ...init });
+
+  it('is true for a key pressed during a composition', () => {
+    expect(isComposing(key({ isComposing: true }))).toBe(true);
+  });
+
+  it('is true for the key Safari sends right after the composition ends, with keyCode 229 and isComposing false', () => {
+    expect(isComposing(key({ isComposing: false, keyCode: 229 }))).toBe(true);
+  });
+
+  it('is false for an ordinary key', () => {
+    expect(isComposing(key({}))).toBe(false);
+    expect(isComposing(key({ keyCode: 13 }))).toBe(false);
   });
 });

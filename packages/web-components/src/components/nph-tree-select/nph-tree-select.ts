@@ -40,7 +40,7 @@ import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { createTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
-import { isRTL, revealActive } from '@iatec/nephos-behaviors/dom';
+import { isComposing, isRTL, revealActive } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-badge/nph-badge';
 import '../nph-icon/nph-icon';
@@ -953,7 +953,7 @@ export class NphTreeSelect extends LitElement {
   }
 
   private onKeydown = (event: KeyboardEvent): void => {
-    if (event.isComposing || this.inactive) return;
+    if (isComposing(event) || this.inactive) return;
     const { key } = event;
     this.byKeyboard = true;
     if (key.length !== 1) this.clearQuick();

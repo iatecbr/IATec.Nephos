@@ -469,6 +469,38 @@ describe('opening by keyboard', () => {
   });
 });
 
+describe('composition', () => {
+  const key = (name: string, keyCode: number): KeyboardEvent =>
+    new KeyboardEvent('keydown', { key: name, keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+  it('the object ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { menu, object } = await mount();
+    object.focus();
+    const composed = key('ContextMenu', 229);
+    object.dispatchEvent(composed);
+    await settle(menu);
+    expect(menu.open).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    object.dispatchEvent(key('ContextMenu', 93));
+    await settle(menu);
+    expect(menu.open).toBe(true);
+  });
+  it('the open menu ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { menu, object } = await mount();
+    object.focus();
+    await userEvent.keyboard('{ContextMenu}');
+    await settle(menu);
+    const list = items(menu);
+    await vi.waitFor(() => expect(active(menu)).toBe(list[0]));
+    const composed = key('ArrowDown', 229);
+    list[0]?.dispatchEvent(composed);
+    expect(active(menu)).toBe(list[0]);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key('ArrowDown', 40);
+    list[0]?.dispatchEvent(plain);
+    expect(active(menu)).toBe(list[1]);
+    expect(plain.defaultPrevented).toBe(true);
+  });
+});
 describe('opening by a long press', () => {
   function touch(type: string, object: Element, x: number, y: number): void {
     object.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, pointerId: 7 }));

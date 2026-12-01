@@ -46,6 +46,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 import { stepIndex } from '@iatec/nephos-behaviors/core';
 
 import '../nph-badge/nph-badge';
@@ -303,7 +304,7 @@ export class NphCommand extends LitElement {
 
   /** The browser keeps Ctrl+K for its own address bar: the palette takes it, and says so with `preventDefault`. */
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.repeat || event.isComposing || !NphCommand.isOpenKey(event) || !this.valid) {
+    if (event.defaultPrevented || event.repeat || isComposing(event) || !NphCommand.isOpenKey(event) || !this.valid) {
       return;
     }
     event.preventDefault();
@@ -538,7 +539,7 @@ export class NphCommand extends LitElement {
   }
 
   private readonly onKeydown = (event: KeyboardEvent): void => {
-    if (event.isComposing || this.composing) {
+    if (isComposing(event) || this.composing) {
       return;
     }
     if (NphCommand.isOpenKey(event)) {

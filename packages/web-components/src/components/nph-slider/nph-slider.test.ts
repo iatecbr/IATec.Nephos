@@ -1273,6 +1273,18 @@ describe('regressions of the code review', () => {
     expect(fields(element)[0]?.shadowRoot?.activeElement).toBe(inner);
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const holder = await markup('<nph-slider mode="range" inputs label="Price" start-label="Min" end-label="Max" start="10" end="90"></nph-slider>');
+    const element = holder.querySelector('nph-slider') as NphSlider;
+    const inner = fields(element)[0]?.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    await userEvent.fill(inner, '40');
+    inner.dispatchEvent(key(229));
+    expect(element.start).toBe(10);
+    inner.dispatchEvent(key(13));
+    expect(element.start).toBe(40);
+  });
   it('a real mouse drag keeps the balloon open, also after the hover balloon opened, and closes it on release', async () => {
     const holder = document.createElement('div');
     holder.style.paddingBlockStart = '120px';

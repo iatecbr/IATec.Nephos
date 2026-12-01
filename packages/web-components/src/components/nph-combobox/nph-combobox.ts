@@ -74,7 +74,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
-import { revealActive } from '@iatec/nephos-behaviors/dom';
+import { isComposing, revealActive } from '@iatec/nephos-behaviors/dom';
 import { live } from 'lit/directives/live.js';
 
 import '../nph-avatar/nph-avatar';
@@ -1083,7 +1083,7 @@ export class NphCombobox extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing || this.inactive) {
+    if (isComposing(event) || this.inactive) {
       return;
     }
     this.setModality(true);

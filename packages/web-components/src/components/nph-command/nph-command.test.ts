@@ -630,6 +630,35 @@ describe('the keyboard', () => {
     expect(activeText(command)).toBe('New document');
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const command = await mount();
+    const field = fieldOf(command);
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    const composed = key(229);
+    field.dispatchEvent(composed);
+    await settle(command);
+    expect(activeText(command)).toBe('Open invoice 1042');
+    expect(composed.defaultPrevented).toBe(false);
+    field.dispatchEvent(key(40));
+    await settle(command);
+    expect(activeText(command)).toBe('New document');
+  });
+  it('the open shortcut ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const command = await mount({ open: false, set: { globalShortcut: true } });
+    const chord = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    const composed = chord(229);
+    document.dispatchEvent(composed);
+    await settle(command);
+    expect(command.open).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = chord(75);
+    document.dispatchEvent(plain);
+    await settle(command);
+    expect(command.open).toBe(true);
+    expect(plain.defaultPrevented).toBe(true);
+  });
   it('the active command scrolls into view in a long list, with its group label when it is the first of the group', async () => {
     const many: NphCommandEntry[] = [
       { type: 'label', text: 'First group' },

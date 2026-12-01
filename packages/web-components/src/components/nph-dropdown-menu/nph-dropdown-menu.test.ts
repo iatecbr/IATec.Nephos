@@ -655,6 +655,38 @@ describe('an inactive trigger', () => {
   });
 });
 
+describe('composition', () => {
+  const key = (name: string, keyCode: number): KeyboardEvent =>
+    new KeyboardEvent('keydown', { key: name, keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+  it('the trigger ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { menu, trigger } = await mount();
+    trigger.focus();
+    const composed = key('ArrowDown', 229);
+    trigger.dispatchEvent(composed);
+    await settle(menu);
+    expect(menu.open).toBe(false);
+    expect(composed.defaultPrevented).toBe(false);
+    trigger.dispatchEvent(key('ArrowDown', 40));
+    await settle(menu);
+    expect(menu.open).toBe(true);
+  });
+  it('the open menu ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { menu, trigger } = await mount();
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    await settle(menu);
+    const all = items(menu);
+    expect(active(menu)).toBe(all[0]);
+    const composed = key('ArrowDown', 229);
+    all[0]?.dispatchEvent(composed);
+    expect(active(menu)).toBe(all[0]);
+    expect(composed.defaultPrevented).toBe(false);
+    const plain = key('ArrowDown', 40);
+    all[0]?.dispatchEvent(plain);
+    expect(active(menu)).toBe(all[1]);
+    expect(plain.defaultPrevented).toBe(true);
+  });
+});
 describe('focus visibility', () => {
   it('opened by keyboard, the first item shows the focus', async () => {
     const { menu, trigger } = await mount();

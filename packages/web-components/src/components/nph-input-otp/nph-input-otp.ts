@@ -42,6 +42,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 import { live } from 'lit/directives/live.js';
 
 import inputOtpCss from './nph-input-otp.css?inline';
@@ -441,7 +442,7 @@ export class NphInputOtp extends LitElement {
    * (P80), so a consumer that cancels Enter anywhere on the path keeps the form.
    */
   private onKeydown(event: KeyboardEvent): void {
-    if (event.key !== 'Enter' || event.isComposing) {
+    if (event.key !== 'Enter' || isComposing(event)) {
       return;
     }
     this.commit();

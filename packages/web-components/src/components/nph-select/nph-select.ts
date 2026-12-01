@@ -61,7 +61,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { LISTBOX_PAGE_STEP, createTypeahead, findTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
-import { revealActive } from '@iatec/nephos-behaviors/dom';
+import { isComposing, revealActive } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-avatar/nph-avatar';
 import '../nph-icon/nph-icon';
@@ -536,7 +536,7 @@ export class NphSelect extends LitElement implements NphOptionOwner {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing || this.inactive) {
+    if (isComposing(event) || this.inactive) {
       return;
     }
     const { key, altKey, ctrlKey, metaKey } = event;

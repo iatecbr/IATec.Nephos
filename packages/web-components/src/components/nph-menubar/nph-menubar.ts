@@ -71,6 +71,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 import { keyed } from 'lit/directives/keyed.js';
 
@@ -593,7 +594,7 @@ export class NphMenubar extends LitElement {
   }
 
   private onTriggerKeydown(event: KeyboardEvent, key: string): void {
-    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) {
+    if (isComposing(event) || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
     const keys = this.triggerKeys();
@@ -777,7 +778,7 @@ export class NphMenubar extends LitElement {
   }
 
   private onPanelKeydown(event: KeyboardEvent): void {
-    if (event.isComposing) {
+    if (isComposing(event)) {
       return;
     }
     const level = this.levelOf(event);

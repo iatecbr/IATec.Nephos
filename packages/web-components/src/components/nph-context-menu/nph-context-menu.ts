@@ -58,6 +58,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { isComposing } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-checkbox/nph-checkbox';
@@ -511,7 +512,7 @@ export class NphContextMenu extends LitElement {
 
   /** Shift+F10 and the Menu key open the menu by keyboard, below the object. */
   private readonly onTargetKeydown = (event: KeyboardEvent): void => {
-    if (event.isComposing || !this.valid || this.fromInside(event)) {
+    if (isComposing(event) || !this.valid || this.fromInside(event)) {
       return;
     }
     const isMenuKey = event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey);
@@ -705,7 +706,7 @@ export class NphContextMenu extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.isComposing) {
+    if (isComposing(event)) {
       return;
     }
     const level = this.levelOf(event);

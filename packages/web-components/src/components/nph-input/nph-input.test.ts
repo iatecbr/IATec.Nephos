@@ -601,6 +601,21 @@ describe('form association', () => {
     expect(submitted).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores the key Safari sends after a composition ends (keyCode 229)', async () => {
+    const { form, element } = await inForm('<nph-input label="City" name="city" value="Recife"></nph-input>');
+    const submitted = vi.fn((event: Event) => event.preventDefault());
+    form.addEventListener('submit', submitted);
+    const key = (keyCode: number): KeyboardEvent =>
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode, isComposing: false, bubbles: true, composed: true, cancelable: true });
+    field(element).focus();
+    field(element).dispatchEvent(key(229));
+    await nextTask();
+    await nextTask();
+    expect(submitted).not.toHaveBeenCalled();
+    field(element).dispatchEvent(key(13));
+    await nextTask();
+    expect(submitted).toHaveBeenCalledTimes(1);
+  });
   it('Enter respects consumer cancellation in capture and bubbling listeners', async () => {
     for (const capture of [true, false]) {
       const { form, element } = await inForm('<nph-input label="City" value="Recife"></nph-input><button type="submit">Send</button>');
