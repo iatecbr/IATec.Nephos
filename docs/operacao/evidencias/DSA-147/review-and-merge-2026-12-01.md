@@ -24,8 +24,8 @@ Chromium); `npm run build:angular`; `npm run typecheck`; `npm run test:naming`; 
 - `nph-card` (clickable) and `nph-hover-card` take the native `routerLink` and `routerLinkActive`: the `href` is written, the click on the `a` of the
   shadow root navigates with no reload and the host gets the class; a card with no `routerLink` is left alone.
 ## The pipeline
-At the time of this record, build 648308 on the head: the Build job and the Storybook pipeline (648309) passed; the Test job was still running.
-Its result is not recorded here.
+Build 648308 on the head: the Build job, the Test job (15m31s) and the Storybook pipeline (648309) passed. The Test job was still running when the
+pull request was merged, and finished green afterwards (checked on 2026-12-01).
 ## What stays open
 - Copilot was asked to review #252 and left no review and no thread before the merge.
 - `nph-filter-click` of `nph-scheduler` is typed `CustomEvent<null>`, because the source fires it with `{}` and no type argument.
