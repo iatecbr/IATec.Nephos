@@ -808,5 +808,56 @@
       "fichas"
     ],
     "reason": "Figma names quoted as they appear in the accepted board of the Page header block (P64: Figma is in Portuguese): the size values padrao and compacto, the set \"Cabeçalho de página\", the example texts \"Título da página\", \"Subtítulo da página\" and \"Excluir arquivo\", the frame \"Conteúdo das referências (v1, substituída)\", the brand Sistemas (a proper name), and fichas, the folder name in a command."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-161/figma-docs-accepted-2026-11-30.md",
+    "class": "contract-term",
+    "names": [
+      "apagar",
+      "bloco",
+      "carregando",
+      "depois",
+      "estado",
+      "estados",
+      "Para",
+      "Reconstruído",
+      "vazio"
+    ],
+    "reason": "Figma names of the Empty and loading states block (bloco-estados-vazio-e-carregando, property estado, the section \"Para apagar depois\" and the marker \"Reconstruído do Figma\"), quoted as they are in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-161.md",
+    "class": "contract-term",
+    "names": [
+      "alguém",
+      "apagar",
+      "aqui",
+      "bloco",
+      "carregando",
+      "Carregando",
+      "carregar",
+      "de",
+      "depois",
+      "documento",
+      "documentos",
+      "ele",
+      "enviar",
+      "estados",
+      "foi",
+      "lista",
+      "Não",
+      "Nenhum",
+      "nesta",
+      "novo",
+      "Para",
+      "possível",
+      "Quando",
+      "Reconstruído",
+      "região",
+      "resultado",
+      "vazio",
+      "você"
+    ],
+    "reason": "Figma names of the Empty and loading states block (bloco-estados-vazio-e-carregando, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the hidden layer região viva) and the provisional interface texts the board draws (\"Nenhum resultado\", \"Nenhum documento por aqui\", \"Carregando documentos…\", \"Não foi possível carregar a lista\"), quoted as they are in the board (P64: Figma is in Portuguese)."
   }
 ]
