@@ -45,15 +45,16 @@ run this proof.
 
 | Measure | Baseline | Now |
 |---|---|---|
-| Tests | 11624 | 11702 = 11624 − 6 + 84 |
-| Failed | 1 | 1, the same `nph-sidebar` token contract test |
+| Tests | 11624 | 11721 = 11624 − 6 + 103 |
+| Failed | 1 | 1, the same `nph-sidebar` token contract test; and, in two full runs, one `nph-menubar` test that waits on real time (below) |
 | A test of the baseline that changed its result | — | none |
 | Test files | 261 | 267 |
 | Wall time of `npx vitest run` | 357 s | 341 s |
 
-Every test of the baseline still exists and passes, except the six below, which the roving contract replaces. The 84 new
-tests are 61 of the pure core in the `behaviors` project, in Node (about 0.1 s together), 19 of `src/dom` and
-`src/testing` in Chromium, and the 4 contract calls of the components.
+Every test of the baseline still exists and passes, except the six below, which the roving contract replaces. The 103 new
+tests are 62 of the pure core in the `behaviors` project, in Node (about 0.1 s together), 22 of `src/dom`, `src/testing`
+and the Lit adapter in Chromium, 4 contract calls of the components, and 15 regression tests of the composition key
+(`DSA-137`, D-6: one per handler, each failing when the `keyCode` 229 check is removed).
 
 **Each of the 2271 tests in the folders of the thirteen components passed with no change** before any test was edited
 (`npx vitest run --project unit` over the thirteen folders, 26 files, 2271 passed).
@@ -121,3 +122,16 @@ up to 25 options.
 The component folders lose 339 lines and gain 198, 141 fewer; the package adds 432 lines of source and 611 of tests. This
 first family moves small copies: the gain here is one place to fix and test, not lines. The floating layer, `DSA-136`,
 moves the long ones.
+
+## The one change of behavior, and the tests that wait on real time
+
+The composition key of Safari is the only change of behavior in this pull request (`DSA-137`, D-6): `isComposing(event)`
+ignores `keyCode` 229 too, in the 15 keydown handlers that already guarded `isComposing`. The design defines nothing for it,
+and every decision of the design owner stays as written (D-1 to D-5 and D-7 of `DSA-137` change no code except the optional
+`timeout`, 500 ms by default, which no component relies on).
+
+In two full runs at the final head, one `nph-menubar` test failed each time, a different one each time: "letters typed
+together search for the whole word" and "the pointer over an item with a submenu opens it after motion/hover-delay". Both
+wait on real time (a letter typed within 1000 ms, a hover delay), neither touches the composition key, and the whole file
+passed three times alone (175 of 175). They are the load flakes that P131 describes for the shared agents; the pipeline reruns
+a shard only for the network failures of P106, so a rerun is the remedy if they appear on the agent.
