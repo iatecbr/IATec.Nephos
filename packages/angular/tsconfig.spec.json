@@ -1,0 +1,10 @@
+/* The spec files of the Angular package, run by `ng test` (Vitest in Chromium). */
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/spec",
+    "types": ["vitest/globals"]
+  },
+  "include": ["src/**/*.d.ts", "src/**/*.spec.ts"],
+  "exclude": []
+}

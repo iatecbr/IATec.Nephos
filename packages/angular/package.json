@@ -1,0 +1,29 @@
+{
+  "name": "@iatec/nephos-angular",
+  "version": "5.0.0-rc.4",
+  "description": "Nephos for Angular: the custom elements of @iatec/nephos, adapted to Angular (P146).",
+  "license": "Unlicense",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "publishConfig": {
+    "registry": "https://sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community/npm/registry/",
+    "tag": "rc"
+  },
+  "scripts": {
+    "build": "ng build",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'dist/nephos-angular/LICENSE')\"",
+    "test": "ng test --no-watch",
+    "pack:dry": "npm pack ./dist/nephos-angular --dry-run"
+  },
+  "peerDependencies": {
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@iatec/nephos": "5.0.0-rc.4",
+    "rxjs": "^7.8.2"
+  }
+}
