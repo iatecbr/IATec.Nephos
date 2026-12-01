@@ -83,6 +83,7 @@ import type { Day, Limits, Range } from '../nph-calendar/nph-calendar.logic';
 import type { NphCalendar, NphCalendarLabels, NphCalendarPickDetail } from '../nph-calendar/nph-calendar';
 import type { NphOption } from '../nph-option/nph-option';
 import datePickerCss from './nph-date-picker.css?inline';
+import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import {
   SHORTCUTS,
   checkTyped,
@@ -301,11 +302,9 @@ export class NphDatePicker extends LitElement {
   /** The surface stays drawn while it leaves. */
   private surfaceDrawn = false;
   private shown = false;
-  private closeTimer: number | undefined;
-  private frame: number | undefined;
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private anchorFrame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
   private returnsFocus = false;
   private tabbing = false;
   /** Opened by the markup, not by the person: nothing asked for the focus. */
@@ -804,21 +803,6 @@ export class NphDatePicker extends LitElement {
     return document.documentElement.clientWidth < panel + 2 * padding;
   }
 
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !this.open || event.defaultPrevented) return;
-    event.stopPropagation();
-    event.preventDefault();
-    /* Esc in the panel gives the focus to the button; Esc in the field leaves it in the field. */
-    const active = this.shadowRoot?.activeElement ?? null;
-    this.closePanel(this.surface !== null && active !== null && this.surface.contains(active) ? 'escape' : 'outside');
-  };
-
-  /** A press outside closes like Cancel, without moving the focus; a press in the field is not outside (D-4). */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!this.open || event.composedPath().includes(this)) return;
-    this.closePanel('outside');
-  };
-
   /** Tab after the last item leaves the panel: it closes like Cancel and the focus goes back to the button. */
   private readonly onSurfaceFocusout = (event: FocusEvent): void => {
     if (!this.open) return;
@@ -839,12 +823,7 @@ export class NphDatePicker extends LitElement {
   };
 
   private show(surface: HTMLElement): void {
-    const reopening = this.closeTimer !== undefined;
-    surface.inert = false;
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    const reopening = this.presence.enter(surface);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -852,13 +831,29 @@ export class NphDatePicker extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown);
-      document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-      this.resizeObserver.observe(surface);
-      this.updateScrollTargets();
+      this.layer = bindLayer({
+        surface,
+        anchor: this.controls[0] ?? this,
+        host: this,
+        /* The other rows of a range move the panel when they change size. */
+        observe: () => this.controls.slice(1),
+        isOpen: () => this.open,
+        /* A press in the field is not outside (D-4). */
+        inside: () => [this],
+        onDismiss: (reason) => {
+          if (reason === 'outside') {
+            this.closePanel('outside');
+            return;
+          }
+          /* Esc in the panel gives the focus to the button; Esc in the field leaves it in the field. */
+          const active = this.shadowRoot?.activeElement ?? null;
+          this.closePanel(this.surface !== null && active !== null && this.surface.contains(active) ? 'escape' : 'outside');
+        },
+        onReposition: () => {
+          const current = this.surface;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(surface);
       this.followAnchor();
       /* The first style is the closed one; the next one starts the enter transition. */
@@ -887,18 +882,9 @@ export class NphDatePicker extends LitElement {
 
   private hide(surface: HTMLElement): void {
     surface.removeAttribute('data-open');
-    if (this.closeTimer !== undefined || !this.shown) return;
+    if (this.presence.leaving || !this.shown) return;
     this.returnFocus();
-    surface.inert = true;
-    const duration = parseFloat(getComputedStyle(surface).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideNow();
-      return;
-    }
-    this.closeTimer = window.setTimeout(() => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    }, duration);
+    this.presence.leave(surface, () => this.hideNow());
   }
 
   /**
@@ -916,17 +902,9 @@ export class NphDatePicker extends LitElement {
   }
 
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     if (this.anchorFrame !== undefined) {
       cancelAnimationFrame(this.anchorFrame);
       this.anchorFrame = undefined;
@@ -943,26 +921,6 @@ export class NphDatePicker extends LitElement {
     }
     this.surfaceDrawn = false;
     this.requestUpdate();
-  }
-
-  /** Every ancestor of the field in the flat tree: the scroll of an element inside a shadow root does not reach `window`. */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
   }
 
   /**
@@ -984,19 +942,9 @@ export class NphDatePicker extends LitElement {
     this.anchorFrame = requestAnimationFrame(tick);
   }
 
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const surface = this.surface;
-      if (surface && this.shown) this.place(surface);
-    });
-  };
-
   /** The rectangle of the trigger: the control rows of the fields, from the first to the last (the panel opens below the field). */
   private anchorRect(): DOMRect {
-    const rows = [...this.renderRoot.querySelectorAll<HTMLElement>('nph-date-picker-control')];
-    const rects = rows.map((row) => row.getBoundingClientRect());
+    const rects = this.controls.map((row) => row.getBoundingClientRect());
     if (rects.length === 0) return this.getBoundingClientRect();
     const left = Math.min(...rects.map((rect) => rect.left));
     const right = Math.max(...rects.map((rect) => rect.right));
@@ -1005,40 +953,45 @@ export class NphDatePicker extends LitElement {
     return new DOMRect(left, top, right - left, bottom - top);
   }
 
+  /** The control row of each field, from the first to the last: the panel opens below them. */
+  private get controls(): HTMLElement[] {
+    return [...this.renderRoot.querySelectorAll<HTMLElement>('nph-date-picker-control')];
+  }
+
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
+
   /**
    * Below the field, aligned to its start, `date-picker/panel-offset` away; above with the same gap when it does not fit below and
    * the room above is larger; when neither fits, it keeps the larger side and shrinks, with an inner scroll.
    */
   private place(surface: HTMLElement): void {
-    const anchor = this.anchorRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    surface.style.visibility = visible ? '' : 'hidden';
-    if (!visible) return;
+    const anchor = this.controls[0] ?? this;
     const gap = this.measure('--nph-date-picker-panel-offset');
-    surface.style.maxBlockSize = '';
-    surface.style.maxInlineSize = `${view.width}px`;
-    surface.style.top = '0px';
-    surface.style.left = '0px';
-    surface.removeAttribute('data-scroll');
-    const { width, height } = surface.getBoundingClientRect();
-    const below = view.height - anchor.bottom - gap;
-    const above = anchor.top - gap;
-    const side = height > below && above > below ? 'top' : 'bottom';
-    const room = Math.max(side === 'bottom' ? below : above, 0);
-    let used = height;
-    if (height > room) {
-      surface.style.maxBlockSize = `${room}px`;
-      surface.setAttribute('data-scroll', '');
-      used = room;
-    }
-    surface.setAttribute('data-side', side);
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    let x = rtl ? anchor.right - width : anchor.left;
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    const y = side === 'bottom' ? anchor.bottom + gap : anchor.top - gap - used;
-    surface.style.left = `${x}px`;
-    surface.style.top = `${Math.max(y, 0)}px`;
+    this.placing = position(anchor, surface, {
+      side: 'bottom',
+      align: 'start',
+      gap: (side) => {
+        surface.setAttribute('data-side', side);
+        return gap;
+      },
+      maxWidth: document.documentElement.clientWidth,
+      prepare: () => {
+        surface.style.maxBlockSize = '';
+        surface.removeAttribute('data-scroll');
+      },
+      fit: ({ room, height }) => {
+        if (height > room) {
+          surface.style.maxBlockSize = `${Math.max(room, 0)}px`;
+          surface.setAttribute('data-scroll', '');
+        }
+      },
+    }).then(() => undefined);
   }
 
   /* ----- validation and lifecycle ------------------------------------------------------------------------ */

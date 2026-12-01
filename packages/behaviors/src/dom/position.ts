@@ -4,6 +4,9 @@ import { isRTL } from './direction';
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 export type Alignment = 'start' | 'center' | 'end';
 
+/** What a surface is placed against: an element, or a box that is not one, such as the point of a click. */
+export type Anchor = Element | { getBoundingClientRect(): DOMRect };
+
 export interface PositionOptions {
   /** The side the surface asks for; it turns to the opposite one only when that has more room. */
   side: Side;
@@ -36,6 +39,15 @@ export interface PositionOptions {
   keepClear?: boolean;
   /** The anchor counts as out of the window when this is true, besides being scrolled out. */
   hidden?: () => boolean;
+  /** The writing direction, when the anchor is not an element that has one. Default: the anchor's. */
+  rtl?: boolean;
+  /**
+   * The element whose place in the window decides whether the surface is shown, when that is not the
+   * anchor: a point has no place of its own. `null`: always shown.
+   */
+  visibleFor?: Element | null;
+  /** The surface also turns along the anchor (start to end) when it does not fit, besides to the opposite side. */
+  flipAlong?: boolean;
   /** The width the surface may take, in pixels. Left alone when it is absent. */
   maxWidth?: number;
   /** Runs after the width is set and the position is reset, and before the surface is measured. */
@@ -68,10 +80,12 @@ function sideOf(placement: Placement): Side {
  * outside the window. The result is written as `left` and `top`, discounting the margin of the
  * surface, which is how a component keeps its gap in CSS.
  */
-export async function position(anchor: Element, surface: HTMLElement, options: PositionOptions): Promise<Position> {
-  const box = anchor.getBoundingClientRect();
+export async function position(anchor: Anchor, surface: HTMLElement, options: PositionOptions): Promise<Position> {
+  const box = (options.visibleFor === undefined ? anchor : options.visibleFor)?.getBoundingClientRect();
   const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-  const visible = !(options.hidden?.() ?? false) && box.bottom > 0 && box.top < view.height && box.right > 0 && box.left < view.width;
+  const visible =
+    !(options.hidden?.() ?? false) &&
+    (box === undefined || (box.bottom > 0 && box.top < view.height && box.right > 0 && box.left < view.width));
   surface.style.visibility = visible ? '' : 'hidden';
   if (!visible) {
     const { width, height } = surface.getBoundingClientRect();
@@ -116,15 +130,20 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
     },
   });
   const placement: Placement = options.align === 'center' ? options.side : `${options.side}-${options.align}`;
-  const fallbacks = (options.fallbacks ?? [OPPOSITE[options.side]]).map((side): Placement => (options.align === 'center' ? side : `${side}-${options.align}`));
+  const other: Alignment = options.align === 'end' ? 'start' : 'end';
+  const along: Placement[] =
+    options.flipAlong === true && options.align !== 'center'
+      ? [`${options.side}-${other}`, `${OPPOSITE[options.side]}-${options.align}`, `${OPPOSITE[options.side]}-${other}`]
+      : [];
+  const fallbacks = along.length > 0 ? along : (options.fallbacks ?? [OPPOSITE[options.side]]).map((side): Placement => (options.align === 'center' ? side : `${side}-${options.align}`));
   const result = await computePosition(anchor, surface, {
     placement,
     strategy: 'fixed',
     /* `start` and `end` follow the writing direction of the anchor, not of the surface. */
-    platform: { ...platform, isRTL: () => isRTL(anchor) },
+    platform: { ...platform, isRTL: () => options.rtl ?? (anchor instanceof Element ? isRTL(anchor) : false) },
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
-      flip({ crossAxis: false, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
+      flip({ crossAxis: options.flipAlong === true, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
       ...(options.fit
         ? [
             size({

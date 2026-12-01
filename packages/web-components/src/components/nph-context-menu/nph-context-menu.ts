@@ -58,7 +58,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { isComposing } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, isComposing, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
 import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-checkbox/nph-checkbox';
@@ -354,11 +354,10 @@ export class NphContextMenu extends LitElement {
   /** The row whose submenu is drawn: kept after the close so the exit has its content. */
   private subRow: Row | null = null;
   private shown: Record<Level, boolean> = { 0: false, 1: false };
-  private closeTimers: Partial<Record<Level, number>> = {};
-  private frame: number | undefined;
-  private resizeObserver: ResizeObserver | undefined;
+  /** One exit per panel: the submenu may leave while the menu stays. */
+  private readonly presences: Record<Level, Presence> = { 0: createPresence(), 1: createPresence() };
+  private layer: Layer | undefined;
   private intersectionObserver: IntersectionObserver | undefined;
-  private readonly scrollTargets: EventTarget[] = [];
   private point: Point | null = null;
   private origin: Element | null = null;
   /** How the focus is placed once the panel is shown. */
@@ -450,7 +449,7 @@ export class NphContextMenu extends LitElement {
     found.addEventListener('pointercancel', this.cancelLongPress);
     /* A new target while open: the panel follows the scroll of its ancestors. */
     if (this.shown[0]) {
-      this.updateScrollTargets();
+      this.layer?.retarget(found);
     }
     this.requestUpdate();
   }
@@ -640,30 +639,6 @@ export class NphContextMenu extends LitElement {
       scroller.scrollTop += item.bottom - box.bottom;
     }
   }
-
-  /** Esc: the open submenu first, then the menu, which gives the focus back to the object. */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    /* During the exit the menu is already closed: a second Esc reaches the page. */
-    if ((event.key !== 'Escape' && event.key !== 'Esc') || !this.open) {
-      return;
-    }
-    /* Esc closes the menu only, not a dialog around it (P77 item 4). */
-    event.stopPropagation();
-    event.preventDefault();
-    if (this.openSubmenu !== '') {
-      this.closeSubmenu(true);
-      return;
-    }
-    const inside = this.renderRoot.contains(this.shadowRoot?.activeElement ?? null);
-    this.close(inside, 'escape');
-  };
-
-  /** A press outside the menu closes it, without moving the focus. The object's own press is a new click. */
-  private readonly onDocumentPointerdown = (event: PointerEvent): void => {
-    if (!event.composedPath().includes(this)) {
-      this.close(false, 'outside');
-    }
-  };
 
   /** The focus left the menu (Tab, a click elsewhere, code): it closes. */
   private onFocusout(event: FocusEvent): void {
@@ -1129,35 +1104,49 @@ export class NphContextMenu extends LitElement {
   /* ----- the layer ------------------------------------------------------------ */
 
   private show(level: Level, panel: HTMLElement): void {
-    const timer = this.closeTimers[level];
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      delete this.closeTimers[level];
-    }
+    this.presences[level].enter(panel);
     if (!this.shown[level]) {
       this.shown[level] = true;
-      panel.inert = false;
       try {
         panel.showPopover();
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
       if (level === 0) {
-        document.addEventListener('keydown', this.onDocumentKeydown, true);
-        document.addEventListener('pointerdown', this.onDocumentPointerdown, true);
-        window.addEventListener('scroll', this.onViewportChange, true);
-        window.addEventListener('resize', this.onViewportChange);
-        this.resizeObserver = new ResizeObserver(() => this.onViewportChange());
-        /* The panel too: inner pieces that render after the first measure make it grow. */
-        this.resizeObserver.observe(panel);
+        this.layer = bindLayer({
+          surface: panel,
+          anchor: this.target,
+          host: this,
+          /* The submenu is observed while it is shown: the panel too, since inner pieces that render after the first measure make it grow. */
+          observe: () => (this.shown[1] && this.panel(1) !== null ? [this.panel(1) as HTMLElement] : []),
+          /* Esc closes the menu only, not a dialog around it (P77 item 4). During the exit a second Esc reaches the page. */
+          escape: 'capture',
+          escapeKeys: ['Escape', 'Esc'],
+          isOpen: () => this.open,
+          inside: () => [this],
+          ignoreScroll: this.onScroll,
+          onDismiss: (reason) => {
+            if (reason === 'outside') {
+              this.close(false, 'outside');
+              return;
+            }
+            /* Esc: the open submenu first, then the menu, which gives the focus back to the object. */
+            if (this.openSubmenu !== '') {
+              this.closeSubmenu(true);
+              return;
+            }
+            const inside = this.renderRoot.contains(this.shadowRoot?.activeElement ?? null);
+            this.close(inside, 'escape');
+          },
+          onReposition: () => this.placeAll(),
+        });
         /* The object entering or leaving the window, by scroll or by a layout that moves it, places the panels again. */
         if (this.target !== null && typeof IntersectionObserver === 'function') {
-          this.intersectionObserver = new IntersectionObserver(() => this.onViewportChange());
+          this.intersectionObserver = new IntersectionObserver(() => this.layer?.reposition());
           this.intersectionObserver.observe(this.target);
         }
-        this.updateScrollTargets();
       } else {
-        this.resizeObserver?.observe(panel);
+        this.layer?.retarget(this.target);
       }
       this.place(level, panel);
       /* The first style is the closed one; the next one starts the enter transition. */
@@ -1165,34 +1154,20 @@ export class NphContextMenu extends LitElement {
     } else {
       this.place(level, panel);
       /* New content may still be rendering its inner pieces: measure again on the next frame. */
-      this.onViewportChange();
+      this.layer?.reposition();
     }
     panel.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the panel leaves the top layer when the exit ends. */
   private hide(level: Level, panel: HTMLElement): void {
     panel.removeAttribute('data-open');
-    if (this.closeTimers[level] !== undefined || !this.shown[level]) {
+    if (this.presences[level].leaving || !this.shown[level]) {
       return;
     }
-    const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
-    if (!(duration > 0)) {
-      this.hideLevel(level);
-      return;
-    }
-    this.closeTimers[level] = window.setTimeout(() => {
-      delete this.closeTimers[level];
-      this.hideLevel(level);
-    }, duration);
+    this.presences[level].leave(panel, () => this.hideLevel(level), false);
   }
-
   private hideLevel(level: Level): void {
-    const timer = this.closeTimers[level];
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      delete this.closeTimers[level];
-    }
+    this.presences[level].cancel();
     if (level === 0) {
       this.hideNow();
       return;
@@ -1200,7 +1175,7 @@ export class NphContextMenu extends LitElement {
     this.shown[1] = false;
     const panel = this.panel(1);
     if (panel) {
-      this.resizeObserver?.unobserve(panel);
+      this.layer?.retarget(this.target);
       panel.removeAttribute('data-open');
       try {
         panel.hidePopover();
@@ -1209,23 +1184,12 @@ export class NphContextMenu extends LitElement {
       }
     }
   }
-
   private hideNow(): void {
-    for (const level of [0, 1] as const) {
-      const timer = this.closeTimers[level];
-      if (timer !== undefined) {
-        clearTimeout(timer);
-        delete this.closeTimers[level];
-      }
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    document.removeEventListener('pointerdown', this.onDocumentPointerdown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
+    this.presences[0].cancel();
+    this.presences[1].cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.clearHover();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
     this.intersectionObserver?.disconnect();
     this.intersectionObserver = undefined;
     this.shown = { 0: false, 1: false };
@@ -1241,62 +1205,34 @@ export class NphContextMenu extends LitElement {
       }
     }
   }
-
-  /**
-   * Every ancestor of the object in the flat tree, as in `nph-dropdown-menu`: the scroll of an
-   * element inside a shadow root does not reach `window`, so each ancestor and each root listens.
-   * A scroll of the page or of a container closes the menu.
-   */
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.target ?? this;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onScroll, true);
-        this.scrollTargets.push(node);
-      }
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onScroll, true);
-    }
-    this.scrollTargets.length = 0;
-  }
-
   /**
    * A scroll of the page or of a container around the object closes the menu the person opened
    * (the evidence). A menu opened from code has no point of the person: it stays, and follows the
-   * object, until the consumer closes it.
+   * object, until the consumer closes it. Answers true when the layer is not to place again.
    */
-  private readonly onScroll = (event: Event): void => {
+  private readonly onScroll = (event: Event): boolean => {
     if (!this.open || event.composedPath().includes(this)) {
-      return;
+      return true;
     }
     if (this.point === null) {
-      this.onViewportChange();
-      return;
+      return false;
     }
     this.close(false, 'scroll');
+    return true;
   };
-
-  private readonly onViewportChange = (event?: unknown): void => {
-    if (event instanceof Event && event.type === 'scroll') {
-      this.onScroll(event);
-      return;
+  private placeAll(): void {
+    for (const level of [0, 1] as const) {
+      const panel = this.panel(level);
+      if (panel && this.shown[level]) this.place(level, panel);
     }
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      for (const level of [0, 1] as const) {
-        const panel = this.panel(level);
-        if (panel && this.shown[level]) this.place(level, panel);
-      }
-    });
-  };
-
+  }
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
+  private placing: Promise<void>[] = [];
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await Promise.all(this.placing);
+    return complete;
+  }
   /**
    * The main panel opens with its start top corner at the point and turns to the other side of
    * it when it does not fit; the submenu opens to the right, on the same line as its item, at
@@ -1304,70 +1240,74 @@ export class NphContextMenu extends LitElement {
    * leaves the window; one taller than the window scrolls inside.
    */
   private place(level: Level, panel: HTMLElement): void {
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /*
-     * The object is scrolled out of the window: the panels go with it, not stuck to the edge over the
-     * content below, as in `nph-dropdown-menu`. They come back when the object does.
-     */
-    const anchor = this.target?.getBoundingClientRect();
-    const visible = anchor === undefined || (anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width);
-    panel.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    /* Measuring drops the scroll limits; the scroll position comes back after it. */
-    const scrollTop = panel.scrollTop;
-    panel.style.maxHeight = '';
-    panel.style.overflowY = '';
-    /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
-    panel.style.maxWidth = `${view.width}px`;
-    panel.style.top = '0px';
-    panel.style.left = '0px';
-    const { width, height } = panel.getBoundingClientRect();
-    let shownHeight = height;
-    if (height > view.height) {
-      panel.style.maxHeight = `${view.height}px`;
-      panel.style.overflowY = 'auto';
-      panel.scrollTop = scrollTop;
-      shownHeight = panel.getBoundingClientRect().height;
-    }
     const rtl = this.isRtl();
-    let x: number;
-    let y: number;
+    const common = {
+      rtl,
+      /*
+       * The object is scrolled out of the window: the panels go with it, not stuck to the edge over the
+       * content below, as in `nph-dropdown-menu`. They come back when the object does.
+       */
+      visibleFor: this.target,
+      /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
+      maxWidth: document.documentElement.clientWidth,
+      /* Measuring drops the scroll limits; the scroll position comes back after it. */
+      prepare: () => {
+        panel.style.maxHeight = '';
+        panel.style.overflowY = '';
+      },
+      fit: ({ height }: { height: number }) => {
+        if (height > document.documentElement.clientHeight) {
+          const scrollTop = panel.scrollTop;
+          panel.style.maxHeight = `${document.documentElement.clientHeight}px`;
+          panel.style.overflowY = 'auto';
+          panel.scrollTop = scrollTop;
+        }
+      },
+    };
+    let placed: Promise<unknown>;
     if (level === 0) {
       const point = this.point ?? this.cornerOfTarget(rtl);
-      x = rtl ? point.x - width : point.x;
-      y = point.y;
-      /* No room on the start side of the point: the panel turns to the other side of it. */
-      if (!rtl && point.x + width > view.width) x = point.x - width;
-      if (rtl && point.x - width < 0) x = point.x;
-      if (point.y + shownHeight > view.height) y = point.y - shownHeight;
+      /* The start top corner sits at the point; with no room on that side it turns to the other side of it, and above it. */
+      placed = position({ getBoundingClientRect: () => new DOMRect(point.x, point.y, 0, 0) }, panel, {
+        ...common,
+        side: 'bottom',
+        align: 'start',
+        flipAlong: true,
+        gap: () => 0,
+      });
     } else {
-      const parentPanel = this.panel(0);
-      const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
-      if (parentPanel === null || parentItem == null) {
-        return;
-      }
-      const side = parentPanel.getBoundingClientRect();
-      const item = parentItem.getBoundingClientRect();
-      const style = getComputedStyle(panel);
-      /* The first item sits on the line of the item that opened it: past the border and the padding. */
-      const inset = parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
-      y = item.top - inset;
-      /* `dropdown/submenu-offset` is the gap on the side that faces the panel, whichever side it opens to. */
-      const gap = this.submenuOffset();
-      const toEnd = rtl ? side.left - gap - width : side.right + gap;
-      const toStart = rtl ? side.right + gap : side.left - gap - width;
-      const fitsEnd = rtl ? toEnd >= 0 : toEnd + width <= view.width;
-      x = fitsEnd ? toEnd : toStart;
-      panel.dataset.side = fitsEnd === !rtl ? 'right' : 'left';
+      /* The submenu sits against the main panel: it waits until that one is where it belongs. */
+      const waiting = Promise.all(this.placing);
+      placed = waiting.then(() => {
+        const parentPanel = this.panel(0);
+        const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
+        if (parentPanel === null || parentItem == null || !this.shown[1]) {
+          return undefined;
+        }
+        const side = parentPanel.getBoundingClientRect();
+        const item = parentItem.getBoundingClientRect();
+        const style = getComputedStyle(panel);
+        /* The first item sits on the line of the item that opened it: past the border and the padding. */
+        const inset = parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
+        /* `dropdown/submenu-offset` is the gap on the side that faces the panel, whichever side it opens to. */
+        const gap = this.submenuOffset();
+        return position({ getBoundingClientRect: () => new DOMRect(side.left, item.top - inset, side.width, item.height) }, panel, {
+          ...common,
+          side: rtl ? 'left' : 'right',
+          align: 'start',
+          gap: (candidate) => {
+            panel.dataset.side = candidate;
+            return gap;
+          },
+        });
+      });
     }
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - shownHeight, 0));
-    panel.style.left = `${x}px`;
-    panel.style.top = `${y}px`;
+    const tracked = placed.then(() => undefined);
+    this.placing.push(tracked);
+    void tracked.then(() => {
+      this.placing = this.placing.filter((promise) => promise !== tracked);
+    });
   }
-
   /** A menu opened from code sits at the start top corner of the object. */
   private cornerOfTarget(rtl: boolean): Point {
     const box = this.target?.getBoundingClientRect();
