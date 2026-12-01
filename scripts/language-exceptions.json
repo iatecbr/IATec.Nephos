@@ -775,5 +775,38 @@
       "Rascunho"
     ],
     "reason": "Name of the Figma page (Rascunho, `988:6952`), a proper name, quoted as it is in Figma (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-133/figma-docs-accepted-2026-11-30.md",
+    "class": "prose-text",
+    "names": [
+      "Cabeçalho",
+      "de",
+      "página"
+    ],
+    "reason": "Name of the Figma component set \"Cabeçalho de página\", quoted as it appears in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-133.md",
+    "class": "prose-text",
+    "names": [
+      "padrao",
+      "compacto",
+      "Cabeçalho",
+      "de",
+      "página",
+      "Título",
+      "da",
+      "Subtítulo",
+      "Excluir",
+      "arquivo",
+      "Sistemas",
+      "Conteúdo",
+      "das",
+      "referências",
+      "substituída",
+      "fichas"
+    ],
+    "reason": "Figma names quoted as they appear in the accepted board of the Page header block (P64: Figma is in Portuguese): the size values padrao and compacto, the set \"Cabeçalho de página\", the example texts \"Título da página\", \"Subtítulo da página\" and \"Excluir arquivo\", the frame \"Conteúdo das referências (v1, substituída)\", the brand Sistemas (a proper name), and fichas, the folder name in a command."
   }
 ]
