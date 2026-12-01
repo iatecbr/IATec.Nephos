@@ -14,7 +14,9 @@
   "scripts": {
     "build": "ng build",
     "postbuild": "node -e \"require('node:fs').copyFileSync('../../LICENSE', 'dist/nephos-angular/LICENSE')\"",
-    "test": "ng test --no-watch",
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "test": "node --test scripts/generate.test.mjs && node scripts/test-types.mjs && ng test --no-watch",
     "pack:dry": "npm pack ./dist/nephos-angular --dry-run"
   },
   "peerDependencies": {

@@ -1,0 +1,149 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import type { NphButton } from '@iatec/nephos/nph-button';
+import type { NphTogglebutton, NphTogglebuttonChangeDetail } from '@iatec/nephos/nph-togglebutton';
+import { NphButtonDirective } from '../nph-button/nph-button.directive';
+import { NphTogglebuttonDirective } from '../nph-togglebutton/nph-togglebutton.directive';
+
+/* The templates below have no schema: an element or a binding the directives do not declare fails to compile. */
+
+@Component({
+  imports: [NphButtonDirective],
+  template: `<nph-button #save="nphButton" text="Save" [severity]="severity()" [disabled]="disabled()" />`,
+})
+class BoundButton {
+  readonly severity = signal<NphButton['severity']>('danger');
+  readonly disabled = signal(false);
+}
+
+@Component({
+  imports: [NphButtonDirective],
+  template: `<nph-button text="Save" />`,
+})
+class UnboundButton {}
+
+@Component({
+  imports: [NphTogglebuttonDirective],
+  template: `<nph-togglebutton label="Bold" (nphChange)="onChange($event)" (change)="onNativeChange()" />`,
+})
+class ToggleWithEvents {
+  readonly details: NphTogglebuttonChangeDetail[] = [];
+  nativeChanges = 0;
+  onChange(event: CustomEvent<NphTogglebuttonChangeDetail>): void {
+    this.details.push(event.detail);
+  }
+  onNativeChange(): void {
+    this.nativeChanges += 1;
+  }
+}
+
+@Component({
+  imports: [NphTogglebuttonDirective],
+  template: `<nph-togglebutton label="Bold" disabled />`,
+})
+class ToggleWithStaticBoolean {}
+
+async function render<T>(type: new () => T) {
+  const fixture = TestBed.createComponent(type);
+  await fixture.whenStable();
+  return fixture;
+}
+
+function host<T extends Element>(root: HTMLElement, tag: string): T {
+  const element = root.querySelector(tag);
+  if (element === null) throw new Error(`${tag} was not rendered`);
+  return element as T;
+}
+
+describe('generated directives', () => {
+  let errors: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    errors = vi.spyOn(console, 'error');
+  });
+
+  afterEach(() => {
+    errors.mockRestore();
+  });
+
+  it('defines the element before the directive is created', () => {
+    expect(customElements.get('nph-button')).toBeDefined();
+    expect(customElements.get('nph-togglebutton')).toBeDefined();
+  });
+
+  it('writes a static attribute and a property binding to the element', async () => {
+    const fixture = await render(BoundButton);
+    const button = host<NphButton>(fixture.nativeElement, 'nph-button');
+    expect(button.text).toBe('Save');
+    expect(button.getAttribute('text')).toBe('Save');
+    expect(button.severity).toBe('danger');
+
+    fixture.componentInstance.severity.set('secondary');
+    fixture.componentInstance.disabled.set(true);
+    await fixture.whenStable();
+    expect(button.severity).toBe('secondary');
+    expect(button.disabled).toBe(true);
+  });
+
+  it('exposes the typed element through exportAs', async () => {
+    const fixture = await render(BoundButton);
+    const directive = fixture.debugElement.children[0]?.injector.get(NphButtonDirective);
+    expect(directive?.element).toBe(host<NphButton>(fixture.nativeElement, 'nph-button'));
+  });
+
+  it('leaves the default of the component when an input is not bound', async () => {
+    const fixture = await render(UnboundButton);
+    const button = host<NphButton>(fixture.nativeElement, 'nph-button');
+    await button.updateComplete;
+    expect(button.severity).toBe('primary');
+    expect(button.emphasis).toBe('solid');
+    expect(button.size).toBe('default');
+    expect(button.shape).toBe('square');
+    /* The component marks itself rendered only when every input is valid: no undefined reached it. */
+    expect(button.hasAttribute('data-nph-rendered')).toBe(true);
+    expect(errors).not.toHaveBeenCalled();
+  });
+
+  it('reads a static boolean attribute as true', async () => {
+    const fixture = await render(ToggleWithStaticBoolean);
+    const toggle = host<NphTogglebutton>(fixture.nativeElement, 'nph-togglebutton');
+    expect(toggle.disabled).toBe(true);
+  });
+
+  it('emits nphChange with the detail of the component', async () => {
+    const fixture = await render(ToggleWithEvents);
+    const toggle = host<NphTogglebutton>(fixture.nativeElement, 'nph-togglebutton');
+    await toggle.updateComplete;
+    expect(toggle.hasAttribute('data-nph-rendered')).toBe(true);
+
+    toggle.click();
+    toggle.click();
+    expect(fixture.componentInstance.details).toEqual([{ pressed: true }, { pressed: false }]);
+    expect(errors).not.toHaveBeenCalled();
+  });
+
+  it('does not emit the event of another element that bubbles through it', async () => {
+    const fixture = await render(ToggleWithEvents);
+    const toggle = host<NphTogglebutton>(fixture.nativeElement, 'nph-togglebutton');
+    const inner = document.createElement('span');
+    toggle.append(inner);
+    inner.dispatchEvent(new CustomEvent('nph-change', { bubbles: true, detail: { pressed: true } }));
+    expect(fixture.componentInstance.details).toEqual([]);
+  });
+
+  it('fires a native change once', async () => {
+    const fixture = await render(ToggleWithEvents);
+    const toggle = host<NphTogglebutton>(fixture.nativeElement, 'nph-togglebutton');
+    toggle.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(fixture.componentInstance.nativeChanges).toBe(1);
+  });
+
+  it('stops emitting when the directive is destroyed', async () => {
+    const fixture = await render(ToggleWithEvents);
+    const toggle = host<NphTogglebutton>(fixture.nativeElement, 'nph-togglebutton');
+    const instance = fixture.componentInstance;
+    fixture.destroy();
+    toggle.dispatchEvent(new CustomEvent('nph-change', { detail: { pressed: true } }));
+    expect(instance.details).toEqual([]);
+  });
+});

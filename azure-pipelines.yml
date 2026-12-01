@@ -331,8 +331,13 @@ stages:
           # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in the same
           # job as the tests above, so it reuses their Chromium, and its test runs in the same private
           # network namespace. Its tarball is only listed: the package is not published yet (DSA-160).
+          # The directives are generated from the manifest of build:lib and the source of the
+          # components (DSA-145): the step fails when the committed ones differ from the output, or
+          # when the generator cannot resolve an element or an event.
           - bash: |
               set -euo pipefail
+              npm run build:lib
+              npm run generate:check -w @iatec/nephos-angular
               npm run build:angular
               node scripts/in-private-netns.mjs npm run test:angular
               npm run pack:dry -w @iatec/nephos-angular
