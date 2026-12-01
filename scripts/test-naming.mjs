@@ -3,7 +3,7 @@
  * Proof of P64: a technical name in Portuguese fails, and so does Portuguese in
  * comments, messages, test descriptions and documentation (amendment of 06/10/2026).
  *
- * Checks, in packages/, stories/, .storybook/ and scripts/ (and in a src/ at the root, which fails by itself):
+ * Checks, in packages/, apps/, stories/, .storybook/ and scripts/ (and in a src/ at the root, which fails by itself):
  *   - every code identifier (.ts, .js, .mjs, .cjs), through the TypeScript AST;
  *   - every literal and regex literal without a space (technical value: id, key, state,
  *     path), including templates with ${...};
@@ -83,7 +83,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
  * `src` is read only because the self-test cases are written under it: in the repository a `src/` at the root is a file
  * written under the path the package left (DSA-134), and it fails the layout below.
  */
-const ROOTS = ['packages', 'src', 'stories', '.storybook', 'scripts'];
+const ROOTS = ['packages', 'apps', 'src', 'stories', '.storybook', 'scripts'];
 /** Where the components live. A scan that reads none of them passes on nothing, so it fails. */
 const COMPONENTS_DIR = 'packages/web-components/src/components';
 /** The paths the package left. A file under one of them is read by nothing, so it fails. */
@@ -93,6 +93,8 @@ const SKIPPED_DIRS = new Set([
   'node_modules',
   'storybook-static',
   'dist',
+  /* The cache of the Angular CLI (P146): build output, not source. */
+  '.angular',
   'packages/web-components/src/tokens/generated',
   'packages/web-components/src/shared/metadata',
 ]);
@@ -901,6 +903,9 @@ function selfTest() {
   check(layoutProblems([component]).length === 0, `layout: ${component} is not read as a component source`);
   check(layoutProblems([component, 'src/components/nph-a/nph-a.ts']).length === 1, 'layout: a file under the old src/ at the root does not fail');
   check(layoutProblems([component, 'srcx/a.ts', 'stories/src/a.ts']).length === 0, 'layout: a path that only starts with or contains src fails');
+  /* The Angular package and its proof app are read (P146): a folder missing from ROOTS is a scan of nothing. */
+  for (const dir of ['packages', 'apps']) check(ROOTS.includes(dir), `layout: ${dir}/ is not in the scan roots`);
+  check(SKIPPED_DIRS.has('.angular'), 'layout: the cache of the Angular CLI is read as source');
   return { failures, total: cases.length + structural };
 }
 

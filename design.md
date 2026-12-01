@@ -3180,7 +3180,7 @@ fundacoes_pendentes: []
 Absolute imperative. They are not preferences.
 
 1. Every component is a Web Component with the **strict** prefix `nph-`. The corresponding CSS class is `.nph-<nome-do-componente>`.
-2. A component is written **only** in Lit: **NEVER** write one with React, Vue, Angular, Svelte or any component framework. A framework package (`packages/<framework>`, P144) only exposes the custom elements to its framework and carries no markup, CSS or behavior of its own. **NEVER** use Tailwind or any utility CSS. **NEVER** install shadcn/ui, Radix or any component library — shadcn is a visual reference, never a code dependency.
+2. A component is written **only** in Lit: **NEVER** write one with React, Vue, Angular, Svelte or any component framework. A framework package (`packages/<framework>`, P144, P146) only adapts the custom elements to its platform (injection, forms, routes, the life cycle of overlays) and carries no markup, CSS or visual of its own; keyboard, focus and ARIA stay in the components and in `packages/behaviors`. **NEVER** use Tailwind or any utility CSS. **NEVER** install shadcn/ui, Radix or any component library — shadcn is a visual reference, never a code dependency.
 3. **NEVER** write a literal color, spacing, font or radius value in component CSS. Only `var(--nph-*)`.
 4. Components consume **only** `tokens_semantic`. **NEVER** consume `tokens_core` directly.
 5. Color is **NEVER** the only indicator. Every state carries an icon and text besides the color.

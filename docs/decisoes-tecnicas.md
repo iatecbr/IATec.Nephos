@@ -100,6 +100,8 @@ P62.4 subsection for the detail).
 | **P142** | `nph-button`: the corners at a junction, the focus halo hook and the tooltip of an icon-only menu trigger (extends P116 and P77) | 26/11/2026 | Low now. No piece consumes the hooks yet; `nph-split-button` (DSA-109) will, and renaming a hook or changing the rule of the tooltip later requires redoing the consumer. | Pend. 2, 7, 12 and 13 of the `nph-split-button` accepted by the design owner on 22/11/2026 and kept on 23/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P143** | API and semantics of `nph-rich-text-editor`, Lexical as the editing library and the square `nph-togglebutton` | 30/11/2026 | Low now. No piece consumes it yet; a comment, a task description or a note will, and changing `value` and its clean marks, the `texts` property, the events, the link rule, the editing library or the `shape` of the `nph-togglebutton` later requires redoing every consumer. The editing library was chosen by the code owner on 30/11/2026 | Anatomy and behavior: documentation accepted by Indiane on 22/11/2026 and D-1 answered on 23/11/2026. API and semantics reviewed in the pull request that brings them |
 | **P144** | The repository as an npm workspaces monorepo, with `@iatec/nephos` in `packages/web-components` (amends P03 and P75) | 30/11/2026 | Medium. Every path of the package changes once, in `DSA-134`; changing the folder, the names or the lockstep later moves the package and its documents again, and the framework packages will depend on them | Agreed by Helielton and Elvys on 27/11/2026. Reviewed in the pull request that brings it, where Indiane's confirmation is requested, because she adopted P03 |
+| **P145** | The behaviors package `@iatec/nephos-behaviors`, private and bundled into `@iatec/nephos` (extends P03 and P144) | 30/11/2026 | Medium. Every migrated component imports it, and changing the three layers, the names or the rule that a migration is identical later requires redoing every consumer | Agreed by Helielton on 30/11/2026. Reviewed in the pull request that brings it |
+| **P146** | The Angular package `@iatec/nephos-angular`, the proof app and the rules that allow them (amends P144 items 1 and 9; extends P75 and P145) | 01/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the form of the configuration or the routing principle after the first application uses them requires redoing every consumer | Brought by `DSA-141`. Reviewed in the pull request that brings it |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -10923,6 +10925,10 @@ keep the paths of their time. Creating or changing a token.
 her confirmation is requested in the review of the pull request that brings this decision. Reviewed in that pull request; the
 merge is the approval.
 
+**Annotation of 01/12/2026.** P146 amends item 1 (the workspaces become `["packages/*", "apps/*"]`) and item 9 (a framework
+package adapts the custom elements to its platform, with no markup, CSS or visual of its own). The text above stays as it was
+written.
+
 ---
 
 ## P145 — The behaviors package `@iatec/nephos-behaviors`, private and bundled into `@iatec/nephos` (extends P03 and P144)
@@ -10984,6 +10990,94 @@ presence, which are `DSA-136`. Form association, grids, trees, drag and the othe
 
 ---
 
+## P146 — The Angular package `@iatec/nephos-angular`, the proof app and the rules that allow them (amends P144 items 1 and 9; extends P75 and P145)
+
+**Technical conflict.** The Angular applications of IATec use the custom elements of `@iatec/nephos` and the rc.2 validation
+found what a template alone cannot give them: no typed inputs or outputs, no integration with Angular Forms (B-19), `href` that
+reloads the page in the Router (P0#4), and overlays that need the life cycle of the framework. Four current rules stop the fix.
+P144 item 9 says a framework package "carries no behavior of its own", and the package needs dependency injection, forms,
+routes and the life cycle of overlays. `AGENTS.md` and `design.md` §1 rule 2 forbid writing anything with Angular without telling
+writing a component apart from adapting one. P144 item 1 fixes the workspaces as `packages/*`, which has no place for an
+application. The table of `AGENTS.md` lists no directory for the package or for the app, and an agent never writes outside it.
+No decision records the form of any of this, so the next task would be invention.
+
+**Decision.** Brought by task `DSA-141` on 01/12/2026, from the plan of `DSA-140` to `DSA-160`.
+1. **What the package is.** `@iatec/nephos-angular`, in `packages/angular`, adapts the custom elements of `@iatec/nephos` to the
+   Angular platform: injection, forms, routes and the life cycle of overlays. It has no markup, CSS or visual of its own.
+   Keyboard, focus and ARIA stay in the components and in `packages/behaviors` (P145). This is the new wording of P144 item 9.
+   A component is still written only in Lit.
+2. **Workspaces.** `["packages/*", "apps/*"]` (amends P144 item 1). `apps/angular-poc` is a private Angular application that
+   proves the package; it is never published and `npm pack` of the workspaces does not include it. The change of the root
+   `package.json` is made by the task that creates the app (`DSA-155`).
+3. **Dependencies.** As P144 item 6 says, the `devDependencies` of Angular stay in the root `package.json`. The package declares
+   only peers: `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router` and `@angular/cdk`, all `^22.3.0`,
+   `rxjs`, and `@iatec/nephos` at the exact version of the package (P144 item 7, lockstep).
+4. **TypeScript `~6.0` at the root** (`DSA-140`, merged in PR #237). `@angular/build`, `@angular/compiler-cli` and
+   `ng-packagr` 22.3 accept only `typescript >=6.0 <6.1` (checked in the registry on 01/12/2026), so a second compiler in the
+   tree would depend on how npm hoists it. TypeScript 7 is out: its package exposes no stable compiler API, which the Angular
+   compiler needs.
+5. **Tooling.** One `angular.json` per project, next to its `package.json`, and none at the root. Angular CLI only, with no Nx and
+   no Analog. The package is built by `ng-packagr` through `@angular/build:library`, and the tests run through
+   `@angular/build:unit-test` (Vitest in headless Chromium). The `tsconfig` files of the package do not extend the root one:
+   its `useDefineForClassFields: false` is for Lit.
+6. **Names.** A directive is `Nph<Name>Directive`, with the suffix, because `Nph<Name>` is the class of the element. Its selector
+   is the tag of the element. Inputs and outputs are camelCase (`text`, `nphChange`); a native event (`change`, `input`) is never
+   an output.
+7. **Configuration.** `provideNephos(...features)`, built with `makeEnvironmentProviders`, the way `provideRouter` and
+   `provideHttpClient` are: a repeated feature throws, and the defaults of a feature merge over the defaults of the components,
+   never replace them. `provideNephos` and `withLabels` are in the primary entry point, which registers no element.
+   `withToasts` lives in `/toast`, `withRouterIntegration` in `/router` and `withDialogDefaults` in the entry point of the dialog
+   controller, so an application that does not use a service does not load its code. The entry point of each element imports
+   only `@iatec/nephos/<tag>` and the entry points it composes.
+8. **Routes.** The native `RouterLink`, `RouterLinkActive` and `isActive()` stay the way to use routes. The package adds only
+   `withRouterIntegration()`, the `NphRouterLinks` directive and `injectRouterHref()`, and every navigation ends in
+   `router.navigateByUrl`. `nph-card` and `nph-hover-card` are used with the native `routerLink`, with no `hostDirectives`. The
+   cancelable `nph-navigate` event on the pieces with `href` is a new API: it stays a pending item of the code owners, and would
+   replace only the listener of `NphRouterLinks`.
+9. **Where the events come from.** The source code of the components (`new CustomEvent<T>('nph-...')`, resolving the constant),
+   not the manifest alone: the manifest lists an event fired through a constant by the name of the constant and gives it no
+   `detail`, and the global `HTMLElementEventMap` cannot give two details to one name (`nph-item-select`, `nph-toggle` and
+   `nph-close` exist in more than one piece). The properties come from the manifest. A table in the generator lists every
+   element that takes part in a form, with the kind of control and the event that carries its value, and the generator checks
+   it against the manifest and the source.
+10. **Form controls.** The form of the integration with Angular Forms (a control for Signal Forms only, or a control and an
+    accessor) is decided with tests in `DSA-144` and recorded here in a new annotation. This decision does not choose it. The
+    integration never writes `invalid` on a control and sets neither `required`, `label` nor `description`: `nph-field` owns
+    them.
+11. **Generated code.** `@lit-labs/gen-wrapper-angular` is not published (404 in the registry on 01/12/2026), so the generator is
+    written here, in `packages/angular/scripts/generate.mjs`, and runs as `npm run generate:angular` after `build:lib`. Its
+    output is under `packages/angular/<tag>/`, committed, marked with the notice of generated code and never edited by hand. The
+    pipeline fails when the committed files differ from the output, when the source fires an event with no output, and when
+    the generator cannot resolve an element or a table.
+12. **Fallbacks.** The custom elements stay usable without the package and with `CUSTOM_ELEMENTS_SCHEMA`, as `docs/consuming.md`
+    teaches today. A service called without the feature that configures it fails in development with a message that names what
+    is missing. An unbound input never writes `undefined`: the default of the component stays.
+13. **A destructive confirmation waits for `nph-alert-dialog`.** The sheet of `nph-dialog` says not to use the dialog to confirm
+    a destructive action. `NphAlertController` (`DSA-154`) is built only when `nph-alert-dialog` exists, and the package never
+    builds an alert on `nph-dialog`.
+14. **The rules of the repository.** `AGENTS.md`, `design.md` §1 rule 2 and `GOVERNANCA.md` say a framework package adapts the
+    custom elements and a component is written only in Lit. `AGENTS.md` lists `packages/angular/`, `packages/angular/scripts/` and
+    `apps/angular-poc/` among the places the agent may write, and `packages/angular/nph-*/` among those it never writes.
+    `npm run test:naming`, `npm run test:spelling` and the language proof read `packages/angular` and `apps/angular-poc`. The
+    interface texts of the proof app are in Portuguese, in one dictionary,
+    `apps/angular-poc/src/app/core/messages/messages.pt-BR.ts`, as the pt-BR dictionary of Storybook is. A word of it that the naming proof reads
+    is an exception of class `ui-text` in `scripts/naming-exceptions.json`, with the keys of the dictionary in English (an
+    exception covers a key or a value, not a variable), written by `DSA-155` together with the file (an exception for a file
+    that does not exist is an unused exception and fails), and the spelling ignores its path. Every name in the code is
+    English (P64). The branch prefixes of `contributing.md` need no change.
+
+**Reason.** The adaptation to Angular is code that only Angular can prove, and one repository keeps it under the same proofs,
+the same version and the same review as the elements it adapts (P144). Generating it from the manifest and the source keeps one
+source of truth per element, and the generated files in Git let a review see what a change of a component does to the package.
+Entry points per element keep an application from registering the rich text editor, which bundles Lexical, because it used a button.
+
+**Out of scope.** Server-side rendering and hydration. Test harnesses. `[(open)]` with `model()`. The sheet and the card of
+Ionic. Custom animation. The alert with inputs. Publishing the package, the version script and the pipeline of publication
+(`DSA-160`; P75 item 4 stays true for `@iatec/nephos`, which ships custom elements only). The form of the form controls
+(`DSA-144`). The event for the end of the entry and of the exit of `nph-dialog` (`DSA-142`). A React or Vue package.
+
+**Status.** Brought by `DSA-141` on 01/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+---
 ## How to change one of these decisions
 
 Do not change, replace or reopen P01, P02, P03, P17, P19, P20, P21, P62, P63, P64, P65, P66, P67, P68, P69, P70, P71, P72, P73, P74, P75, P76, P77, P78, P79, P80, P81, P82, P83, P84, P85, P86, P87, P90, P91, P92, P93, P94, P95, P96, P97, P98, P99, P100, P101, P102, P104, P105, P106, P107, P108, P109, P110, P111, P112, P113, P114, P115, P116, P117, P118, P119, P120, P121, P122, P123, P124, P126, P127, P128, P129, P130, P131, P132, P133, P134, P135, P136, P137, P138, P139, P140 or P141 without:
