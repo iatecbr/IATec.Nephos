@@ -73,7 +73,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
+import { createPending, LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
 import { bindLayer, createPresence, isComposing, position, revealActive, type Layer } from '@iatec/nephos-behaviors/dom';
 import { live } from 'lit/directives/live.js';
 
@@ -1339,32 +1339,25 @@ export class NphCombobox extends LitElement {
       }
     }
   }
-  /** The distance to the field, carried by the margin of the side that faces it, in pixels. */
-  private gap(list: HTMLElement, side: 'top' | 'bottom'): number {
-    list.setAttribute('data-side', side);
-    const style = getComputedStyle(list);
-    return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
-  }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the list where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /** Below the field, with its width; above it when it does not fit below and fits above (P91). */
   private place(list: HTMLElement): void {
     const control = this.control;
     if (control === null) return;
-    this.placing = position(control, list, {
+    this.placements.track(position(control, list, {
       side: 'bottom',
       align: 'start',
-      gap: (candidate) => this.gap(list, candidate as 'top' | 'bottom'),
       /* The list takes the width of the field. */
       prepare: () => {
         list.style.width = `${control.getBoundingClientRect().width}px`;
       },
-    }).then(() => undefined);
+    }));
   }
   /** The active row comes into the view of the list, without scrolling the page. */
   private revealActive(): void {

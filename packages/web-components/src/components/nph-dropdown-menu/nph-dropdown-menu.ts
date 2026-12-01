@@ -60,7 +60,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { bindLayer, createPresence, isComposing, position, type Layer } from '@iatec/nephos-behaviors/dom';
-import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
+import { createPending, createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-avatar/nph-avatar';
 import '../nph-badge/nph-badge';
@@ -822,17 +822,11 @@ export class NphDropdownMenu extends LitElement {
       }
     }
   }
-  /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
-  private gap(panel: HTMLElement, side: 'top' | 'bottom'): number {
-    panel.setAttribute('data-side', side);
-    const style = getComputedStyle(panel);
-    return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
-  }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /**
@@ -844,10 +838,9 @@ export class NphDropdownMenu extends LitElement {
     if (trigger === null) return;
     /* Measuring drops the scroll limits; the scroll position comes back after it. */
     const scrollTop = panel.scrollTop;
-    this.placing = position(trigger, panel, {
+    this.placements.track(position(trigger, panel, {
       side: 'bottom',
       align: this.align === 'end' ? 'end' : 'start',
-      gap: (candidate) => this.gap(panel, candidate as 'top' | 'bottom'),
       /* `layout/input-width` is the preferred width; a narrower window, or a larger font, holds it. */
       maxWidth: document.documentElement.clientWidth,
       prepare: () => {
@@ -862,7 +855,7 @@ export class NphDropdownMenu extends LitElement {
           panel.scrollTop = scrollTop;
         }
       },
-    }).then(() => undefined);
+    }));
   }
   /* ----- drawing -------------------------------------------------------------- */
 

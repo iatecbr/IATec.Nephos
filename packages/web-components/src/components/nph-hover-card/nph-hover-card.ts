@@ -46,6 +46,7 @@ import type { PropertyValues, TemplateResult } from 'lit';
 import '../nph-icon/nph-icon';
 import { isCoreName } from '../nph-icon/nph-icon.icons';
 import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { createPending } from '@iatec/nephos-behaviors/core';
 import styles from './nph-hover-card.css?inline';
 
 const TAG = 'nph-hover-card';
@@ -516,13 +517,6 @@ export class NphHoverCard extends LitElement {
   }
   /* ----- placement ---------------------------------------------------------- */
 
-  /** The margin that carries the distance to the link, per side, read back in pixels. */
-  private gap(card: HTMLElement, side: NphHoverCardSide): number {
-    card.setAttribute('data-side', side);
-    const style = getComputedStyle(card);
-    const margin = { top: style.marginBottom, bottom: style.marginTop, left: style.marginRight, right: style.marginLeft };
-    return Number.parseFloat(margin[side]) || 0;
-  }
 
   /** Draws the arrow for the resolved side, in the pixels the browser gave its box. */
   private drawArrow(card: HTMLElement, side: NphHoverCardSide, along: number): void {
@@ -558,11 +552,10 @@ export class NphHoverCard extends LitElement {
       const box = card.querySelector('.probe')?.getBoundingClientRect();
       return { inset: box?.width ?? 0, arrowWidth: box?.height ?? 0 };
     };
-    this.placing = position(link, card, {
+    this.placements.track(position(link, card, {
       side: preferred,
       align: 'center',
       fallbacks: [OPPOSITE[preferred], ...NPH_HOVER_CARD_SIDES.filter((side) => side !== preferred && side !== OPPOSITE[preferred])],
-      gap: (candidate) => this.gap(card, candidate),
       /* The link is scrolled out of the window, or clipped by a scrolling ancestor: the card goes with it, not stuck to the edge. */
       hidden: () => this.linkClipped,
       /*
@@ -603,13 +596,13 @@ export class NphHoverCard extends LitElement {
         const along = Math.min(Math.max(center - border - arrowWidth / 2, min), max);
         this.drawArrow(card, placed.side, along);
       }
-    });
+    }));
   }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the card where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /* ----- render -------------------------------------------------------------- */

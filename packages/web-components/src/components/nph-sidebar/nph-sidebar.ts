@@ -89,6 +89,7 @@ import { isCoreName } from '../nph-icon/nph-icon.icons';
 import type { NphInput } from '../nph-input/nph-input';
 import sidebarCss from './nph-sidebar.css?inline';
 import { bindLayer, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { createPending } from '@iatec/nephos-behaviors/core';
 
 const TAG = 'nph-sidebar';
 
@@ -1139,10 +1140,10 @@ export class NphSidebar extends LitElement {
   }
 
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panels where they belong. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /**
@@ -1152,7 +1153,7 @@ export class NphSidebar extends LitElement {
    */
   private placeFlyouts(): void {
     /* One after the other: the opener of a panel may be inside the panel before it, which must be in place first. */
-    let placed: Promise<unknown> = this.placing;
+    let placed: Promise<unknown> = this.placements.settled();
     for (const panel of this.flyouts) {
       const opener = this.opener(panel.getAttribute('data-for') ?? '');
       if (opener === null) {
@@ -1184,7 +1185,7 @@ export class NphSidebar extends LitElement {
         });
       });
     }
-    this.placing = placed.then(() => undefined);
+    this.placements.track(placed);
   }
   /* ----- drawing --------------------------------------------------------------- */
 

@@ -51,7 +51,8 @@ import type { PropertyValues, TemplateResult } from 'lit';
 
 import '../nph-button/nph-button';
 import '../nph-separator/nph-separator';
-import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, type Layer, measureLength, position } from '@iatec/nephos-behaviors/dom';
+import { createPending, findArrowOffset } from '@iatec/nephos-behaviors/core';
 import popoverCss from './nph-popover.css?inline';
 
 const TAG = 'nph-popover';
@@ -672,13 +673,6 @@ export class NphPopover extends LitElement {
     }
   }
 
-  /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
-  private gap(surface: HTMLElement, side: NphPopoverSide): number {
-    surface.setAttribute('data-side', side);
-    const style = getComputedStyle(surface);
-    const margin = { bottom: style.marginTop, top: style.marginBottom, right: style.marginLeft, left: style.marginRight }[side];
-    return parseFloat(margin) || 0;
-  }
 
   /** Placed again on the next frame: a scroll, a resize or a change of the content. */
   private readonly onViewportChange = (): void => {
@@ -686,11 +680,11 @@ export class NphPopover extends LitElement {
   };
 
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
 
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
 
@@ -703,12 +697,11 @@ export class NphPopover extends LitElement {
     if (trigger === null) return;
     const side = oneOf(NPH_POPOVER_SIDES, this.side) ? this.side : 'bottom';
     const align = oneOf(NPH_POPOVER_ALIGNMENTS, this.align) ? this.align : 'center';
-    this.placing = position(trigger, surface, {
+    this.placements.track(position(trigger, surface, {
       side,
       align,
       /* The width is the token's; a narrower window holds it. */
       maxWidth: document.documentElement.clientWidth,
-      gap: (candidate) => this.gap(surface, candidate),
     }).then((placed) => {
       if (!placed.visible || !this.shown || this.surface !== surface) return;
       const rtl = getComputedStyle(trigger).direction === 'rtl';
@@ -719,7 +712,7 @@ export class NphPopover extends LitElement {
       if (this.resolvedSide !== placed.side) {
         this.resolvedSide = placed.side;
       }
-    });
+    }));
   }
 
   /**
@@ -737,27 +730,18 @@ export class NphPopover extends LitElement {
     shift: number,
   ): void {
     const horizontalSide = side === 'bottom' || side === 'top';
-    const length = horizontalSide ? box.width : box.height;
-    const arrowLength = this.measure(surface, '--nph-popover-arrow-width');
-    const inset = this.measure(surface, '--nph-popover-arrow-inset');
-    const low = inset;
-    const high = Math.max(length - inset - arrowLength, low);
-    /* The physical corner the alignment counts from: the inline start flips in right-to-left writing. */
-    const fromLow = horizontalSide ? (align === 'start') !== rtl : align === 'start';
-    let offset = align === 'center' ? (length - arrowLength) / 2 : fromLow ? low : high;
-    offset = Math.min(Math.max(offset + shift, low), high);
+    const offset = findArrowOffset({
+      side,
+      align,
+      rtl,
+      length: horizontalSide ? box.width : box.height,
+      arrowLength: measureLength(surface, '--nph-popover-arrow-width'),
+      inset: measureLength(surface, '--nph-popover-arrow-inset'),
+      shift,
+    });
     surface.style.setProperty('--_arrow-offset', `${offset}px`);
   }
 
-  /** A token that is a length, in pixels. */
-  private measure(element: HTMLElement, token: string): number {
-    const probe = document.createElement('span');
-    probe.style.cssText = `position:absolute;visibility:hidden;inline-size:var(${token});`;
-    element.append(probe);
-    const value = probe.getBoundingClientRect().width;
-    probe.remove();
-    return value;
-  }
 
   /* ----- focus ---------------------------------------------------------------- */
 

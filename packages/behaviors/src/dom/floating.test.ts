@@ -2,7 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bindLayer, type Layer } from './layer';
 import { createPresence } from './presence';
-import { position } from './position';
+import { measureLength } from './measure';
+import { marginGap, position } from './position';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -134,6 +135,40 @@ describe('position options', () => {
     const surface = box(surfaceCss);
     const placed = await position(anchor, surface, { side: 'top', align: 'center', gap: () => 0, fallbacks: ['bottom', 'left', 'right'] });
     expect(placed.side).toBe('bottom');
+  });
+});
+
+describe('marginGap', () => {
+  it('reads the margin of the side that faces the anchor, after writing the side', () => {
+    const style = document.createElement('style');
+    style.textContent = "#gap { margin: 1px 2px 3px 4px; } #gap[data-side='left'] { margin-right: 9px; }";
+    document.body.append(style);
+    const surface = box('');
+    surface.id = 'gap';
+    expect(marginGap(surface, 'bottom')).toBe(1);
+    expect(marginGap(surface, 'top')).toBe(3);
+    expect(marginGap(surface, 'right')).toBe(4);
+    expect(marginGap(surface, 'left')).toBe(9);
+    expect(surface.getAttribute('data-side')).toBe('left');
+  });
+
+  it('is the gap `position` uses when none is given', async () => {
+    const anchor = box('position:fixed;left:200px;top:100px;width:40px;height:20px;');
+    const surface = box('position:fixed;width:100px;height:50px;margin:6px 0 0 0;');
+    await position(anchor, surface, { side: 'bottom', align: 'center' });
+    expect(surface.getBoundingClientRect().top).toBe(126);
+    expect(surface.getAttribute('data-side')).toBe('bottom');
+  });
+});
+
+describe('measureLength', () => {
+  it('gives a length token back in pixels, inside an element or a shadow root, and leaves nothing behind', () => {
+    const host = box('--probe-length: 2.5rem;');
+    expect(measureLength(host, '--probe-length')).toBe(40);
+    expect(host.childElementCount).toBe(0);
+    const root = box('--probe-length: 12px;').attachShadow({ mode: 'open' });
+    expect(measureLength(root, '--probe-length')).toBe(12);
+    expect(root.childElementCount).toBe(0);
   });
 });
 

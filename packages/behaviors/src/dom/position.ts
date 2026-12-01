@@ -12,10 +12,10 @@ export interface PositionOptions {
   side: Side;
   align: Alignment;
   /**
-   * The distance to the anchor on a side, in pixels. A component reads it from the margin of the
-   * side that faces the anchor, so the value stays in its CSS.
+   * The distance to the anchor on a side, in pixels. Default: `marginGap`, the margin of the side of
+   * the surface that faces the anchor, so the value stays in the CSS of the component.
    */
-  gap: (side: Side) => number;
+  gap?: (side: Side) => number;
   /**
    * Sides to try, in order, when the requested one lacks room. The default is the opposite side; with
    * more, the surface takes the first that fits, or the one with the most room when none does.
@@ -70,6 +70,18 @@ export interface Position {
   pushed: { x: number; y: number };
 }
 
+/**
+ * The distance a surface keeps from its anchor on a side, carried by the margin of the side that faces
+ * the anchor, in pixels. The side is written as `data-side` first, so a rule of the component that sets
+ * the margin by side applies before the margin is read.
+ */
+export function marginGap(surface: HTMLElement, side: Side): number {
+  surface.setAttribute('data-side', side);
+  const style = getComputedStyle(surface);
+  const margin = { bottom: style.marginTop, top: style.marginBottom, right: style.marginLeft, left: style.marginRight }[side];
+  return parseFloat(margin) || 0;
+}
+
 const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
 function sideOf(placement: Placement): Side {
@@ -83,6 +95,7 @@ function sideOf(placement: Placement): Side {
  * surface, which is how a component keeps its gap in CSS.
  */
 export async function position(anchor: Anchor, surface: HTMLElement, options: PositionOptions): Promise<Position> {
+  const gap = options.gap ?? ((side: Side): number => marginGap(surface, side));
   const box = (options.visibleFor === undefined ? anchor : options.visibleFor)?.getBoundingClientRect();
   const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
   const visible =
@@ -144,7 +157,7 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
     /* `start` and `end` follow the writing direction of the anchor, not of the surface. */
     platform: { ...platform, isRTL: () => options.rtl ?? (anchor instanceof Element ? isRTL(anchor) : false) },
     middleware: [
-      offset(({ placement: current }) => options.gap(sideOf(current))),
+      offset(({ placement: current }) => gap(sideOf(current))),
       flip({ crossAxis: options.flipAlong === true, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit', padding: options.padding ?? 0 }),
       ...(options.fit
         ? [
@@ -163,7 +176,7 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
     ],
   });
   /* The gap callback may set the side on the surface, and the margin below is read after it: ask once more for the side that won. */
-  options.gap(sideOf(result.placement));
+  gap(sideOf(result.placement));
   const style = getComputedStyle(surface);
   surface.style.left = `${result.x - parseFloat(style.marginLeft)}px`;
   surface.style.top = `${result.y - parseFloat(style.marginTop)}px`;
