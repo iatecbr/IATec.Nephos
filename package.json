@@ -14,6 +14,7 @@
     "build:lib": "npm run build:lib -w @iatec/nephos",
     "build:angular": "npm run build -w @iatec/nephos-angular",
     "test:angular": "npm run test -w @iatec/nephos-angular",
+    "generate:angular": "npm run generate -w @iatec/nephos-angular",
     "test:tokens": "node scripts/test-invariance.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,12 @@
+/* The fixture of scripts/test-types.mjs: the options of the package, with nothing emitted. */
+{
+  "extends": "../../../tsconfig.lib.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../../..",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["*.ts"],
+  "exclude": []
+}
