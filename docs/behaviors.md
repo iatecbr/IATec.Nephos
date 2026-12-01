@@ -1,0 +1,90 @@
+# Behaviors
+
+The interaction behavior that several Nephos components share lives once, in the private workspace
+`packages/behaviors` (`@iatec/nephos-behaviors`), and the library build of `@iatec/nephos` bundles it. The rule is
+[P145](decisoes-tecnicas.md#p145); this page is the catalog and the way of working. It is internal: a consumer of
+`@iatec/nephos` never imports the package and never sees one of its types.
+
+## The layers
+
+| Layer | Where | What it may use | How it is tested |
+|---|---|---|---|
+| Core | `packages/behaviors/src/core/` | ES2022 only: no DOM type, no global, no clock, no randomness | Vitest `behaviors` project, `node` environment |
+| DOM | `packages/behaviors/src/dom/` | The DOM; later `@floating-ui/dom` (DSA-136) | Vitest `unit` project, Chromium |
+| Adapter | `packages/web-components/src/components/controllers/` | `lit` (`ReactiveControllerHost`) and the layers above | Vitest `unit` project, Chromium |
+| Testing | `packages/behaviors/src/testing/` | The DOM and Vitest | Used by the component tests |
+
+A component imports a layer by the package name, `@iatec/nephos-behaviors/core`, `/dom` or `/testing`.
+
+The package has no `lit`: a framework adapter is code of the framework package, so the adapters of Lit live in
+`packages/web-components/src/components/controllers/` and a component imports them by a relative path. The folder is inside
+`src/components` because the declaration build of `@iatec/nephos` has `rootDir: "src/components"`, and a relative import
+of a file outside it fails with TS6059; `src/shared/` is outside it. An adapter declares its own return type, so no type of
+the behaviors package reaches a published declaration (P145, item 3).
+
+The core receives a key as data, a `KeyInput` (`key` and the four modifiers), never a `KeyboardEvent`, and the
+items as a count or a list of labels, never elements. A timer or a clock enters as a parameter. That is what lets it run
+in Node and makes each test deterministic.
+
+## The rules
+
+1. **Functions, not classes.** A behavior is a function; a stateful one is `create*` and returns plain functions over a
+   closure. No mixin and no base class: a superclass from the package would reach the published declarations and the
+   manifest.
+2. **Iteration, not recursion.** A walk of the flat tree or of a tree of data uses an explicit stack or a loop.
+3. **Nothing runs on import.** The package is `sideEffects: false`. A document listener is installed by the first user and
+   counted.
+4. **One behavior, one job.** A behavior does not import another; the component composes them.
+5. **Private types.** A component holds a behavior in a `private` member only, so its type never reaches a `.d.ts`, and
+   it adds no reactive property or state for it. `test-package.mjs` fails if `dist/` names the package.
+6. **An adapter only where there is a lifecycle.** `use*` registers a plain object with `host.addController(...)` to clear
+   a timer or give back managed attributes when the host leaves. A behavior with nothing to clean is called directly.
+7. **Identical migration.** A component moves to a behavior with its tests unchanged. What differs between copies is an
+   option, set to the value the component uses today; unifying it is a decision of the design owner, never part of the
+   move.
+8. **Names.** The vocabulary of ui-sdk, a design reference only: `create*` stateful behavior, `use*` Lit adapter,
+   `bind*` DOM binding, `next*`, `find*`, `pick*` and `step*` for pure choices.
+9. **No CSS.** A behavior writes ARIA, `tabindex` and focus, never a style.
+
+## Before writing interaction code
+
+1. Look for the behavior in the catalog below.
+2. Search the pattern with `npx -y modern-web-guidance@latest search "<pattern>"` and retrieve the guide; check the
+   result against the `wcag-audit-patterns` checklist and the WAI-ARIA Authoring Practices pattern the catalog names.
+3. A new behavior starts in `src/core/` with a table of cases in its `node` test, before any binding.
+4. A contract replaces copied component checks only after it is shown to fail with the behavior broken on purpose.
+
+What the guides said for the first family (`toolbar`, `tabs`, `menu` and `accessible-web-components`, retrieved on
+30/11/2026):
+
+- Native `focusgroup` gives the roving tab stop, but it has limited availability (Chromium 150 and later, none in Firefox
+  or Safari); the roving `tabindex` stays, as the fallback the guide describes, and never next to a native `focusgroup`.
+- The writing direction is read when the key is pressed, so a `dir` that changes at runtime is honored, and only the
+  horizontal axis flips in right-to-left writing.
+- An ARIA reference that crosses a shadow root uses the reflected element properties (`ariaActiveDescendantElement`,
+  `ariaLabelledByElements`); an `id` reference resolves only inside its own tree.
+
+## Catalog
+
+| Behavior | Layer | What it does | Pattern | Components | Decisions |
+|---|---|---|---|---|---|
+| `KeyInput`, `hasCommandModifier` | core | A key and its modifiers as data; Alt, Control or Meta held | — | every user of the core | P145 |
+| `nextIndex` | core | The index an arrow, Home or End moves to, with wrap; the axes, the mirroring and Home and End are options | Toolbar, Radio Group, Tabs | `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P76, P82, P104, P115 |
+| `pickTabStop` | core | The item that holds the one Tab stop, by an ordered list of preferences | Toolbar, Radio Group, Tabs | `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P76, P82, P104, P115 |
+| `findTypeahead` | core | The item typed characters point to; where a search starts with no current item is an option | Listbox, Menu, Tree | `nph-select`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-tree`, `nph-tree-select` | P91, P92, P113, P118, P126, P138 |
+| `createTypeahead` | core | The buffer of typed characters and its timeout (500 ms unless the caller gives another), on timers the caller gives | Listbox, Menu | `nph-select`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-tree-select` | P91, P92, P113, P126, P138 |
+| `stepIndex`, `LISTBOX_PAGE_STEP` | core | The option a step of the active descendant moves to, clamped; PageUp and PageDown move ten | Listbox, Combobox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-command` | P91, P95, P96, P123, P138 |
+| `isComposing` | dom | The key belongs to an input method: `isComposing`, or `keyCode` 229, which Safari sends as the composition ends | — | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-command`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-input`, `nph-input-otp`, `nph-slider` | P145 |
+| `isRTL` | dom | The writing direction of an element, read now | — | `nph-toggle-group`, `nph-toolbar`, `nph-tabs`, `nph-tree`, `nph-tree-select` | P145 |
+| `createTabStops` | dom | One Tab stop over elements the component does not render, and the attributes given back | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
+| `revealActive` | dom | Scrolls the active option into its list, not the page | Listbox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select` | P91, P95, P96, P138 |
+| `useTabStops` | adapter | `createTabStops` that gives every element back when the host leaves | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
+| `expectRovingFocus` | testing | The roving focus contract with real keys: wrap, the other axis, Home and End, Control, right to left | Toolbar, Radio Group, Tabs | the tests of `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P145 |
+| `holdsFocus`, `focusedItem` | testing | Which element holds the focus, through shadow roots | — | `expectRovingFocus` | P145 |
+
+The typeahead has no adapter: today no copy clears its timer when the host leaves, so an adapter that did would change the
+behavior. `nph-tree` searches one letter with `findTypeahead` alone, with no buffer. `nph-command` keeps its own
+`scrollToActive`, which also shows the label of the group.
+
+The floating layer (`position` over `@floating-ui/dom`, `bindLayer` and presence) is `DSA-136`. The differences the copies
+keep as options are recorded for the design owner in `DSA-137`.
