@@ -3,6 +3,8 @@ export type DismissReason = 'escape' | 'outside';
 export interface LayerOptions {
   /** The surface; it is observed, so a surface that grows is placed again. */
   surface: HTMLElement;
+  /** The surface itself is observed, so one that grows is placed again. Default true. */
+  observeSurface?: boolean;
   /** More elements whose size moves the surface, asked each time the observation starts. */
   observe?(): Iterable<Element>;
   /** The element the surface is anchored to; observed too. */
@@ -11,8 +13,15 @@ export interface LayerOptions {
   host: Element;
   /** The layer is open now: during the exit it is not, and Escape belongs to the one below. */
   isOpen(): boolean;
-  /** A press whose path holds none of these is outside. */
-  inside(): readonly (Node | null)[];
+  /** A press whose path holds none of these is outside. Not asked when `outside` is false. */
+  inside?(): readonly (Node | null)[];
+  /**
+   * `stacked` (the default): Escape in the bubbling phase, for the last layer open, after the controls
+   * inside. `capture`: Escape alone, in the capture phase, for this layer whatever the others do.
+   */
+  escape?: 'stacked' | 'capture';
+  /** A press outside dismisses; false for a layer that only the pointer leaving closes. Default true. */
+  outside?: boolean;
   onDismiss(reason: DismissReason): void;
   /** The window, an ancestor or the surface changed: the surface is to be placed again. */
   onReposition(): void;
@@ -47,7 +56,15 @@ export function bindLayer(options: LayerOptions): Layer {
       options.onReposition();
     });
   };
+  const capture = options.escape === 'capture';
   const onKeydown = (event: KeyboardEvent): void => {
+    if (capture) {
+      if (event.key !== 'Escape' || !options.isOpen()) return;
+      options.onDismiss('escape');
+      event.stopPropagation();
+      event.preventDefault();
+      return;
+    }
     if ((event.key !== 'Escape' && event.key !== 'Esc') || !options.isOpen() || event.defaultPrevented) {
       return;
     }
@@ -60,7 +77,7 @@ export function bindLayer(options: LayerOptions): Layer {
   };
   const onPointerdown = (event: PointerEvent): void => {
     const path = event.composedPath();
-    if (!options.inside().some((node) => node !== null && path.includes(node))) {
+    if (!(options.inside?.() ?? []).some((node) => node !== null && path.includes(node))) {
       options.onDismiss('outside');
     }
   };
@@ -69,7 +86,7 @@ export function bindLayer(options: LayerOptions): Layer {
     resize.disconnect();
     if (anchor) resize.observe(anchor);
     /* The surface too: inner pieces that render after the first measure make it grow. */
-    resize.observe(options.surface);
+    if (options.observeSurface !== false) resize.observe(options.surface);
     for (const element of options.observe?.() ?? []) resize.observe(element);
   };
   /*
@@ -93,8 +110,8 @@ export function bindLayer(options: LayerOptions): Layer {
   };
 
   stack.push(options);
-  document.addEventListener('keydown', onKeydown);
-  document.addEventListener('pointerdown', onPointerdown, true);
+  document.addEventListener('keydown', onKeydown, capture);
+  if (options.outside !== false) document.addEventListener('pointerdown', onPointerdown, true);
   window.addEventListener('scroll', reposition, true);
   window.addEventListener('resize', reposition);
   watch();
@@ -109,7 +126,7 @@ export function bindLayer(options: LayerOptions): Layer {
       reposition();
     },
     release() {
-      document.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('keydown', onKeydown, capture);
       document.removeEventListener('pointerdown', onPointerdown, true);
       window.removeEventListener('scroll', reposition, true);
       window.removeEventListener('resize', reposition);

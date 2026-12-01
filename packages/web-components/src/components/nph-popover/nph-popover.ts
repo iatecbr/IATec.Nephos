@@ -685,6 +685,15 @@ export class NphPopover extends LitElement {
     this.layer?.reposition();
   };
 
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
+
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
+
   /**
    * On the side asked for, aligned to the trigger. When it does not fit there and the opposite
    * side has more room, it turns to the opposite one. It never leaves the window.
@@ -694,7 +703,7 @@ export class NphPopover extends LitElement {
     if (trigger === null) return;
     const side = oneOf(NPH_POPOVER_SIDES, this.side) ? this.side : 'bottom';
     const align = oneOf(NPH_POPOVER_ALIGNMENTS, this.align) ? this.align : 'center';
-    void position(trigger, surface, {
+    this.placing = position(trigger, surface, {
       side,
       align,
       /* The width is the token's; a narrower window holds it. */

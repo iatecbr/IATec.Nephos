@@ -13,6 +13,11 @@ export interface PositionOptions {
    * side that faces the anchor, so the value stays in its CSS.
    */
   gap: (side: Side) => number;
+  /**
+   * Sides to try, in order, when the requested one lacks room. The default is the opposite side; with
+   * more, the surface takes the first that fits, or the one with the most room when none does.
+   */
+  fallbacks?: readonly Side[];
   /** The width the surface may take, in pixels. Left alone when it is absent. */
   maxWidth?: number;
   /** Runs after the width is set and the position is reset, and before the surface is measured. */
@@ -60,7 +65,7 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
   const { width, height } = surface.getBoundingClientRect();
 
   const placement: Placement = options.align === 'center' ? options.side : `${options.side}-${options.align}`;
-  const opposite: Placement = options.align === 'center' ? OPPOSITE[options.side] : `${OPPOSITE[options.side]}-${options.align}`;
+  const fallbacks = (options.fallbacks ?? [OPPOSITE[options.side]]).map((side): Placement => (options.align === 'center' ? side : `${side}-${options.align}`));
   const result = await computePosition(anchor, surface, {
     placement,
     strategy: 'fixed',
@@ -68,7 +73,7 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
     platform: { ...platform, isRTL: () => isRTL(anchor) },
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
-      flip({ crossAxis: false, fallbackPlacements: [opposite], fallbackStrategy: 'bestFit' }),
+      flip({ crossAxis: false, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
       shift({ crossAxis: true }),
     ],
   });

@@ -58,6 +58,7 @@
 import { LitElement, html, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 
+import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
 import styles from './nph-tooltip.css?inline';
 
 const TAG = 'nph-tooltip';
@@ -188,7 +189,6 @@ export class NphTooltip extends LitElement {
   private rootObserver: MutationObserver | undefined;
   private inertObserver: MutationObserver | undefined;
   private observedRoot: Node | null = null;
-  private readonly scrollTargets: EventTarget[] = [];
 
   /** Where the pointer and the focus are, physically. */
   private overTarget = false;
@@ -203,11 +203,11 @@ export class NphTooltip extends LitElement {
   private shown = false;
   /** The pointer rests on the element: it opens when the wait ends. */
   private waitTimer: number | undefined;
-  private closeTimer: number | undefined;
+  private readonly presence = createPresence();
+  private layer: Layer | undefined;
   private retryFrame: number | undefined;
   private retried = false;
   private reported = '';
-  private resizeObserver: ResizeObserver | undefined;
 
   constructor() {
     super();
@@ -245,10 +245,6 @@ export class NphTooltip extends LitElement {
     if (this.retryFrame !== undefined) {
       cancelAnimationFrame(this.retryFrame);
       this.retryFrame = undefined;
-    }
-    if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
-      this.frame = undefined;
     }
     this.retried = false;
   }
@@ -515,11 +511,7 @@ export class NphTooltip extends LitElement {
     document.addEventListener('keydown', this.onAnyKeydown, true);
     next.addEventListener('focusin', this.onTargetFocusIn as EventListener);
     next.addEventListener('focusout', this.onTargetFocusOut as EventListener);
-    if (this.resizeObserver !== undefined) {
-      this.resizeObserver.observe(next);
-      this.updateScrollTargets();
-      this.onViewportChange();
-    }
+    this.layer?.retarget(next);
     this.associate();
     if (this.reported.startsWith('for ')) {
       this.reported = '';
@@ -567,8 +559,7 @@ export class NphTooltip extends LitElement {
     document.removeEventListener('keydown', this.onAnyKeydown, true);
     target.removeEventListener('focusin', this.onTargetFocusIn as EventListener);
     target.removeEventListener('focusout', this.onTargetFocusOut as EventListener);
-    this.resizeObserver?.unobserve(target);
-    this.clearScrollTargets();
+    this.layer?.retarget(null);
     this.cancelWait();
     this.target = null;
     this.observeInertAncestors();
@@ -578,26 +569,6 @@ export class NphTooltip extends LitElement {
     this.hasFocus = false;
     this.focusedElement = null;
     this.dismissed = false;
-  }
-
-  private updateScrollTargets(): void {
-    this.clearScrollTargets();
-    let node: Node | null = this.target;
-    while (node !== null) {
-      if (node instanceof Element || node instanceof ShadowRoot) {
-        node.addEventListener('scroll', this.onViewportChange, true);
-        this.scrollTargets.push(node);
-      }
-      /* The flat tree: a slotted node goes through its slot, inside the shadow root around it. */
-      node = node instanceof ShadowRoot ? node.host : ((node as Element).assignedSlot ?? node.parentNode);
-    }
-  }
-
-  private clearScrollTargets(): void {
-    for (const target of this.scrollTargets) {
-      target.removeEventListener('scroll', this.onViewportChange, true);
-    }
-    this.scrollTargets.length = 0;
   }
 
   /**
@@ -818,17 +789,6 @@ export class NphTooltip extends LitElement {
     this.sync();
   };
 
-  /* Esc, only while open, in the capture phase: the dialog around does not close with it. */
-  private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' || !this.open) {
-      return;
-    }
-    this.dismissed = true;
-    this.open = false;
-    event.stopPropagation();
-    event.preventDefault();
-  };
-
   /* ----- showing and hiding ------------------------------------------------ */
 
   private get showable(): boolean {
@@ -855,10 +815,7 @@ export class NphTooltip extends LitElement {
   }
 
   private show(bubble: HTMLElement): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
+    this.presence.enter(bubble);
     if (!this.shown) {
       this.shown = true;
       try {
@@ -866,12 +823,24 @@ export class NphTooltip extends LitElement {
       } catch {
         /* Not connected, or already showing: nothing to do. */
       }
-      document.addEventListener('keydown', this.onDocumentKeydown, true);
-      window.addEventListener('scroll', this.onViewportChange, true);
-      window.addEventListener('resize', this.onViewportChange);
-      this.resizeObserver = new ResizeObserver(this.onViewportChange);
-      if (this.target) this.resizeObserver.observe(this.target);
-      this.updateScrollTargets();
+      /* Esc, only while open, in the capture phase: the dialog around does not close with it. */
+      this.layer = bindLayer({
+        surface: bubble,
+        anchor: this.target,
+        host: this,
+        escape: 'capture',
+        outside: false,
+        observeSurface: false,
+        isOpen: () => this.open,
+        onDismiss: () => {
+          this.dismissed = true;
+          this.open = false;
+        },
+        onReposition: () => {
+          const current = this.bubble;
+          if (current && this.shown) this.place(current);
+        },
+      });
       this.place(bubble);
       /* The first style is opacity 0; the next one starts the enter transition. */
       void bubble.offsetWidth;
@@ -880,36 +849,19 @@ export class NphTooltip extends LitElement {
     }
     bubble.setAttribute('data-open', '');
   }
-
   /** Starts the exit; the balloon leaves the top layer when the exit ends. */
   private hide(bubble: HTMLElement): void {
     bubble.removeAttribute('data-open');
-    if (this.closeTimer !== undefined) {
+    if (this.presence.leaving) {
       return;
     }
-    const duration = parseFloat(getComputedStyle(bubble).transitionDuration) * 1000;
-    const finish = (): void => {
-      this.closeTimer = undefined;
-      this.hideNow();
-    };
-    if (!(duration > 0)) {
-      finish();
-      return;
-    }
-    this.closeTimer = window.setTimeout(finish, duration);
+    /* The pointer may still go from the element to the balloon while it leaves: it is not inert. */
+    this.presence.leave(bubble, () => this.hideNow(), false);
   }
-
   private hideNow(): void {
-    if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer);
-      this.closeTimer = undefined;
-    }
-    document.removeEventListener('keydown', this.onDocumentKeydown, true);
-    window.removeEventListener('scroll', this.onViewportChange, true);
-    window.removeEventListener('resize', this.onViewportChange);
-    this.clearScrollTargets();
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = undefined;
+    this.presence.cancel();
+    this.layer?.release();
+    this.layer = undefined;
     this.shown = false;
     const bubble = this.bubble;
     if (bubble) {
@@ -921,19 +873,15 @@ export class NphTooltip extends LitElement {
       }
     }
   }
-
   /* ----- placement ---------------------------------------------------------- */
+  /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
+  private placing: Promise<void> = Promise.resolve();
 
-  private frame: number | undefined;
-
-  private readonly onViewportChange = (): void => {
-    if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      const bubble = this.bubble;
-      if (bubble && this.shown) this.place(bubble);
-    });
-  };
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const complete = await super.getUpdateComplete();
+    await this.placing;
+    return complete;
+  }
 
   /** Margin that carries the distance to the element, per side, read back in pixels. */
   private gap(bubble: HTMLElement, side: NphTooltipSide): number {
@@ -942,76 +890,33 @@ export class NphTooltip extends LitElement {
     const margin = { top: style.marginBottom, bottom: style.marginTop, left: style.marginRight, right: style.marginLeft };
     return parseFloat(margin[side]) || 0;
   }
-
   private place(bubble: HTMLElement): void {
     const target = this.target;
     if (target === null) return;
-    const anchor = target.getBoundingClientRect();
-    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-    /* The element is scrolled out of the window: the balloon goes with it, not stuck to the edge. */
-    const visible = anchor.bottom > 0 && anchor.top < view.height && anchor.right > 0 && anchor.left < view.width;
-    bubble.style.visibility = visible ? '' : 'hidden';
-    if (!visible) {
-      return;
-    }
-    bubble.style.maxWidth = '';
-    bubble.style.maxHeight = '';
-    const styleBeforeSizing = getComputedStyle(bubble);
-    const maxWidth = parseFloat(styleBeforeSizing.maxWidth);
-    const maxHeight = parseFloat(styleBeforeSizing.maxHeight);
-    bubble.style.maxWidth = `min(var(--nph-layout-max-tooltip-width), ${view.width}px)`;
-    bubble.style.maxHeight = 'none';
-    /* Measure at the origin first: the size does not depend on where it sits. */
-    bubble.style.top = '0px';
-    bubble.style.left = '0px';
-    const naturalHeight = bubble.getBoundingClientRect().height;
-    if (view.width >= maxWidth || naturalHeight <= maxHeight) {
-      bubble.style.maxHeight = '';
-    }
-    const { width, height } = bubble.getBoundingClientRect();
-
-    const room = (side: NphTooltipSide): number => {
-      const needed = (side === 'top' || side === 'bottom' ? height : width) + this.gap(bubble, side);
-      const free = {
-        top: anchor.top,
-        bottom: view.height - anchor.bottom,
-        left: anchor.left,
-        right: view.width - anchor.right,
-      }[side];
-      return free - needed;
-    };
-
     const preferred = this.side;
-    let side: NphTooltipSide = preferred;
-    if (room(preferred) < 0) {
-      const opposite = OPPOSITE[preferred];
-      if (room(opposite) >= 0) {
-        side = opposite;
-      } else {
-        /* Neither fits: the side with the most room. */
-        side = NPH_TOOLTIP_SIDES.reduce((best, next) => (room(next) > room(best) ? next : best), preferred);
-      }
-    }
-
-    const gap = this.gap(bubble, side);
-    let x: number;
-    let y: number;
-    if (side === 'top' || side === 'bottom') {
-      x = anchor.left + anchor.width / 2 - width / 2;
-      y = side === 'top' ? anchor.top - gap - height : anchor.bottom + gap;
-    } else {
-      y = anchor.top + anchor.height / 2 - height / 2;
-      x = side === 'left' ? anchor.left - gap - width : anchor.right + gap;
-    }
-    /* Never outside the window; the margin box starts at `top`/`left`, so add the margin back. */
-    x = Math.min(Math.max(x, 0), Math.max(view.width - width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(view.height - height, 0));
-    const style = getComputedStyle(bubble);
-    bubble.style.left = `${x - parseFloat(style.marginLeft)}px`;
-    bubble.style.top = `${y - parseFloat(style.marginTop)}px`;
-    bubble.setAttribute('data-side', side);
+    this.placing = position(target, bubble, {
+      side: preferred,
+      align: 'center',
+      /* The opposite side first; when neither fits, the side with the most room. */
+      fallbacks: [OPPOSITE[preferred], ...NPH_TOOLTIP_SIDES.filter((side) => side !== preferred && side !== OPPOSITE[preferred])],
+      gap: (candidate) => this.gap(bubble, candidate),
+      prepare: () => {
+        const view = { width: document.documentElement.clientWidth };
+        bubble.style.maxWidth = '';
+        bubble.style.maxHeight = '';
+        const styleBeforeSizing = getComputedStyle(bubble);
+        const maxWidth = parseFloat(styleBeforeSizing.maxWidth);
+        const maxHeight = parseFloat(styleBeforeSizing.maxHeight);
+        bubble.style.maxWidth = `min(var(--nph-layout-max-tooltip-width), ${view.width}px)`;
+        bubble.style.maxHeight = 'none';
+        /* Measure at the origin first: the size does not depend on where it sits. */
+        const naturalHeight = bubble.getBoundingClientRect().height;
+        if (view.width >= maxWidth || naturalHeight <= maxHeight) {
+          bubble.style.maxHeight = '';
+        }
+      },
+    }).then(() => undefined);
   }
-
   protected override render(): TemplateResult {
     return html`<div
       class="bubble"

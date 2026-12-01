@@ -3,8 +3,11 @@ export interface Presence {
   readonly leaving: boolean;
   /** The surface comes in. Returns true when it was still leaving: the exit stops and this is a reopening. */
   enter(surface: HTMLElement): boolean;
-  /** Starts the exit; `done` runs when the transition ends, or now when the surface has none. */
-  leave(surface: HTMLElement, done: () => void): void;
+  /**
+   * Starts the exit; `done` runs when the transition ends, or now when the surface has none. The
+   * surface is inert meanwhile unless `inert` is false, for a surface the pointer may still enter.
+   */
+  leave(surface: HTMLElement, done: () => void, inert?: boolean): void;
   /** Stops a running exit without calling `done`. */
   cancel(): void;
 }
@@ -32,8 +35,8 @@ export function createPresence(): Presence {
       cancel();
       return reopening;
     },
-    leave(surface, done) {
-      surface.inert = true;
+    leave(surface, done, inert = true) {
+      surface.inert = inert;
       const duration = parseFloat(getComputedStyle(surface).transitionDuration) * 1000;
       if (!(duration > 0)) {
         done();
