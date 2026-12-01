@@ -11,8 +11,13 @@ The interaction behavior that several Nephos components share lives once, in the
 |---|---|---|---|
 | Core | `packages/behaviors/src/core/` | ES2022 only: no DOM type, no global, no clock, no randomness | Vitest `behaviors` project, `node` environment |
 | DOM | `packages/behaviors/src/dom/` | The DOM; later `@floating-ui/dom` (DSA-136) | Vitest `unit` project, Chromium |
+| Lit | `packages/behaviors/src/lit/` | The types of `lit` (`ReactiveControllerHost`) | Vitest `unit` project, Chromium |
 | Testing | `packages/behaviors/src/testing/` | The DOM and Vitest | Used by the component tests |
-| Adapter | `packages/web-components/src/shared/controllers/` | Lit's `ReactiveControllerHost` | Through the component tests |
+
+A component imports a layer by the package name, `@iatec/nephos-behaviors/core`, `/dom`, `/lit` or `/testing`. The
+package name matters: the declaration build of `@iatec/nephos` emits nothing it reaches that way, while a relative import of
+a file outside `src/components` fails it with TS6059. That is why the adapters of Lit live in this package and not in
+`packages/web-components/src/shared/` (P145, item 3).
 
 The core receives a key as data, a `KeyInput` (`key` and the four modifiers), never a `KeyboardEvent`, and the
 items as a count or a list of labels, never elements. A timer or a clock enters as a parameter. That is what lets it run
@@ -60,13 +65,22 @@ What the guides said for the first family (`toolbar`, `tabs`, `menu` and `access
 
 | Behavior | Layer | What it does | Pattern | Components | Decisions |
 |---|---|---|---|---|---|
-| `KeyInput`, `keyInput` | core | A key and its modifiers as data | — | every user of the core | P145 |
-| `isRTL` | dom | The writing direction of an element, read now | — | `nph-toolbar`, `nph-toggle-group`, `nph-tabs`, `nph-tree-select` | P145 |
-| `nextIndex` | core | The index an arrow, Home or End moves to, with wrap | Toolbar, Radio Group, Tabs | `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P76, P82, P104, P115 |
-| `createTabStops`, `useTabStops` | core, adapter | One Tab stop in a set of elements, and the attributes given back | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
-| `findTypeahead`, `createTypeahead`, `useTypeahead` | core, adapter | The item typed characters point to, and the buffer that keeps them | Listbox, Menu, Tree | `nph-select`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-tree`, `nph-tree-select` | P91, P92, P113, P118, P126, P138 |
-| `stepIndex`, `LISTBOX_PAGE_STEP` | core | The option a step of the active descendant moves to, clamped | Listbox, Combobox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-command` | P91, P95, P96, P123, P138 |
+| `KeyInput`, `hasCommandModifier` | core | A key and its modifiers as data; Alt, Control or Meta held | — | every user of the core | P145 |
+| `nextIndex` | core | The index an arrow, Home or End moves to, with wrap; the axes, the mirroring and Home and End are options | Toolbar, Radio Group, Tabs | `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P76, P82, P104, P115 |
+| `pickTabStop` | core | The item that holds the one Tab stop, by an ordered list of preferences | Toolbar, Radio Group, Tabs | `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P76, P82, P104, P115 |
+| `findTypeahead` | core | The item typed characters point to; where a search starts with no current item is an option | Listbox, Menu, Tree | `nph-select`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-tree`, `nph-tree-select` | P91, P92, P113, P118, P126, P138 |
+| `createTypeahead` | core | The buffer of typed characters and its timeout, on timers the caller gives | Listbox, Menu | `nph-select`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-tree-select` | P91, P92, P113, P126, P138 |
+| `stepIndex`, `LISTBOX_PAGE_STEP` | core | The option a step of the active descendant moves to, clamped; PageUp and PageDown move ten | Listbox, Combobox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-command` | P91, P95, P96, P123, P138 |
+| `isRTL` | dom | The writing direction of an element, read now | — | `nph-toggle-group`, `nph-toolbar`, `nph-tabs`, `nph-tree`, `nph-tree-select` | P145 |
+| `createTabStops` | dom | One Tab stop over elements the component does not render, and the attributes given back | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
 | `revealActive` | dom | Scrolls the active option into its list, not the page | Listbox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select` | P91, P95, P96, P138 |
+| `useTabStops` | lit | `createTabStops` that gives every element back when the host leaves | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
+| `expectRovingFocus` | testing | The roving focus contract with real keys: wrap, the other axis, Home and End, Control, right to left | Toolbar, Radio Group, Tabs | the tests of `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P145 |
+| `holdsFocus`, `focusedItem` | testing | Which element holds the focus, through shadow roots | — | `expectRovingFocus` | P145 |
 
-The entries are written by task `DSA-135`; the floating layer (`position` over `@floating-ui/dom`, `bindLayer` and
-presence) is `DSA-136`.
+The typeahead has no adapter: today no copy clears its timer when the host leaves, so an adapter that did would change the
+behavior. `nph-tree` searches one letter with `findTypeahead` alone, with no buffer. `nph-command` keeps its own
+`scrollToActive`, which also shows the label of the group.
+
+The floating layer (`position` over `@floating-ui/dom`, `bindLayer` and presence) is `DSA-136`. The differences the copies
+keep as options are recorded for the design owner in `DSA-137`.
