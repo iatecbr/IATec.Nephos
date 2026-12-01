@@ -59,7 +59,7 @@ import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { hasCommandModifier, nextIndex, pickTabStop } from '@iatec/nephos-behaviors/core';
 import { isRTL } from '@iatec/nephos-behaviors/dom';
-import { useTabStops } from '@iatec/nephos-behaviors/lit';
+import { useTabStops } from '../controllers/tab-stops';
 
 import toolbarCss from './nph-toolbar.css?inline';
 
