@@ -56,6 +56,16 @@ const STORIES = import.meta.glob<Record<string, unknown>>([
   '!../../components/*/*.docs.stories.ts',
 ]);
 
+/**
+ * The text of each `Validation` file, to try first the files that write the tag of a piece. Importing and rendering
+ * a story module is slow on a loaded agent: trying every file in the order of the names took more than the 30 s of a
+ * test for `nph-option`, whose proof is in `nph-select` (build 648225).
+ */
+const STORY_TEXTS = import.meta.glob<string>(
+  ['../../components/*/*.stories.ts', '!../../components/*/*.docs.stories.ts'],
+  { query: '?raw', import: 'default', eager: true },
+);
+
 const pieceOf = (path: string): string => /components\/(nph-[\w-]+)\//.exec(path)?.[1] ?? '';
 
 afterEach(() => {
@@ -160,7 +170,10 @@ describe('a piece where the brand matters has the Brands story', () => {
   for (const [piece, tokens] of pieces) {
     it(`${piece} consumes ${tokens.join(', ')} and proves the seven brands in light and dark`, async () => {
       const own = ownFile(piece);
-      const candidates = own !== undefined ? [own] : Object.keys(STORIES);
+      /* Without a file of its own, every Validation file may hold the proof: the ones that write the tag go first. */
+      const writesTag = (path: string): boolean => STORY_TEXTS[path]?.includes(`<${piece}`) === true;
+      const others = Object.keys(STORIES);
+      const candidates = own !== undefined ? [own] : [...others.filter(writesTag), ...others.filter((path) => !writesTag(path))];
       let proved = false;
       for (const path of candidates) {
         proved ||= provesTheBrands(await brandFramesOf(path), piece);
