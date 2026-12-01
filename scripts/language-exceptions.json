@@ -919,5 +919,44 @@
       "você"
     ],
     "reason": "Figma names of the Filter bar block (\"Barra de filtros\", painel, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the brand names Sistemas and Gerencial) and the interface texts and accessible names the board draws (\"Filtrar (n)\", \"Campo: valor\", \"Status: Recusado\", the group labels Signatário and Prazo, the search placeholder and the empty and error messages), quoted as they are in the board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-163/figma-docs-accepted-2026-11-30.md",
+    "class": "contract-term",
+    "names": [
+      "apagar",
+      "aplicações",
+      "atual",
+      "de",
+      "decisão",
+      "depois",
+      "Para",
+      "Pendente",
+      "Reconstruído",
+      "todas"
+    ],
+    "reason": "Figma names of the App launcher block (the state value atual, the section \"Para apagar depois\", the markers \"Reconstruído do Figma\" and \"Pendente de decisão\") and the footer text \"Ver todas as aplicações\", quoted as they are in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-163.md",
+    "class": "contract-term",
+    "names": [
+      "apagar",
+      "aplicações",
+      "Aplicações",
+      "área",
+      "atual",
+      "bloco",
+      "carregando",
+      "corpo",
+      "de",
+      "depois",
+      "Para",
+      "Reconstruído",
+      "rodapé",
+      "Sistemas",
+      "todas"
+    ],
+    "reason": "Figma names of the App launcher block (the state value atual, the local pieces corpo, rodapé and área, the state carregando, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the brand Sistemas) and the footer text \"Ver todas as aplicações\", quoted as they are in the board (P64: Figma is in Portuguese)."
   }
 ]
