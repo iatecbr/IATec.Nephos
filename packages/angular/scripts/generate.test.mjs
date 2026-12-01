@@ -12,9 +12,14 @@ import {
   exportedNames,
   findDeclaration,
   generateElement,
+  importedElementTypes,
+  manifestTags,
   outputName,
   readEvents,
   readInputs,
+  renderElementsSpec,
+  resolveElement,
+  superclassChain,
 } from './generate.mjs';
 
 const field = (name, extra = {}) => ({ kind: 'field', name, privacy: 'public', type: { text: 'string' }, ...extra });
@@ -175,5 +180,115 @@ describe('outputName', () => {
   it('writes the event in camelCase', () => {
     assert.equal(outputName('nph-change'), 'nphChange');
     assert.equal(outputName('nph-item-select'), 'nphItemSelect');
+  });
+});
+
+describe('readEvents with a method that forwards the name', () => {
+  const source = `class NphSample {
+    private fire<T>(name: string, detail: T): boolean {
+      return this.dispatchEvent(new CustomEvent<T>(name, { detail, bubbles: true }));
+    }
+    a() { this.fire<NphSampleDateDetail>('nph-date-change', { date: '' }); }
+    b() { this.fire('nph-filter-click', {}); }
+  }`;
+  it('reads the name and the detail at each call, not at the CustomEvent of the method', () => {
+    assert.deepEqual(readEvents('nph-sample', source), [
+      { name: 'nph-date-change', detail: 'NphSampleDateDetail', constant: null },
+      { name: 'nph-filter-click', detail: null, constant: null },
+    ]);
+  });
+  it('still fails on a name that is not a string at the call', () => {
+    assert.throws(() => readEvents('nph-sample', source.replace("'nph-filter-click'", 'other')), /the event at line 6 is not named/);
+  });
+  it('keeps a fixed detail of the method', () => {
+    const fixed = `class NphSample { private fire(name: string) { this.dispatchEvent(new CustomEvent<NphSampleDetail>(name)); } a() { this.fire('nph-x'); } }`;
+    assert.deepEqual(readEvents('nph-sample', fixed), [{ name: 'nph-x', detail: 'NphSampleDetail', constant: null }]);
+  });
+});
+describe('importedElementTypes', () => {
+  it('maps a name imported from the module of another element to that element', () => {
+    const imported = importedElementTypes(
+      `import type { A, B as C } from '../nph-pagination/nph-pagination';
+       import { nothing } from 'lit';
+       import type { D } from '../shared/x';
+       import type { E } from '../nph-table/nph-table.js';`,
+    );
+    assert.deepEqual([...imported], [['A', 'nph-pagination'], ['C', 'nph-pagination'], ['E', 'nph-table']]);
+  });
+});
+describe('manifestTags and superclassChain', () => {
+  const child = { kind: 'class', name: 'NphChild', tagName: 'nph-child', customElement: true, superclass: { name: 'NphParent', module: 'dist/nph-parent/nph-parent.js' } };
+  const parent = { kind: 'class', name: 'NphParent', tagName: 'nph-parent', customElement: true, superclass: { name: 'LitElement', package: 'lit' } };
+  const manifest = { modules: [{ declarations: [child, parent, { kind: 'class', name: 'Helper' }] }] };
+  it('lists every custom element, sorted', () => {
+    assert.deepEqual(manifestTags(manifest), ['nph-child', 'nph-parent']);
+  });
+  it('follows the superclasses that are elements of the library, nearest first', () => {
+    assert.deepEqual(superclassChain(manifest, 'nph-child'), ['nph-child', 'nph-parent']);
+    assert.deepEqual(superclassChain(manifest, 'nph-parent'), ['nph-parent']);
+  });
+  it('fails on a superclass module that is not an element', () => {
+    const broken = { modules: [{ declarations: [{ ...child, superclass: { name: 'X', module: 'dist/shared/x.js' } }, parent] }] };
+    assert.throws(() => superclassChain(broken, 'nph-child'), /is not the module of an element/);
+  });
+  it('fails on a cycle', () => {
+    const cyclic = { modules: [{ declarations: [child, { ...parent, superclass: { name: 'NphChild', module: 'dist/nph-child/nph-child.js' } }] }] };
+    assert.throws(() => superclassChain(cyclic, 'nph-child'), /has a cycle at nph-child/);
+  });
+  it('gives a subclass the events of its parent, typed from the module that exports the detail', () => {
+    const sources = {
+      'nph-child': `import type { ParentDetail } from '../nph-parent/nph-parent'; class C { a() { new CustomEvent<ParentDetail>('nph-moved'); } }`,
+      'nph-parent': `class P { a() { new CustomEvent<ParentDetail>('nph-moved'); new CustomEvent('nph-opened'); } }`,
+    };
+    const resolved = resolveElement('nph-child', {
+      manifest,
+      readSource: (tag) => sources[tag],
+      readDeclarations: (tag) =>
+        tag === 'nph-parent' ? 'export interface ParentDetail {}' : 'export { a as NphChild } from "./x.js";',
+    });
+    assert.deepEqual(
+      resolved.events.map(({ name, detail, module }) => [name, detail, module]),
+      [
+        ['nph-moved', 'ParentDetail', 'nph-parent'],
+        ['nph-opened', null, 'nph-parent'],
+      ],
+    );
+    const text = generateElement('nph-child', {
+      manifest,
+      readSource: (tag) => sources[tag],
+      readDeclarations: (tag) =>
+        tag === 'nph-parent' ? 'export interface ParentDetail {}' : 'export { a as NphChild } from "./x.js";',
+    });
+    assert.match(text, /import type \{ NphChild \} from '@iatec\/nephos\/nph-child';/);
+    assert.match(text, /import type \{ ParentDetail \} from '@iatec\/nephos\/nph-parent';/);
+    assert.match(text, /readonly nphOpened = output<CustomEvent<null>>\(\);/);
+  });
+  it('fails when the detail is not exported by the element or by the one it imports it from', () => {
+    assert.throws(
+      () =>
+        resolveElement('nph-parent', {
+          manifest,
+          readSource: () => `new CustomEvent<Hidden>('nph-moved');`,
+          readDeclarations: () => 'export { a as NphParent } from "./x.js";',
+        }),
+      /@iatec\/nephos\/nph-parent does not export Hidden/,
+    );
+  });
+});
+describe('checkManifestEvents with a computed event name', () => {
+  it('ignores an event of the manifest that has no name', () => {
+    checkManifestEvents('nph-sample', sample([], [{ type: { text: 'Event' } }]), []);
+  });
+});
+describe('renderElementsSpec', () => {
+  it('binds every input and every output of every element, with no schema', () => {
+    const text = renderElementsSpec([
+      { tag: 'nph-sample', inputs: [{ name: 'text', boolean: false }], events: [{ name: 'nph-change', detail: null, constant: null }] },
+      { tag: 'nph-plain', inputs: [], events: [] },
+    ]);
+    assert.match(text, /template: `<nph-sample \[text\]="undefined" \(nphChange\)="record\(\$event\)" \/>`/);
+    assert.match(text, /template: `<nph-plain \/>`/);
+    assert.match(text, /\['nph-sample', NphSampleHost, NphSampleDirective\],/);
+    assert.doesNotMatch(text, /schemas/);
   });
 });

@@ -5,6 +5,8 @@
 import { Component } from '@angular/core';
 import type { NphTogglebuttonChangeDetail } from '@iatec/nephos/nph-togglebutton';
 import { NphButtonDirective } from '../../../nph-button/nph-button.directive';
+import { NphChipDirective } from '../../../nph-chip/nph-chip.directive';
+import { NphLabelDirective } from '../../../nph-label/nph-label.directive';
 import { NphTogglebuttonDirective } from '../../../nph-togglebutton/nph-togglebutton.directive';
 
 @Component({
@@ -53,3 +55,27 @@ export class WrongDetailField {
   template: `<nph-button text="Save" [tone]="'red'" />`,
 })
 export class UnknownBinding {}
+
+@Component({
+  selector: 'wrong-for',
+  imports: [NphLabelDirective],
+  // expect: Type 'number' is not assignable to type 'string'
+  template: `<nph-label text="Name" [for]="7" />`,
+})
+export class WrongFor {}
+
+@Component({
+  selector: 'html-for',
+  imports: [NphLabelDirective],
+  // expect: Can't bind to 'htmlFor' since it isn't a known property of 'nph-label'
+  template: `<nph-label text="Name" [htmlFor]="'name'" />`,
+})
+export class HtmlFor {}
+
+@Component({
+  selector: 'wrong-readonly',
+  imports: [NphChipDirective],
+  // expect: Can't bind to 'readOnly' since it isn't a known property of 'nph-chip'
+  template: `<nph-chip text="Tag" [readOnly]="true" />`,
+})
+export class WrongReadonly {}
