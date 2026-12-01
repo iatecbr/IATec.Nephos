@@ -209,9 +209,15 @@ mi mn mo ms mtext mrow msub msup msubsup mfrac msqrt mroot mtable mtr mtd semant
  */
 const CSS_PROPERTIES = (() => {
   const dom = fs.readFileSync(require.resolve('typescript/lib/lib.dom.d.ts'), 'utf8');
-  const start = dom.indexOf('interface CSSStyleDeclaration {');
-  const block = dom.slice(start, dom.indexOf('\n}', start));
-  return new Set([...block.matchAll(/^\s+(\w+): string;/gm)].map((m) => m[1].replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)));
+  /* TypeScript 5.9 declares the properties in CSSStyleDeclaration; 6.0 moves them to CSSStyleProperties
+   * (which extends CSSStyleDeclarationBase). Reading the three blocks gives the same set in both. */
+  const blocks = ['CSSStyleDeclaration', 'CSSStyleDeclarationBase', 'CSSStyleProperties'].map((name) => {
+    const start = dom.indexOf(`\ninterface ${name} `);
+    return start < 0 ? '' : dom.slice(start, dom.indexOf('\n}', start));
+  });
+  const names = new Set(blocks.flatMap((block) => [...block.matchAll(/^\s+(\w+): string;/gm)].map((m) => m[1])));
+  if (names.size === 0) throw new Error('no CSS property found in lib.dom.d.ts: the TypeScript declaration moved again');
+  return new Set([...names].map((n) => n.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)));
 })();
 /** CSS properties whose value has names; the per-property style (el.style.x) uses the same map. */
 const STYLE_PROPS = {
