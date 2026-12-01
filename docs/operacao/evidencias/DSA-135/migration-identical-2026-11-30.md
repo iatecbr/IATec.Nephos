@@ -52,7 +52,7 @@ run this proof.
 | Wall time of `npx vitest run` | 357 s | 341 s |
 
 Every test of the baseline still exists and passes, except the six below, which the roving contract replaces. The 84 new
-tests are 61 of the pure core in the `behaviors` project, in Node (about 0.1 s together), 19 of `src/dom`, `src/lit` and
+tests are 61 of the pure core in the `behaviors` project, in Node (about 0.1 s together), 19 of `src/dom` and
 `src/testing` in Chromium, and the 4 contract calls of the components.
 
 **Each of the 2271 tests in the folders of the thirteen components passed with no change** before any test was edited
@@ -94,9 +94,11 @@ up to 25 options.
 | Bytes of `packages/web-components/dist/` | 5577314 | 5579872 |
 | Shared chunks in `dist/shared/` | 39 | 45: the behaviors modules |
 | A file of `dist/` that names `@iatec/nephos-behaviors` | — | none (`test-package.mjs` checks it) |
-| Declarations: public members | — | identical in all 84 files |
+| Declarations: public members | — | identical in the 84 files of the baseline |
+| Declarations: new file | — | `dist/controllers/tab-stops.d.ts`, the Lit adapter (P145, item 3); it imports only `lit`, a peer, and no component declaration refers to it. It is the only file the tarball gains |
 | Declarations: private members | — | 7 files differ only in renamed `private` fields (`typed` and `typedTimer` became `typedSearch`; `managedButtons` and `managedActions` became `tabStops`) |
 | `custom-elements.json` without private members, modules sorted | — | identical |
+| `lit` in `packages/behaviors` | — | none: the adapter is in `packages/web-components/src/components/controllers/` |
 
 ## Lines
 
