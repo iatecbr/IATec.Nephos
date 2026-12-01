@@ -48,3 +48,12 @@ token contract, alone and every time: it lists `--nph-sidebar-item-radius` among
 must read, and DSA-126 moved the flyout option to `--nph-sidebar-flyout-item-radius`. `scripts/shard-rerun.mjs` fails the
 step on any failed test that is not a network change, so that test is very likely what keeps the Test Job red. It is outside
 this task: the test belongs to `nph-sidebar` and DSA-126.
+
+## Note added on 2026-12-01, after PR 235
+
+PR #235 (merged in `ff1c16f6`) removed `--nph-sidebar-item-radius` from the list of that test. On `ff1c16f6` the full suite
+passes locally, 11755 of 11755, and so do both shards as the Test Job runs them (`npm test -- --shard=1/2`: 6248 passed;
+`--shard=2/2`: 5507 passed). The Test Job of PR #235 (build 647602) still failed, after 9 min 47 s, with one annotation:
+"Bash exited with code '1'", log line 9650. The `nph-sidebar` test was one cause and not the only one: what still fails
+happens on the agent only, and its log was not read. The sentence above that calls the test "very likely what keeps the
+Test Job red" is superseded by this note.
