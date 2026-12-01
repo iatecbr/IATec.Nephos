@@ -77,6 +77,7 @@ import '../nph-tooltip/nph-tooltip';
 import { isCoreName } from '../nph-icon/nph-icon.icons';
 import navigationMenuCss from './nph-navigation-menu.css?inline';
 import { bindLayer, createPresence, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
+import { createPending } from '@iatec/nephos-behaviors/core';
 
 const TAG = 'nph-navigation-menu';
 
@@ -717,10 +718,10 @@ export class NphNavigationMenu extends LitElement {
   }
 
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /**
@@ -735,7 +736,7 @@ export class NphNavigationMenu extends LitElement {
     if (panel === null || anchor === null) return;
     /* Measuring drops the height limit; the scroll position comes back after it. */
     const scrollTop = panel.scrollTop;
-    this.placing = position(anchor, panel, {
+    this.placements.track(position(anchor, panel, {
       side: 'bottom',
       align: 'start',
       /* The distance to the control is the margin of the panel. */
@@ -755,7 +756,7 @@ export class NphNavigationMenu extends LitElement {
           panel.scrollTop = scrollTop;
         }
       },
-    }).then(() => undefined);
+    }));
   }
   /* ----- drawing -------------------------------------------------------------- */
 

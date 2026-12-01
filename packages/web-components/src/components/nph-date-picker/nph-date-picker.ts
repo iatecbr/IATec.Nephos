@@ -83,7 +83,8 @@ import type { Day, Limits, Range } from '../nph-calendar/nph-calendar.logic';
 import type { NphCalendar, NphCalendarLabels, NphCalendarPickDetail } from '../nph-calendar/nph-calendar';
 import type { NphOption } from '../nph-option/nph-option';
 import datePickerCss from './nph-date-picker.css?inline';
-import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, type Layer, measureLength, position } from '@iatec/nephos-behaviors/dom';
+import { createPending } from '@iatec/nephos-behaviors/core';
 import {
   SHORTCUTS,
   checkTyped,
@@ -779,15 +780,6 @@ export class NphDatePicker extends LitElement {
     this.returnsFocus = false;
   }
 
-  /** A token that is a length, in pixels. */
-  private measure(token: string): number {
-    const probe = document.createElement('span');
-    probe.style.cssText = `position:absolute;visibility:hidden;inline-size:var(${token});`;
-    this.renderRoot.append(probe);
-    const value = probe.getBoundingClientRect().width;
-    probe.remove();
-    return value;
-  }
 
   /**
    * D-7: the range shows one month, the shortcuts on top, when the width available does not fit the panel of the size in use
@@ -795,10 +787,10 @@ export class NphDatePicker extends LitElement {
    * grids; the page margin is `space/container-padding` on each side (D-14).
    */
   private computeNarrow(): boolean {
-    const cell = this.measure(this.panelSize === 'large' ? '--nph-control-height-large' : '--nph-control-height-default');
-    const padding = this.measure('--nph-space-container-padding');
-    const border = this.measure('--nph-border-width');
-    const shortcuts = this.measure('--nph-date-picker-shortcuts-width');
+    const cell = measureLength(this.renderRoot, this.panelSize === 'large' ? '--nph-control-height-large' : '--nph-control-height-default');
+    const padding = measureLength(this.renderRoot, '--nph-space-container-padding');
+    const border = measureLength(this.renderRoot, '--nph-border-width');
+    const shortcuts = measureLength(this.renderRoot, '--nph-date-picker-shortcuts-width');
     const panel = shortcuts + 2 * (7 * cell + 2 * padding) + 2 * border;
     return document.documentElement.clientWidth < panel + 2 * padding;
   }
@@ -959,10 +951,10 @@ export class NphDatePicker extends LitElement {
   }
 
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
 
@@ -972,8 +964,8 @@ export class NphDatePicker extends LitElement {
    */
   private place(surface: HTMLElement): void {
     const anchor = this.controls[0] ?? this;
-    const gap = this.measure('--nph-date-picker-panel-offset');
-    this.placing = position(anchor, surface, {
+    const gap = measureLength(this.renderRoot, '--nph-date-picker-panel-offset');
+    this.placements.track(position(anchor, surface, {
       side: 'bottom',
       align: 'start',
       gap: (side) => {
@@ -991,7 +983,7 @@ export class NphDatePicker extends LitElement {
           surface.setAttribute('data-scroll', '');
         }
       },
-    }).then(() => undefined);
+    }));
   }
 
   /* ----- validation and lifecycle ------------------------------------------------------------------------ */

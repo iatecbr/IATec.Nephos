@@ -54,7 +54,8 @@ import type { PropertyValues, TemplateResult } from 'lit';
 import '../nph-button/nph-button';
 import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
-import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { bindLayer, createPresence, type Layer, measureLength, position } from '@iatec/nephos-behaviors/dom';
+import { createPending, findArrowOffset } from '@iatec/nephos-behaviors/core';
 import popconfirmCss from './nph-popconfirm.css?inline';
 
 const TAG = 'nph-popconfirm';
@@ -659,23 +660,7 @@ export class NphPopconfirm extends LitElement {
   };
   /* ----- position ------------------------------------------------------------- */
 
-  /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
-  private gap(surface: HTMLElement, side: NphPopconfirmSide): number {
-    surface.setAttribute('data-side', side);
-    const style = getComputedStyle(surface);
-    const margin = { bottom: style.marginTop, top: style.marginBottom, right: style.marginLeft, left: style.marginRight }[side];
-    return parseFloat(margin) || 0;
-  }
 
-  /** A token that is a length, in pixels. */
-  private measure(element: HTMLElement, token: string): number {
-    const probe = document.createElement('span');
-    probe.style.cssText = `position:absolute;visibility:hidden;inline-size:var(${token});`;
-    element.append(probe);
-    const value = probe.getBoundingClientRect().width;
-    probe.remove();
-    return value;
-  }
 
   /**
    * The two buttons sit side by side. When they do not fit in the band (a long or translated label,
@@ -699,11 +684,11 @@ export class NphPopconfirm extends LitElement {
   }
 
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
 
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
 
@@ -717,13 +702,12 @@ export class NphPopconfirm extends LitElement {
     if (trigger === null) return;
     const side = oneOf(NPH_POPCONFIRM_SIDES, this.side) ? this.side : 'bottom';
     const align = oneOf(NPH_POPCONFIRM_ALIGNMENTS, this.align) ? this.align : 'center';
-    const margin = this.measure(surface, '--nph-layout-margin-compact');
-    this.placing = position(trigger, surface, {
+    const margin = measureLength(surface, '--nph-layout-margin-compact');
+    this.placements.track(position(trigger, surface, {
       side,
       align,
       maxWidth: Math.max(document.documentElement.clientWidth - 2 * margin, 0),
       prepare: () => this.layoutActions(),
-      gap: (candidate) => this.gap(surface, candidate),
     }).then((placed) => {
       if (!placed.visible || !this.shown || this.surface !== surface) return;
       const rtl = getComputedStyle(trigger).direction === 'rtl';
@@ -734,7 +718,7 @@ export class NphPopconfirm extends LitElement {
       if (this.resolvedSide !== placed.side) {
         this.resolvedSide = placed.side;
       }
-    });
+    }));
   }
 
   /**
@@ -752,15 +736,15 @@ export class NphPopconfirm extends LitElement {
     shift: number,
   ): void {
     const horizontalSide = side === 'bottom' || side === 'top';
-    const length = horizontalSide ? box.width : box.height;
-    const arrowLength = this.measure(surface, '--nph-popconfirm-arrow-width');
-    const inset = this.measure(surface, '--nph-popconfirm-arrow-inset');
-    const low = inset;
-    const high = Math.max(length - inset - arrowLength, low);
-    /* The physical corner the alignment counts from: the inline start flips in right-to-left writing. */
-    const fromLow = horizontalSide ? (align === 'start') !== rtl : align === 'start';
-    let offset = align === 'center' ? (length - arrowLength) / 2 : fromLow ? low : high;
-    offset = Math.min(Math.max(offset + shift, low), high);
+    const offset = findArrowOffset({
+      side,
+      align,
+      rtl,
+      length: horizontalSide ? box.width : box.height,
+      arrowLength: measureLength(surface, '--nph-popconfirm-arrow-width'),
+      inset: measureLength(surface, '--nph-popconfirm-arrow-inset'),
+      shift,
+    });
     surface.style.setProperty('--_arrow-offset', `${offset}px`);
   }
 

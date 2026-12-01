@@ -39,7 +39,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { live } from 'lit/directives/live.js';
-import { createTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
+import { createPending, createTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
 import { bindLayer, createPresence, isComposing, isRTL, position, revealActive, type Layer } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-badge/nph-badge';
@@ -685,32 +685,25 @@ export class NphTreeSelect extends LitElement {
       }
     }
   }
-  /** The distance to the field, carried by the margin of the side that faces it, in pixels. */
-  private gap(panel: HTMLElement, side: 'top' | 'bottom'): number {
-    panel.setAttribute('data-side', side);
-    const style = getComputedStyle(panel);
-    return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
-  }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /** Below the field, aligned to its start, with its width (the token is the minimum); above it when it does not fit below. */
   private place(panel: HTMLElement): void {
     const control = this.renderRoot.querySelector<HTMLElement>('.control');
     if (control === null) return;
-    this.placing = position(control, panel, {
+    this.placements.track(position(control, panel, {
       side: 'bottom',
       align: 'start',
-      gap: (candidate) => this.gap(panel, candidate as 'top' | 'bottom'),
       /* The panel takes the width of the field. */
       prepare: () => {
         panel.style.width = `${control.getBoundingClientRect().width}px`;
       },
-    }).then(() => undefined);
+    }));
   }
   /** The focus left the piece (Tab, a click elsewhere, code): the panel closes without choosing. */
   private readonly onFocusout = (event: FocusEvent): void => {

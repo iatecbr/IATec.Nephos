@@ -59,6 +59,7 @@ import { LitElement, html, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 
 import { bindLayer, createPresence, position, type Layer } from '@iatec/nephos-behaviors/dom';
+import { createPending } from '@iatec/nephos-behaviors/core';
 import styles from './nph-tooltip.css?inline';
 
 const TAG = 'nph-tooltip';
@@ -875,31 +876,23 @@ export class NphTooltip extends LitElement {
   }
   /* ----- placement ---------------------------------------------------------- */
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the surface where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
 
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
 
-  /** Margin that carries the distance to the element, per side, read back in pixels. */
-  private gap(bubble: HTMLElement, side: NphTooltipSide): number {
-    bubble.setAttribute('data-side', side);
-    const style = getComputedStyle(bubble);
-    const margin = { top: style.marginBottom, bottom: style.marginTop, left: style.marginRight, right: style.marginLeft };
-    return parseFloat(margin[side]) || 0;
-  }
   private place(bubble: HTMLElement): void {
     const target = this.target;
     if (target === null) return;
     const preferred = this.side;
-    this.placing = position(target, bubble, {
+    this.placements.track(position(target, bubble, {
       side: preferred,
       align: 'center',
       /* The opposite side first; when neither fits, the side with the most room. */
       fallbacks: [OPPOSITE[preferred], ...NPH_TOOLTIP_SIDES.filter((side) => side !== preferred && side !== OPPOSITE[preferred])],
-      gap: (candidate) => this.gap(bubble, candidate),
       prepare: () => {
         const view = { width: document.documentElement.clientWidth };
         bubble.style.maxWidth = '';
@@ -915,7 +908,7 @@ export class NphTooltip extends LitElement {
           bubble.style.maxHeight = '';
         }
       },
-    }).then(() => undefined);
+    }));
   }
   protected override render(): TemplateResult {
     return html`<div

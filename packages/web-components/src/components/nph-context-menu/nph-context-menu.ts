@@ -59,7 +59,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { bindLayer, createPresence, isComposing, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
-import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
+import { createPending, createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 
 import '../nph-checkbox/nph-checkbox';
 import '../nph-icon/nph-icon';
@@ -1227,10 +1227,10 @@ export class NphContextMenu extends LitElement {
     }
   }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void>[] = [];
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await Promise.all(this.placing);
+    await this.placements.settled();
     return complete;
   }
   /**
@@ -1277,7 +1277,7 @@ export class NphContextMenu extends LitElement {
       });
     } else {
       /* The submenu sits against the main panel: it waits until that one is where it belongs. */
-      const waiting = Promise.all(this.placing);
+      const waiting = this.placements.settled();
       placed = waiting.then(() => {
         const parentPanel = this.panel(0);
         const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
@@ -1302,11 +1302,7 @@ export class NphContextMenu extends LitElement {
         });
       });
     }
-    const tracked = placed.then(() => undefined);
-    this.placing.push(tracked);
-    void tracked.then(() => {
-      this.placing = this.placing.filter((promise) => promise !== tracked);
-    });
+    this.placements.track(placed);
   }
   /** A menu opened from code sits at the start top corner of the object. */
   private cornerOfTarget(rtl: boolean): Point {

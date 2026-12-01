@@ -60,7 +60,7 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
-import { LISTBOX_PAGE_STEP, createTypeahead, findTypeahead, stepIndex } from '@iatec/nephos-behaviors/core';
+import { createPending, createTypeahead, findTypeahead, LISTBOX_PAGE_STEP, stepIndex } from '@iatec/nephos-behaviors/core';
 import { bindLayer, createPresence, isComposing, position, revealActive, type Layer } from '@iatec/nephos-behaviors/dom';
 
 import '../nph-avatar/nph-avatar';
@@ -704,32 +704,25 @@ export class NphSelect extends LitElement implements NphOptionOwner {
       }
     }
   }
-  /** The distance to the trigger, carried by the margin of the side that faces it, in pixels. */
-  private gap(list: HTMLElement, side: 'top' | 'bottom'): number {
-    list.setAttribute('data-side', side);
-    const style = getComputedStyle(list);
-    return parseFloat(side === 'bottom' ? style.marginTop : style.marginBottom) || 0;
-  }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the list where it belongs. */
-  private placing: Promise<void> = Promise.resolve();
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await this.placing;
+    await this.placements.settled();
     return complete;
   }
   /** Below the trigger, with its width; above it when it does not fit below and fits above (P91). */
   private place(list: HTMLElement): void {
     const trigger = this.trigger;
     if (trigger === null) return;
-    this.placing = position(trigger, list, {
+    this.placements.track(position(trigger, list, {
       side: 'bottom',
       align: 'start',
-      gap: (candidate) => this.gap(list, candidate as 'top' | 'bottom'),
       /* The list takes the width of the trigger. */
       prepare: () => {
         list.style.width = `${trigger.getBoundingClientRect().width}px`;
       },
-    }).then(() => undefined);
+    }));
   }
   /** The active option comes into the view of the list, without scrolling the page. */
   private revealActive(): void {

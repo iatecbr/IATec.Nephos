@@ -72,7 +72,7 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { bindLayer, createPresence, isComposing, position, type Layer, type Presence } from '@iatec/nephos-behaviors/dom';
-import { createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
+import { createPending, createTypeahead, findTypeahead } from '@iatec/nephos-behaviors/core';
 import { keyed } from 'lit/directives/keyed.js';
 
 import '../nph-button/nph-button';
@@ -1372,18 +1372,11 @@ export class NphMenubar extends LitElement {
     }
   }
   /** The placement under way: `updateComplete` waits for it, so a measure after it sees the panel where it belongs. */
-  private placing: Promise<void>[] = [];
+  private readonly placements = createPending();
   protected override async getUpdateComplete(): Promise<boolean> {
     const complete = await super.getUpdateComplete();
-    await Promise.all(this.placing);
+    await this.placements.settled();
     return complete;
-  }
-  /** The distance to the item the panel opens from, carried by the margin of the side that faces it, in pixels. */
-  private gap(panel: HTMLElement, side: 'top' | 'bottom' | 'left' | 'right'): number {
-    panel.setAttribute('data-side', side);
-    const style = getComputedStyle(panel);
-    const margin = side === 'bottom' ? style.marginTop : side === 'top' ? style.marginBottom : side === 'right' ? style.marginLeft : style.marginRight;
-    return parseFloat(margin) || 0;
   }
 
   /**
@@ -1426,13 +1419,12 @@ export class NphMenubar extends LitElement {
         ...common,
         side: 'bottom',
         align: 'start',
-        gap: (candidate) => this.gap(panel, candidate),
         prepare: reset,
         fit: ({ room, height }) => limit(room, height),
       });
     } else {
       /* Beside the panel, on the line of its item, and on the other side only when there is no room. */
-      placed = Promise.all(this.placing).then(() => {
+      placed = this.placements.settled().then(() => {
         const parentPanel = this.panel(0);
         const parentItem = this.subRow === null ? null : parentPanel?.querySelector<HTMLElement>(`.item[data-index="${this.subRow.index}"]`);
         if (parentPanel === null || parentItem == null || !this.shown[1]) {
@@ -1447,17 +1439,12 @@ export class NphMenubar extends LitElement {
           ...common,
           side: rtl ? 'left' : 'right',
           align: 'start',
-          gap: (candidate) => this.gap(panel, candidate),
           prepare: reset,
           fit: ({ height }) => limit(document.documentElement.clientHeight - 2 * pad, height),
         });
       });
     }
-    const tracked = placed.then(() => undefined);
-    this.placing.push(tracked);
-    void tracked.then(() => {
-      this.placing = this.placing.filter((promise) => promise !== tracked);
-    });
+    this.placements.track(placed);
   }
   /* ----- drawing -------------------------------------------------------------- */
 
