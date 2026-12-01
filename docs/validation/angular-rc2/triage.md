@@ -13,6 +13,15 @@ batches below are named `B-nn` so they can become Jira tasks later.
 
 Checked against `origin/v/5.0.0` at `43537e0` by reading code; the test suite was not run.
 
+> **Note of 2026-12-01.** The package `@iatec/nephos-angular` is planned in the tasks
+> [`DSA-140`](../../operacao/tarefas/DSA-140.md) to [`DSA-160`](../../operacao/tarefas/DSA-160.md),
+> owned by Helielton. They take B-19 (the form controls, DSA-144 and DSA-148), P0#4 (the
+> navigation pieces on the Angular Router, DSA-151), B-02 and B-06 (the inputs `for` and
+> `readonly` of the directives, DSA-147, with no alias on the components), the `nph-dialog` part of B-03
+> (DSA-142) and the Angular guide of group C (DSA-160). The answer to the questions of B-19 and
+> P0#4 in section 6 is recorded only when the decision of DSA-141 is merged; the cancelable
+> `nph-navigate` event stays open for the code owners. The rest of this triage does not change.
+
 ## 1. Summary
 
 | Group | Meaning | Rows |
