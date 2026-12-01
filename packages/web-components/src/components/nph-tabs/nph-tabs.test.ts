@@ -513,7 +513,7 @@ describe('the keyboard', () => {
 
   it('the tabs follow the tabs pattern: arrows with wrap, Home and End, right to left (P145 contract)', async () => {
     const tabs = await mount();
-    await expectRovingFocus({ items: () => buttons(tabs), settle: () => settle(tabs) });
+    await expectRovingFocus({ items: () => buttons(tabs) });
   });
 
   it('a dir that changes after the mount is read when the arrows are pressed, and the scroll arrows follow it', async () => {

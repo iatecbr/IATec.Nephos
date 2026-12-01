@@ -431,10 +431,7 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
   it('the actions follow the toolbar pattern, in drawn order with the toggle buttons of a group (P145 contract)', async () => {
     await mount(PAGE);
     const ids = ['filter', 'list', 'grid', 'download', 'create'];
-    await expectRovingFocus({
-      items: () => ids.map((id) => document.getElementById(id) as HTMLElement),
-      settle: () => settle(),
-    });
+    await expectRovingFocus({ items: () => ids.map((id) => document.getElementById(id) as HTMLElement) });
   });
 
 
