@@ -328,6 +328,19 @@ stages:
             env:
               NEPHOS_TEST_DIAGNOSTICS: '1'
               VITEST_PW_DEBUG: '1'
+          # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in the same
+          # job as the tests above, so it reuses their Chromium, and its test runs in the same private
+          # network namespace. Its tarball is only listed: the package is not published yet (DSA-160).
+          - bash: |
+              set -euo pipefail
+              npm run build:angular
+              node scripts/in-private-netns.mjs npm run test:angular
+              npm run pack:dry -w @iatec/nephos-angular
+              # The Angular compiler and ng-packagr accept only TypeScript 6.0 (DSA-140): one copy at the root.
+              npm ls typescript
+              (cd packages/angular && npx --no-install ng version)
+            displayName: Angular package (build, test, pack)
+            workingDirectory: $(Build.SourcesDirectory)
 
           - task: CmdLine@2
             displayName: Remove .npmrc

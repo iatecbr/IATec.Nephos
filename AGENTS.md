@@ -257,6 +257,9 @@ read the documentation for that version.
 | `lexical` and the `@lexical/*` packages (`devDependencies`, bundled into `nph-rich-text-editor`) | ^0.53.0 |
 | `d3-scale`, `d3-shape` and `d3-array` (`devDependencies`, bundled into `nph-chart`; types in `@types/d3-*`) | ^4.0.3, ^3.2.1 and ^3.2.5 |
 | `typescript` | ~6.0 |
+| `@angular/core`, `common`, `forms`, `router`, `cdk`, `platform-browser`, `compiler`, `compiler-cli`, `build` and `cli` (`devDependencies` of the root, for `packages/angular`, P146) | ^22.3.0 |
+| `ng-packagr` | ^22.3.0 |
+| `rxjs` and `tslib` (`devDependencies`, for `packages/angular`) | ^7.8.2 and ^2.9.1 |
 | `@fontsource/noto-sans` and `@fontsource/ibm-plex-mono` | ^5.3.0 |
 | `cspell` | ^10.4.0 |
 
