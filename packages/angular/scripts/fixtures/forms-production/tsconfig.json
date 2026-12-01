@@ -1,0 +1,14 @@
+/* The fixture of scripts/test-production-forms.mjs (DSA-144): the options of the package, as an application. */
+{
+  "extends": "../../../tsconfig.lib.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "out-tsc",
+    "rootDir": ".",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "files": ["src/main.ts"],
+  "include": [],
+  "exclude": []
+}
