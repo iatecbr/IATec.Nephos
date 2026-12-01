@@ -11,7 +11,8 @@
  *   manifest names an event fired through a constant by the name of the constant and gives it no detail, so it
  *   cannot type the output alone.
  *
- * It also writes `src/platform/breakpoints.ts` from `tokens_breakpoint` in design.md (DSA-150).
+ * It also writes `src/platform/breakpoints.ts` from `tokens_breakpoint` in design.md (DSA-150), and checks the table of
+ * the form controls, `scripts/form-controls.json`, against the manifest, the source and the sheets (DSA-146).
  *
  * The generated files are committed and never edited by hand. `--check` writes nothing: it compares the output
  * with the files on disk and fails on any difference, so the pipeline fails when a component changed and the
@@ -23,7 +24,7 @@
  *
  * Run with: npm run generate:angular (after npm run build:lib); npm run generate:angular -- --check
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -304,6 +305,115 @@ export function generateElement(tag, { manifest, readSource, readDeclarations })
   return text;
 }
 
+/* ----- the table of the form controls (DSA-146) ------------------------------------------------------------------- */
+
+export const FORM_CONTROL_KINDS = ['value', 'checked', 'group', 'none'];
+const CONTROL_KEYS = new Set(['kind', 'properties', 'events', 'native', 'sheet', 'note']);
+const NONE_KEYS = new Set(['kind', 'sheet', 'reason']);
+
+/** Every event name the source fires, through `new Event(name)` or `new CustomEvent(name)`, by string or constant. */
+export function firedEvents(sourceText) {
+  const source = ts.createSourceFile('source.ts', sourceText, ts.ScriptTarget.Latest, true);
+  const strings = topLevelStrings(source);
+  const names = new Set();
+  const visit = (node) => {
+    if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && ['Event', 'CustomEvent'].includes(node.expression.text)) {
+      const [argument] = node.arguments ?? [];
+      if (argument && ts.isStringLiteralLike(argument)) names.add(argument.text);
+      else if (argument && ts.isIdentifier(argument) && strings.has(argument.text)) names.add(strings.get(argument.text));
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return names;
+}
+
+/** The keys of the `api:` map in the front matter of a sheet. */
+export function sheetApiKeys(sheetText) {
+  const frontMatter = sheetText.startsWith('---\n') ? sheetText.slice(4, sheetText.indexOf('\n---', 4)) : '';
+  const block = frontMatter.match(/^api:\n((?:[ \t]+.*\n?)+)/m);
+  return block ? [...block[1].matchAll(/^ {2}([\w-]+):/gm)].map((match) => match[1]) : [];
+}
+
+const isFormAssociated = (sourceText) => /\bstatic\s+formAssociated\s*=\s*true\b/.test(sourceText);
+const drawsNativeControl = (sourceText) => /<(?:input|textarea)[\s/>]/.test(sourceText);
+const words = (text) => text.replace(/\s+/g, ' ');
+
+/**
+ * Checks the table of the form controls. Each failure names the element: a form-associated element missing from the
+ * table; an entry for an element, a property or an event that does not exist; a kind that disagrees with
+ * `formAssociated` or with the `name` of the api of the sheet; a sentence the sheet does not have.
+ */
+export function checkFormControls(table, { manifest, tags, readSource, readSheet }) {
+  const controls = table?.controls ?? {};
+  for (const tag of tags) {
+    if (!(tag in controls) && isFormAssociated(readSource(tag))) {
+      throw new GenerateError(tag, 'the element is form-associated and is not in scripts/form-controls.json.');
+    }
+  }
+  for (const [tag, entry] of Object.entries(controls)) {
+    if (!FORM_CONTROL_KINDS.includes(entry.kind)) {
+      throw new GenerateError(tag, `kind "${entry.kind}" is not one of ${FORM_CONTROL_KINDS.join(', ')}.`);
+    }
+    const none = entry.kind === 'none';
+    for (const key of Object.keys(entry)) {
+      if (!CONTROL_KEYS.has(key) && !NONE_KEYS.has(key)) throw new GenerateError(tag, `unknown key ${key}.`);
+      if (none && !NONE_KEYS.has(key)) throw new GenerateError(tag, 'an entry of kind none has sheet and reason only.');
+      if (!none && !CONTROL_KEYS.has(key)) throw new GenerateError(tag, `unknown key ${key} for a control.`);
+    }
+    if (none && (typeof entry.sheet !== 'string' || typeof entry.reason !== 'string')) {
+      throw new GenerateError(tag, 'an entry of kind none needs sheet and reason.');
+    }
+    if (!none && !(entry.properties?.length > 0 && entry.events?.length > 0 && typeof entry.sheet === 'string')) {
+      throw new GenerateError(tag, 'a control needs properties, events and sheet.');
+    }
+
+    const declaration = findDeclaration(manifest, tag);
+    const source = readSource(tag);
+    const sheet = readSheet(tag);
+    const sheetPath = `fichas/${tag}.md`;
+
+    if (none && isFormAssociated(source)) throw new GenerateError(tag, 'the kind is none, and the element is form-associated.');
+    if (!none && !isFormAssociated(source)) {
+      throw new GenerateError(tag, `the kind is ${entry.kind}, and the element is not form-associated.`);
+    }
+    if (!words(sheet).includes(words(entry.sheet))) throw new GenerateError(tag, `${sheetPath} does not say "${entry.sheet}".`);
+    const api = sheetApiKeys(sheet);
+    if (none && api.includes('name')) throw new GenerateError(tag, `the kind is none, and the api of ${sheetPath} has name.`);
+    if (!none && !api.includes('name')) throw new GenerateError(tag, `the kind is ${entry.kind}, and the api of ${sheetPath} has no name.`);
+    if (none) continue;
+
+    const fields = new Set(readInputs(declaration).map((input) => input.name));
+    for (const property of entry.properties) {
+      if (!fields.has(property)) throw new GenerateError(tag, `the property ${property} is not a public field of the element.`);
+      if (!api.includes(property)) throw new GenerateError(tag, `the property ${property} is not in the api of ${sheetPath}.`);
+    }
+    const fired = firedEvents(source);
+    const native = new Set(entry.native ?? []);
+    for (const name of native) {
+      if (!entry.events.includes(name)) throw new GenerateError(tag, `the native event ${name} is not in events.`);
+    }
+    for (const name of entry.events) {
+      if (native.has(name)) {
+        if (!drawsNativeControl(source)) {
+          throw new GenerateError(tag, `the event ${name} is marked native, and the source draws no native input or textarea.`);
+        }
+      } else if (!fired.has(name)) {
+        throw new GenerateError(tag, `the event ${name} is not fired by the source.`);
+      }
+    }
+  }
+}
+
+/** The tags of the components: each folder of `src/components` with a source file of the same name. */
+function componentTags() {
+  const root = join(componentsRoot, 'src', 'components');
+  return readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.ts`)))
+    .map((entry) => entry.name)
+    .sort();
+}
+
 /** The breakpoints of `tokens_breakpoint` in design.md, in px: the build values (DSA-150). */
 export function readBreakpoints(designText) {
   const block = designText.match(/^tokens_breakpoint:\n((?:[ \t]+\S.*\n)+)/m);
@@ -350,6 +460,13 @@ export function generateAll() {
     readSource: (tag) => readFileSync(join(componentsRoot, 'src', 'components', tag, `${tag}.ts`), 'utf8'),
     readDeclarations: (tag) => readFileSync(join(componentsRoot, 'dist', tag, `${tag}.d.ts`), 'utf8'),
   };
+  const table = JSON.parse(readFileSync(join(packageRoot, 'scripts', 'form-controls.json'), 'utf8'));
+  checkFormControls(table, {
+    manifest,
+    tags: componentTags(),
+    readSource: context.readSource,
+    readSheet: (tag) => readFileSync(join(repositoryRoot, 'fichas', `${tag}.md`), 'utf8'),
+  });
   const files = new Map(ELEMENTS.map((tag) => [join(tag, `${tag}.directive.ts`), generateElement(tag, context)]));
   const design = readFileSync(join(repositoryRoot, 'design.md'), 'utf8');
   files.set(join('src', 'platform', 'breakpoints.ts'), renderBreakpoints(readBreakpoints(design)));

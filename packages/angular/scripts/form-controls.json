@@ -1,0 +1,111 @@
+{
+  "$comment": "The form controls of @iatec/nephos (DSA-146, P146 item 9). One entry per element that takes part in a form, and per candidate that does not. kind: value, checked, group or none. properties: what holds the value. events: what a change by the person fires, in order; an event in native comes from the native control inside the shadow root. sheet: a sentence of fichas/<tag>.md that confirms the kind. The table says what each control is, not how Angular binds it: that is DSA-144 and DSA-148. Checked by scripts/generate.mjs.",
+  "controls": {
+    "nph-checkbox": {
+      "kind": "checked",
+      "properties": ["checked", "value"],
+      "events": ["input", "change"],
+      "sheet": "A checked piece submits `name=value` with the form; unchecked, nothing.",
+      "note": "Two properties: checked is the state and value is what a checked piece submits, on by default."
+    },
+    "nph-combobox": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "sheet": "The typed text is the value",
+      "note": "The value is the typed text, which is not the query of the filter."
+    },
+    "nph-date-picker": {
+      "kind": "value",
+      "properties": ["value", "start", "end"],
+      "events": ["change"],
+      "sheet": "The piece is form-associated",
+      "note": "mode single holds value under name; mode range holds start and end under start-name and end-name. Only change fires, and it is composed. No formDisabledCallback and no formStateRestoreCallback."
+    },
+    "nph-input": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "sheet": "The host is form-associated and labelable"
+    },
+    "nph-input-otp": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "native": ["input"],
+      "sheet": "Give it a `name` inside a form",
+      "note": "input comes from the native input inside; the host fires change when the code differs from the one at focus."
+    },
+    "nph-multi-combobox": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "sheet": "or from the form data under its name",
+      "note": "value is a list, and every read returns a new copy: compare by content, never by reference."
+    },
+    "nph-radio": {
+      "kind": "group",
+      "properties": ["checked", "value"],
+      "events": ["input", "change"],
+      "sheet": "Radios with the same `name`, in the same root and with the same form owner, are one group",
+      "note": "The group is not an element: the radios with the same name are one field, whose value is the value of the checked one."
+    },
+    "nph-rich-option": {
+      "kind": "checked",
+      "properties": ["checked", "value"],
+      "events": ["input", "change"],
+      "sheet": "Only a checked checkbox or radio card enters the form; a switch card is not a form member.",
+      "note": "The kind follows control: a checkbox card is checked, radio cards with the same name are a group as nph-radio, and a switch card is not a form member."
+    },
+    "nph-rich-text-editor": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "sheet": "a form field for text with simple formatting",
+      "note": "value is clean HTML; change fires when the focus leaves after a change."
+    },
+    "nph-select": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "sheet": "takes part in the form that contains it"
+    },
+    "nph-slider": {
+      "kind": "value",
+      "properties": ["value", "start", "end"],
+      "events": ["input", "change"],
+      "sheet": "takes part in the form that contains",
+      "note": "mode single holds value, a number; mode range holds start and end and submits name twice. A drag fires input at each value and change on release."
+    },
+    "nph-switch": {
+      "kind": "none",
+      "sheet": "The piece is not associated with a form",
+      "reason": "A setting with an immediate effect; in a form the choice is nph-checkbox."
+    },
+    "nph-textarea": {
+      "kind": "value",
+      "properties": ["value"],
+      "events": ["input", "change"],
+      "native": ["input"],
+      "sheet": "The host is form-associated and labelable",
+      "note": "input comes from the native textarea inside; the host fires change."
+    },
+    "nph-toggle-group": {
+      "kind": "none",
+      "sheet": "Do not use it in a form",
+      "reason": "A toolbar choice; in a form the choice is nph-checkbox. It has no disabled."
+    },
+    "nph-togglebutton": {
+      "kind": "none",
+      "sheet": "Do not use it in a form",
+      "reason": "A toolbar button that stays pressed; in a form the choice is nph-checkbox."
+    },
+    "nph-tree-select": {
+      "kind": "value",
+      "properties": ["value", "values"],
+      "events": ["input", "change"],
+      "sheet": "or from the form data under its name",
+      "note": "mode single and search hold value, an id; mode multiple holds values, a list returned as a new copy on every read."
+    }
+  }
+}
