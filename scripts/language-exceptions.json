@@ -1016,5 +1016,51 @@
       "Tentar"
     ],
     "reason": "Figma names of the Paginated table block (\"Tabela com paginação\", the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the Perguntas frame) and the interface texts and accessible names the board draws (\"Editar\", \"Mais ações\", \"+2 signatários\", the page text of the status region, the search placeholder and the error with \"Tentar de novo\"), quoted as they are in the board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-165/figma-docs-accepted-2026-12-01.md",
+    "class": "contract-term",
+    "names": [
+      "Ação",
+      "ações",
+      "Barra",
+      "botão",
+      "Cancelar",
+      "de",
+      "Disposição",
+      "Fundo",
+      "linha",
+      "Mais",
+      "Posição",
+      "rascunho",
+      "rodapé",
+      "Salvar",
+      "secundária",
+      "Voltar"
+    ],
+    "reason": "Figma names of the Footer action bar block (the component set \"Barra de ações do rodapé\" and its properties Ação principal, Disposição, Posição and Fundo with their values botão and linha) and the button labels the board draws (Voltar, Cancelar, \"Salvar rascunho\", \"Mais ações\", the secondary action), quoted as they are in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-165.md",
+    "class": "contract-term",
+    "names": [
+      "ações",
+      "aprovação",
+      "Barra",
+      "botão",
+      "campos",
+      "Configurações",
+      "de",
+      "Enviar",
+      "envio",
+      "Envio",
+      "linha",
+      "Mais",
+      "opções",
+      "para",
+      "rodapé",
+      "Voltar"
+    ],
+    "reason": "Figma names of the Footer action bar block (\"Barra de ações do rodapé\", the values botão and linha) and the interface texts of the origin screens the board draws (Voltar, \"Enviar para assinatura\", \"Mais ações\", \"Mais opções de envio\", the approval and settings screens), quoted as they are in the board (P64: Figma is in Portuguese)."
   }
 ]
