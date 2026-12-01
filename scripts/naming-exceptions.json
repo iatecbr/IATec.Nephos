@@ -48,6 +48,14 @@
     ]
   },
   {
+    "file": "packages/angular/scripts/generate.mjs",
+    "class": "contract-path",
+    "names": [
+      "fichas",
+      "fichas/${}.md"
+    ]
+  },
+  {
     "file": "packages/web-components/scripts/test-package.mjs",
     "class": "contract-path",
     "names": [
