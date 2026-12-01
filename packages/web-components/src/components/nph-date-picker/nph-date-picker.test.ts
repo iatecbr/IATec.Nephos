@@ -159,6 +159,24 @@ async function press(picker: NphDatePicker, keys: string): Promise<void> {
   await settle(picker);
 }
 
+/**
+ * Opens the month view from a title and waits until a month of the view has the focus: the Esc that goes back to the
+ * days is heard only inside the calendar (D-9). On a loaded agent the focus can still be on its way when the next key
+ * is sent, and that Esc then closes the panel and leaves the view drawn.
+ */
+async function openMonthView(picker: NphDatePicker, title = 0): Promise<void> {
+  ((calendarRoot(picker).querySelectorAll('.title')[title]) as HTMLElement).click();
+  await settle(picker);
+  await until(() => calendarRoot(picker).activeElement?.matches('.view .item') === true);
+}
+
+/** The first Esc in a view: the panel stays open and the days come back. */
+async function escapeFromView(picker: NphDatePicker): Promise<void> {
+  await press(picker, '{Escape}');
+  expect(picker.open).toBe(true);
+  await until(() => calendarRoot(picker).querySelector('.view') === null);
+}
+
 async function typeInto(picker: NphDatePicker, which: string, text: string, leave = true): Promise<void> {
   const input = inputOf(picker, which);
   input.focus();
@@ -603,13 +621,11 @@ describe('D-2: the views inside the panel', () => {
     for (const [size, width, height] of [['default', 762, 395], ['large', 874, 463]] as const) {
       const { picker } = await mount({ mode: 'range', size, start: '2026-10-10', end: '2026-10-14' });
       await open(picker);
-      ((calendarRoot(picker).querySelectorAll('.title')[1]) as HTMLElement).click();
-      await settle(picker);
+      await openMonthView(picker, 1);
       expect(calendarRoot(picker).querySelectorAll('.month.view')).toHaveLength(2);
       const box = surface(picker).getBoundingClientRect();
       expect([box.width, box.height], size).toEqual([width, height]);
-      await press(picker, '{Escape}');
-      expect(calendarRoot(picker).querySelector('.view')).toBeNull();
+      await escapeFromView(picker);
       picker.remove();
     }
   });
@@ -617,11 +633,8 @@ describe('D-2: the views inside the panel', () => {
   it('goes back to the days with the first Esc and closes the panel with the second (D-9)', async () => {
     const { picker } = await mount({ value: '2026-10-20' });
     await open(picker);
-    ((calendarRoot(picker).querySelector('.title')) as HTMLElement).click();
-    await settle(picker);
-    await press(picker, '{Escape}');
-    expect(picker.open).toBe(true);
-    expect(calendarRoot(picker).querySelector('.view')).toBeNull();
+    await openMonthView(picker);
+    await escapeFromView(picker);
     await press(picker, '{Escape}');
     expect(picker.open).toBe(false);
   });
