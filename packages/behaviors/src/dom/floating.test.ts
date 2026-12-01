@@ -63,6 +63,80 @@ describe('position', () => {
   });
 });
 
+describe('position options', () => {
+  const surfaceCss = 'position:fixed;width:100px;height:50px;margin:0;';
+  const anchorAt = (css: string): HTMLDivElement => box(`position:fixed;width:40px;height:20px;${css}`);
+
+  it('reads the direction of the anchor, not of the surface, for start and end', async () => {
+    const anchor = anchorAt('left:300px;top:100px;direction:rtl;');
+    const surface = box(surfaceCss);
+    await position(anchor, surface, { side: 'bottom', align: 'start', gap: () => 0 });
+    expect(surface.getBoundingClientRect().right).toBe(340);
+  });
+
+  it('takes the direction given when the anchor is not an element', async () => {
+    const surface = box(surfaceCss);
+    const point = { getBoundingClientRect: () => new DOMRect(300, 100, 0, 0) };
+    await position(point, surface, { side: 'bottom', align: 'start', rtl: true, gap: () => 0 });
+    expect(surface.getBoundingClientRect().right).toBe(300);
+    await position(point, surface, { side: 'bottom', align: 'start', rtl: false, gap: () => 0 });
+    expect(surface.getBoundingClientRect().left).toBe(300);
+  });
+
+  it('places a surface against a point and turns along it when it does not fit', async () => {
+    const surface = box(surfaceCss);
+    const point = { getBoundingClientRect: () => new DOMRect(document.documentElement.clientWidth - 20, 100, 0, 0) };
+    await position(point, surface, { side: 'bottom', align: 'start', flipAlong: true, gap: () => 0 });
+    expect(surface.getBoundingClientRect().right).toBe(document.documentElement.clientWidth - 20);
+  });
+
+  it('puts the corner where `along` says, and keeps clear of the anchor when the window would cover it', async () => {
+    const anchor = anchorAt('left:300px;top:100px;');
+    const surface = box(surfaceCss);
+    await position(anchor, surface, { side: 'bottom', align: 'center', gap: () => 0, along: () => 250 });
+    expect(surface.getBoundingClientRect().left).toBe(250);
+    const tall = box('position:fixed;width:100px;height:2000px;margin:0;');
+    await position(anchor, tall, { side: 'bottom', align: 'start', gap: () => 0, keepClear: true });
+    const kept = tall.getBoundingClientRect();
+    expect(kept.top >= 120 || kept.bottom <= 100).toBe(true);
+    await position(anchor, tall, { side: 'bottom', align: 'start', gap: () => 0 });
+    const clamped = tall.getBoundingClientRect();
+    expect(clamped.top < 120 && clamped.bottom > 100).toBe(true);
+  });
+
+  it('lets a surface that is taller than the room limit itself, and keeps it in the window', async () => {
+    const anchor = anchorAt('left:100px;top:100px;');
+    const surface = box('position:fixed;width:100px;height:3000px;margin:0;');
+    await position(anchor, surface, {
+      side: 'bottom',
+      align: 'start',
+      gap: () => 0,
+      prepare: () => (surface.style.maxHeight = ''),
+      fit: ({ room, height }) => {
+        if (height > room) surface.style.maxHeight = `${room}px`;
+      },
+    });
+    expect(surface.getBoundingClientRect().bottom).toBeLessThanOrEqual(document.documentElement.clientHeight);
+  });
+
+  it('keeps the padding from the window edge and decides visibility by another element', async () => {
+    const anchor = anchorAt('left:0px;top:100px;');
+    const surface = box(surfaceCss);
+    await position(anchor, surface, { side: 'bottom', align: 'start', padding: 8, gap: () => 0 });
+    expect(surface.getBoundingClientRect().left).toBe(8);
+    const away = anchorAt('left:0px;top:-500px;');
+    expect((await position(away, surface, { side: 'bottom', align: 'start', gap: () => 0, visibleFor: null })).visible).toBe(true);
+    expect((await position(anchor, surface, { side: 'bottom', align: 'start', gap: () => 0, visibleFor: away })).visible).toBe(false);
+  });
+
+  it('tries the fallbacks in order', async () => {
+    const anchor = anchorAt('left:300px;top:0px;');
+    const surface = box(surfaceCss);
+    const placed = await position(anchor, surface, { side: 'top', align: 'center', gap: () => 0, fallbacks: ['bottom', 'left', 'right'] });
+    expect(placed.side).toBe('bottom');
+  });
+});
+
 describe('createPresence', () => {
   it('leaves at once when the surface has no transition', () => {
     const surface = box('');
@@ -88,6 +162,16 @@ describe('createPresence', () => {
     presence.leave(surface, done);
     await new Promise((resolve) => setTimeout(resolve, 80));
     expect(done).toHaveBeenCalledOnce();
+  });
+});
+
+describe('createPresence, inert', () => {
+  it('leaves the surface usable while it leaves when asked not to make it inert', () => {
+    const surface = box('transition: opacity 50ms;');
+    const presence = createPresence();
+    presence.leave(surface, () => undefined, false);
+    expect(surface.inert).toBe(false);
+    presence.cancel();
   });
 });
 
@@ -146,6 +230,33 @@ describe('bindLayer', () => {
     expect(onDismiss).not.toHaveBeenCalled();
     document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
     expect(onDismiss).toHaveBeenCalledWith('outside');
+  });
+
+  it('takes Escape in the capture phase, on its own, for the keys it is given', () => {
+    const first = open([]);
+    const onDismiss = vi.fn();
+    const surface = box('');
+    layers.push(
+      bindLayer({ surface, anchor: null, host: surface, escape: 'capture', escapeKeys: ['Escape', 'Esc'], outside: false, isOpen: () => true, onDismiss, onReposition: () => undefined }),
+    );
+    document.body.addEventListener('keydown', (event) => event.stopPropagation(), { once: true });
+    const event = new KeyboardEvent('keydown', { key: 'Esc', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(event);
+    expect(onDismiss).toHaveBeenCalledWith('escape');
+    expect(first.onDismiss).not.toHaveBeenCalled();
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    expect(onDismiss).toHaveBeenCalledOnce();
+  });
+
+  it('does not place again for a scroll it is told to ignore', async () => {
+    const onReposition = vi.fn();
+    const surface = box('');
+    layers.push(
+      bindLayer({ surface, anchor: null, host: surface, isOpen: () => true, ignoreScroll: () => true, onDismiss: () => undefined, onReposition }),
+    );
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(onReposition).not.toHaveBeenCalled();
   });
 
   it('stops listening once released', () => {

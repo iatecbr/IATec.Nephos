@@ -10,7 +10,7 @@ The interaction behavior that several Nephos components share lives once, in the
 | Layer | Where | What it may use | How it is tested |
 |---|---|---|---|
 | Core | `packages/behaviors/src/core/` | ES2022 only: no DOM type, no global, no clock, no randomness | Vitest `behaviors` project, `node` environment |
-| DOM | `packages/behaviors/src/dom/` | The DOM; later `@floating-ui/dom` (DSA-136) | Vitest `unit` project, Chromium |
+| DOM | `packages/behaviors/src/dom/` | The DOM and `@floating-ui/dom`, the only place that imports it (DSA-136) | Vitest `unit` project, Chromium |
 | Adapter | `packages/web-components/src/components/controllers/` | `lit` (`ReactiveControllerHost`) and the layers above | Vitest `unit` project, Chromium |
 | Testing | `packages/behaviors/src/testing/` | The DOM and Vitest | Used by the component tests |
 
@@ -78,6 +78,9 @@ What the guides said for the first family (`toolbar`, `tabs`, `menu` and `access
 | `isRTL` | dom | The writing direction of an element, read now | — | `nph-toggle-group`, `nph-toolbar`, `nph-tabs`, `nph-tree`, `nph-tree-select` | P145 |
 | `createTabStops` | dom | One Tab stop over elements the component does not render, and the attributes given back | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
 | `revealActive` | dom | Scrolls the active option into its list, not the page | Listbox | `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select` | P91, P95, P96, P138 |
+| `position` | dom | Places a floating surface against an anchor over Floating UI: the side asked for, turned to the opposite side only when that has more room, kept in the window; the gap stays in the margin of the surface. Options keep what the copies do apart: `align`, `fallbacks`, `along`, `keepClear`, `fit`, `padding`, `rtl`, `visibleFor`, `hidden`, `prepare`, `maxWidth`, `flipAlong`, and a virtual anchor | Popover, Tooltip, Menu, Listbox | `nph-popover`, `nph-tooltip`, `nph-hover-card`, `nph-popconfirm`, `nph-dropdown-menu`, `nph-context-menu`, `nph-menubar`, `nph-navigation-menu`, `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-date-picker`, `nph-sidebar` | P77, P87, P91, P111, P145 |
+| `bindLayer` | dom | What an open layer listens to: Escape (stacked for the last layer open, or captured), a press outside, the scroll of every ancestor in the flat tree, the resize, and the size of the anchor and the surface; one repositioning per frame | Popover, Tooltip, Menu, Listbox | the same fourteen | P77, P87, P91, P111, P145 |
+| `createPresence` | dom | The exit transition of a surface: inert meanwhile unless asked not to be, read from the computed duration, and a new enter stops it | Popover, Tooltip, Menu, Listbox | the same fourteen, `nph-navigation-menu` with one presence per panel | P77, P87, P111, P145 |
 | `useTabStops` | adapter | `createTabStops` that gives every element back when the host leaves | Toolbar | `nph-toggle-group`, `nph-toolbar` | P76, P104 |
 | `expectRovingFocus` | testing | The roving focus contract with real keys: wrap, the other axis, Home and End, Control, right to left | Toolbar, Radio Group, Tabs | the tests of `nph-toggle-group`, `nph-toolbar`, `nph-radio`, `nph-tabs` | P145 |
 | `holdsFocus`, `focusedItem` | testing | Which element holds the focus, through shadow roots | — | `expectRovingFocus` | P145 |
@@ -86,5 +89,8 @@ The typeahead has no adapter: today no copy clears its timer when the host leave
 behavior. `nph-tree` searches one letter with `findTypeahead` alone, with no buffer. `nph-command` keeps its own
 `scrollToActive`, which also shows the label of the group.
 
-The floating layer (`position` over `@floating-ui/dom`, `bindLayer` and presence) is `DSA-136`. The differences the copies
-keep as options are recorded for the design owner in `DSA-137`.
+The floating layer is placed in the same order by every component: `position` is asynchronous, so the component keeps the
+promise of the placement under way and `updateComplete` waits for it (`getUpdateComplete`, a protected member), and a test
+that measures after `await updateComplete` sees the surface where it belongs. `nph-toast-region` carries none of this: it
+shows a fixed region with no anchor, no dismiss and no exit, so it does not use the layer. The differences the copies keep as
+options are recorded for the design owner in `DSA-137`.
