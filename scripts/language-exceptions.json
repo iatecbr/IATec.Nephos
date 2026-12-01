@@ -958,5 +958,63 @@
       "todas"
     ],
     "reason": "Figma names of the App launcher block (the state value atual, the local pieces corpo, rodapé and área, the state carregando, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the brand Sistemas) and the footer text \"Ver todas as aplicações\", quoted as they are in the board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-164/figma-docs-accepted-2026-11-30.md",
+    "class": "contract-term",
+    "names": [
+      "apagar",
+      "barra",
+      "com",
+      "de",
+      "decisão",
+      "depois",
+      "paginação",
+      "Para",
+      "Pendente",
+      "Perguntas",
+      "Reconstruído",
+      "seleção",
+      "signatários",
+      "situação",
+      "Tabela"
+    ],
+    "reason": "Figma names of the Paginated table block (the component set \"Tabela com paginação\" and its variants, the section \"Para apagar depois\", the markers \"Reconstruído do Figma\" and \"Pendente de decisão\", the Perguntas frame) and the texts the board draws, quoted as they are in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-164.md",
+    "class": "contract-term",
+    "names": [
+      "ações",
+      "apagar",
+      "carregar",
+      "com",
+      "de",
+      "depois",
+      "documento",
+      "Editar",
+      "foi",
+      "linhas",
+      "lista",
+      "Mais",
+      "Não",
+      "nome",
+      "novo",
+      "Página",
+      "paginação",
+      "Para",
+      "Perguntas",
+      "Pesquisar",
+      "possível",
+      "Prazo",
+      "Reconstruído",
+      "signatário",
+      "signatários",
+      "situação",
+      "tabela",
+      "Tabela",
+      "Tentar"
+    ],
+    "reason": "Figma names of the Paginated table block (\"Tabela com paginação\", the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the Perguntas frame) and the interface texts and accessible names the board draws (\"Editar\", \"Mais ações\", \"+2 signatários\", the page text of the status region, the search placeholder and the error with \"Tentar de novo\"), quoted as they are in the board (P64: Figma is in Portuguese)."
   }
 ]
