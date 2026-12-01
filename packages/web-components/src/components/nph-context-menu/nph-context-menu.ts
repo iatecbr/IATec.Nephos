@@ -64,6 +64,7 @@ import { createPending, createTypeahead, findTypeahead } from '@iatec/nephos-beh
 import '../nph-checkbox/nph-checkbox';
 import '../nph-icon/nph-icon';
 import '../nph-separator/nph-separator';
+import { useReference } from '../controllers/reference';
 import menuCss from './nph-context-menu.css?inline';
 
 const TAG = 'nph-context-menu';
@@ -346,8 +347,34 @@ export class NphContextMenu extends LitElement {
   declare openSubmenu: string;
 
   private readonly uid = `nph-context-menu-${(nextId += 1)}`;
-  private target: HTMLElement | null = null;
-  private retryFrame: number | undefined;
+  /** The object named by `for`, in the same root; one rendered right after the menu is found one frame later (P77 item 10). */
+  private readonly reference = useReference(this, {
+    id: () => (this.for ?? '').trim(),
+    onAttach: (found) => {
+      found.addEventListener('contextmenu', this.onTargetContextmenu);
+      found.addEventListener('keydown', this.onTargetKeydown);
+      found.addEventListener('pointerdown', this.onTargetPointerdown);
+      found.addEventListener('pointermove', this.onTargetPointermove);
+      found.addEventListener('pointerup', this.cancelLongPress);
+      found.addEventListener('pointercancel', this.cancelLongPress);
+      /* A new target while open: the panel follows the scroll of its ancestors. */
+      if (this.shown[0]) {
+        this.layer?.retarget(found);
+      }
+    },
+    onDetach: (target) => {
+      target.removeEventListener('contextmenu', this.onTargetContextmenu);
+      target.removeEventListener('keydown', this.onTargetKeydown);
+      target.removeEventListener('pointerdown', this.onTargetPointerdown);
+      target.removeEventListener('pointermove', this.onTargetPointermove);
+      target.removeEventListener('pointerup', this.cancelLongPress);
+      target.removeEventListener('pointercancel', this.cancelLongPress);
+      this.cancelLongPress();
+    },
+  });
+  private get target(): HTMLElement | null {
+    return this.reference.current;
+  }
   private reported = '';
   private valid = false;
   private groups: Group[] = [];
@@ -390,84 +417,17 @@ export class NphContextMenu extends LitElement {
     this.openSubmenu = '';
   }
 
-  override connectedCallback(): void {
-    super.connectedCallback();
-    this.attach();
-  }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.detach();
     this.hideNow();
     this.cancelLongPress();
-    if (this.retryFrame !== undefined) {
-      cancelAnimationFrame(this.retryFrame);
-      this.retryFrame = undefined;
-    }
   }
 
   /* ----- the target ----------------------------------------------------------- */
 
-  private lookUp(): HTMLElement | null {
-    const id = (this.for ?? '').trim();
-    if (id === '') {
-      return null;
-    }
-    const root = this.getRootNode() as Document | ShadowRoot;
-    const found = root.getElementById?.(id) ?? null;
-    return found instanceof HTMLElement && found !== this ? found : null;
-  }
 
-  /** Finds the target; an element rendered right after the menu is found one frame later (P77 item 10). */
-  private attach(retry = true): void {
-    if (!this.isConnected) {
-      return;
-    }
-    const found = this.lookUp();
-    if (found !== null && found === this.target) {
-      this.requestUpdate();
-      return;
-    }
-    this.detach();
-    if (found === null) {
-      if (retry && (this.for ?? '').trim() !== '') {
-        if (this.retryFrame !== undefined) cancelAnimationFrame(this.retryFrame);
-        this.retryFrame = requestAnimationFrame(() => {
-          this.retryFrame = undefined;
-          this.attach(false);
-        });
-      }
-      this.requestUpdate();
-      return;
-    }
-    this.target = found;
-    found.addEventListener('contextmenu', this.onTargetContextmenu);
-    found.addEventListener('keydown', this.onTargetKeydown);
-    found.addEventListener('pointerdown', this.onTargetPointerdown);
-    found.addEventListener('pointermove', this.onTargetPointermove);
-    found.addEventListener('pointerup', this.cancelLongPress);
-    found.addEventListener('pointercancel', this.cancelLongPress);
-    /* A new target while open: the panel follows the scroll of its ancestors. */
-    if (this.shown[0]) {
-      this.layer?.retarget(found);
-    }
-    this.requestUpdate();
-  }
 
-  private detach(): void {
-    const target = this.target;
-    if (target === null) {
-      return;
-    }
-    target.removeEventListener('contextmenu', this.onTargetContextmenu);
-    target.removeEventListener('keydown', this.onTargetKeydown);
-    target.removeEventListener('pointerdown', this.onTargetPointerdown);
-    target.removeEventListener('pointermove', this.onTargetPointermove);
-    target.removeEventListener('pointerup', this.cancelLongPress);
-    target.removeEventListener('pointercancel', this.cancelLongPress);
-    this.cancelLongPress();
-    this.target = null;
-  }
 
   /** The element under the pointer, from the composed path (an element inside a shadow root too). */
   private static originOf(event: Event): Element | null {
@@ -1017,12 +977,12 @@ export class NphContextMenu extends LitElement {
   protected override willUpdate(changed: PropertyValues): void {
     /* Also on the first update: `for` may be set after the menu was connected. */
     if (changed.has('for') && this.isConnected) {
-      this.attach();
+      this.reference.refresh();
     }
     const causes: string[] = [];
     if ((this.for ?? '').trim() === '') {
       causes.push('for is empty: it is the id of the object that takes the right click.');
-    } else if (this.target === null && this.retryFrame === undefined) {
+    } else if (this.target === null && !this.reference.waiting) {
       causes.push(`for "${this.for}" matches no element in the same root as the menu.`);
     }
     if (!oneOf(NPH_CONTEXT_MENU_SIZES, this.size)) {
@@ -1035,7 +995,7 @@ export class NphContextMenu extends LitElement {
     if (this.groups.length === 0) {
       causes.push('items has no valid item: there is nothing to choose.');
     }
-    const waiting = this.target === null && this.retryFrame !== undefined;
+    const waiting = this.reference.waiting;
     this.valid = causes.length === 0 && this.groups.length > 0 && !waiting;
     if (!waiting) {
       this.report([...causes, ...entryCauses]);

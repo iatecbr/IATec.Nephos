@@ -5,5 +5,6 @@ export { bindLayer, type DismissReason, type Layer, type LayerOptions } from './
 export { createPresence, type Presence } from './presence';
 export { marginGap, position, type Alignment, type Anchor, type Position, type PositionOptions, type Side } from './position';
 export { measureLength } from './measure';
+export { createReference, type Reference, type ReferenceOptions } from './reference';
 export { revealActive } from './reveal';
 export { createTabStops, type TabStops } from './tab-stops';
