@@ -46,6 +46,16 @@
     "reason": "Command output pasted as it was printed at the time."
   },
   {
+    "file": "docs/operacao/evidencias/DSA-133/figma-docs-accepted-2026-11-30.md",
+    "class": "prose-text",
+    "names": [
+      "Cabeçalho",
+      "de",
+      "página"
+    ],
+    "reason": "Portuguese name of the Figma component set \"Cabeçalho de página\", quoted as it is in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
     "file": "docs/operacao/evidencias/DSA-42/documentacao-figma-aceita-2026-10-20.md",
     "class": "prose-text",
     "names": [
@@ -223,6 +233,29 @@
       "decisões"
     ],
     "reason": "Title of a vault note quoted as a source."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-133.md",
+    "class": "prose-text",
+    "names": [
+      "padrao",
+      "compacto",
+      "Cabeçalho",
+      "de",
+      "página",
+      "Título",
+      "da",
+      "Subtítulo",
+      "Excluir",
+      "arquivo",
+      "Sistemas",
+      "Conteúdo",
+      "das",
+      "referências",
+      "substituída",
+      "fichas"
+    ],
+    "reason": "Portuguese names and example texts of the Figma board, quoted as they appear in it (the size values padrao and compacto, the set \"Cabeçalho de página\", the example texts of the title and the subtitle, the button \"Excluir arquivo\", the frame \"Conteúdo das referências (v1, substituída)\") and the name of the default brand (Sistemas); fichas is the folder of the sheets in a list of sources. P64: Figma is in Portuguese."
   },
   {
     "file": "docs/operacao/tarefas/DSA-34.md",
