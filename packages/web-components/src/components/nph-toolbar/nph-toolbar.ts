@@ -57,6 +57,9 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { hasCommandModifier, nextIndex, pickTabStop } from '@iatec/nephos-behaviors/core';
+import { isRTL } from '@iatec/nephos-behaviors/dom';
+import { useTabStops } from '@iatec/nephos-behaviors/lit';
 
 import toolbarCss from './nph-toolbar.css?inline';
 
@@ -206,8 +209,8 @@ export class NphToolbar extends LitElement {
   private shownWarnings = new Set<string>();
   /** The action that holds the Tab stop. */
   private activeAction: Element | undefined;
-  /** The pieces whose `tabindex` the bar wrote, so it can give them back. */
-  private managedActions = new Set<Element>();
+  /** The `tabindex` the bar writes on its pieces, given back when a piece or the bar leaves (P145). */
+  private readonly tabStops = useTabStops<Element>(this);
   /** The chips as the strip last saw them: the consumer may remove a chip before the bar hears of it. */
   private knownChips: Element[] = [];
   /**
@@ -288,7 +291,8 @@ export class NphToolbar extends LitElement {
     this.childObserver.disconnect();
     this.fieldsetObserver.disconnect();
     this.splitObserver.disconnect();
-    this.releaseActions(new Set());
+    /* The tab stops gave every action its Tab order back in `super.disconnectedCallback()`. */
+    this.activeAction = undefined;
   }
 
   /** The fieldsets around the bar, crossing the shadow roots it sits in. */
@@ -389,19 +393,9 @@ export class NphToolbar extends LitElement {
   private syncActions(): void {
     this.watchSplits();
     const actions = this.actions();
-    const enabled = focusable(actions);
-    if (this.activeAction === undefined || !enabled.includes(this.activeAction)) {
-      this.activeAction = enabled[0];
-    }
-    for (const action of actions) {
-      if (action === this.activeAction) {
-        action.removeAttribute('tabindex');
-      } else {
-        action.setAttribute('tabindex', '-1');
-      }
-      this.managedActions.add(action);
-    }
-    this.releaseActions(new Set(actions));
+    const remembered = this.activeAction;
+    this.activeAction = pickTabStop(focusable(actions), (action) => action === remembered);
+    this.tabStops.apply(actions, this.activeAction);
   }
 
   /** Every split of the bar is watched in its shadow root; observing a root again only renews the options. */
@@ -423,12 +417,7 @@ export class NphToolbar extends LitElement {
 
   /** A piece that left the bar gets its Tab order back. */
   private releaseActions(keep: Set<Element>): void {
-    for (const action of this.managedActions) {
-      if (!keep.has(action)) {
-        action.removeAttribute('tabindex');
-        this.managedActions.delete(action);
-      }
-    }
+    this.tabStops.release(keep);
     if (this.activeAction !== undefined && !keep.has(this.activeAction)) {
       this.activeAction = undefined;
     }
@@ -467,7 +456,7 @@ export class NphToolbar extends LitElement {
   }
 
   private onKeydown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+    if (event.defaultPrevented || hasCommandModifier(event)) {
       return;
     }
     const action = this.actionOf(event);
@@ -479,22 +468,12 @@ export class NphToolbar extends LitElement {
     if (position === -1) {
       return;
     }
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
-    const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
-    let target: Element | undefined;
-    if (event.key === forward) {
-      target = enabled[(position + 1) % enabled.length];
-    } else if (event.key === backward) {
-      target = enabled[(position - 1 + enabled.length) % enabled.length];
-    } else if (event.key === 'Home') {
-      target = enabled[0];
-    } else if (event.key === 'End') {
-      target = enabled[enabled.length - 1];
-    } else {
+    const next = nextIndex(enabled.length, position, event, { rtl: isRTL(this) });
+    if (next === undefined) {
       return;
     }
     event.preventDefault();
+    const target = enabled[next];
     if (target !== undefined) {
       this.activeAction = target;
       this.syncActions();

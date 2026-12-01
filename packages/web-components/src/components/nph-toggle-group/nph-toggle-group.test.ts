@@ -12,6 +12,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { expectRovingFocus } from '@iatec/nephos-behaviors/testing';
 
 import '@fontsource/noto-sans/latin-500.css';
 import '../../tokens/generated/tokens.css';
@@ -505,14 +506,9 @@ describe('keyboard: one Tab stop and a roving tabindex (D5 of DSA-23)', () => {
     expect(document.activeElement).toBe(right);
   });
 
-  it('Home and End go to the first and the last enabled button', async () => {
+  it('the buttons follow the toolbar pattern: arrows with wrap, Home and End, right to left (P145 contract)', async () => {
     const group = await mount({ buttons: THREE });
-    const [left, center, right] = buttonsOf(group);
-    center?.focus();
-    await userEvent.keyboard('{End}');
-    expect(document.activeElement).toBe(right);
-    await userEvent.keyboard('{Home}');
-    expect(document.activeElement).toBe(left);
+    await expectRovingFocus({ items: () => buttonsOf(group) });
   });
 
   it('the arrows only move the focus: nothing is checked and no event fires', async () => {

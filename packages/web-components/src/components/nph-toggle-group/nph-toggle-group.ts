@@ -44,6 +44,9 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
+import { hasCommandModifier, nextIndex, pickTabStop } from '@iatec/nephos-behaviors/core';
+import { isRTL } from '@iatec/nephos-behaviors/dom';
+import { useTabStops } from '@iatec/nephos-behaviors/lit';
 
 import '../nph-togglebutton/nph-togglebutton';
 import { NPH_TOGGLEBUTTON_SIZES } from '../nph-togglebutton/nph-togglebutton';
@@ -161,8 +164,8 @@ export class NphToggleGroup extends LitElement {
   private shownWarnings = new Set<string>();
   /** The button that holds the Tab stop. */
   private activeButton: NphTogglebutton | undefined;
-  /** The buttons whose `tabindex` the group wrote, so it can give them back. */
-  private managedButtons = new Set<NphTogglebutton>();
+  /** The `tabindex` the group writes on its buttons, given back when a button or the group leaves (P145). */
+  private readonly tabStops = useTabStops<NphTogglebutton>(this);
   /**
    * Watches the `value` and `size` attributes of the direct children, which raise no
    * `slotchange`: a new `value` moves the selection, and a `size` set on a button is
@@ -207,9 +210,10 @@ export class NphToggleGroup extends LitElement {
   }
 
   override disconnectedCallback(): void {
+    /* The tab stops give the buttons their Tab order back as the host leaves. */
     super.disconnectedCallback();
     this.childValueObserver.disconnect();
-    this.releaseButtons(new Set());
+    this.activeButton = undefined;
   }
 
   /** A direct button got a new `value`, `size` or `disabled` attribute: the group settles and checks again. */
@@ -323,33 +327,17 @@ export class NphToggleGroup extends LitElement {
       this.releaseButtons(new Set());
       return;
     }
-    const enabled = this.focusableButtons();
-    const focused = enabled.find((button) => button.matches(':focus-within'));
-    if (focused !== undefined) {
-      this.activeButton = focused;
-    } else {
-      this.activeButton = enabled.find((button) => button.pressed) ?? enabled[0];
-    }
-    const buttons = this.buttons();
-    for (const button of buttons) {
-      if (button === this.activeButton) {
-        button.removeAttribute('tabindex');
-      } else {
-        button.setAttribute('tabindex', '-1');
-      }
-      this.managedButtons.add(button);
-    }
-    this.releaseButtons(new Set(buttons));
+    this.activeButton = pickTabStop(
+      this.focusableButtons(),
+      (button) => button.matches(':focus-within'),
+      (button) => button.pressed,
+    );
+    this.tabStops.apply(this.buttons(), this.activeButton);
   }
 
   /** A button that left the group, or a group that stopped roving, gives the Tab order back. */
   private releaseButtons(keep: Set<NphTogglebutton>): void {
-    for (const button of this.managedButtons) {
-      if (!keep.has(button)) {
-        button.removeAttribute('tabindex');
-        this.managedButtons.delete(button);
-      }
-    }
+    this.tabStops.release(keep);
     if (this.activeButton !== undefined && !keep.has(this.activeButton)) {
       this.activeButton = undefined;
     }
@@ -365,7 +353,7 @@ export class NphToggleGroup extends LitElement {
 
   /** The arrows, Home and End move the focus only; Enter and Space toggle, as the button does. */
   private onKeydown(event: KeyboardEvent): void {
-    if (!this.valid || this.inToolbar || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+    if (!this.valid || this.inToolbar || event.defaultPrevented || hasCommandModifier(event)) {
       return;
     }
     const current = event.composedPath().map((node) => this.buttonOf(node)).find((found) => found !== undefined);
@@ -374,24 +362,13 @@ export class NphToggleGroup extends LitElement {
     if (position === -1) {
       return;
     }
-    const rtl = getComputedStyle(this).direction === 'rtl';
-    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
-    const backward = rtl ? 'ArrowRight' : 'ArrowLeft';
-    let target: NphTogglebutton | undefined;
-    if (event.key === forward) {
-      target = enabled[(position + 1) % enabled.length];
-    } else if (event.key === backward) {
-      target = enabled[(position - 1 + enabled.length) % enabled.length];
-    } else if (event.key === 'Home') {
-      target = enabled[0];
-    } else if (event.key === 'End') {
-      target = enabled[enabled.length - 1];
-    } else {
+    const next = nextIndex(enabled.length, position, event, { rtl: isRTL(this) });
+    if (next === undefined) {
       return;
     }
     event.preventDefault();
     /* The focus event of the target moves the Tab stop with it. */
-    target?.focus();
+    enabled[next]?.focus();
   }
 
   /** Composition problems: they render anyway, and each shows once while it lasts. */

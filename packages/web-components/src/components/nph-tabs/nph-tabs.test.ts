@@ -11,6 +11,7 @@
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cdp, userEvent } from 'vitest/browser';
+import { expectRovingFocus } from '@iatec/nephos-behaviors/testing';
 
 import '@fontsource/noto-sans/latin-400.css';
 import '@fontsource/noto-sans/latin-500.css';
@@ -510,15 +511,9 @@ describe('the keyboard', () => {
     expect(tablist(tabs).hasAttribute('aria-orientation')).toBe(false);
   });
 
-  it('in right-to-left writing the arrows swap', async () => {
-    document.documentElement.setAttribute('dir', 'rtl');
+  it('the tabs follow the tabs pattern: arrows with wrap, Home and End, right to left (P145 contract)', async () => {
     const tabs = await mount();
-    await settle(tabs);
-    await userEvent.tab();
-    await userEvent.keyboard('{ArrowLeft}');
-    expect(root(tabs).activeElement).toBe(tab(tabs, 1));
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-    expect(root(tabs).activeElement).toBe(tab(tabs, 3));
+    await expectRovingFocus({ items: () => buttons(tabs), settle: () => settle(tabs) });
   });
 
   it('a dir that changes after the mount is read when the arrows are pressed, and the scroll arrows follow it', async () => {
