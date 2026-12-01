@@ -1,4 +1,4 @@
-import { computePosition, flip, offset, platform, shift, type Placement } from '@floating-ui/dom';
+import { computePosition, flip, offset, platform, shift, type Middleware, type Placement } from '@floating-ui/dom';
 import { isRTL } from './direction';
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -18,6 +18,19 @@ export interface PositionOptions {
    * more, the surface takes the first that fits, or the one with the most room when none does.
    */
   fallbacks?: readonly Side[];
+  /**
+   * Where the surface starts along the anchor, instead of an alignment: the coordinate of its corner
+   * on the axis that runs along the anchor (`x` on the top and bottom sides, `y` on the others), in
+   * pixels. `align` is ignored when this is given.
+   */
+  along?: (context: { anchor: { x: number; y: number; width: number; height: number }; width: number; height: number; side: Side; rtl: boolean }) => number;
+  /**
+   * When the window pushes the surface over the anchor, it stays beside it on the main axis and the
+   * window cuts what does not fit, so the anchor can still be clicked.
+   */
+  keepClear?: boolean;
+  /** The anchor counts as out of the window when this is true, besides being scrolled out. */
+  hidden?: () => boolean;
   /** The width the surface may take, in pixels. Left alone when it is absent. */
   maxWidth?: number;
   /** Runs after the width is set and the position is reset, and before the surface is measured. */
@@ -29,6 +42,9 @@ export interface Position {
   visible: boolean;
   /** The side the surface took. */
   side: Side;
+  /** Where the box of the surface sits in the window, margin excluded, in pixels. */
+  x: number;
+  y: number;
   width: number;
   height: number;
   /** How far the window pushed the surface from where it would sit, along each axis, in pixels. */
@@ -50,11 +66,11 @@ function sideOf(placement: Placement): Side {
 export async function position(anchor: Element, surface: HTMLElement, options: PositionOptions): Promise<Position> {
   const box = anchor.getBoundingClientRect();
   const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
-  const visible = box.bottom > 0 && box.top < view.height && box.right > 0 && box.left < view.width;
+  const visible = !(options.hidden?.() ?? false) && box.bottom > 0 && box.top < view.height && box.right > 0 && box.left < view.width;
   surface.style.visibility = visible ? '' : 'hidden';
   if (!visible) {
     const { width, height } = surface.getBoundingClientRect();
-    return { visible, side: options.side, width, height, pushed: { x: 0, y: 0 } };
+    return { visible, side: options.side, x: 0, y: 0, width, height, pushed: { x: 0, y: 0 } };
   }
   if (options.maxWidth !== undefined) {
     surface.style.maxWidth = `${options.maxWidth}px`;
@@ -64,6 +80,36 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
   options.prepare?.();
   const { width, height } = surface.getBoundingClientRect();
 
+  const alongMiddleware = (): Middleware => ({
+    name: 'along',
+    async fn({ x, y, placement: current, rects, elements }) {
+      const side = sideOf(current);
+      const rtl = (await platform.isRTL?.(elements.floating)) ?? false;
+      const value = options.along!({ anchor: rects.reference, width: rects.floating.width, height: rects.floating.height, side, rtl });
+      return side === 'top' || side === 'bottom' ? { x: value, y } : { x, y: value };
+    },
+  });
+  /* Remembers where the surface sits before the window moves it, for `keepClear`. */
+  const marked: { x: number; y: number } = { x: 0, y: 0 };
+  const mark = (): Middleware => ({
+    name: 'mark',
+    fn({ x, y }) {
+      marked.x = x;
+      marked.y = y;
+      return {};
+    },
+  });
+  const clear = (): Middleware => ({
+    name: 'keepClear',
+    fn({ x, y, placement: current, rects }) {
+      const f = rects.floating;
+      const r = rects.reference;
+      const covers = x < r.x + r.width && x + f.width > r.x && y < r.y + r.height && y + f.height > r.y;
+      if (!covers) return {};
+      const side = sideOf(current);
+      return side === 'top' || side === 'bottom' ? { y: marked.y } : { x: marked.x };
+    },
+  });
   const placement: Placement = options.align === 'center' ? options.side : `${options.side}-${options.align}`;
   const fallbacks = (options.fallbacks ?? [OPPOSITE[options.side]]).map((side): Placement => (options.align === 'center' ? side : `${side}-${options.align}`));
   const result = await computePosition(anchor, surface, {
@@ -74,7 +120,10 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
     middleware: [
       offset(({ placement: current }) => options.gap(sideOf(current))),
       flip({ crossAxis: false, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit' }),
+      ...(options.along ? [alongMiddleware()] : []),
+      ...(options.keepClear ? [mark()] : []),
       shift({ crossAxis: true }),
+      ...(options.keepClear ? [clear()] : []),
     ],
   });
   /* The gap callback may set the side on the surface, and the margin below is read after it: ask once more for the side that won. */
@@ -86,6 +135,8 @@ export async function position(anchor: Element, surface: HTMLElement, options: P
   return {
     visible,
     side: sideOf(result.placement),
+    x: result.x,
+    y: result.y,
     width,
     height,
     pushed: { x: -moved.x, y: -moved.y },
