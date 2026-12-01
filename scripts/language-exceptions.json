@@ -859,5 +859,65 @@
       "você"
     ],
     "reason": "Figma names of the Empty and loading states block (bloco-estados-vazio-e-carregando, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the hidden layer região viva) and the provisional interface texts the board draws (\"Nenhum resultado\", \"Nenhum documento por aqui\", \"Carregando documentos…\", \"Não foi possível carregar a lista\"), quoted as they are in the board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-162/figma-docs-accepted-2026-11-30.md",
+    "class": "contract-term",
+    "names": [
+      "apagar",
+      "Barra",
+      "de",
+      "depois",
+      "filtros",
+      "painel",
+      "Para",
+      "Reconstruído"
+    ],
+    "reason": "Figma names of the Filter bar block (the component set \"Barra de filtros\" and its painel property, the section \"Para apagar depois\" and the marker \"Reconstruído do Figma\"), quoted as they are in the accepted board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-162.md",
+    "class": "contract-term",
+    "names": [
+      "aguardando",
+      "apagar",
+      "aqui",
+      "barra",
+      "Barra",
+      "Campo",
+      "conexão",
+      "de",
+      "depois",
+      "documento",
+      "documentos",
+      "ele",
+      "enviar",
+      "Filtrar",
+      "filtro",
+      "filtros",
+      "Filtros",
+      "lista",
+      "Nenhum",
+      "nesta",
+      "novo",
+      "ou",
+      "painel",
+      "Para",
+      "Pesquisar",
+      "Prazo",
+      "Quando",
+      "Reconstruído",
+      "Recusado",
+      "Remover",
+      "resultado",
+      "selecionados",
+      "signatário",
+      "Signatário",
+      "Sistemas",
+      "sua",
+      "termos",
+      "você"
+    ],
+    "reason": "Figma names of the Filter bar block (\"Barra de filtros\", painel, the section \"Para apagar depois\", the marker \"Reconstruído do Figma\", the brand names Sistemas and Gerencial) and the interface texts and accessible names the board draws (\"Filtrar (n)\", \"Campo: valor\", \"Status: Recusado\", the group labels Signatário and Prazo, the search placeholder and the empty and error messages), quoted as they are in the board (P64: Figma is in Portuguese)."
   }
 ]
