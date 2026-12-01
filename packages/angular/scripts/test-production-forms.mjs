@@ -1,7 +1,9 @@
 /**
  * The form controls in a production build (DSA-144, question 3): builds `fixtures/forms-production` with the Angular CLI
  * in production mode, serves it, and opens it in Chromium to check that `formControl` binds a control with no accessor,
- * and that a directive that is not a control still fails, as it did in the rc.2 validation (a TypeError in production).
+ * that a directive that is not a control still fails, as it did in the rc.2 validation (a TypeError in production), and
+ * that the control the generator writes for `nph-input` (DSA-148) works with `[formField]`, `formControl`, `formControlName`
+ * and `ngModel`: it reads, writes, is disabled and touched, with no error logged.
  *
  * Run with: node scripts/test-production-forms.mjs (inside packages/angular), part of npm run test:angular.
  */
@@ -82,7 +84,37 @@ try {
   if (error === undefined) {
     fail(`a directive that is not a control must log the TypeError of the rc.2 validation, and gave ${JSON.stringify(missing.logged)}`);
   }
-  console.log('test-production-forms: formControl binds a control with no accessor in a production build; a directive that is not a control logs a TypeError on writeValue.');
+  for (const api of ['formField', 'formControl', 'formControlName', 'ngModel']) {
+    const generated = await open(`generated-${api}`);
+    if (generated.result.status !== 'ready') fail(`generated-${api} failed: ${generated.result.error}`);
+    const seen = await generated.page.evaluate(async () => {
+      const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+      await wait();
+      const input = document.querySelector('nph-input');
+      const initial = input.value;
+      const inner = input.shadowRoot.querySelector('input');
+      inner.value = 'Linus';
+      inner.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      await wait();
+      const toModel = window.__api.read();
+      window.__api.write('Grace');
+      await wait();
+      const toElement = input.value;
+      const touchedBefore = window.__api.touched();
+      input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, composed: true }));
+      await wait();
+      const touchedAfter = window.__api.touched();
+      window.__api.disable();
+      await wait();
+      return { initial, toModel, toElement, touchedBefore, touchedAfter, disabled: input.disabled, invalid: input.invalid };
+    });
+    const expected = { initial: 'Ada', toModel: 'Linus', toElement: 'Grace', touchedBefore: false, touchedAfter: true, disabled: true, invalid: false };
+    if (JSON.stringify(seen) !== JSON.stringify(expected)) {
+      fail(`the generated control does not work with ${api} in the production build: ${JSON.stringify(seen)}`);
+    }
+    if (generated.logged.length > 0) fail(`generated-${api} logged errors: ${generated.logged.join(' | ')}`);
+  }
+  console.log('test-production-forms: the generated control works with the four forms directives in a production build; formControl binds a control with no accessor in a production build; a directive that is not a control logs a TypeError on writeValue.');
 } finally {
   await browser.close();
   server.close();

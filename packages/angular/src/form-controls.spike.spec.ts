@@ -26,7 +26,6 @@ import '@iatec/nephos/nph-slider';
 import '@iatec/nephos/nph-toggle-group';
 import '@iatec/nephos/nph-radio';
 import { NphFieldDirective } from '../nph-field/nph-field.directive';
-import { NphInputDirective } from '../nph-input/nph-input.directive';
 import { NphRadioDirective } from '../nph-radio/nph-radio.directive';
 import { NphToggleGroupDirective } from '../nph-toggle-group/nph-toggle-group.directive';
 import type { NphCheckbox } from '@iatec/nephos/nph-checkbox';
@@ -629,10 +628,27 @@ class FieldWithError {
   readonly message = computed(() => (this.profile.name().touched() && this.profile.name().invalid() ? REQUIRED_MESSAGE : ''));
 }
 
-/** The same field, with the generated directive of nph-input beside the control: it declares `invalid` and `required`. */
+/**
+ * A directive beside the control that declares `invalid` and `required`: the shape of the plain directive of nph-input, which
+ * the spike found beside the control. The generated control (DSA-148) replaces it and declares neither.
+ */
+@Directive({ selector: 'nph-input[spikeBeside]' })
+class BesideTheControl {
+  readonly invalid = input(false, { transform: booleanAttribute });
+  readonly required = input(false, { transform: booleanAttribute });
+  constructor() {
+    const element = inject<ElementRef<NphInput>>(ElementRef).nativeElement;
+    effect(() => {
+      element.invalid = this.invalid();
+      element.required = this.required();
+    });
+  }
+}
+
+/** The same field, with a directive beside the control that declares `invalid` and `required`. */
 @Component({
-  imports: [FormField, TextControl, NphInputDirective],
-  template: `<nph-input spikeValue [formField]="profile.name" />`,
+  imports: [FormField, TextControl, BesideTheControl],
+  template: `<nph-input spikeValue spikeBeside [formField]="profile.name" />`,
 })
 class ControlWithGeneratedInputs {
   readonly model = signal({ name: '' });

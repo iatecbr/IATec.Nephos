@@ -28,6 +28,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import {
+  controlShape,
+  FIELD_IMPORT,
+  plainSelector,
+  renderControlClass,
+  renderFormControlsSpec,
+  renderRadioGroupClass,
+} from './form-control-render.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repositoryRoot = join(packageRoot, '..', '..');
@@ -290,7 +298,7 @@ export function checkManifestEvents(tag, declaration, events) {
 }
 
 /** The text of the directive of one element. */
-export function renderDirective({ tag, inputs, events }) {
+export function renderDirective({ tag, inputs, events, control }) {
   const element = className(tag);
   const directive = `${element}Directive`;
   /* A detail type is imported from the entry point of the element that fires the event: a subclass fires the events of its parent. */
@@ -300,14 +308,23 @@ export function renderDirective({ tag, inputs, events }) {
     const module = event.module ?? tag;
     detailsByModule.set(module, new Set([...(detailsByModule.get(module) ?? []), event.detail]));
   }
-  const angular = ['Directive', 'ElementRef', 'effect', 'inject', 'input'];
-  if (inputs.some((field) => field.boolean)) angular.push('booleanAttribute');
-  if (events.length > 0) angular.push('DestroyRef', 'output');
-  angular.sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  const angular = new Set(['Directive', 'ElementRef', 'effect', 'inject', 'input']);
+  if (inputs.some((field) => field.boolean)) angular.add('booleanAttribute');
+  if (events.length > 0) {
+    angular.add('DestroyRef');
+    angular.add('output');
+  }
+  /* A form control (DSA-148) adds a model, a `touch` output and the follow-up of the reset of the form. */
+  if (control) {
+    for (const symbol of ['afterNextRender', 'DestroyRef', 'model', 'output']) angular.add(symbol);
+    if (control.shape === 'group') angular.add('booleanAttribute');
+  }
+  const angularSymbols = [...angular].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 
   const lines = [
     NOTICE,
-    `import { ${angular.join(', ')} } from '@angular/core';`,
+    `import { ${angularSymbols.join(', ')} } from '@angular/core';`,
+    ...(control ? [FIELD_IMPORT] : []),
     `import '@iatec/nephos/${tag}';`,
     ...[...new Set([tag, ...detailsByModule.keys()])].sort().map((module) => {
       const names = [...(module === tag ? [element] : []), ...[...(detailsByModule.get(module) ?? [])].sort()];
@@ -318,7 +335,7 @@ export function renderDirective({ tag, inputs, events }) {
     ` * Typed inputs and outputs for \`<${tag}>\`. An input that is not bound writes nothing, so the element keeps its`,
     ' * default and its static attribute; a native event, such as `change`, stays a native event.',
     ' */',
-    `@Directive({ selector: '${tag}', exportAs: '${outputName(tag)}' })`,
+    `@Directive({ selector: '${control && control.shape !== 'group' ? plainSelector(tag) : tag}', exportAs: '${outputName(tag)}' })`,
     `export class ${directive} {`,
     `  /** The \`${tag}\` element of this directive. */`,
     `  readonly element: ${element} = inject<ElementRef<${element}>>(ElementRef).nativeElement;`,
@@ -366,6 +383,11 @@ export function renderDirective({ tag, inputs, events }) {
     );
   }
   lines.push('  }', '}', '');
+  if (control) {
+    lines.push('');
+    if (control.shape === 'group') lines.push(...renderRadioGroupClass({ tag }));
+    else lines.push(...renderControlClass({ tag, inputs, events, outputName, ...control }));
+  }
   return lines.join('\n');
 }
 
@@ -389,7 +411,7 @@ export function superclassChain(manifest, tag) {
 }
 
 /** Reads the sources of one element and returns what its directive is made of, checking everything it cannot resolve. */
-export function resolveElement(tag, { manifest, readSource, readDeclarations }) {
+export function resolveElement(tag, { manifest, readSource, readDeclarations, controls }) {
   const declaration = findDeclaration(manifest, tag);
   if (declaration.name !== className(tag)) {
     throw new GenerateError(tag, `the class is ${declaration.name}, not ${className(tag)}.`);
@@ -423,7 +445,13 @@ export function resolveElement(tag, { manifest, readSource, readDeclarations }) 
       throw new GenerateError(tag, `@iatec/nephos/${event.module} does not export ${event.detail}.`);
     }
   }
-  return { tag, inputs: readInputs(declaration), events };
+  const entry = controls?.[tag];
+  const valueType = declaration.members?.find((member) => member.kind === 'field' && member.name === 'value')?.type?.text;
+  const control =
+    entry !== undefined && entry.kind !== 'none'
+      ? { entry, shape: controlShape(tag, entry, declaration), valueType }
+      : undefined;
+  return { tag, inputs: readInputs(declaration), events, control };
 }
 
 /** The directive of one element: the text of `<tag>/<tag>.directive.ts`. */
@@ -640,12 +668,13 @@ export function generateAll() {
     throw new GenerateError('manifest', `${relative(repositoryRoot, manifestPath)} does not exist. Run npm run build:lib first.`);
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const table = JSON.parse(readFileSync(join(packageRoot, 'scripts', 'form-controls.json'), 'utf8'));
   const context = {
     manifest,
+    controls: table.controls,
     readSource: (tag) => readFileSync(join(componentsRoot, 'src', 'components', tag, `${tag}.ts`), 'utf8'),
     readDeclarations: (tag) => readFileSync(join(componentsRoot, 'dist', tag, `${tag}.d.ts`), 'utf8'),
   };
-  const table = JSON.parse(readFileSync(join(packageRoot, 'scripts', 'form-controls.json'), 'utf8'));
   checkFormControls(table, {
     manifest,
     tags: componentTags(),
@@ -655,6 +684,11 @@ export function generateAll() {
   const tags = manifestTags(manifest);
   const files = new Map(tags.map((tag) => [join(tag, `${tag}.directive.ts`), generateElement(tag, context)]));
   files.set(join('src', 'elements.spec.ts'), renderElementsSpec(tags.map((tag) => resolveElement(tag, context))));
+  const controlEntries = Object.entries(table.controls)
+    .filter(([, entry]) => entry.kind !== 'none')
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([tag, entry]) => ({ tag, entry }));
+  files.set(join('src', 'form-controls.spec.ts'), renderFormControlsSpec(controlEntries, NOTICE));
   const design = readFileSync(join(repositoryRoot, 'design.md'), 'utf8');
   files.set(join('src', 'platform', 'breakpoints.ts'), renderBreakpoints(readBreakpoints(design)));
   return files;
