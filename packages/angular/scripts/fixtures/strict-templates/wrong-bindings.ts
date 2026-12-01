@@ -7,6 +7,7 @@ import { form, FormField } from '@angular/forms/signals';
 import type { NphTogglebuttonChangeDetail } from '@iatec/nephos/nph-togglebutton';
 import { NphButtonDirective } from '../../../nph-button/nph-button.directive';
 import { NphChipDirective } from '../../../nph-chip/nph-chip.directive';
+import { NphInputControlDirective } from '../../../nph-input/nph-input.directive';
 import { NphLabelDirective } from '../../../nph-label/nph-label.directive';
 import { NphTogglebuttonDirective } from '../../../nph-togglebutton/nph-togglebutton.directive';
 
@@ -106,5 +107,26 @@ export class FieldWithValue {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class FieldWithRequired {
+  readonly profile = form(signal({ name: '' }));
+}
+
+/* The control the generator writes (DSA-148) declares no `invalid` and no `required`: `nph-field` owns them. */
+@Component({
+  selector: 'control-with-invalid',
+  imports: [NphInputControlDirective, FormField],
+  // expect: Binding to '[invalid]' is not allowed on nodes using the '[formField]' directive
+  // expect: Can't bind to 'invalid' since it isn't a known property of 'nph-input'
+  template: `<nph-input [formField]="profile.name" [invalid]="true" />`,
+})
+export class ControlWithInvalid {
+  readonly profile = form(signal({ name: '' }));
+}
+@Component({
+  selector: 'control-with-required',
+  imports: [NphInputControlDirective, FormField],
+  // expect: Setting the 'required' attribute is not allowed on nodes using the '[formField]' directive
+  template: `<nph-input [formField]="profile.name" required />`,
+})
+export class ControlWithRequired {
   readonly profile = form(signal({ name: '' }));
 }

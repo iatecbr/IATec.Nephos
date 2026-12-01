@@ -11107,7 +11107,44 @@ Ionic. Custom animation. The alert with inputs. Publishing the package, the vers
 7. **Without a control.** A directive with inputs only, which is what the generator writes today, fails: `[formField]` throws NG01914
    and `formControl` throws NG01203 in development and a `TypeError` on `writeValue` in a production build.
 
-**Status.** Brought by `DSA-141` on 01/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Amendment of 01/12/2026 (DSA-148): the generated controls.** `DSA-148` builds what the amendment above decided and closes the four
+decisions it left open. The spike is not rewritten.
+1. **One class per element, beside the plain one.** The entry point of each element of kind `value`, `checked` or `group` in
+   `scripts/form-controls.json` exports `Nph<Element>ControlDirective` (the group of radios, `NphRadioGroupDirective`) in the same file
+   as the plain `Nph<Element>Directive`. The control answers to `formField`, `formControl`, `formControlName` and `ngModel`; the plain
+   one takes the complement of that selector (`:not([formField]):not(...)`), so the two never sit on one host and an element used with
+   no form keeps its plain directive. Both have the same `exportAs`. An application that binds a form to the element imports the
+   control; the plain directive is still the one for an element with no form. Each file imports only its own `@iatec/nephos/<tag>`,
+   Angular and `@angular/forms/signals`, so the entry points of `DSA-149` stay independent.
+2. **The bounds.** `min` and `max` are the names the field owns, and the control declares them: with `[formField]` they come from the
+   rules `min()` and `max()` of the field, and with `formControl`, `formControlName` and `ngModel` they are plain inputs. For a range
+   control (`nph-slider`, `nph-date-picker`) their write type is `unknown` and a value that is not the type of the bound is ignored,
+   because Angular types the `min` of a field with the type of the whole value and a field of `{ start, end }` would not compile
+   otherwise. No alias and no new name is created.
+3. **The range.** `nph-slider` and `nph-date-picker` have one control each, with the model `value` of type `Nph<Element>Value`: the
+   number or string in `single` mode and `{ start, end }` in `range` mode, chosen by the `mode` of the element at the time of each read
+   and write. A second directive for the range is not written: it would need a selector on a static `mode="range"` that a binding
+   `[mode]` does not match.
+4. **The group of radios.** The directive on the container is `[nphRadioGroup]`, exported as `NphRadioGroupDirective` from the entry
+   point of `nph-radio`. Its value is the `value` of the checked radio, `disabled` reaches every radio, and `nph-radio` and the cards
+   of `nph-rich-option` with `control="radio"` are its radios, found at each write and when a radio is added or removed. It declares no
+   `name`: the radios keep the `name` that groups them.
+5. **`nph-tree-select`.** One control with the model `value` of type `string | string[]`: the id in `single` and `search` modes and the
+   list in `multiple` mode, which maps to `values` of the element.
+6. **The reset.** With `[formField]` the control listens to `reset` on the form of the element and reads the element again one task
+   later (`setTimeout`, not a microtask: a reset started by the person's click runs its steps after the listeners have returned).
+   With `formControl`, `formControlName` and `ngModel` it does nothing, and `FormGroupDirective` and `NgForm` reset the control. A
+   `formControl` outside a `formGroup` is not reset by a native form: the element goes back to its default and the control keeps its
+   value.
+7. **Not controls.** `nph-switch`, `nph-toggle-group` and `nph-togglebutton` are `none` in the table: they get no control, and
+   `nph-toggle-group` has no `disabled` (A-14 of the triage of rc.2).
+8. **Proof.** `npm run test:angular` runs `src/form-controls.spec.ts`, generated from the table, with seven tests of every control in each
+   of `[formField]`, `formControl` and `ngModel`; `src/form-controls.integration.spec.ts` for the special cases; the unit tests of the
+   generator; the two bindings the compiler must refuse on a control; and `scripts/test-production-forms.mjs`, which builds the
+   control of `nph-input` for production and drives it with the four forms directives. A control of the table with no profile in
+   `CASE_PROFILES` (`scripts/form-control-render.mjs`) fails `npm run generate:angular`.
+
+**Status.** Brought by `DSA-148` on 01/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 
