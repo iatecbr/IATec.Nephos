@@ -36,3 +36,7 @@ Thumbs.db
 # Cache and intermediate output of the Angular CLI
 .angular
 out-tsc
+# The copy of the fixture that scripts/test-entry-points.mjs builds outside the package (DSA-149)
+/.nephos-fixture-entry-points
+# The screenshots of a failed test of the Angular package
+/packages/angular/.vitest

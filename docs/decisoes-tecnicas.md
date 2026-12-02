@@ -11145,6 +11145,36 @@ decisions it left open. The spike is not rewritten.
    `CASE_PROFILES` (`scripts/form-control-render.mjs`) fails `npm run generate:angular`.
 
 **Status.** Brought by `DSA-148` on 01/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+
+**Amendment of 02/12/2026 (DSA-149): the entry points.**
+1. **Declared in `exports`, not in `ng-package.json`.** The library builder of the package, `@angular/build:library` 22.3, takes the
+   entry points from the `exports` field of `packages/angular/package.json` and does not read a `ng-package.json` in a subfolder (that
+   is the discovery of `ng-packagr` run directly, which this package does not use). The generator writes that field: `.` is
+   `./src/public-api.ts` and each element of the manifest is `./<tag>`, whose file is `<tag>/<tag>.directive.ts`. No other field of
+   `package.json` is generated.
+2. **One bundle per entry point, with no shared chunk.** The output folder has one `fesm2022` file and one declaration file per
+   entry point. Each element bundle imports, of the library, only `@iatec/nephos/<tag>`, and outside it only `@angular/core` and
+   `@angular/forms/signals`. No entry point composes another today, and the primary one imports no element.
+3. **Inputs, models and outputs are typed by name.** A declaration file must name the type of every public field; with one entry
+   point per element, a field typed by inference (`input<NphTreeTable['actions']>()`) failed with TS2883 because the type lives in
+   another element. The generator writes the type of each field (`InputSignal<NphX['y'] | undefined>`, `ModelSignal`, `OutputEmitterRef`)
+   and imports those names as types.
+4. **`sideEffects`.** `["./fesm2022/iatec-nephos-angular-nph-*.mjs"]`: the bundle of an element registers it through its bare
+   import, which a bundler would drop under `sideEffects: false`, and the primary bundle has no side effect. Proved by
+   `scripts/test-entry-points.mjs`: with `false`, a bare `import '@iatec/nephos-angular/nph-badge'` registers nothing.
+5. **`pack:check`.** `npm run pack:check -w @iatec/nephos-angular` runs `publint --strict` and `attw --profile esm-only` on the output
+   folder, in the Test job after `pack:dry`. The root `pack:check` stays on `@iatec/nephos`, because the Build job does not build the
+   Angular package.
+6. **`routerLink` reads the element when it is created.** `RouterLink` of Angular 22.3 decides in its constructor whether the host is
+   a link, from `customElements.get(tag)?.observedAttributes` including `href`. The guide in `packages/angular/README.md` tells the
+   application to import the directive of the element in the component that uses it; `src/router-link.spec.ts` proves both cases.
+7. **Proof.** `npm run test:angular` builds the package, checks its output folder (`scripts/entry-points.test.mjs`), and builds for
+   production a fixture that imports the package by name (`scripts/test-entry-points.mjs`): on load only the elements of the first
+   screen are registered, a route with `loadComponent` and a `@defer` block register theirs on demand from their own chunk, an element
+   named as a type only is not registered, and no bundle carries Lexical. The fixture is built from a copy at the root of the
+   repository, because inside `packages/angular` the name of the package resolves to its own sources through `exports`.
+
+**Status.** Brought by `DSA-149` on 02/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 

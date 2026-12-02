@@ -1,0 +1,82 @@
+/**
+ * Tests of the output folder of the package (DSA-149): each entry point imports only its own element, the primary one imports no
+ * element, every element of the manifest has its entry point, and the imports that register an element are kept by a bundler.
+ *
+ * It reads `dist/nephos-angular`, so `npm run build:angular` runs first. Run with: node --test scripts/entry-points.test.mjs
+ * (inside packages/angular), part of npm run test:angular.
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { manifestTags, renderEntryPoints } from './generate.mjs';
+
+const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const built = join(packageRoot, 'dist', 'nephos-angular');
+const read = (...path) => readFileSync(join(...path), 'utf8');
+
+assert.ok(existsSync(join(built, 'package.json')), 'dist/nephos-angular does not exist: run npm run build:angular first.');
+
+const manifest = JSON.parse(read(built, 'package.json'));
+const tags = manifestTags(JSON.parse(read(packageRoot, '..', 'web-components', 'dist', 'custom-elements.json')));
+const bundle = (tag) => join(built, 'fesm2022', tag === null ? 'iatec-nephos-angular.mjs' : `iatec-nephos-angular-${tag}.mjs`);
+
+/** The modules a bundle imports at run time: `import ... from 'x'` and `import 'x'`, not `import type`. */
+function runtimeImports(text) {
+  return [...text.matchAll(/^import\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["'];?$/gm)].map((match) => match[1]);
+}
+
+describe('the entry points of the output folder', () => {
+  it('are one per element of the manifest, and the primary one', () => {
+    const subpaths = Object.keys(manifest.exports).filter((key) => key !== './package.json');
+    assert.deepEqual(subpaths, Object.keys(renderEntryPoints(tags)));
+    for (const tag of tags) {
+      assert.deepEqual(manifest.exports[`./${tag}`], {
+        types: `./types/iatec-nephos-angular-${tag}.d.ts`,
+        default: `./fesm2022/iatec-nephos-angular-${tag}.mjs`,
+      });
+      assert.ok(existsSync(bundle(tag)), `${tag} has no bundle`);
+      assert.ok(existsSync(join(built, 'types', `iatec-nephos-angular-${tag}.d.ts`)), `${tag} has no declaration file`);
+    }
+  });
+
+  it('share no chunk: each bundle stands alone', () => {
+    const bundles = readdirSync(join(built, 'fesm2022')).filter((name) => name.endsWith('.mjs'));
+    assert.equal(bundles.length, tags.length + 1);
+    for (const name of bundles) {
+      assert.deepEqual(runtimeImports(read(built, 'fesm2022', name)).filter((module) => module.startsWith('.')), [], name);
+    }
+  });
+
+  it('import, of the library, only their own element', () => {
+    for (const tag of tags) {
+      const library = runtimeImports(read(bundle(tag))).filter((module) => module.startsWith('@iatec/'));
+      assert.deepEqual(library, [`@iatec/nephos/${tag}`], tag);
+    }
+  });
+
+  it('import, outside the library, only Angular', () => {
+    for (const tag of tags) {
+      for (const module of runtimeImports(read(bundle(tag))).filter((name) => !name.startsWith('@iatec/'))) {
+        assert.match(module, /^@angular\/(core|forms\/signals)$/, `${tag} imports ${module}`);
+      }
+    }
+  });
+
+  it('have a primary entry point that registers no element', () => {
+    const imports = runtimeImports(read(bundle(null)));
+    assert.deepEqual(
+      imports.filter((module) => module.startsWith('@iatec/')),
+      [],
+      'the primary entry point imports an element',
+    );
+  });
+
+  it('keep the import that registers the element: the bundles of the elements have side effects, the primary one has none', () => {
+    assert.deepEqual(manifest.sideEffects, ['./fesm2022/iatec-nephos-angular-nph-*.mjs']);
+    const matches = (file) => new RegExp(`^${manifest.sideEffects[0].replace(/[.]/g, '\\.').replace('*', '[^/]*')}$`).test(file);
+    for (const tag of tags) assert.ok(matches(`./fesm2022/iatec-nephos-angular-${tag}.mjs`), tag);
+    assert.ok(!matches('./fesm2022/iatec-nephos-angular.mjs'));
+  });
+});

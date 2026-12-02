@@ -18,6 +18,8 @@ import {
   readEvents,
   readInputs,
   renderElementsSpec,
+  renderEntryPoints,
+  renderPackageJson,
   resolveElement,
   superclassChain,
 } from './generate.mjs';
@@ -162,9 +164,9 @@ describe('generateElement', () => {
     assert.match(text, /import '@iatec\/nephos\/nph-sample';/);
     assert.match(text, /@Directive\(\{ selector: 'nph-sample', exportAs: 'nphSample' \}\)/);
     assert.match(text, /export class NphSampleDirective \{/);
-    assert.match(text, /readonly text = input<NphSample\['text'\]>\(\);/);
-    assert.match(text, /readonly pressed = input<NphSample\['pressed'\] \| undefined, unknown>\(undefined, \{ transform: booleanAttribute \}\);/);
-    assert.match(text, /readonly nphChange = output<CustomEvent<NphSampleChangeDetail>>\(\);/);
+    assert.match(text, /readonly text: InputSignal<NphSample\['text'\] \| undefined> = input<NphSample\['text'\]>\(\);/);
+    assert.match(text, /readonly pressed: InputSignalWithTransform<NphSample\['pressed'\] \| undefined, unknown> = input<NphSample\['pressed'\] \| undefined, unknown>\(undefined, \{ transform: booleanAttribute \}\);/);
+    assert.match(text, /readonly nphChange: OutputEmitterRef<CustomEvent<NphSampleChangeDetail>> = output<CustomEvent<NphSampleChangeDetail>>\(\);/);
     assert.doesNotMatch(text, /host:/);
   });
 
@@ -261,7 +263,7 @@ describe('manifestTags and superclassChain', () => {
     });
     assert.match(text, /import type \{ NphChild \} from '@iatec\/nephos\/nph-child';/);
     assert.match(text, /import type \{ ParentDetail \} from '@iatec\/nephos\/nph-parent';/);
-    assert.match(text, /readonly nphOpened = output<CustomEvent<null>>\(\);/);
+    assert.match(text, /readonly nphOpened: OutputEmitterRef<CustomEvent<null>> = output<CustomEvent<null>>\(\);/);
   });
   it('fails when the detail is not exported by the element or by the one it imports it from', () => {
     assert.throws(
@@ -290,5 +292,24 @@ describe('renderElementsSpec', () => {
     assert.match(text, /template: `<nph-plain \/>`/);
     assert.match(text, /\['nph-sample', NphSampleHost, NphSampleDirective\],/);
     assert.doesNotMatch(text, /schemas/);
+  });
+});
+
+describe('the entry points (DSA-149)', () => {
+  it('are the primary one and one per element, each with its directive as the file', () => {
+    assert.deepEqual(renderEntryPoints(['nph-b', 'nph-a']), {
+      '.': './src/public-api.ts',
+      './nph-b': './nph-b/nph-b.directive.ts',
+      './nph-a': './nph-a/nph-a.directive.ts',
+    });
+  });
+
+  it('replace only exports in package.json, and keep every other field and its order', () => {
+    const current = `${JSON.stringify({ name: 'x', sideEffects: ['a'], exports: { '.': './old.ts', './gone': './gone.ts' }, scripts: { b: 'c' } }, null, 2)}\n`;
+    const next = JSON.parse(renderPackageJson(current, ['nph-a']));
+    assert.deepEqual(Object.keys(next), ['name', 'sideEffects', 'exports', 'scripts']);
+    assert.deepEqual(next.exports, { '.': './src/public-api.ts', './nph-a': './nph-a/nph-a.directive.ts' });
+    assert.deepEqual(next.sideEffects, ['a']);
+    assert.ok(renderPackageJson(current, ['nph-a']).endsWith('}\n'));
   });
 });

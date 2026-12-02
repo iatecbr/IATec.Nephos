@@ -143,8 +143,8 @@ describe('the directive of a control element', () => {
   });
 
   it('makes the control a model with a touch output, and no accessor', () => {
-    assert.match(controlText, /readonly value = model<NphInput\['value'\]>\(''\);/);
-    assert.match(controlText, /readonly touch = output<void>\(\);/);
+    assert.match(controlText, /readonly value: ModelSignal<NphInput\['value'\]> = model<NphInput\['value'\]>\(''\);/);
+    assert.match(controlText, /readonly touch: OutputEmitterRef<void> = output<void>\(\);/);
     assert.doesNotMatch(text, /ControlValueAccessor|NG_VALUE_ACCESSOR/);
   });
 
@@ -152,7 +152,7 @@ describe('the directive of a control element', () => {
     assert.doesNotMatch(controlText, /readonly invalid\b/);
     assert.doesNotMatch(controlText, /readonly required\b/);
     assert.doesNotMatch(controlText, /element\.invalid = /);
-    assert.match(text.slice(0, text.indexOf('export class NphInputControlDirective')), /readonly invalid = input</);
+    assert.match(text.slice(0, text.indexOf('export class NphInputControlDirective')), /readonly invalid: InputSignalWithTransform</);
   });
 
   it('rises the value on input, and on focusout marks the element touched', () => {
@@ -180,8 +180,8 @@ describe('the directive of a control element', () => {
   it('gives the checkbox a submitValue for the value it submits, and keeps checked as the model', () => {
     const checkbox = render('nph-checkbox', { shape: 'checked', inputs: ['checked', 'value', 'name', 'disabled', 'invalid', 'text'] });
     const body = checkbox.slice(checkbox.indexOf('export class NphCheckboxControlDirective'));
-    assert.match(body, /readonly checked = model<NphCheckbox\['checked'\]>\(false\);/);
-    assert.match(body, /readonly submitValue = input<NphCheckbox\['value'\]>\(\);/);
+    assert.match(body, /readonly checked: ModelSignal<NphCheckbox\['checked'\]> = model<NphCheckbox\['checked'\]>\(false\);/);
+    assert.match(body, /readonly submitValue: InputSignal<NphCheckbox\['value'\] \| undefined> = input<NphCheckbox\['value'\]>\(\);/);
     assert.doesNotMatch(body, /readonly value\b/);
     assert.match(body, /element\.value = value;/);
   });
@@ -196,7 +196,7 @@ describe('the directive of a control element', () => {
 
   it('types the min and max of a range control as unknown, so a field of { start, end } still compiles', () => {
     const rangeText = render('nph-slider', { shape: 'range', inputs: ['min', 'max'] });
-    assert.match(rangeText, /readonly min = input<NphSlider\['min'\] \| undefined, unknown>\(undefined, \{/);
+    assert.match(rangeText, /readonly min: InputSignalWithTransform<NphSlider\['min'\] \| undefined, unknown> = input<NphSlider\['min'\] \| undefined, unknown>\(undefined, \{/);
   });
 });
 
@@ -211,7 +211,7 @@ describe('renderControlClass', () => {
       valueType: 'string',
       outputName,
     });
-    assert.ok(lines.some((line) => line.includes('readonly nphClear = output<CustomEvent<null>>();')));
+    assert.ok(lines.some((line) => line.includes('readonly nphClear: OutputEmitterRef<CustomEvent<null>> = output<CustomEvent<null>>();')));
   });
 });
 

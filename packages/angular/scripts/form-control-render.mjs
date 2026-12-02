@@ -14,7 +14,7 @@
  * - The value rises on `input` when the element fires it and on `change` otherwise.
  * - Each file is self-contained: an entry point imports its own `@iatec/nephos/<tag>` and nothing else of the library (DSA-149).
  */
-import { GenerateError } from './generate.mjs';
+import { GenerateError, inputDeclaration } from './generate.mjs';
 
 /** The forms directives a control answers to, in the order of the selector. */
 export const FORM_DIRECTIVES = ['formField', 'formControl', 'formControlName', 'ngModel'];
@@ -108,10 +108,15 @@ function inputEffect(field) {
   ];
 }
 
-function inputDeclaration(element, field) {
-  return field.boolean
-    ? `  readonly ${field.name} = input<${element}['${field.name}'] | undefined, unknown>(undefined, { transform: booleanAttribute });`
-    : `  readonly ${field.name} = input<${element}['${field.name}']>();`;
+/** The symbols of Angular the control needs beside the ones its model, outputs and listeners use: the input types it writes. */
+export function controlAngularSymbols(shape, inputs) {
+  const received = shape === 'group' ? [] : controlInputs(inputs, shape);
+  const symbols = [];
+  const rangeBound = (field) => shape === 'range' && (field.name === 'min' || field.name === 'max');
+  if (shape === 'checked' || received.some((field) => !field.boolean && !rangeBound(field))) symbols.push('InputSignal');
+  if (shape === 'group' || received.some((field) => field.boolean || rangeBound(field))) symbols.push('InputSignalWithTransform');
+  if (shape === 'group' || received.some((field) => field.boolean)) symbols.push('booleanAttribute');
+  return symbols;
 }
 
 /** The module-level helpers a shape needs. */
@@ -154,28 +159,28 @@ function modelCode(shape, element, valueType) {
   switch (shape) {
     case 'text':
       return {
-        declaration: `  readonly value = model<${element}['value']>('');`,
+        declaration: `  readonly value: ModelSignal<${element}['value']> = model<${element}['value']>('');`,
         write: ['      const next = this.value() ?? \'\';', '      if (element.value !== next) element.value = next;'],
         read: ['      const next = element.value;', '      if (next !== this.value()) this.value.set(next);'],
         property: 'value',
       };
     case 'list':
       return {
-        declaration: `  readonly value = model<${element}['value']>([]);`,
+        declaration: `  readonly value: ModelSignal<${element}['value']> = model<${element}['value']>([]);`,
         write: ['      const next = this.value() ?? [];', '      if (!sameList(element.value, next)) element.value = [...next];'],
         read: ['      const next = element.value;', '      if (!sameList(next, this.value() ?? [])) this.value.set(next);'],
         property: 'value',
       };
     case 'checked':
       return {
-        declaration: `  readonly checked = model<${element}['checked']>(false);`,
+        declaration: `  readonly checked: ModelSignal<${element}['checked']> = model<${element}['checked']>(false);`,
         write: ['      const next = this.checked() === true;', '      if (element.checked !== next) element.checked = next;'],
         read: ['      const next = element.checked;', '      if (next !== this.checked()) this.checked.set(next);'],
         property: 'checked',
       };
     case 'range':
       return {
-        declaration: `  readonly value = model<${element}Value | null>(null);`,
+        declaration: `  readonly value: ModelSignal<${element}Value | null> = model<${element}Value | null>(null);`,
         write: [
           '      const next = this.value();',
           "      if (typeof next === 'object' && next !== null) {",
@@ -205,7 +210,7 @@ function modelCode(shape, element, valueType) {
       };
     case 'tree':
       return {
-        declaration: `  readonly value = model<${element}Value | null>(null);`,
+        declaration: `  readonly value: ModelSignal<${element}Value | null> = model<${element}Value | null>(null);`,
         write: [
           '      const next = this.value();',
           '      if (Array.isArray(next)) {',
@@ -285,12 +290,12 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
     '  /** What the form holds: the form writes it, and reads it back when the element fires its event. */',
     model.declaration,
     '  /** The person left the element: the form marks it touched. */',
-    '  readonly touch = output<void>();',
+    '  readonly touch: OutputEmitterRef<void> = output<void>();',
   ];
   if (shape === 'checked') {
     lines.push(
       "  /** What the element submits when it is checked: `value` is a name the form owns on a `[formField]` host (NG8022). */",
-      `  readonly submitValue = input<${element}['value']>();`,
+      `  readonly submitValue: InputSignal<${element}['value'] | undefined> = input<${element}['value']>();`,
     );
   }
   for (const field of received) {
@@ -301,7 +306,7 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
      */
     if (shape === 'range' && (field.name === 'min' || field.name === 'max')) {
       lines.push(
-        `  readonly ${field.name} = input<${element}['${field.name}'] | undefined, unknown>(undefined, {`,
+        `  readonly ${field.name}: InputSignalWithTransform<${element}['${field.name}'] | undefined, unknown> = input<${element}['${field.name}'] | undefined, unknown>(undefined, {`,
         `    transform: (value) => (typeof value === '${valueType}' ? (value as ${element}['${field.name}']) : undefined),`,
         '  });',
       );
@@ -310,7 +315,7 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
     }
   }
   for (const event of events) {
-    lines.push(`  readonly ${outputName(event.name)} = output<CustomEvent<${event.detail ?? 'null'}>>();`);
+    lines.push(`  readonly ${outputName(event.name)}: OutputEmitterRef<CustomEvent<${event.detail ?? 'null'}>> = output<CustomEvent<${event.detail ?? 'null'}>>();`);
   }
   lines.push('', '  constructor() {', '    const element = this.element;');
   for (const field of received) lines.push(...inputEffect(field));
@@ -379,10 +384,10 @@ export function renderRadioGroupClass({ tag }) {
     '  readonly element: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;',
     '',
     '  /** The `value` of the checked radio, and an empty string when none is checked. */',
-    "  readonly value = model<string>('');",
+    "  readonly value: ModelSignal<string> = model<string>('');",
     '  /** The person left the group: the form marks it touched. */',
-    '  readonly touch = output<void>();',
-    '  readonly disabled = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });',
+    '  readonly touch: OutputEmitterRef<void> = output<void>();',
+    '  readonly disabled: InputSignalWithTransform<boolean | undefined, unknown> = input<boolean | undefined, unknown>(undefined, { transform: booleanAttribute });',
     '',
     '  constructor() {',
     '    const element = this.element;',

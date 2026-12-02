@@ -229,6 +229,8 @@ dictionaryDefinitions:
       - dont
       - exportparts
       - fedropshadow
+      # The folder of the Angular Package Format that holds the bundles of an entry point (DSA-149).
+      - fesm
       - fieldset
       - fieldsets
       - flyout
