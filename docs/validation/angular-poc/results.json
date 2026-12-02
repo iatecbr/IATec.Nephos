@@ -1,0 +1,2593 @@
+{
+  "generatedAt": "2026-12-02T16:27:33.773Z",
+  "browser": "151.0.7922.34",
+  "chunks": [
+    {
+      "name": "chunk-B3Nt-tUP.js",
+      "raw": 73115,
+      "gzip": 20312
+    },
+    {
+      "name": "chunk-BNvgvzz_.js",
+      "raw": 639,
+      "gzip": 360
+    },
+    {
+      "name": "chunk-BV8sOhfd.js",
+      "raw": 16323,
+      "gzip": 5434
+    },
+    {
+      "name": "chunk-BgsWIp8O.js",
+      "raw": 98479,
+      "gzip": 27965
+    },
+    {
+      "name": "chunk-CCFz7KK5.js",
+      "raw": 3158,
+      "gzip": 1369
+    },
+    {
+      "name": "chunk-CDKeB2Wx.js",
+      "raw": 22495,
+      "gzip": 6347
+    },
+    {
+      "name": "chunk-CDT1vO81.js",
+      "raw": 45686,
+      "gzip": 12824
+    },
+    {
+      "name": "chunk-CKYi4sgu.js",
+      "raw": 1350,
+      "gzip": 724
+    },
+    {
+      "name": "chunk-CL6Uh9FU.js",
+      "raw": 150560,
+      "gzip": 41657
+    },
+    {
+      "name": "chunk-CVCVOFsR.js",
+      "raw": 123,
+      "gzip": 118
+    },
+    {
+      "name": "chunk-CXOMDPwA.js",
+      "raw": 57147,
+      "gzip": 16203
+    },
+    {
+      "name": "chunk-Ch2XVpZU.js",
+      "raw": 16629,
+      "gzip": 5713
+    },
+    {
+      "name": "chunk-DBOAxeRU.js",
+      "raw": 342526,
+      "gzip": 107645
+    },
+    {
+      "name": "chunk-DEFIxqgi.js",
+      "raw": 108142,
+      "gzip": 32469
+    },
+    {
+      "name": "chunk-NaoSSDlw.js",
+      "raw": 26905,
+      "gzip": 7519
+    },
+    {
+      "name": "chunk-t-pmlVZI.js",
+      "raw": 72,
+      "gzip": 78
+    },
+    {
+      "name": "main-OEUGMXZR.js",
+      "raw": 916303,
+      "gzip": 304946
+    },
+    {
+      "name": "styles-WQMU6EX7.css",
+      "raw": 147394,
+      "gzip": 17203
+    }
+  ],
+  "routes": {
+    "/dashboard": {
+      "weight": {
+        "files": [
+          {
+            "name": "styles-WQMU6EX7.css",
+            "raw": 147394,
+            "gzip": 17203
+          },
+          {
+            "name": "main-OEUGMXZR.js",
+            "raw": 916303,
+            "gzip": 304946
+          },
+          {
+            "name": "chunk-Ch2XVpZU.js",
+            "raw": 16629,
+            "gzip": 5713
+          },
+          {
+            "name": "chunk-B3Nt-tUP.js",
+            "raw": 73115,
+            "gzip": 20312
+          },
+          {
+            "name": "chunk-CDKeB2Wx.js",
+            "raw": 22495,
+            "gzip": 6347
+          },
+          {
+            "name": "chunk-BNvgvzz_.js",
+            "raw": 639,
+            "gzip": 360
+          },
+          {
+            "name": "chunk-CCFz7KK5.js",
+            "raw": 3158,
+            "gzip": 1369
+          },
+          {
+            "name": "chunk-NaoSSDlw.js",
+            "raw": 26905,
+            "gzip": 7519
+          },
+          {
+            "name": "chunk-DEFIxqgi.js",
+            "raw": 108142,
+            "gzip": 32469
+          },
+          {
+            "name": "chunk-CKYi4sgu.js",
+            "raw": 1350,
+            "gzip": 724
+          },
+          {
+            "name": "chunk-CDT1vO81.js",
+            "raw": 45686,
+            "gzip": 12824
+          }
+        ],
+        "raw": 1361816,
+        "gzip": 409786
+      },
+      "defined": [
+        "nph-avatar",
+        "nph-badge",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-card",
+        "nph-chart",
+        "nph-checkbox",
+        "nph-command",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-empty",
+        "nph-icon",
+        "nph-image",
+        "nph-input",
+        "nph-kbd",
+        "nph-notification",
+        "nph-option",
+        "nph-progress",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-spinner",
+        "nph-switch",
+        "nph-table",
+        "nph-tabs",
+        "nph-timeline",
+        "nph-toast-region",
+        "nph-tooltip"
+      ],
+      "used": [
+        "nph-avatar",
+        "nph-badge",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-card",
+        "nph-chart",
+        "nph-command",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-icon",
+        "nph-kbd",
+        "nph-progress",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-tabs",
+        "nph-timeline",
+        "nph-toast-region",
+        "nph-tooltip"
+      ],
+      "unusedButDefined": [
+        "nph-checkbox",
+        "nph-empty",
+        "nph-image",
+        "nph-input",
+        "nph-notification",
+        "nph-option",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-spinner",
+        "nph-switch",
+        "nph-table"
+      ],
+      "errors": []
+    },
+    "/orders": {
+      "weight": {
+        "files": [
+          {
+            "name": "styles-WQMU6EX7.css",
+            "raw": 147394,
+            "gzip": 17203
+          },
+          {
+            "name": "main-OEUGMXZR.js",
+            "raw": 916303,
+            "gzip": 304946
+          },
+          {
+            "name": "chunk-Ch2XVpZU.js",
+            "raw": 16629,
+            "gzip": 5713
+          },
+          {
+            "name": "chunk-CDKeB2Wx.js",
+            "raw": 22495,
+            "gzip": 6347
+          },
+          {
+            "name": "chunk-CL6Uh9FU.js",
+            "raw": 150560,
+            "gzip": 41657
+          },
+          {
+            "name": "chunk-BNvgvzz_.js",
+            "raw": 639,
+            "gzip": 360
+          },
+          {
+            "name": "chunk-CCFz7KK5.js",
+            "raw": 3158,
+            "gzip": 1369
+          },
+          {
+            "name": "chunk-CKYi4sgu.js",
+            "raw": 1350,
+            "gzip": 724
+          },
+          {
+            "name": "chunk-BV8sOhfd.js",
+            "raw": 16323,
+            "gzip": 5434
+          },
+          {
+            "name": "chunk-CDT1vO81.js",
+            "raw": 45686,
+            "gzip": 12824
+          },
+          {
+            "name": "chunk-BgsWIp8O.js",
+            "raw": 98479,
+            "gzip": 27965
+          }
+        ],
+        "raw": 1419016,
+        "gzip": 424542
+      },
+      "defined": [
+        "nph-avatar",
+        "nph-badge",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-calendar",
+        "nph-checkbox",
+        "nph-command",
+        "nph-data-table",
+        "nph-date-picker",
+        "nph-date-picker-control",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-empty",
+        "nph-field",
+        "nph-icon",
+        "nph-image",
+        "nph-input",
+        "nph-kbd",
+        "nph-label",
+        "nph-notification",
+        "nph-option",
+        "nph-pagination",
+        "nph-popconfirm",
+        "nph-select",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-spinner",
+        "nph-switch",
+        "nph-table",
+        "nph-toast-region",
+        "nph-toolbar",
+        "nph-tooltip"
+      ],
+      "used": [
+        "nph-avatar",
+        "nph-badge",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-checkbox",
+        "nph-command",
+        "nph-data-table",
+        "nph-date-picker",
+        "nph-date-picker-control",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-field",
+        "nph-icon",
+        "nph-input",
+        "nph-kbd",
+        "nph-label",
+        "nph-option",
+        "nph-pagination",
+        "nph-popconfirm",
+        "nph-select",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-toast-region",
+        "nph-toolbar",
+        "nph-tooltip"
+      ],
+      "unusedButDefined": [
+        "nph-calendar",
+        "nph-empty",
+        "nph-image",
+        "nph-notification",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-spinner",
+        "nph-switch",
+        "nph-table"
+      ],
+      "errors": []
+    },
+    "/settings": {
+      "weight": {
+        "files": [
+          {
+            "name": "styles-WQMU6EX7.css",
+            "raw": 147394,
+            "gzip": 17203
+          },
+          {
+            "name": "main-OEUGMXZR.js",
+            "raw": 916303,
+            "gzip": 304946
+          },
+          {
+            "name": "chunk-Ch2XVpZU.js",
+            "raw": 16629,
+            "gzip": 5713
+          },
+          {
+            "name": "chunk-CXOMDPwA.js",
+            "raw": 57147,
+            "gzip": 16203
+          },
+          {
+            "name": "chunk-CDKeB2Wx.js",
+            "raw": 22495,
+            "gzip": 6347
+          },
+          {
+            "name": "chunk-NaoSSDlw.js",
+            "raw": 26905,
+            "gzip": 7519
+          },
+          {
+            "name": "chunk-CCFz7KK5.js",
+            "raw": 3158,
+            "gzip": 1369
+          },
+          {
+            "name": "chunk-BgsWIp8O.js",
+            "raw": 98479,
+            "gzip": 27965
+          },
+          {
+            "name": "chunk-DBOAxeRU.js",
+            "raw": 342526,
+            "gzip": 107645
+          },
+          {
+            "name": "chunk-CKYi4sgu.js",
+            "raw": 1350,
+            "gzip": 724
+          },
+          {
+            "name": "chunk-BV8sOhfd.js",
+            "raw": 16323,
+            "gzip": 5434
+          }
+        ],
+        "raw": 1648709,
+        "gzip": 501068
+      },
+      "defined": [
+        "nph-avatar",
+        "nph-badge",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-card",
+        "nph-checkbox",
+        "nph-command",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-empty",
+        "nph-field",
+        "nph-icon",
+        "nph-input",
+        "nph-kbd",
+        "nph-label",
+        "nph-notification",
+        "nph-option",
+        "nph-popover",
+        "nph-radio",
+        "nph-rich-text-editor",
+        "nph-select",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-slider",
+        "nph-spinner",
+        "nph-switch",
+        "nph-toast-region",
+        "nph-togglebutton",
+        "nph-toolbar",
+        "nph-tooltip"
+      ],
+      "used": [
+        "nph-avatar",
+        "nph-breadcrumb",
+        "nph-button",
+        "nph-card",
+        "nph-checkbox",
+        "nph-command",
+        "nph-dialog",
+        "nph-dropdown-menu",
+        "nph-field",
+        "nph-icon",
+        "nph-input",
+        "nph-kbd",
+        "nph-label",
+        "nph-option",
+        "nph-popover",
+        "nph-radio",
+        "nph-rich-text-editor",
+        "nph-select",
+        "nph-separator",
+        "nph-sidebar",
+        "nph-sidebar-item",
+        "nph-slider",
+        "nph-switch",
+        "nph-toast-region",
+        "nph-toolbar",
+        "nph-tooltip"
+      ],
+      "unusedButDefined": [
+        "nph-badge",
+        "nph-empty",
+        "nph-notification",
+        "nph-sidebar-rail-button",
+        "nph-sidebar-subitem",
+        "nph-skeleton",
+        "nph-spinner",
+        "nph-togglebutton"
+      ],
+      "errors": []
+    }
+  },
+  "audit": [
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 4
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 4
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 768,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 768,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 10,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 5
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 12,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "path",
+          "role": "img",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "targetsBelow44": 12,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 375,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 7,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 7,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-button#open-menu",
+        "stops": 7,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 3
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 375,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 7,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 7,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 7,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 7,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-button#open-menu",
+        "stops": 7,
+        "distinct": 6,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 3
+      },
+      "errors": []
+    },
+    {
+      "route": "/dashboard",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 7,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 7,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "sample": [
+            "#orders-create,.text"
+          ],
+          "message": "Element has insufficient color contrast of 1.12 (foreground color: #080f18, background color: #141c28, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 46,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 44,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 36
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 768,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 47,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 45,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 37
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 768,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 47,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 47,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "sample": [
+            "#orders-create,.text"
+          ],
+          "message": "Element has insufficient color contrast of 1.12 (foreground color: #080f18, background color: #141c28, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-sidebar",
+        "stops": 45,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 37
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 47,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 46,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 375,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 44,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 43,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-button#open-menu",
+        "stops": 42,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 34
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 375,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 44,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 43,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 44,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 43,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "sample": [
+            "#orders-create,.text"
+          ],
+          "message": "Element has insufficient color contrast of 1.12 (foreground color: #080f18, background color: #141c28, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-button#open-menu",
+        "stops": 42,
+        "distinct": 9,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 34
+      },
+      "errors": []
+    },
+    {
+      "route": "/orders",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 44,
+      "targetsBelow24": 1,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        }
+      ],
+      "targetsBelow44": 43,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 23,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 22,
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "nodes": 1,
+          "sample": [
+            "nph-rich-text-editor,#more"
+          ],
+          "message": "ARIA attribute is not allowed: aria-expanded=\"false\""
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 23,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 22,
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "nodes": 1,
+          "sample": [
+            "nph-rich-text-editor,#more"
+          ],
+          "message": "ARIA attribute is not allowed: aria-expanded=\"false\""
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1024,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 1024,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 22,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 9
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 18,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 18,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "sample": [
+            "#open-command,#nph-tooltip-2"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 375,
+      "scheme": "light",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 20,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 19,
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "nodes": 1,
+          "sample": [
+            "nph-rich-text-editor,#more"
+          ],
+          "message": "ARIA attribute is not allowed: aria-expanded=\"false\""
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 19,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 6
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 375,
+      "scheme": "light",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 15,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 15,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "sistemas",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 15,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 15,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": {
+        "firstStop": "nph-select",
+        "stops": 19,
+        "distinct": 12,
+        "leftThePage": true,
+        "withoutIndicator": [],
+        "skipped": 6
+      },
+      "errors": []
+    },
+    {
+      "route": "/settings",
+      "width": 375,
+      "scheme": "dark",
+      "brand": "educacao",
+      "overflowPage": 0,
+      "overflowMain": 0,
+      "interactive": 15,
+      "targetsBelow24": 2,
+      "targetsBelow24Detail": [
+        {
+          "tag": "a",
+          "role": null,
+          "width": 37,
+          "height": 20
+        },
+        {
+          "tag": "div",
+          "role": "slider",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "targetsBelow44": 15,
+      "violations": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "sample": [
+            "#open-menu,#nph-tooltip-2",
+            "#open-command,#nph-tooltip-1"
+          ],
+          "message": "Some page content is not contained by landmarks"
+        }
+      ],
+      "keyboard": null,
+      "errors": []
+    }
+  ],
+  "flows": {},
+  "flow375": {
+    "sidebar": {
+      "mode": "mobile",
+      "open": true,
+      "panelLeft": 8,
+      "panelWidth": 256,
+      "viewport": 375
+    },
+    "sidebarClosedByEscape": true,
+    "dialog": {
+      "found": true,
+      "buttons": 2,
+      "stacked": true,
+      "visualOrder": "save-first",
+      "panelWidth": 343,
+      "viewport": 375
+    },
+    "toast": {
+      "found": true,
+      "left": 16,
+      "right": 359,
+      "viewport": 375,
+      "fits": true,
+      "onTop": false
+    },
+    "dialogFocusInside": true
+  },
+  "flow1440": {
+    "dialog": {
+      "found": true,
+      "buttons": 2,
+      "stacked": false,
+      "visualOrder": "save-first",
+      "panelWidth": 368,
+      "viewport": 1440
+    },
+    "toast": {
+      "found": true,
+      "left": 1056,
+      "right": 1416,
+      "viewport": 1440,
+      "fits": true,
+      "onTop": false
+    },
+    "dialogFocusInside": true
+  }
+}
