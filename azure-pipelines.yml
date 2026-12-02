@@ -22,6 +22,13 @@
 # `pack:check`, `prepublishOnly` and `publishConfig`. Do not merge it before
 # that PR.
 #
+# Two packages are published in lockstep (P144 item 7, P146, DSA-160):
+# `@iatec/nephos` (`packages/web-components`) and `@iatec/nephos-angular`
+# (the output folder of `ng-packagr`, `packages/angular/dist/nephos-angular`).
+# Both have the same version, and the Angular package has an exact peer on
+# `@iatec/nephos`. The private proof application `apps/angular-poc` is never
+# packed or published.
+#
 # Secrets: this file holds only references to pipeline variables. Real values
 # live in the variable group `nuget-credentials`, which also holds the secret
 # variable `FONTAWESOME_NPM_AUTH_TOKEN`. `.npmrc.pipeline` holds placeholders
@@ -62,6 +69,8 @@ variables:
     value: '24.x'
   - name: packageName
     value: '@iatec/nephos'
+  - name: angularPackageName
+    value: '@iatec/nephos-angular'
   # dist-tag used for `-rc.N` versions. A prerelease never goes to `latest`.
   - name: prereleaseTag
     value: 'rc'
@@ -135,12 +144,28 @@ stages:
             displayName: Build library and check the package
             workingDirectory: $(Build.SourcesDirectory)
 
+          # The Angular package (DSA-160). `generate:check` fails when the committed
+          # directives differ from what the generator writes from the manifest and the
+          # source of the components, or when it cannot resolve an element or an event.
+          # `build:angular` writes the output folder of `ng-packagr` that Pack ships, and
+          # `pack:check` runs publint and attw on it (DSA-149). Its tests run in the Test
+          # stage, which has Chromium.
+          - bash: |
+              set -euo pipefail
+              npm run generate:check -w @iatec/nephos-angular
+              npm run build:angular
+              npm run pack:check -w @iatec/nephos-angular
+            displayName: Build the Angular package and check it
+            workingDirectory: $(Build.SourcesDirectory)
+
           # Version guard. On a tag build the tag must be `v<package.json version>`,
           # read from the package (`packages/web-components/package.json`): the root
           # is the private workspaces root and has no version (DSA-134).
           # It also fails early on a prerelease id this pipeline does not publish.
           - bash: |
               set -euo pipefail
+              # The Angular package has the same version, and its peer on @iatec/nephos is that exact version.
+              npm run version:check
               VERSION="$(node -p "require('./packages/web-components/package.json').version")"
               echo "package.json version: ${VERSION}"
               case "${VERSION}" in
@@ -162,15 +187,20 @@ stages:
             displayName: Version guard
             workingDirectory: $(Build.SourcesDirectory)
 
-          # The tarball that Publish ships is exactly the one validated here. It is
-          # packed from the workspace, whose prepack copies the root README files
-          # and LICENSE into it.
+          # The tarballs that Publish ships are exactly the ones validated here.
+          # `@iatec/nephos` is packed from its workspace, whose prepack copies the root
+          # README files and LICENSE into it. `@iatec/nephos-angular` is packed from the
+          # output folder of `ng-packagr`, never from `packages/angular`: the folder of the
+          # source has `exports` that point to TypeScript, and its README and LICENSE are
+          # copied into the output folder by the build. The proof application is not packed.
           - bash: |
               set -euo pipefail
               mkdir -p "$(Build.ArtifactStagingDirectory)"
               npm pack -w @iatec/nephos --pack-destination "$(Build.ArtifactStagingDirectory)"
+              npm pack ./packages/angular/dist/nephos-angular --pack-destination "$(Build.ArtifactStagingDirectory)"
               ls -l "$(Build.ArtifactStagingDirectory)"
-            displayName: Pack tarball
+              test "$(ls "$(Build.ArtifactStagingDirectory)"/*.tgz | wc -l)" -eq 2
+            displayName: Pack tarballs
             workingDirectory: $(Build.SourcesDirectory)
 
           - task: PublishPipelineArtifact@1
@@ -239,6 +269,8 @@ stages:
               npm run test:i18n
               npm run test:spelling
               node scripts/shard-rerun.mjs --self-test
+              node scripts/version-lockstep.mjs --self-test
+              npm run version:check
             displayName: Typecheck and repository checks
             workingDirectory: $(Build.SourcesDirectory)
 
@@ -331,9 +363,9 @@ stages:
               VITEST_PW_DEBUG: '1'
           # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in the same
           # job as the tests above, so it reuses their Chromium, and its test runs in the same private
-          # network namespace. Its tarball is only listed and checked: the package is not published yet (DSA-160).
+          # network namespace. Build packs and publishes it (DSA-160), after its own pack checks.
           # test:angular builds the package again and builds a fixture against its output folder (DSA-149), so the
-          # entry points are proved on what would be packed.
+          # entry points are proved on what is packed.
           # The directives are generated from the manifest of build:lib and the source of the
           # components (DSA-145): the step fails when the committed ones differ from the output, or
           # when the generator cannot resolve an element or an event.
@@ -343,9 +375,6 @@ stages:
               npm run generate:check -w @iatec/nephos-angular
               npm run build:angular
               node scripts/in-private-netns.mjs npm run test:angular
-              npm run pack:dry -w @iatec/nephos-angular
-              # The entry points of the output folder (DSA-149): publint and attw, as for @iatec/nephos.
-              npm run pack:check -w @iatec/nephos-angular
               # The Angular compiler and ng-packagr accept only TypeScript 6.0 (DSA-140): one copy at the root.
               npm ls typescript
               (cd packages/angular && npx --no-install ng version)
@@ -444,25 +473,44 @@ stages:
             inputs:
               workingFile: $(Build.SourcesDirectory)/.npmrc
 
-          # Resolve version and dist-tag from the tarball itself, refuse
-          # a prerelease on `latest`, and refuse an already published
-          # version (Azure Artifacts versions are immutable).
+          # Resolve the two tarballs, their version and the dist-tag from the tarballs
+          # themselves, refuse a prerelease on `latest`, and refuse an already published
+          # version (Azure Artifacts versions are immutable). Both versions are checked
+          # before either package is published, so a version that exists in the feed stops
+          # the job before anything is written.
           - bash: |
               set -euo pipefail
               export NPM_CONFIG_USERCONFIG="$(Build.SourcesDirectory)/.npmrc"
-              # Exactly one tarball must be there: never publish a guess.
+              # Exactly two tarballs must be there: never publish a guess.
               set -- "$(Pipeline.Workspace)/$(packArtifactName)"/*.tgz
-              if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
-                echo "##vso[task.logissue type=error]Expected exactly one tarball in the package artifact, found: $*"
+              if [ "$#" -ne 2 ] || [ ! -f "$1" ] || [ ! -f "$2" ]; then
+                echo "##vso[task.logissue type=error]Expected exactly two tarballs in the package artifact, found: $*"
                 exit 1
               fi
-              TARBALL="$1"
-              echo "Tarball: ${TARBALL}"
+              field() { tar -xzOf "$1" package/package.json | node -p "$2"; }
+              CORE=""
+              ANGULAR=""
+              for TARBALL in "$1" "$2"; do
+                NAME="$(field "${TARBALL}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).name")"
+                case "${NAME}" in
+                  "$(packageName)") CORE="${TARBALL}" ;;
+                  "$(angularPackageName)") ANGULAR="${TARBALL}" ;;
+                  *)
+                    echo "##vso[task.logissue type=error]Tarball ${TARBALL} is '${NAME}', expected '$(packageName)' or '$(angularPackageName)'."
+                    exit 1 ;;
+                esac
+              done
+              if [ -z "${CORE}" ] || [ -z "${ANGULAR}" ]; then
+                echo "##vso[task.logissue type=error]The artifact must hold one tarball of '$(packageName)' and one of '$(angularPackageName)'."
+                exit 1
+              fi
+              echo "Tarballs: ${CORE} and ${ANGULAR}"
 
-              VERSION="$(tar -xzOf "${TARBALL}" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
-              NAME="$(tar -xzOf "${TARBALL}" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).name")"
-              if [ "${NAME}" != "$(packageName)" ]; then
-                echo "##vso[task.logissue type=error]Tarball package is '${NAME}', expected '$(packageName)'."
+              VERSION="$(field "${CORE}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+              ANGULAR_VERSION="$(field "${ANGULAR}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+              ANGULAR_PEER="$(field "${ANGULAR}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).peerDependencies['$(packageName)']")"
+              if [ "${ANGULAR_VERSION}" != "${VERSION}" ] || [ "${ANGULAR_PEER}" != "${VERSION}" ]; then
+                echo "##vso[task.logissue type=error]The packages are not in lockstep: $(packageName)@${VERSION}, $(angularPackageName)@${ANGULAR_VERSION} with the peer on $(packageName) at '${ANGULAR_PEER}'."
                 exit 1
               fi
 
@@ -476,34 +524,50 @@ stages:
               echo "Version ${VERSION} -> dist-tag ${TAG}"
 
               # The @iatec registry comes from .npmrc (NPM_IATEC_HOST_COMMUNITY).
-              set +e
-              EXISTING="$(npm view "$(packageName)@${VERSION}" version 2>"$(Agent.TempDirectory)/view.err")"
-              STATUS=$?
-              set -e
-              if [ ${STATUS} -ne 0 ] && ! grep -q 'E404' "$(Agent.TempDirectory)/view.err"; then
-                echo "##vso[task.logissue type=error]Could not query the feed (npm view exit ${STATUS}); see the log, not publishing."
-                sed 's/_authToken=.*/_authToken=***/' "$(Agent.TempDirectory)/view.err"
-                exit 1
-              fi
-              if [ -n "${EXISTING}" ]; then
-                echo "##vso[task.logissue type=error]$(packageName)@${VERSION} already exists in the feed. Azure Artifacts versions are immutable: bump to the next rc.N, merge, and tag again."
-                exit 1
-              fi
+              for PACKAGE in "$(packageName)" "$(angularPackageName)"; do
+                set +e
+                EXISTING="$(npm view "${PACKAGE}@${VERSION}" version 2>"$(Agent.TempDirectory)/view.err")"
+                STATUS=$?
+                set -e
+                if [ ${STATUS} -ne 0 ] && ! grep -q 'E404' "$(Agent.TempDirectory)/view.err"; then
+                  echo "##vso[task.logissue type=error]Could not query the feed for ${PACKAGE} (npm view exit ${STATUS}); see the log, not publishing."
+                  sed 's/_authToken=.*/_authToken=***/' "$(Agent.TempDirectory)/view.err"
+                  exit 1
+                fi
+                if [ -n "${EXISTING}" ]; then
+                  echo "##vso[task.logissue type=error]${PACKAGE}@${VERSION} already exists in the feed. Azure Artifacts versions are immutable: bump to the next rc.N, merge, and tag again."
+                  exit 1
+                fi
+              done
 
-              echo "##vso[task.setvariable variable=tarball]${TARBALL}"
+              echo "##vso[task.setvariable variable=tarballCore]${CORE}"
+              echo "##vso[task.setvariable variable=tarballAngular]${ANGULAR}"
               echo "##vso[task.setvariable variable=distTag]${TAG}"
-            displayName: Resolve dist-tag and check the version is new
+            displayName: Resolve the tarballs and dist-tag, and check the version is new
             workingDirectory: $(Build.SourcesDirectory)
 
-          # `--ignore-scripts`: Validate already ran test:package and
-          # pack:check, so the `prepublishOnly` hook (npm run test:package)
-          # must not run here; this job has no dist/ and would fail.
-          # `--tag` overrides `publishConfig.tag`.
+          # `--ignore-scripts`: Build already ran test:package and pack:check, so the
+          # `prepublishOnly` hook (npm run test:package) must not run here; this job has
+          # no dist/ and would fail. `--tag` overrides `publishConfig.tag`.
+          #
+          # `@iatec/nephos` goes first: the Angular package has an exact peer on it. If
+          # the second publish fails, the first version stays in the feed (immutable), so
+          # the fix is the next rc.N, as for any failed release.
           - task: Npm@1
-            displayName: Publish
+            displayName: Publish @iatec/nephos
             inputs:
               command: custom
-              customCommand: publish "$(tarball)" --ignore-scripts --tag "$(distTag)"
+              customCommand: publish "$(tarballCore)" --ignore-scripts --tag "$(distTag)"
+              customRegistry: useNpmrc
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
+          - task: Npm@1
+            displayName: Publish @iatec/nephos-angular
+            inputs:
+              command: custom
+              customCommand: publish "$(tarballAngular)" --ignore-scripts --tag "$(distTag)"
               customRegistry: useNpmrc
               workingDir: $(Build.SourcesDirectory)
             env:
