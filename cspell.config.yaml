@@ -3,6 +3,10 @@
 version: '0.2'
 language: en-US
 useGitignore: true
+# The Portuguese names that npm run test:naming accepts in a file are accepted here in the same file
+# (one list for both proofs).
+import:
+  - ./scripts/cspell-exceptions.mjs
 
 # What P64 puts in English: the code text of scripts/, packages/*/src/, packages/*/scripts/, stories/ and .storybook/, the specs
 # and the documentation (the groups of scripts/language-lib.mjs). Only text files are read; a
@@ -134,12 +138,14 @@ overrides:
     # Each pattern stays on a YAML key line or inside a flow list or map, and respects quotes: a
     # comma or a colon inside a quoted value is text. A flow list or map is the value of a key; a
     # bracket or a brace inside a quoted value is text. Known limit: a flow list or map nested in
-    # another flow collection is checked.
+    # another flow collection is checked. Inside a repeated group each character has one way to
+    # match, so a look-behind stays linear on a long line with many commas (npm run test:spelling
+    # measures every pattern against such lines).
     ignoreRegExpList:
       - '/^\s*-?\s*[''"]?[\p{L}\w-]+[''"]?\s*:(?=\s|$)/gmu'
       - '/(?<=^\s*-?\s*[''"]?[\p{L}\w-]+[''"]?\s*:\s*\{(?:(?:[^{}''"\n,]|''[^''\n]*''|"[^"\n]*")*,)*\s*)[\p{L}\w-]+(?=\s*:)/gmu'
       - '/(?<=^\s*-?\s*[''"]?[\p{L}\w-]+[''"]?\s*:\s+)[\p{L}\w/.-]+\s*$/gmu'
-      - '/(?<=^\s*-?\s*[''"]?[\p{L}\w-]+[''"]?\s*:\s*\[\s*(?:(?:[^\]''"\n,]*|''[^''\n]*''|"[^"\n]*")\s*,\s*)*)(?:[\p{L}\w/.-]+|''[\p{L}\w/.-]+''|"[\p{L}\w/.-]+")(?=\s*[,\]])/gmu'
+      - '/(?<=^\s*-?\s*[''"]?[\p{L}\w-]+[''"]?\s*:\s*\[(?:(?:[^\]''"\n,]|''[^''\n]*''|"[^"\n]*")*,)*\s*)(?:[\p{L}\w/.-]+|''[\p{L}\w/.-]+''|"[\p{L}\w/.-]+")(?=\s*[,\]])/gmu'
 
   # The task DSA-80 cites a library (cmdk) and a design system (Nord) by name, and quotes the Portuguese
   # texts of the nph-command examples as they are in the accepted board (P64: Figma is in Portuguese).
@@ -156,6 +162,57 @@ overrides:
   - filename: 'docs/operacao/tarefas/DSA-81.md'
     words:
       - Igrejas
+  # The task DSA-161 names the Portuguese texts of the empty and loading states, as they are in the accepted board
+  # (P64: Figma is in Portuguese).
+  - filename: 'docs/operacao/tarefas/DSA-161.md'
+    words:
+      - aparece
+      - instantes
+      - Tente
+  # The task DSA-162 names the Portuguese texts of the filter bar examples and the origin screen, as they are in the accepted board
+  # (P64: Figma is in Portuguese).
+  - filename: 'docs/operacao/tarefas/DSA-162.md'
+    words:
+      - aparece
+      - Assinado
+      - Confira
+      - Gerenciar
+      - limpe
+      - outros
+      - tente
+      - Tente
+  # The task DSA-163 names the Portuguese component set and local pieces of the app launcher, as they are in the accepted board
+  # (P64: Figma is in Portuguese).
+  - filename: 'docs/operacao/tarefas/DSA-163.md'
+    words:
+      - aplicativos
+  # The task DSA-164 names the Portuguese texts, variant value and link marker of the paginated table, as they are in the accepted board
+  # (P64: Figma is in Portuguese).
+  - filename: 'docs/operacao/tarefas/DSA-164.md'
+    words:
+      - Assinado
+      - completa
+      - instantes
+      - Ordenado
+      - quebrado
+      - Tente
+  # The task DSA-165 names the Portuguese variant values, screens and labels of the footer action bar, as they are in the accepted board
+  # (P64: Figma is in Portuguese).
+  - filename: 'docs/operacao/tarefas/DSA-165.md'
+    words:
+      - agrupado
+      - assinatura
+      - Continuar
+      - convite
+      - dividido
+      - empilhada
+      - Enviando
+      - isolado
+      - Modelos
+  # A reason of the DSA-165 exception quotes the button label "Enviar para assinatura".
+  - filename: 'scripts/language-exceptions.json'
+    words:
+      - assinatura
 
 dictionaryDefinitions:
   # People, places, products and standards.
@@ -210,6 +267,14 @@ dictionaryDefinitions:
       - Tomé
       - Vitória
       - WCAG
+      # Design systems, products and a resampling filter cited by name (design.md, DSA-58, DSA-115,
+      # DSA-129, DSA-162, DSA-163).
+      - Baymard
+      - Contentful
+      - Fiori
+      - Lanczos
+      - SLDS
+      - USWDS
       - xmark
   # HTML, ARIA, SVG and MathML names, and the technical words of the code and its tests.
   - name: nephos-technical
@@ -236,6 +301,15 @@ dictionaryDefinitions:
       - fieldset
       - fieldsets
       - flyout
+      # The Azure Pipelines logging command (scripts/in-private-netns.mjs).
+      - logissue
+      # A wide dropdown panel (DSA-162).
+      - megamenu
+      # Values of the rel attribute of a link (nph-rich-text-editor).
+      - noopener
+      - noreferrer
+      # The text format of nph-rich-text-editor.
+      - strikethrough
       - flyouts
       - focusability
       - focusable
@@ -475,6 +549,12 @@ dictionaryDefinitions:
       - direita
       - esquerda
       - Rolar
+      # Words of the design.md contract keys movimento_reduzido and movimento_regras.excecao (DSA-15).
+      - excecao
+      - reduzido
+      # The Portuguese menu-label of the nph-split-button test (a label given by the consumer).
+      - opções
+      - Salvar
   # Spanish sample text of the tests and of the default names of nph-tabs (DSA-82, P127).
   - name: nephos-spanish
     words:
