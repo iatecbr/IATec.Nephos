@@ -98,6 +98,24 @@ const nativeOf = (piece: NphCollapsible): HTMLButtonElement =>
   (trigger(piece) as NphButton).shadowRoot?.querySelector('button') as HTMLButtonElement;
 const state = (piece: NphCollapsible): string => panel(piece).getAttribute('data-state') ?? '';
 
+/** Pauses the growth of the panel at half of its time and returns it, so a test reads a size that is neither closed nor open. */
+async function pauseAtMiddle(piece: NphCollapsible): Promise<Animation> {
+  let growth: Animation | undefined;
+  await vi.waitFor(
+    () => {
+      growth = panel(piece)
+        .getAnimations()
+        .find((animation) => animation instanceof CSSTransition && animation.transitionProperty === 'grid-template-rows');
+      expect(growth).toBeDefined();
+    },
+    { timeout: 2000 },
+  );
+  const found = growth as Animation;
+  found.pause();
+  found.currentTime = Number(found.effect?.getComputedTiming().duration) / 2;
+  return found;
+}
+
 /** The events the piece fires, collected until the end of the test. */
 function collect(piece: NphCollapsible): NphCollapsibleToggleDetail[] {
   const seen: NphCollapsibleToggleDetail[] = [];
@@ -686,19 +704,22 @@ describe('the growth of the content and the turn of the chevron', () => {
     const closed = piece.getBoundingClientRect().height;
     piece.open = true;
     await piece.updateComplete;
-    await wait(80);
+    /* The transition is paused at its middle, so the sample does not depend on how late the timer fires on a busy machine. */
+    const growth = await pauseAtMiddle(piece);
     const during = piece.getBoundingClientRect().height;
+    growth.finish();
     await vi.waitFor(() => expect(state(piece)).toBe('open'), { timeout: 2000 });
     const open = piece.getBoundingClientRect().height;
     expect(during).toBeGreaterThan(closed);
     expect(during).toBeLessThan(open);
     piece.open = false;
     await piece.updateComplete;
-    await wait(80);
+    const shrink = await pauseAtMiddle(piece);
     const shrinking = piece.getBoundingClientRect().height;
+    shrink.finish();
+    await vi.waitFor(() => expect(state(piece)).toBe('closed'), { timeout: 2000 });
     expect(shrinking).toBeGreaterThan(closed);
     expect(shrinking).toBeLessThan(open);
-    await vi.waitFor(() => expect(state(piece)).toBe('closed'), { timeout: 2000 });
     expect(piece.getBoundingClientRect().height).toBe(closed);
   });
 
