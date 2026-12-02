@@ -55,8 +55,6 @@ import { Breadcrumbs } from '../navigation/breadcrumbs';
       gap: var(--nph-space-inline);
       block-size: var(--nph-layout-header-height);
       box-sizing: border-box;
-      padding-inline: var(--nph-layout-margin-default);
-      border-block-end: var(--nph-border-width) solid var(--nph-color-border);
     }
     .trail {
       flex: 1 1 auto;
@@ -69,11 +67,6 @@ import { Breadcrumbs } from '../navigation/breadcrumbs';
       background: none;
       border-radius: var(--nph-radius-full);
       cursor: pointer;
-    }
-    @media (width < 48rem) {
-      :host {
-        padding-inline: var(--nph-layout-margin-compact);
-      }
     }
   `,
 })
