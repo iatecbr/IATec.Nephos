@@ -1,22 +1,156 @@
 # @iatec/nephos-angular
 
-Nephos for Angular: the custom elements of [`@iatec/nephos`](../web-components), adapted to Angular (P146).
+Nephos for Angular: the custom elements of `@iatec/nephos`, adapted to Angular (P146). It gives each element typed inputs and outputs, the
+integration with Angular Forms, `provideNephos` for the texts and defaults of the application, the integration of the navigation pieces with
+the Router, and the toast and dialog controllers. It has no markup, CSS or visual of its own: the elements draw everything, and keyboard, focus and ARIA stay in them.
 
-It is not published yet. The directives, the form controls, `provideNephos` and the router, toast and dialog entry points exist; the other controllers and the full guide come in
-later tasks (DSA-154 to DSA-160).
+> **Release candidate.** It is published as `5.0.0-rc.N` under the npm tag `rc` to the private feed `IATec.Community`, in lockstep with
+> `@iatec/nephos`: both packages have the same version, and the peer dependency on `@iatec/nephos` is that exact version. The API can still
+> change between release candidates.
+
+## Install
+
+Angular 22.3 or later. The package needs the registries and the Font Awesome Pro token of `@iatec/nephos`: put them in the `.npmrc` of your user or in the secret store of your CI,
+never in the repository (see `docs/consuming.md` of the repository, "Install").
+
+```bash
+npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+```
+
+`@iatec/nephos`, `lit`, the two Font Awesome packages, `@angular/cdk` and `rxjs` are peer dependencies: your application owns their versions, and `@iatec/nephos`
+must be the exact version of this package (`rc.1`, `rc.2`, ...). Pin the version you tested. Load the tokens once, in `angular.json`, under
+`projects.<app>.architect.build.options`. Font Awesome publishes each icon as a CommonJS file, and the build warns about every one of them: list the two packages in
+`allowedCommonJsDependencies` to silence it.
+
+```json
+"allowedCommonJsDependencies": ["@fortawesome/pro-light-svg-icons", "@fortawesome/pro-solid-svg-icons"],
+"styles": [
+  "node_modules/@iatec/nephos/dist/tokens.css",
+  "node_modules/@iatec/nephos/dist/scrollbar.css",
+  "src/styles.css"
+]
+```
+
+`data-nph-brand` and `data-nph-color-scheme` on the root element choose the brand and the color scheme, as in `docs/consuming.md`.
+
+## Configure
+
+`provideNephos(...features)` takes its features the way `provideRouter` takes its own. The components write no word of their own, so the application gives the
+texts the services need, already localized. A feature given twice throws.
+
+```ts
+// app.config.ts
+import { provideRouter } from '@angular/router';
+import { provideNephos, withLabels } from '@iatec/nephos-angular';
+import { withDialogDefaults } from '@iatec/nephos-angular/dialog';
+import { withRouterIntegration } from '@iatec/nephos-angular/router';
+import { withToasts } from '@iatec/nephos-angular/toast';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideNephos(
+      withLabels({ closeLabel: 'Close', toastRegionLabel: 'Notifications' }),
+      withDialogDefaults({ size: 'md' }),
+      withToasts(),
+      withRouterIntegration(),
+    ),
+  ],
+};
+```
+
+Each feature lives in the entry point of its service, so an application that does not use the service does not load its code. A service called without the
+feature that configures it fails in development with a message that names what is missing.
 
 ## Entry points
 
 Each element has its own entry point, `@iatec/nephos-angular/<tag>`, which exports its directives and registers the element: it
-imports `@iatec/nephos/<tag>` and no other element. The primary entry point, `@iatec/nephos-angular`, exports `provideNephos`, its
-features and types, and registers no element.
+imports `@iatec/nephos/<tag>` and no other element. The primary entry point, `@iatec/nephos-angular`, exports `provideNephos`, `withLabels`,
+`NphPlatform` and types, and registers no element. The services have their own: `/router`, `/toast` and `/dialog`.
 
 ```ts
 import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
 import { provideNephos } from '@iatec/nephos-angular';
 ```
 
-There is no barrel: an application that uses `nph-button` does not load `nph-rich-text-editor` and the editor it bundles.
+## Elements
+
+Import the directive of the element in the component that uses it. It gives the inputs and the outputs, and it registers the element:
+
+```ts
+import { Component, signal } from '@angular/core';
+import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+
+@Component({
+  selector: 'app-example',
+  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  template: `
+    <nph-button text="Save" severity="primary" [loading]="saving()" />
+    <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
+  `,
+})
+export class Example {
+  readonly saving = signal(false);
+  readonly bold = signal(false);
+}
+```
+
+- **Inputs** are the properties of the element, with its types: `strictTemplates` rejects a value the element does not take. A boolean input
+  accepts the attribute with no value (`<nph-button disabled />`). An input that is not bound writes nothing, so the default of the element and a static
+  attribute stay.
+- **Outputs** are the `nph-` events, in camelCase: `nph-change` is `(nphChange)`, and `$event` is the `CustomEvent` with its `detail` typed. A native event
+  (`click`, `change`, `input`) stays a native event: `(click)` and `(change)` listen to it as on any element.
+- **`exportAs`** is the name of the element in camelCase (`#toggle="nphTogglebutton"`), and `element` gives the custom element itself.
+- There is **no barrel**: an application that uses `nph-button` does not load the rich text editor and the Lexical it bundles.
+- The elements are used with no `CUSTOM_ELEMENTS_SCHEMA`: the directives declare their tags.
+
+## Forms
+
+An element that takes part in a form has a **control** directive, `Nph<Element>ControlDirective`, in the entry point of the element. It answers to
+`[formField]` (Signal Forms), `formControl`, `formControlName` and `ngModel`; with none of them the plain directive applies. Import the control, and
+the forms directive that goes with it:
+
+```ts
+import { FormField, form, required } from '@angular/forms/signals';
+import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
+
+@Component({
+  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  template: `
+    <nph-field label="E-mail" required [error]="firstError()">
+      <nph-input type="email" [formField]="profile.email" />
+    </nph-field>
+  `,
+})
+export class Profile {
+  readonly model = signal({ email: '' });
+  readonly profile = form(this.model, (path) => required(path.email, { message: 'Enter an e-mail' }));
+  readonly firstError = computed(() => this.profile.email().errors()[0]?.message ?? '');
+}
+```
+
+```html
+<!-- Reactive forms and template-driven forms use the same control directive -->
+<nph-input formControlName="email" />
+<nph-input [(ngModel)]="email" name="email" />
+```
+
+- **Elements with a control:** `nph-input`, `nph-textarea`, `nph-input-otp`, `nph-select`, `nph-combobox`, `nph-multi-combobox`, `nph-tree-select`, `nph-checkbox`,
+  `nph-radio` (a group, see below), `nph-rich-option`, `nph-slider`, `nph-date-picker` and `nph-rich-text-editor`.
+- **The value** rises on `input` when the element fires it and on `change` otherwise, so validation and `dirty` follow what the person types, not the blur. `touched` comes from
+  `focusout`. `nph-checkbox` keeps `checked` as the model, and the `value` it submits is the input `submitValue`.
+- **Range.** `nph-slider` and `nph-date-picker` hold a number or a string in `single` mode and `{ start, end }` in `range` mode, by the `mode` of the element.
+  `nph-multi-combobox` and `nph-tree-select` in `multiple` mode hold a list; the element returns a new copy on every read, so compare by content.
+- **A group of radios** is a directive on the container: `<div nphRadioGroup [formField]="form.plan">` with `nph-radio` inside; the value is the `value` of the checked radio, and `disabled` reaches every radio.
+- **`nph-field` owns `required`, `label` and the message.** The control declares no `invalid` and no `required`, and writes neither: give the message to `nph-field` through `error`, from
+  the state of the field, and the field marks the control as invalid. The application chooses when an error shows (after `touched`, after a save).
+- **`min` and `max`** of `nph-slider` and `nph-date-picker` come from the rules `min()` and `max()` of the field with `[formField]`, and are plain inputs with the other three.
+- **Reset.** With `formControl`, `formControlName` and `ngModel`, `reset()` of the form reaches the element. With `[formField]`, `field.reset()` does, and a `reset` event of the native
+  form reads the element again.
+- **Not controls:** `nph-switch`, `nph-toggle-group` and `nph-togglebutton` get no control. Bind `checked`, `value` or `pressed` and the output of the element by hand. A choice that goes with
+  a submission is `nph-checkbox`.
 
 ## `@defer`
 
@@ -145,3 +279,16 @@ class EditUser { readonly user = inject(NPH_DIALOG_DATA) as User; }
 - **The controller.** `dismiss(data?, role?, id?)`, `getTop()`, `closeAll()`, `opened` (a signal) and `afterAllClosed`. It keeps no stack: a
   second dialog opens over the first and the controller warns in development. When the `injector` given to `create` is destroyed, the dialog
   closes. A destructive confirmation is not a dialog: it waits for `nph-alert-dialog`.
+
+## Limits
+
+- **No server-side rendering or hydration.** The package was proved in an application that renders in the browser; the elements are defined in the browser.
+- **No alert controller.** A destructive confirmation is not a dialog (the sheet of `nph-dialog` says so): there is no `NphAlertController` until `nph-alert-dialog` exists.
+  The proof application confirms moving rows to the trash with `nph-popconfirm`.
+- **Dialog and toast.** The dialog controller keeps no stack and `[(open)]` with `model()` is not offered; the toast controller builds no queue, position or live region (the region does).
+- **Events.** The outputs are typed by the package. With `addEventListener` on the element, only the events that the component declares in `HTMLElementEventMap` are typed; the
+  others are `Event` and need a cast. Prefer the output.
+- **Navigation.** The cancelable `nph-navigate` event on the pieces that draw `href` does not exist; `NphRouterLinks` listens to the click instead.
+- **Form controls.** `nph-switch`, `nph-toggle-group` and `nph-togglebutton` are not form controls. The form controls were proved on Angular 22.3, the floor of the peer range.
+- **No test harnesses, no custom animation, no sheet or card of Ionic.**
+- **Two registries.** The package, `@iatec/nephos` and the Font Awesome Pro packages come from different registries, and each install needs its token.

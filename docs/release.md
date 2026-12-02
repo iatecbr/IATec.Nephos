@@ -1,15 +1,18 @@
-# Release of `@iatec/nephos` (release candidates)
+# Release of `@iatec/nephos` and `@iatec/nephos-angular` (release candidates)
 
 This note has no translations: it is an internal instruction for those who
 maintain the repository, not usage documentation. See [`i18n.md`](i18n.md).
 
 It describes how a release candidate such as `5.0.0-rc.1` reaches the Azure
-Artifacts feed, and how the static Storybook is built for a release. There are
+Artifacts feed, and how the static Storybook is built for a release. Two packages
+are published together, in lockstep (P144 item 7, P146): `@iatec/nephos` and
+`@iatec/nephos-angular`. They have the same version, and the peer dependency of
+the Angular package on `@iatec/nephos` is that exact version. There are
 two pipelines, and they are not tied to each other:
 
 | Pipeline | Definition | What it produces |
 |---|---|---|
-| `iatecbr.IATec.Nephos` (release candidate) | [`../azure-pipelines.yml`](../azure-pipelines.yml) | Builds, tests and publishes `@iatec/nephos` to the feed; the pipeline artifact `npm-package` |
+| `iatecbr.IATec.Nephos` (release candidate) | [`../azure-pipelines.yml`](../azure-pipelines.yml) | Builds, tests and publishes `@iatec/nephos` and `@iatec/nephos-angular` to the feed; the pipeline artifact `npm-package`, with the two tarballs |
 | `iatecbr.IATec.Nephos.Storybook` | [`../azure-pipelines.storybook.yml`](../azure-pipelines.storybook.yml) | Builds the static Storybook; the Build artifact `files` that a release consumes |
 
 ## What the release candidate pipeline does
@@ -19,24 +22,34 @@ The structure follows the reference pipeline of `IATec.Nephos.Blocks.Angular`
 and SonarQube stages. It runs on the self-hosted pool `IATec-Builds-Agents-Linux`.
 
 1. **Build**: installs dependencies, checks the generated tokens are committed
-   and runs `build:lib`, `test:package` and `pack:check`. On a tag build it
-   asserts that the tag is `v<package.json version>`, read from
-   `packages/web-components/package.json`. It ends with
-   `npm pack -w @iatec/nephos` and publishes the tarball as the pipeline artifact `npm-package`. It does
+   and runs `build:lib`, `test:package` and `pack:check`. Then it checks the Angular
+   package: `generate:check` (the committed directives equal what the generator writes),
+   `build:angular` and `pack:check` on its output folder. The version guard runs
+   `npm run version:check` (both packages at the same version, the peer exact) and, on a tag
+   build, asserts that the tag is `v<package.json version>`, read from
+   `packages/web-components/package.json`. It ends with `npm pack -w @iatec/nephos` and
+   `npm pack ./packages/angular/dist/nephos-angular`, and publishes the two tarballs as the
+   pipeline artifact `npm-package`; it fails if there are not exactly two. The Angular package is
+   packed from the output folder of `ng-packagr`, never from `packages/angular`, and the proof
+   application `apps/angular-poc` is never packed. It does
    not build Storybook (see [The Storybook pipeline](#the-storybook-pipeline)).
 2. **Test** (in parallel with Build): typecheck, `test:naming`,
-   `test:operacao`, `test:i18n`, `test:spelling` and the browser tests (Playwright Chromium).
+   `test:operacao`, `test:i18n`, `test:spelling`, `version:check` and the browser tests (Playwright
+   Chromium), and `test:angular`, which builds and tests the Angular package in the same job.
 3. **Publish** (tag builds, or a manual run with `publish: true`; never on a
    pull request): a plain job, with no Azure DevOps environment and no
    approval step, so pushing a `v5.*` tag is the release decision. Its
    credentials come from the variable group `nuget-credentials`, like the other
-   stages. It publishes the **tarball validated in Build** with
+   stages. It publishes the **tarballs validated in Build** with
    `npm publish --ignore-scripts` (Build already ran `test:package` and
    `pack:check`, and the Publish job has no `dist/` for the `prepublishOnly`
-   hook). The dist-tag comes from the version: `-rc.N`
+   hook). It resolves the two tarballs by name, and refuses a pair whose versions
+   differ or whose Angular peer is not the version of `@iatec/nephos`. The dist-tag comes
+   from the version: `-rc.N`
    goes to `rc`, a stable version goes to `latest`, any other prerelease is
-   refused. It fails before publishing if that version already exists in the
-   feed.
+   refused. It fails before publishing anything if either version already exists in the
+   feed. It publishes `@iatec/nephos` first and `@iatec/nephos-angular` second, with the same
+   dist-tag.
 
 The release candidate pipeline depends on the package configuration from PR #89
 (`feat/npm-package-rc1`): `name`, `version`, `build:lib`, `test:package`,
@@ -156,11 +169,13 @@ pipeline file.
 Azure Artifacts versions are **immutable**: a published version can never be
 replaced, so every attempt needs a new `rc.N`.
 
-1. Open a PR to `v/5.0.0` that bumps the version of `@iatec/nephos` to
+1. Open a PR to `v/5.0.0` that bumps the version of both packages to
    `5.0.0-rc.N`. From the root, `npm run version:rc` moves `rc.N` to the next
-   number in `packages/web-components/package.json` and in
-   `package-lock.json`, with no Git tag; every package of the repository
-   follows that version (lockstep). Copilot reviews it and Elvys or Helielton
+   number in `packages/web-components/package.json`, then
+   `scripts/version-lockstep.mjs` gives `packages/angular/package.json` the same
+   version and the same exact peer on `@iatec/nephos`, and writes the three values in
+   `package-lock.json`, with no Git tag (lockstep). `npm run version:check` says whether
+   they agree. The private packages are not published and do not take part. Copilot reviews it and Elvys or Helielton
    merges it.
 2. After the merge, tag the **merge commit** and push the tag:
 
@@ -172,18 +187,24 @@ replaced, so every attempt needs a new `rc.N`.
 
 3. The pipeline starts on the tag. Build and Test run, and Publish follows
    without an approval step when both pass.
-4. Check the version in the feed (`npm view @iatec/nephos@5.0.0-rc.N --registry
-   <feed>`, with a feed token) and install it in a scratch project.
+4. Check the two versions in the feed (`npm view @iatec/nephos@5.0.0-rc.N --registry
+   <feed>` and the same for `@iatec/nephos-angular`, with a feed token) and install them in a scratch
+   project.
 
 The feed has `latest` on `5.0.0-rc.1`: the registry gives `latest` to the first
 version ever published of a package, whatever `--tag` says (the pipeline ran
 `npm publish --tag rc`). Later release candidates go only to `rc`, so
 `latest` stays on `rc.1` until a stable version is published. Install a
-candidate with its exact version or with `@rc`, never without a tag.
+candidate with its exact version or with `@rc`, never without a tag. The first publication of
+`@iatec/nephos-angular` is expected to take `latest` the same way (P75, annotation of 07/11/2026); check
+`npm view @iatec/nephos-angular dist-tags` after it and record the result here.
 
 If Build fails on the version guard, the tag does not match
 `packages/web-components/package.json`: fix the version through a PR and tag again with the right name.
 If Publish says the version already exists, bump to the next `rc.N`.
+
+If the publication of `@iatec/nephos` succeeds and the one of `@iatec/nephos-angular` fails, the first
+version stays in the feed: a rerun fails on it, on purpose. Bump to the next `rc.N` for both packages.
 
 To rerun without a new tag, use **Run pipeline** on the tag (or on `v/5.0.0`)
 and set `publish` to true. A rerun of an already published version fails on

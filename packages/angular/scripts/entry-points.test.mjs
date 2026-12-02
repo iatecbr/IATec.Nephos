@@ -122,3 +122,70 @@ describe('the entry points of the output folder', () => {
     assert.ok(!matches('./fesm2022/iatec-nephos-angular.mjs'));
   });
 });
+
+describe('the package that is published (DSA-160)', () => {
+  /* What `npm pack ./dist/nephos-angular` ships is this folder, and the pipeline publishes that tarball. */
+  const core = JSON.parse(read(packageRoot, '..', 'web-components', 'package.json'));
+  const source = JSON.parse(read(packageRoot, 'package.json'));
+
+  it('has the name, the version and the exact peer of the lockstep with @iatec/nephos', () => {
+    assert.equal(manifest.name, '@iatec/nephos-angular');
+    assert.equal(manifest.version, core.version);
+    assert.equal(manifest.peerDependencies['@iatec/nephos'], core.version, 'a range would let a consumer mix release candidates');
+  });
+
+  it('is published to the same feed and under the same tag as @iatec/nephos', () => {
+    assert.deepEqual(manifest.publishConfig, core.publishConfig);
+    assert.equal(manifest.publishConfig.tag, 'rc');
+  });
+
+  it('carries the README and the LICENSE, and the sources of the build do not leave it', () => {
+    for (const file of ['README.md', 'LICENSE']) assert.ok(existsSync(join(built, file)), `${file} is not in the output folder`);
+    assert.equal(read(built, 'LICENSE'), read(packageRoot, '..', '..', 'LICENSE'));
+    assert.equal(read(built, 'README.md'), read(packageRoot, 'README.md'));
+    assert.equal(manifest.scripts, undefined, 'the scripts of the source package would run in the consumer');
+    assert.equal(manifest.devDependencies, undefined);
+    assert.equal(manifest.private, undefined);
+  });
+
+  it('declares the same peers as the source, and no dependency', () => {
+    assert.deepEqual(manifest.peerDependencies, source.peerDependencies);
+    assert.equal(manifest.dependencies, undefined, 'the package has only peers (P146 item 3)');
+  });
+});
+
+describe('the import lines of the documentation (DSA-160)', () => {
+  const repositoryRoot = join(packageRoot, '..', '..');
+  const documents = ['docs/consuming.md', 'docs/consuming.pt-BR.md', 'docs/consuming.es.md', 'packages/angular/README.md'];
+  const importLine = /import\s+(?:type\s+)?(?:\{([^}]*)\}|\*\s+as\s+\w+|\w+)?\s*(?:from\s+)?['"](@iatec\/nephos-angular(?:\/[^'"]*)?)['"]/g;
+
+  /** Whether the declaration file of an entry point exports `name`, as a declaration or in its `export { }` list. */
+  function exportsName(declarations, name) {
+    const declared = new RegExp(`^export (?:declare )?(?:abstract )?(?:class|function|const|interface|type|enum) ${name}\\b`, 'm');
+    const listed = [...declarations.matchAll(/^export (?:type )?\{([^}]*)\}/gm)].some((match) =>
+      match[1].split(',').some((entry) => entry.trim().split(/\s+as\s+/).pop() === name),
+    );
+    return declared.test(declarations) || listed;
+  }
+
+  for (const document of documents) {
+    it(`${document} imports only entry points that exist, and only names they export`, () => {
+      const text = read(repositoryRoot, document);
+      let lines = 0;
+      for (const match of text.matchAll(importLine)) {
+        lines += 1;
+        const specifier = match[2];
+        const subpath = specifier === '@iatec/nephos-angular' ? '.' : `./${specifier.slice('@iatec/nephos-angular/'.length)}`;
+        /* `<tag>` is the placeholder of a sentence about every element, not an import. */
+        if (subpath.includes('<')) continue;
+        const entry = manifest.exports[subpath];
+        assert.ok(entry !== undefined, `${document}: "${specifier}" is not an entry point of the package`);
+        const declarations = read(built, entry.types);
+        for (const name of (match[1] ?? '').split(',').map((entry) => entry.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean)) {
+          assert.ok(exportsName(declarations, name), `${document}: "${specifier}" does not export ${name}`);
+        }
+      }
+      assert.ok(lines > 0, `${document} shows no import of the package`);
+    });
+  }
+});

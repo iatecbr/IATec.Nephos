@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=6f345fcc6520b835c2a532f845fcf452bb3d59794fc99cb452d557484c1d277b | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=b53c622c5992968766bf53a17cbf62c6bdbde0b0525d2167fa4e496b15d3aa8e | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -8,8 +8,9 @@
 > fonte em inglês, [`consuming.md`](consuming.md), prevalece o inglês.
 
 Como uma aplicação instala e usa o `@iatec/nephos`, o pacote dos Web Components do
-Nephos. A decisão por trás dele é a **P75**, em
-[`decisoes-tecnicas.md`](decisoes-tecnicas.md), que existe apenas em inglês.
+Nephos, e o `@iatec/nephos-angular`, o seu pacote Angular. As decisões por trás deles
+são a **P75** e a **P146**, em [`decisoes-tecnicas.md`](decisoes-tecnicas.md), que
+existe apenas em inglês.
 
 > **Release candidate.** O pacote é publicado como `5.0.0-rc.N` sob a tag npm `rc`,
 > em um feed privado; a pipeline nunca o publica sob `latest`. Instale-o pela versão
@@ -18,9 +19,11 @@ Nephos. A decisão por trás dele é a **P75**, em
 
 ## O que o pacote é
 
-Custom elements, escritos em Lit, com o prefixo `nph-`. **Não há wrapper de React,
-Vue, Angular ou Blazor**: todo framework usa o elemento diretamente. O pacote traz o
-JavaScript de cada componente, as declarações TypeScript, um Custom Elements Manifest
+Custom elements, escritos em Lit, com o prefixo `nph-`. React, Vue e Blazor usam
+o elemento diretamente. O Angular tem um pacote próprio, o `@iatec/nephos-angular`,
+que adapta os elementos ao Angular (inputs e outputs tipados, formulários, rotas,
+toasts e diálogos) e não tem markup nem CSS próprios; veja [Angular](#angular).
+O pacote traz o JavaScript de cada componente, as declarações TypeScript, um Custom Elements Manifest
 (`custom-elements.json`), a folha de estilo dos tokens e a da barra de rolagem nativa.
 
 | Importação | O que entrega |
@@ -39,8 +42,8 @@ exporta. A lista de componentes, com suas propriedades, está em
 
 O pacote e seus peers vêm de dois registries, e cada um exige um token:
 
-- `@iatec/nephos` está no feed `IATec.Community` do Azure DevOps Artifacts. Peça
-  acesso ao feed ao time.
+- `@iatec/nephos` e `@iatec/nephos-angular` estão no feed `IATec.Community` do
+  Azure DevOps Artifacts. Peça acesso ao feed ao time.
 - `@fortawesome/pro-*` é o **Font Awesome Pro**. **Todo consumidor, e toda CI que
   instala o pacote, precisa de um token npm do Font Awesome Pro.** A licença fica com
   quem instala.
@@ -120,8 +123,161 @@ Toda tag está declarada em `HTMLElementTagNameMap`, então `createElement` e
 
 ## Angular
 
-Angular 17 ou superior, com o application builder (esbuild). O Angular não conhece as
-tags `nph-*`, então o componente que as usa opta por custom elements.
+Use o `@iatec/nephos-angular`, que exige Angular 22.3 ou superior. Ele adapta os custom elements do `@iatec/nephos` ao Angular e é publicado
+no mesmo feed e sob a mesma tag `rc`, **em lockstep**: os dois pacotes têm a mesma versão, e o pacote Angular tem uma peer dependency exata
+do `@iatec/nephos`. A referência completa é o README do pacote, [`packages/angular/README.md`](../packages/angular/README.md); esta
+seção é a porta de entrada.
+
+### Instalação
+
+Configure os registries e os tokens como em [Instalação](#instalação), e então instale os dois pacotes na mesma release candidate, com as peers:
+
+```bash
+npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
+```
+
+`@angular/core`, `common`, `forms` e `router`, `@angular/cdk` e `rxjs` também são peer dependencies. Carregue os tokens no `angular.json`,
+em `projects.<app>.architect.build.options`. O Font Awesome publica cada ícone como um arquivo CommonJS, e o build avisa de cada um deles
+(P75, "Known limit"): liste os dois pacotes em `allowedCommonJsDependencies` para silenciar.
+
+```json
+"allowedCommonJsDependencies": ["@fortawesome/pro-light-svg-icons", "@fortawesome/pro-solid-svg-icons"],
+"styles": [
+  "node_modules/@iatec/nephos/dist/tokens.css",
+  "node_modules/@iatec/nephos/dist/scrollbar.css",
+  "src/styles.css"
+]
+```
+
+### Configuração
+
+O `provideNephos` recebe suas features como o `provideRouter` recebe as dele. Os componentes não escrevem palavra nenhuma, então a aplicação entrega os textos de que os serviços precisam.
+
+```ts
+// src/app/app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideNephos, withLabels } from '@iatec/nephos-angular';
+import { withDialogDefaults } from '@iatec/nephos-angular/dialog';
+import { withRouterIntegration } from '@iatec/nephos-angular/router';
+import { withToasts } from '@iatec/nephos-angular/toast';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideNephos(
+      withLabels({ closeLabel: 'Close', toastRegionLabel: 'Notifications' }),
+      withDialogDefaults({ size: 'md' }),
+      withToasts(),
+      withRouterIntegration(),
+    ),
+  ],
+};
+```
+
+Uma feature informada duas vezes lança erro, e um serviço chamado sem a sua feature falha em desenvolvimento com uma mensagem que diz o que falta.
+
+### Elementos
+
+Cada elemento tem o seu ponto de entrada, `@iatec/nephos-angular/<tag>`. Importe a diretiva dele no componente que usa o elemento: ela dá
+inputs e outputs tipados e registra o elemento, e o componente não precisa de `CUSTOM_ELEMENTS_SCHEMA`. O ponto de entrada principal não registra elemento nenhum, e
+não há barrel, então a aplicação carrega só o que importa.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+
+@Component({
+  selector: 'app-example',
+  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  template: `
+    <nph-button text="Save" severity="primary" />
+    <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
+  `,
+})
+export class ExampleComponent {
+  readonly bold = signal(false);
+}
+```
+
+Um input é uma propriedade do elemento, com o seu tipo, então o `strictTemplates` recusa um valor que o elemento não aceita. Um output é um evento `nph-` em
+camelCase (`nph-change` é `(nphChange)`) com o `detail` tipado; um evento nativo como `click` continua sendo um evento nativo. Um input que não está ligado não escreve
+nada, então o padrão do elemento permanece. Com `addEventListener` no elemento, só os eventos que o componente declara em
+`HTMLElementEventMap` são tipados, então use o output.
+
+### Formulários
+
+Um elemento que participa de um formulário tem uma diretiva de controle, `Nph<Elemento>ControlDirective`, que responde a `[formField]` (Signal Forms), `formControl`,
+`formControlName` e `ngModel`:
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+import { FormField, form, required } from '@angular/forms/signals';
+import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
+
+@Component({
+  selector: 'app-profile',
+  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  template: `
+    <nph-field label="E-mail" required [error]="message()">
+      <nph-input type="email" [formField]="profile.email" />
+    </nph-field>
+  `,
+})
+export class ProfileComponent {
+  readonly model = signal({ email: '' });
+  readonly profile = form(this.model, (path) => required(path.email, { message: 'Enter an e-mail' }));
+  readonly message = computed(() => (this.profile.email().touched() ? (this.profile.email().errors()[0]?.message ?? '') : ''));
+}
+```
+
+`<nph-input formControlName="email" />` e `<nph-input [(ngModel)]="email" name="email" />` usam a mesma diretiva. O `nph-field` é dono de `required`, do rótulo e da
+mensagem: o controle nunca escreve `invalid`, então entregue a mensagem ao `nph-field` a partir do estado do campo. `nph-switch`, `nph-toggle-group` e
+`nph-togglebutton` não são controles de formulário: ligue-os à mão, ou use o `nph-checkbox` para uma escolha que vai junto com o envio. O README do pacote lista todos os controles, os
+casos de intervalo e de grupo e o reset.
+
+### Rotas
+
+O `routerLink`, o `routerLinkActive` e o `isActive()` nativos são o caminho para usar rotas. `nph-card` e `nph-hover-card` aceitam um `routerLink`. `nph-sidebar`, `nph-breadcrumb`
+e `nph-navigation-menu` desenham os links a partir de dados, então ative o `withRouterIntegration()` (acima): o clique passa então por `router.navigateByUrl`, com guards e resolvers, e a página
+não recarrega. Adicione o atributo `nphRouterLinks` a uma tabela para as células de link. Importe a diretiva de um elemento antes de criar um `routerLink` nele, ou o link
+não é desenhado como link; o README explica o porquê.
+
+### Toasts e diálogos
+
+```ts
+import { inject } from '@angular/core';
+import { NphDialogController } from '@iatec/nephos-angular/dialog';
+import { NphToastController } from '@iatec/nephos-angular/toast';
+
+const dialog = await inject(NphDialogController).create({ component: EditUser, heading: 'Edit user', data: user });
+await dialog.present();
+const { data, role } = await dialog.onDidDismiss();
+
+const toast = await inject(NphToastController).create({ description: 'User saved', severity: 'success' });
+await toast.present();
+```
+
+O diálogo precisa de um rótulo de fechar (`withLabels({ closeLabel })`, `withDialogDefaults` ou as opções), e o toast também. `nph-dialog` e `nph-toast-region` são carregados quando o controller é usado.
+As opções, o `canDismiss`, o rodapé e o resultado estão no README.
+
+### Carregar sob demanda
+
+Um componente em um bloco `@defer`, ou atrás de `loadComponent`, leva os seus elementos junto: importe a diretiva nesse componente, e o elemento é registrado quando o
+bloco carrega, não com a primeira tela.
+
+### Limites
+
+Sem renderização no servidor nem hidratação. Sem controller de alerta: uma confirmação destrutiva espera o `nph-alert-dialog`. O controller de diálogo não mantém pilha, e o de toast não monta
+fila. A API ainda pode mudar entre release candidates.
+
+### Sem o pacote
+
+Os custom elements funcionam no Angular sem o `@iatec/nephos-angular`. Angular 17 ou superior, com o application builder (esbuild). O Angular não conhece as tags `nph-*`,
+então o componente que as usa opta por custom elements. Prefira o pacote: este caminho não tem tipos para inputs e outputs, nem integração com formulários ou rotas.
 
 ```ts
 // src/main.ts: registre os componentes uma vez
@@ -152,17 +308,7 @@ export class ExampleComponent {
 }
 ```
 
-Carregue os tokens no `angular.json`, em `projects.<app>.architect.build.options`:
-
-```json
-"styles": [
-  "node_modules/@iatec/nephos/dist/tokens.css",
-  "node_modules/@iatec/nephos/dist/scrollbar.css",
-  "src/styles.css"
-]
-```
-
-O `nph-empty` carrega as duas ilustrações dentro do próprio JavaScript, como data URIs. Não há nada para copiar: nem glob de assets no `angular.json`, nem caminho base para definir, e uma aplicação publicada num subdiretório, como `--base-href /my-app/`, também as mostra.
+Carregue os tokens no `angular.json` como acima. O `nph-empty` carrega as duas ilustrações dentro do próprio JavaScript, como data URIs. Não há nada para copiar: nem glob de assets no `angular.json`, nem caminho base para definir, e uma aplicação publicada num subdiretório, como `--base-href /my-app/`, também as mostra.
 Defina uma propriedade no template com `[prop]`: `<nph-button [text]="label">`
 define a propriedade, `text="..."` define o atributo. Os dois funcionam.
 

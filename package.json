@@ -29,7 +29,8 @@
     "i18n:update": "node scripts/test-i18n.mjs --update",
     "test:package": "npm run test:package -w @iatec/nephos",
     "pack:check": "npm run pack:check -w @iatec/nephos",
-    "version:rc": "npm version prerelease --preid rc -w @iatec/nephos --no-git-tag-version"
+    "version:rc": "npm version prerelease --preid rc -w @iatec/nephos --no-git-tag-version --workspaces-update=false && node scripts/version-lockstep.mjs",
+    "version:check": "node scripts/version-lockstep.mjs --check"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",

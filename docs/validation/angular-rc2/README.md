@@ -22,6 +22,18 @@ re-ranked.
   come from Figma, through Claude in Figma).
 - **Evidence is not in this repository** (see [Evidence](#evidence)).
 
+## Resolved findings
+
+Two findings of the triage are closed by `@iatec/nephos-angular`. The raw files and `triage.md` are not rewritten: this table is the record of the resolution.
+
+| Finding | What was found | Resolved on | Owner | Evidence |
+|---|---|---|---|---|
+| `B-19` (row `P0#1`) | No integration with Angular Forms: `NG01203` in development and a `TypeError` in a production build on a form control. | 2026-12-02 | `helielton` | The form controls of every element of form, in `[formField]`, `formControl`, `formControlName` and `ngModel`: [`DSA-144`](../../operacao/evidencias/DSA-144/spike-2026-12-01.md) (the decision), [`DSA-148`](../../operacao/evidencias/DSA-148/review-and-merge-2026-12-01.md) (the controls), and the install of the packed tarball in a clean application, in [`DSA-160`](../../operacao/evidencias/DSA-160/clean-install-2026-12-02.md) |
+| `P0#4` | `href` of the navigation pieces reloads the page in the Angular Router. | 2026-12-02 | `helielton` | `withRouterIntegration()`, `NphRouterLinks` and `injectRouterHref()`: [`DSA-151`](../../operacao/evidencias/DSA-151/review-and-merge-2026-12-02.md), and a click on a link of `nph-navigation-menu` with no page reload in the clean application of [`DSA-160`](../../operacao/evidencias/DSA-160/clean-install-2026-12-02.md) |
+
+Resolved in the repository, with the package proved by its tests and by the install of its tarball. A team gets it from the feed with the first release
+candidate that carries `@iatec/nephos-angular`, which the tag pipeline publishes (`docs/release.md`).
+
 ## Files
 
 | File | What it holds |

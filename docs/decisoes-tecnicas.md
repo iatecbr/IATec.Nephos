@@ -1790,6 +1790,12 @@ custom elements only, with no wrapper. A framework package, later, is a separate
 `@iatec/nephos-<framework>`, that only exposes these custom elements to its framework; P144
 creates none.
 
+**Annotation of 02/12/2026 (DSA-160).** The sentence of item 4, "There is no React, Vue, Angular or Blazor wrapper", is superseded for
+Angular: P146 creates `@iatec/nephos-angular`, a separate package that only exposes these custom elements to Angular, and `DSA-160`
+publishes it. `@iatec/nephos` itself still ships custom elements only, with no wrapper, and there is still no React, Vue or Blazor
+package. The text of item 4 stays as it was written. Item 2 holds for both packages: the same feed, the same `rc` tag, and the pipeline
+publishes them together, in lockstep (see the amendment of 02/12/2026 of P146).
+
 **Status.** Approved by Elvys on 19/10/2026. It amends P70, which Indiane adopted on
 15/10/2026: her confirmation is requested in the review of the pull request that brings
 this decision. Reviewed in that pull request; the merge is the approval.
@@ -11175,6 +11181,39 @@ decisions it left open. The spike is not rewritten.
    repository, because inside `packages/angular` the name of the package resolves to its own sources through `exports`.
 
 **Status.** Brought by `DSA-149` on 02/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+
+**Amendment of 02/12/2026 (DSA-160): the version, the publication and the guide.** `DSA-160` takes what the first decision left out of
+scope, "publishing the package, the version script and the pipeline of publication".
+1. **Lockstep.** `@iatec/nephos` and `@iatec/nephos-angular` have the same version, and the peer dependency of the Angular package on
+   `@iatec/nephos` is that exact version (item 3), so a consumer never installs the two at different release candidates. `npm run version:rc`
+   moves `@iatec/nephos` with `npm version` (`--workspaces-update=false`: the exact peer still names the old version at that
+   moment, and the default update looks it up in the registry and fails with 404) and then runs `scripts/version-lockstep.mjs`, which
+   writes the version and the peer in `packages/angular/package.json` and the three values in `package-lock.json`. `npm run version:check`
+   (`--check`) fails when they differ, and runs in the Test job and in the version guard of Build. The script is the file this decision
+   adds to `scripts/`; it has a `--self-test`. The private packages `@iatec/nephos-behaviors` and `@iatec/nephos-angular-poc` are not published
+   and do not take part.
+2. **What is packed.** `@iatec/nephos-angular` is packed from the output folder of `ng-packagr`, `packages/angular/dist/nephos-angular`,
+   with `npm pack ./packages/angular/dist/nephos-angular`, and never from `packages/angular`, whose `exports` point to TypeScript. The
+   output folder carries the README (`ng-package.json` `assets`), the LICENSE (`postbuild`), the `publishConfig` (the registry and the `rc`
+   tag, the same as `@iatec/nephos`) and only peers. `scripts/entry-points.test.mjs` proves each of these. A `prepack` in the source package
+   would not run on the output folder, so there is none. The proof application `apps/angular-poc` is private and is never packed or published.
+3. **The pipeline.** Build runs `generate:check`, `build:angular` and `pack:check` for the Angular package, packs the two tarballs into the
+   artifact `npm-package` and fails if there are not exactly two. Test keeps `test:angular`. Publish resolves both tarballs by name, refuses
+   a pair whose versions or peer differ, refuses a prerelease that is not `-rc.N`, and refuses to start if either version already exists in
+   the feed; then it publishes `@iatec/nephos` first and `@iatec/nephos-angular` second, both with the same dist-tag. If the second publish
+   fails after the first succeeded, the first version stays in the feed (Azure Artifacts versions are immutable), and the next `rc.N` is the
+   fix, as for any failed release. The generated directives are checked against the generator in Build, before the package is packed.
+4. **`latest`.** The registry gives `latest` to the first version ever published of a package, whatever `--tag` says (the annotation of
+   07/11/2026 of P75). `@iatec/nephos-angular` is expected to behave the same on its first publication; this is checked in the feed after it
+   and recorded in `docs/release.md`.
+5. **The guide.** The Angular section of `docs/consuming.md` and its translations, and `packages/angular/README.md`, replace the guidance to use
+   `CUSTOM_ELEMENTS_SCHEMA`, which stays as the way to use the elements without the package. `docs/consuming.md` described every component event as
+   declared in `HTMLElementEventMap`, which is not true of every element: the finding is a note for the owners,
+   `docs/validation/angular-poc/events-outside-the-event-map.md`, and the guide uses the outputs that the package types.
+6. **The findings.** B-19 and P0#4 of the rc.2 validation are recorded as resolved in `docs/validation/angular-rc2/README.md`, with the
+   date, the owner and the evidence; `triage.md` receives only a note of supersession.
+
+**Status.** Brought by `DSA-160` on 02/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 
