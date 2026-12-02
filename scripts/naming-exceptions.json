@@ -11,13 +11,17 @@
     "class": "ui-text",
     "names": [
       "Abrir",
+      "Concluído",
       "Configurações",
+      "Conversão",
+      "Diferença",
       "Fechar",
       "Início",
       "Navegar",
       "Notificações",
       "Painel",
       "Pedidos",
+      "Pendente",
       "Perfil",
       "Sair"
     ]
