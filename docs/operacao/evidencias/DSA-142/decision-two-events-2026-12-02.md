@@ -1,6 +1,6 @@
-# DSA-142 — decision of PD1: two events, with the names of Ionic, 2026-12-02
+# DSA-142 — decision of PD1 and PD2: two events, with the names of Ionic, and their detail, 2026-12-02
 
-Recorded by Kiro, the agent Helielton operates, from the answer of Helielton in the session of 2026-12-02. Helielton is a code owner next to Elvys (P144, "Code owners"):
+Recorded by Kiro, the agent Helielton operates, from the answers of Helielton in the session of 2026-12-02 (PD1, then PD2 with "sim" to the proposal). Helielton is a code owner next to Elvys (P144, "Code owners"):
 either of them decides the shape of an event of a component.
 
 ## What was decided
@@ -19,9 +19,13 @@ The recommended option, `nph-open-change` with `detail { open, source }`, had on
 two events of Ionic double the surface and break that pattern. The choice was made knowing it; the gain is that the name says the moment, as in the controller of
 Ionic that `NphDialogController` follows, and the Angular package needs no `if (open)` on a single event.
 
+## The detail (PD2), confirmed
+| Event | `detail` |
+|---|---|
+| `nph-did-present` | none |
+| `nph-did-dismiss` | `{ source }`: `escape`, `close-button` or `backdrop` when the person asked (the origin of `nph-close`), `none` when the code changed `open` |
+
 ## What stays open
-- **The `detail` of the two events** was not decided. It becomes PD2 of the task, with a proposal: `nph-did-present` with no `detail`, and `nph-did-dismiss` with
-  `detail { source }`, where `source` is the origin of `nph-close` when the person asked (`escape`, `close-button`, `backdrop`) and `none` when the code did.
 - **The documentation gate.** B1 stands: the acceptance of Indiane that the documentation of `nph-dialog` (DSA-44) covers the events, or of the documentation of
-  the events, is not recorded. The code of the component does not start before it (`AGENTS.md`, "The order of a component").
+  the events, is not recorded. The code of the component does not start before it (`AGENTS.md`, "The order of a component"). No pending decision is left on the task.
 - The decision record of the next free P number is written by the pull request that implements the events, as the task says.
