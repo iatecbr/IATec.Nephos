@@ -9,6 +9,7 @@
   "exports": {
     ".": "./src/public-api.ts",
     "./router": "./router/router.ts",
+    "./toast": "./toast/toast.ts",
     "./nph-accordion": "./nph-accordion/nph-accordion.directive.ts",
     "./nph-accordion-item": "./nph-accordion-item/nph-accordion-item.directive.ts",
     "./nph-avatar": "./nph-avatar/nph-avatar.directive.ts",

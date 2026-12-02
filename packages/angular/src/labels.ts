@@ -21,15 +21,19 @@ export function withLabels(labels: NphLabels): NephosFeature<'labels'> {
 }
 
 /**
- * The label a service needs, read in an injection context. In development, a missing or empty label throws with a
+ * The label a service needs, read from the labels already injected. In development, a missing or empty label throws with a
  * message that names the text and the service; in production it is an empty string, as the components take it.
  */
-export function injectLabel(name: keyof NphLabels, service: string): string {
-  const value = inject(NPH_LABELS, { optional: true })?.[name]?.trim() ?? '';
+export function readLabel(labels: NphLabels | null, name: keyof NphLabels, service: string): string {
+  const value = labels?.[name]?.trim() ?? '';
   if (value === '' && isDevMode()) {
     throw new Error(
       `[@iatec/nephos-angular] ${service} needs the label "${name}". Add provideNephos(withLabels({ ${name}: '...' })) to the providers of the application.`,
     );
   }
   return value;
+}
+/** The label a service needs, read in an injection context: see `readLabel`. */
+export function injectLabel(name: keyof NphLabels, service: string): string {
+  return readLabel(inject(NPH_LABELS, { optional: true }), name, service);
 }

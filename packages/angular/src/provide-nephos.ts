@@ -1,4 +1,6 @@
 import { makeEnvironmentProviders, type EnvironmentProviders, type Provider } from '@angular/core';
+/** What a feature gives: providers, and environment providers such as `provideEnvironmentInitializer`. */
+export type NephosFeatureProvider = Provider | EnvironmentProviders;
 
 /**
  * The kinds of feature of `provideNephos`. Each later feature lives in the entry point of its service, so an
@@ -10,13 +12,13 @@ export type NephosFeatureKind = 'labels' | 'dialog-defaults' | 'toasts' | 'route
 /** One feature of `provideNephos`, built with `makeNephosFeature`. */
 export interface NephosFeature<Kind extends NephosFeatureKind = NephosFeatureKind> {
   readonly kind: Kind;
-  readonly providers: readonly Provider[];
+  readonly providers: readonly NephosFeatureProvider[];
 }
 
 /** Builds a feature. Used by the `with...` functions of this package; an application calls those instead. */
 export function makeNephosFeature<Kind extends NephosFeatureKind>(
   kind: Kind,
-  providers: readonly Provider[],
+  providers: readonly NephosFeatureProvider[],
 ): NephosFeature<Kind> {
   return { kind, providers };
 }
