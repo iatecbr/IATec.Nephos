@@ -14,4 +14,5 @@ application that installed it would, so a build of the package comes first.
 
 - `src/app/core/messages/messages.pt-BR.ts` is the only file with words of the interface; every other name in the code is English.
 - The shell has `nph-sidebar` (the mobile mode when `NphPlatform.compact()`), `nph-breadcrumb` from the `title` of the routes, `nph-command` and the user menu.
-- The three pages (`/dashboard`, `/orders`, `/settings`) are empty for now: DSA-156 to DSA-158 build them.
+- `/dashboard` (DSA-156) and `/orders` (DSA-157) are built; `/settings` is empty for now and DSA-158 builds it.
+- `/orders` lists orders with filters, sorting, selection and paging, creates and edits an order in a dialog opened by `NphDialogController` with a Signal Forms form, moves the selected orders to the trash after an `nph-popconfirm`, and tells each result in a toast. The in-memory data is `ORDERS_SOURCE`; a test gives its own.
