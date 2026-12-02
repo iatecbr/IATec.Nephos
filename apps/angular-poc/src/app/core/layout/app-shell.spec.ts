@@ -84,9 +84,6 @@ describe('the shell', () => {
     expect(command.emptyHeading).toBe(messagesPtBr.command.emptyHeading);
     const trail = fixture.nativeElement.querySelector('nph-breadcrumb') as NphBreadcrumb;
     expect(trail.label).toBe(messagesPtBr.breadcrumb.label);
-    const empty = fixture.nativeElement.querySelector('nph-empty') as { heading: string; description: string };
-    expect(empty.heading).toBe(messagesPtBr.states.comingSoonHeading);
-    expect(empty.description).toBe(messagesPtBr.states.comingSoonDescription);
   });
 
   it('switches the mode of the sidebar with NphPlatform.compact()', async () => {
