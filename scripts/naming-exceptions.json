@@ -7,6 +7,29 @@
     ]
   },
   {
+    "file": "apps/angular-poc/src/app/core/messages/messages.pt-BR.ts",
+    "class": "ui-text",
+    "names": [
+      "Abrir",
+      "Configurações",
+      "Fechar",
+      "Início",
+      "Navegar",
+      "Notificações",
+      "Painel",
+      "Pedidos",
+      "Perfil",
+      "Sair"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/index.html",
+    "class": "token-schema",
+    "names": [
+      "sistemas"
+    ]
+  },
+  {
     "file": "package.json",
     "class": "cli",
     "names": [

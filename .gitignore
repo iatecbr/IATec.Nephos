@@ -8,6 +8,9 @@ npm-debug.log
 
 # Saida de build
 /packages/*/dist
+/apps/*/dist
+/apps/*/.angular
+/apps/*/out-tsc
 # Copies of the root README files and LICENSE that the package prepack writes and postpack removes
 /packages/*/README.md
 /packages/*/README.*.md
