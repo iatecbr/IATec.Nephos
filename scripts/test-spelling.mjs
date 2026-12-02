@@ -9,7 +9,12 @@
  * stay out, while the text of a template literal, of a json block of a task
  * and of a design.md list item with a space stays in.
  *
- * Then it runs cspell over the repository and exits with its code.
+ * Second, it guards the time: each SLOW_PROBE is a long line built to make a pattern backtrack (many
+ * commas, backticks, brackets), fed under a path whose overrides apply to it, and it must finish within
+ * PROBE_TIMEOUT_MS. A pattern whose time grows with the number of commas once made the run never end
+ * (line 312 of design.md, 43 commas); this probe names the path before the repository run hangs.
+ *
+ * Then it runs cspell over the repository, within RUN_TIMEOUT_MS, and exits with its code.
  *
  * Run with: npm run test:spelling
  */
@@ -169,10 +174,24 @@ const PROBES = [
       "  lista: [progresso, 'girador', \"opacidade\"]\n  grade: { margem: 16, estilo_figma: grid/compact }\n",
   },
 ];
-/* cspell:enable */
 
-function cspell(args, input) {
-  return spawnSync(process.execPath, [entry, ...args], { cwd: root, input, encoding: 'utf8' });
+/* Long lines that make a backtracking pattern explode, under the path whose overrides they reach. */
+const SLOW_PROBES = [
+  { name: 'design.md quoted value with many commas', path: 'design.md', text: `x:\n  use: "${'word, '.repeat(80)}end."\n` },
+  { name: 'design.md flow list with many items', path: 'design.md', text: `x:\n  use_em: [${'a phrase, '.repeat(80)}end]\n` },
+  { name: 'design.md flow map with many entries', path: 'design.md', text: `x:\n  grade: { ${'a phrase, '.repeat(80)}size: 16 }\n` },
+  { name: 'Markdown with many code spans and an open fence', path: 'docs/probe.md', text: `${'`a` text, '.repeat(800)}\n\`\`\`\n${'line\n'.repeat(800)}` },
+  { name: 'code comment with many code spans', path: 'packages/web-components/src/probe.ts', text: `/**\n * ${'`a` text, '.repeat(800)}\n */\n` },
+  { name: 'exception file with many names', path: 'scripts/language-exceptions.json', text: `[{ "names": [${'"a b", '.repeat(800)}"c"], "reason": "x" }]\n` },
+];
+/* cspell:enable */
+/* cspell starts in about a second; a linear pattern reads each probe in well under that. */
+const PROBE_TIMEOUT_MS = 15_000;
+/* The repository run takes under a minute; ten is a hang, not a slow machine. */
+const RUN_TIMEOUT_MS = 600_000;
+
+function cspell(args, input, timeout) {
+  return spawnSync(process.execPath, [entry, ...args], { cwd: root, input, encoding: 'utf8', timeout });
 }
 
 const failures = [];
@@ -191,12 +210,57 @@ for (const probe of PROBES) {
   }
 }
 
+/*
+ * The exceptions of npm run test:naming reach cspell (scripts/cspell-exceptions.mjs): a name that
+ * scripts/language-exceptions.json accepts in a Markdown file passes there and is reported in a file no entry
+ * names. The name comes from the list, so the probe follows it: the first one with a letter outside ASCII
+ * that no dictionary of the configuration already holds, in a file that cspell reads.
+ */
+const candidates = JSON.parse(readFileSync(join(root, 'scripts/language-exceptions.json'), 'utf8'))
+  .filter((entry) => entry.file.endsWith('.md') && !/[*?{]/.test(entry.file))
+  .flatMap((entry) => (entry.names ?? []).filter((name) => /^\p{L}+$/u.test(name) && /[^\x00-\x7f]/.test(name)).map((name) => ({ file: entry.file, name })));
+/* One run over every candidate: what it reports in docs/probe.md is what no dictionary already holds. */
+const unknown = new Set(
+  [...cspell(['--no-progress', '--no-summary', 'stdin://docs/probe.md'], candidates.map(({ name }) => `The name ${name} is cited.\n`).join('')).stdout.matchAll(/\(([^)]+)\)/g)].map(
+    (m) => m[1],
+  ),
+);
+let exceptionChecked = false;
+for (const { file, name } of candidates.filter((candidate) => unknown.has(candidate.name))) {
+  const inFile = cspell(['--no-progress', '--no-summary', `stdin://${file}`], `The name ${name} is cited.\n`);
+  if (/skipped/.test(`${inFile.stdout}${inFile.stderr}`)) continue;
+  if (inFile.status !== 0) failures.push(`exception name: ${name} is listed for ${file}, cspell reported ${inFile.stdout.trim()}`);
+  exceptionChecked = true;
+  break;
+}
+if (!exceptionChecked) failures.push('exception name: no name of scripts/language-exceptions.json with a letter outside ASCII in a file that cspell reads');
+
 if (failures.length > 0) {
   console.error('FAILED: the cspell configuration does not do what its probes say.');
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log(`${PROBES.length} configuration probe(s) pass.`);
+console.log(`${PROBES.length + 1} configuration probe(s) pass.`);
 
-const run = spawnSync(process.execPath, [entry, '--no-progress'], { cwd: root, stdio: 'inherit' });
+for (const probe of SLOW_PROBES) {
+  const started = Date.now();
+  const result = cspell(['--no-progress', '--no-summary', `stdin://${probe.path}`], probe.text, PROBE_TIMEOUT_MS);
+  if (result.error?.code === 'ETIMEDOUT') {
+    failures.push(`${probe.name}: cspell did not finish in ${PROBE_TIMEOUT_MS / 1000} s; a pattern that applies to ${probe.path} backtracks`);
+  } else if (result.status === null || result.status > 1) {
+    failures.push(`${probe.name}: cspell failed (${result.stderr.trim() || `status ${result.status}`}) after ${Date.now() - started} ms`);
+  }
+}
+if (failures.length > 0) {
+  console.error('FAILED: a pattern of the cspell configuration takes too long on a long line.');
+  for (const failure of failures) console.error(`  - ${failure}`);
+  process.exit(1);
+}
+console.log(`${SLOW_PROBES.length} time probe(s) pass.`);
+
+const run = spawnSync(process.execPath, [entry, '--no-progress'], { cwd: root, stdio: 'inherit', timeout: RUN_TIMEOUT_MS });
+if (run.error?.code === 'ETIMEDOUT') {
+  console.error(`FAILED: cspell did not finish in ${RUN_TIMEOUT_MS / 60_000} minutes. Run it with --verbose to see the file it stops on.`);
+  process.exit(1);
+}
 process.exit(run.status ?? 1);
