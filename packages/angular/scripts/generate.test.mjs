@@ -302,6 +302,7 @@ describe('the entry points (DSA-149)', () => {
     assert.deepEqual(renderEntryPoints(['nph-b', 'nph-a']), {
       '.': './src/public-api.ts',
       './router': './router/router.ts',
+      './toast': './toast/toast.ts',
       './nph-b': './nph-b/nph-b.directive.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
     });
@@ -314,6 +315,7 @@ describe('the entry points (DSA-149)', () => {
     assert.deepEqual(next.exports, {
       '.': './src/public-api.ts',
       './router': './router/router.ts',
+      './toast': './toast/toast.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
     });
     assert.deepEqual(next.sideEffects, ['a']);
