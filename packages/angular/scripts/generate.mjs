@@ -73,6 +73,13 @@ export const NOTICE = [
   ' */',
 ].join('\n');
 
+/**
+ * The elements that draw `<a href>` from data (`items`, `levels`), where a directive cannot go on each link: the generator applies
+ * `NphRouterLinks` (`@iatec/nephos-angular/router`, DSA-151) to them as a host directive. The tables use it by attribute, and
+ * `nph-file-upload-item` never has it.
+ */
+export const ROUTER_LINK_TAGS = ['nph-breadcrumb', 'nph-navigation-menu', 'nph-sidebar'];
+export const ROUTER_ENTRY_IMPORT = "import { NphRouterLinks } from '@iatec/nephos-angular/router';";
 /** Thrown for every input the generator cannot resolve; the message names the element. */
 export class GenerateError extends Error {
   constructor(tag, message) {
@@ -313,6 +320,7 @@ export function inputDeclaration(element, field) {
 export function renderDirective({ tag, inputs, events, control }) {
   const element = className(tag);
   const directive = `${element}Directive`;
+  const routerLinks = ROUTER_LINK_TAGS.includes(tag);
   /* A detail type is imported from the entry point of the element that fires the event: a subclass fires the events of its parent. */
   const detailsByModule = new Map();
   for (const event of events) {
@@ -345,6 +353,7 @@ export function renderDirective({ tag, inputs, events, control }) {
     NOTICE,
     `import { ${angularSymbols.join(', ')} } from '@angular/core';`,
     ...(control ? [FIELD_IMPORT] : []),
+    ...(routerLinks ? [ROUTER_ENTRY_IMPORT] : []),
     `import '@iatec/nephos/${tag}';`,
     ...[...new Set([tag, ...detailsByModule.keys()])].sort().map((module) => {
       const names = [...(module === tag ? [element] : []), ...[...(detailsByModule.get(module) ?? [])].sort()];
@@ -355,7 +364,7 @@ export function renderDirective({ tag, inputs, events, control }) {
     ` * Typed inputs and outputs for \`<${tag}>\`. An input that is not bound writes nothing, so the element keeps its`,
     ' * default and its static attribute; a native event, such as `change`, stays a native event.',
     ' */',
-    `@Directive({ selector: '${control && control.shape !== 'group' ? plainSelector(tag) : tag}', exportAs: '${outputName(tag)}' })`,
+    `@Directive({ selector: '${control && control.shape !== 'group' ? plainSelector(tag) : tag}', exportAs: '${outputName(tag)}'${routerLinks ? ', hostDirectives: [NphRouterLinks]' : ''} })`,
     `export class ${directive} {`,
     `  /** The \`${tag}\` element of this directive. */`,
     `  readonly element: ${element} = inject<ElementRef<${element}>>(ElementRef).nativeElement;`,
@@ -480,6 +489,7 @@ export function resolveElement(tag, { manifest, readSource, readDeclarations, co
 export function renderEntryPoints(tags) {
   return {
     '.': './src/public-api.ts',
+    './router': './router/router.ts',
     ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${tag}/${tag}.directive.ts`])),
   };
 }

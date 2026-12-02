@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   GenerateError,
+  ROUTER_LINK_TAGS,
   checkManifestEvents,
   exportedNames,
   findDeclaration,
@@ -17,6 +18,7 @@ import {
   outputName,
   readEvents,
   readInputs,
+  renderDirective,
   renderElementsSpec,
   renderEntryPoints,
   renderPackageJson,
@@ -299,6 +301,7 @@ describe('the entry points (DSA-149)', () => {
   it('are the primary one and one per element, each with its directive as the file', () => {
     assert.deepEqual(renderEntryPoints(['nph-b', 'nph-a']), {
       '.': './src/public-api.ts',
+      './router': './router/router.ts',
       './nph-b': './nph-b/nph-b.directive.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
     });
@@ -308,8 +311,26 @@ describe('the entry points (DSA-149)', () => {
     const current = `${JSON.stringify({ name: 'x', sideEffects: ['a'], exports: { '.': './old.ts', './gone': './gone.ts' }, scripts: { b: 'c' } }, null, 2)}\n`;
     const next = JSON.parse(renderPackageJson(current, ['nph-a']));
     assert.deepEqual(Object.keys(next), ['name', 'sideEffects', 'exports', 'scripts']);
-    assert.deepEqual(next.exports, { '.': './src/public-api.ts', './nph-a': './nph-a/nph-a.directive.ts' });
+    assert.deepEqual(next.exports, {
+      '.': './src/public-api.ts',
+      './router': './router/router.ts',
+      './nph-a': './nph-a/nph-a.directive.ts',
+    });
     assert.deepEqual(next.sideEffects, ['a']);
     assert.ok(renderPackageJson(current, ['nph-a']).endsWith('}\n'));
+  });
+});
+describe('the router links (DSA-151)', () => {
+  const render = (tag) => renderDirective({ tag, inputs: [], events: [], control: undefined });
+  it('are a host directive of the elements that draw links from data, and of no other', () => {
+    assert.deepEqual(ROUTER_LINK_TAGS, ['nph-breadcrumb', 'nph-navigation-menu', 'nph-sidebar']);
+    for (const tag of ROUTER_LINK_TAGS) {
+      const text = render(tag);
+      assert.match(text, /import \{ NphRouterLinks \} from '@iatec\/nephos-angular\/router';/, tag);
+      assert.match(text, /hostDirectives: \[NphRouterLinks\] \}\)/, tag);
+    }
+    for (const tag of ['nph-table', 'nph-data-table', 'nph-tree-table', 'nph-file-upload-item', 'nph-card', 'nph-button']) {
+      assert.doesNotMatch(render(tag), /NphRouterLinks|hostDirectives/, tag);
+    }
   });
 });

@@ -3,6 +3,7 @@
  * Manifest and the source of the element. Do not edit by hand: change the component and generate again (P146).
  */
 import { booleanAttribute, Directive, effect, ElementRef, inject, input, type InputSignal, type InputSignalWithTransform } from '@angular/core';
+import { NphRouterLinks } from '@iatec/nephos-angular/router';
 import '@iatec/nephos/nph-breadcrumb';
 import type { NphBreadcrumb } from '@iatec/nephos/nph-breadcrumb';
 
@@ -10,7 +11,7 @@ import type { NphBreadcrumb } from '@iatec/nephos/nph-breadcrumb';
  * Typed inputs and outputs for `<nph-breadcrumb>`. An input that is not bound writes nothing, so the element keeps its
  * default and its static attribute; a native event, such as `change`, stays a native event.
  */
-@Directive({ selector: 'nph-breadcrumb', exportAs: 'nphBreadcrumb' })
+@Directive({ selector: 'nph-breadcrumb', exportAs: 'nphBreadcrumb', hostDirectives: [NphRouterLinks] })
 export class NphBreadcrumbDirective {
   /** The `nph-breadcrumb` element of this directive. */
   readonly element: NphBreadcrumb = inject<ElementRef<NphBreadcrumb>>(ElementRef).nativeElement;

@@ -1,9 +1,16 @@
-/* The spec files of the Angular package, run by `ng test` (Vitest in Chromium). */
+/*
+ * The spec files of the Angular package, run by `ng test` (Vitest in Chromium). `paths` points the package name at its sources, so a
+ * directive that imports `@iatec/nephos-angular/router` is compiled with the specs and not read from `node_modules` (DSA-151).
+ */
 {
   "extends": "./tsconfig.lib.json",
   "compilerOptions": {
     "outDir": "out-tsc/spec",
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    "paths": {
+      "@iatec/nephos-angular": ["./src/public-api.ts"],
+      "@iatec/nephos-angular/router": ["./router/router.ts"]
+    }
   },
   "include": ["src/**/*.d.ts", "src/**/*.spec.ts"],
   "exclude": []
