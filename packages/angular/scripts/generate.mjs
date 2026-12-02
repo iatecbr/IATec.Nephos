@@ -11,6 +11,10 @@
  *   manifest names an event fired through a constant by the name of the constant and gives it no detail, so it
  *   cannot type the output alone.
  *
+ * Each element is a secondary entry point of the package (DSA-149): the generator writes `exports` in `package.json`, which the
+ * library builder reads, so `@iatec/nephos-angular/<tag>` imports `@iatec/nephos/<tag>` and nothing else of the elements. The
+ * primary entry point registers no element.
+ *
  * It also writes `src/platform/breakpoints.ts` from `tokens_breakpoint` in design.md (DSA-150), and checks the table of
  * the form controls, `scripts/form-controls.json`, against the manifest, the source and the sheets (DSA-146).
  *
@@ -29,6 +33,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import {
+  controlAngularSymbols,
   controlShape,
   FIELD_IMPORT,
   plainSelector,
@@ -297,6 +302,13 @@ export function checkManifestEvents(tag, declaration, events) {
   }
 }
 
+/** The declaration of one input, with its type written out so the declaration file keeps the name (`NphX['y']`). */
+export function inputDeclaration(element, field) {
+  return field.boolean
+    ? `  readonly ${field.name}: InputSignalWithTransform<${element}['${field.name}'] | undefined, unknown> = input<${element}['${field.name}'] | undefined, unknown>(undefined, { transform: booleanAttribute });`
+    : `  readonly ${field.name}: InputSignal<${element}['${field.name}'] | undefined> = input<${element}['${field.name}']>();`;
+}
+
 /** The text of the directive of one element. */
 export function renderDirective({ tag, inputs, events, control }) {
   const element = className(tag);
@@ -309,17 +321,25 @@ export function renderDirective({ tag, inputs, events, control }) {
     detailsByModule.set(module, new Set([...(detailsByModule.get(module) ?? []), event.detail]));
   }
   const angular = new Set(['Directive', 'ElementRef', 'effect', 'inject', 'input']);
+  /* Every input is typed by name (`InputSignal<NphX['y']>`), so the declaration file never has to spell the type out (TS2883). */
+  if (inputs.some((field) => !field.boolean)) angular.add('InputSignal');
+  if (inputs.some((field) => field.boolean)) angular.add('InputSignalWithTransform');
   if (inputs.some((field) => field.boolean)) angular.add('booleanAttribute');
   if (events.length > 0) {
     angular.add('DestroyRef');
+    angular.add('OutputEmitterRef');
     angular.add('output');
   }
   /* A form control (DSA-148) adds a model, a `touch` output and the follow-up of the reset of the form. */
   if (control) {
-    for (const symbol of ['afterNextRender', 'DestroyRef', 'model', 'output']) angular.add(symbol);
-    if (control.shape === 'group') angular.add('booleanAttribute');
+    for (const symbol of ['afterNextRender', 'DestroyRef', 'ModelSignal', 'model', 'OutputEmitterRef', 'output']) angular.add(symbol);
+    for (const symbol of controlAngularSymbols(control.shape, inputs)) angular.add(symbol);
   }
-  const angularSymbols = [...angular].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+  /* `verbatimModuleSyntax`: a type is imported as a type. */
+  const TYPES = new Set(['InputSignal', 'InputSignalWithTransform', 'ModelSignal', 'OutputEmitterRef']);
+  const angularSymbols = [...angular]
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+    .map((symbol) => (TYPES.has(symbol) ? `type ${symbol}` : symbol));
 
   const lines = [
     NOTICE,
@@ -342,14 +362,12 @@ export function renderDirective({ tag, inputs, events, control }) {
     '',
   ];
   for (const field of inputs) {
-    lines.push(
-      field.boolean
-        ? `  readonly ${field.name} = input<${element}['${field.name}'] | undefined, unknown>(undefined, { transform: booleanAttribute });`
-        : `  readonly ${field.name} = input<${element}['${field.name}']>();`,
-    );
+    lines.push(inputDeclaration(element, field));
   }
   for (const event of events) {
-    lines.push(`  readonly ${outputName(event.name)} = output<CustomEvent<${event.detail ?? 'null'}>>();`);
+    lines.push(
+      `  readonly ${outputName(event.name)}: OutputEmitterRef<CustomEvent<${event.detail ?? 'null'}>> = output<CustomEvent<${event.detail ?? 'null'}>>();`,
+    );
   }
   lines.push('', '  constructor() {', '    const element = this.element;');
   for (const field of inputs) {
@@ -454,12 +472,31 @@ export function resolveElement(tag, { manifest, readSource, readDeclarations, co
   return { tag, inputs: readInputs(declaration), events, control };
 }
 
+/**
+ * The `exports` field of `package.json` (DSA-149). The library builder, `@angular/build:library`, takes the entry points of the
+ * package from it: the primary one, and one secondary entry point per element, `./<tag>`, whose file is the directive. The
+ * generator keeps this field, and only this field, in step with the elements of the manifest.
+ */
+export function renderEntryPoints(tags) {
+  return {
+    '.': './src/public-api.ts',
+    ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${tag}/${tag}.directive.ts`])),
+  };
+}
+
+/** The text of `package.json` with the entry points of the elements in `exports`; every other field stays as it is. */
+export function renderPackageJson(currentText, tags) {
+  const manifest = JSON.parse(currentText);
+  manifest.exports = renderEntryPoints(tags);
+  return `${JSON.stringify(manifest, null, 2)}\n`;
+}
+
 /** The directive of one element: the text of `<tag>/<tag>.directive.ts`. */
 export function generateElement(tag, context) {
   const element = resolveElement(tag, context);
   const text = renderDirective(element);
   for (const event of element.events) {
-    if (!text.includes(`readonly ${outputName(event.name)} = output<`)) {
+    if (!text.includes(`readonly ${outputName(event.name)}: OutputEmitterRef<`)) {
       throw new GenerateError(tag, `the event ${event.name} has no output.`);
     }
   }
@@ -683,6 +720,7 @@ export function generateAll() {
   });
   const tags = manifestTags(manifest);
   const files = new Map(tags.map((tag) => [join(tag, `${tag}.directive.ts`), generateElement(tag, context)]));
+  files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8'), tags));
   files.set(join('src', 'elements.spec.ts'), renderElementsSpec(tags.map((tag) => resolveElement(tag, context))));
   const controlEntries = Object.entries(table.controls)
     .filter(([, entry]) => entry.kind !== 'none')
