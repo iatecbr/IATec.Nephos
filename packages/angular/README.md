@@ -2,8 +2,8 @@
 
 Nephos for Angular: the custom elements of [`@iatec/nephos`](../web-components), adapted to Angular (P146).
 
-It is not published yet. The directives, the form controls, `provideNephos` and the router entry point exist; the controllers and the full guide come in
-later tasks (DSA-152 to DSA-160).
+It is not published yet. The directives, the form controls, `provideNephos` and the router and dialog entry points exist; the other controllers and the full guide come in
+later tasks (DSA-152, DSA-154 to DSA-160).
 
 ## Entry points
 
@@ -81,3 +81,43 @@ readonly link = injectRouterHref();
 readonly reports = this.link(['/reports']);
 // <nph-sidebar-item label="Reports" [href]="reports.href" [active]="reports.active()" />
 ```
+
+## Dialogs
+`@iatec/nephos-angular/dialog` opens `nph-dialog` from a component or a template, in the format of the modal controller of Ionic, with
+the data and the result of the dialog of Material. The window, the veil, the inert page and the focus rule stay with the component; the
+controller renders the content, passes the data, returns the result and removes the dialog after the exit. `nph-dialog` is loaded when
+`create()` runs. A dialog needs a close label: give it in `withLabels({ closeLabel })`, in `withDialogDefaults({ closeLabel })` or in the
+options.
+```ts
+import { NphDialogController } from '@iatec/nephos-angular/dialog';
+
+const dialog = await inject(NphDialogController).create({ component: EditUser, heading: 'Edit user', data: user });
+await dialog.present(); // opens when the content is rendered, so the focus rule finds the fields
+const { data, role } = await dialog.onDidDismiss(); // role: 'escape', 'close-button', 'backdrop' or what dismiss() was given
+```
+```ts
+@Component({ imports: [NphDialogFooter, NphDialogClose], template: `
+  <input [value]="user.name" />
+  <ng-template nphDialogFooter>
+    <nph-button [nphDialogClose]="undefined">Cancel</nph-button>
+    <nph-button [nphDialogClose]="user">Save</nph-button>
+  </ng-template>` })
+class EditUser { readonly user = inject(NPH_DIALOG_DATA) as User; }
+```
+- **Content.** `component` with `componentProps` (written with `setInput`; a name that is not an `input()` fails in development) and
+  `bindings` (`inputBinding()`), or `template`, whose context has `$implicit` (the `data`) and `dialog` (the overlay). Inside the content,
+  `NPH_DIALOG_DATA` and `injectNphDialogOverlay()` give the data and the overlay.
+- **Footer.** `<ng-template nphDialogFooter>` renders in the `footer` slot, which takes only direct children of the dialog: the secondary
+  action first, the primary one last. `[nphDialogClose]="value"` closes the dialog with the value as `data` and the role `close`.
+- **Options.** The names of the properties of `nph-dialog`: `heading`, `description`, `size`, `status`, `closeLabel`, `hideClose`,
+  `headerSeparator`, `footerSeparator` and `closeOnBackdrop`, which is off by default, so it is not the `backdropDismiss` of Ionic. Set the
+  defaults of the application with `provideNephos(withDialogDefaults({ size: 'sm' }))`.
+- **`canDismiss`.** `false`, or a function (it may answer later) that gets what asked: `escape`, `close-button` or `backdrop`. The
+  `nph-close` is canceled on the spot and, when the answer is yes, the controller closes the dialog by code. `dismiss()` never asks. The
+  browser may refuse to hold a repeated Esc with no new activation by the person: the event is then not cancelable and the dialog closes,
+  as the sheet of `nph-dialog` says.
+- **The result.** `onWillDismiss()` resolves when the dialog begins to close, `onDidDismiss()` when it is gone, and `afterClosed()` is an
+  observable of the `data`. The exit duration is read from `--nph-motion-exit-duration`, or `--nph-motion-reduced-duration` with reduced motion.
+- **The controller.** `dismiss(data?, role?, id?)`, `getTop()`, `closeAll()`, `opened` (a signal) and `afterAllClosed`. It keeps no stack: a
+  second dialog opens over the first and the controller warns in development. When the `injector` given to `create` is destroyed, the dialog
+  closes. A destructive confirmation is not a dialog: it waits for `nph-alert-dialog`.
