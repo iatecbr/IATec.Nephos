@@ -22,6 +22,10 @@ Checked against `origin/v/5.0.0` at `43537e0` by reading code; the test suite wa
 > P0#4 in section 6 is recorded only when the decision of DSA-141 is merged; the cancelable
 > `nph-navigate` event stays open for the code owners. The rest of this triage does not change.
 
+> **Superseded on 2026-12-02 (DSA-160).** B-19 and P0#4 are resolved, and the Angular guide of group C is written in `docs/consuming.md` and its translations.
+> The record, with the date, the owner and the evidence, is in the table "Resolved findings" of [`README.md`](README.md). The text of this triage is kept as it was:
+> "the current docs promise no wrapper" and "no wrapper" describe the documentation of `5.0.0-rc.2`, which no longer says it.
+
 ## 1. Summary
 
 | Group | Meaning | Rows |

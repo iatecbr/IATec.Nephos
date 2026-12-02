@@ -3,6 +3,7 @@ This note has no translations: it is an internal validation record, not usage do
 Task DSA-159. It is the first baseline of weight by route for `@iatec/nephos-angular`, and the repeatable counterpart of the
 [rc.2 validation](../angular-rc2/README.md), which used an app outside the repository.
 Nothing here is a decision. A finding of a component or of design is an item for its owner and is not fixed in this task.
+The events that some elements fire without an entry in `HTMLElementEventMap` are in [`events-outside-the-event-map.md`](events-outside-the-event-map.md), a note for the owners (DSA-160).
 
 ## What was measured
 | Item | Value |
