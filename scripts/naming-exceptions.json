@@ -11,19 +11,40 @@
     "class": "ui-text",
     "names": [
       "Abrir",
+      "Aparência",
+      "Aplicar",
+      "Apresentação",
+      "Citação",
+      "Claro",
       "Concluído",
       "Configurações",
       "Conversão",
       "Diferença",
+      "Diário",
+      "Educação",
+      "Escuro",
       "Fechar",
+      "Financeiro",
+      "Formatação",
       "Início",
+      "Itálico",
+      "Mais",
+      "Marca",
       "Navegar",
+      "Negrito",
+      "Nome",
       "Notificações",
+      "Nunca",
       "Painel",
+      "Parágrafo",
       "Pedidos",
       "Pendente",
       "Perfil",
-      "Sair"
+      "Sair",
+      "Sistemas",
+      "Sublinhado",
+      "Tachado",
+      "Telefone"
     ]
   },
   {
@@ -228,6 +249,33 @@
       "--nph-scheduler-event-educacao-focus-halo",
       "--nph-scheduler-event-educacao-foreground-hover",
       "--nph-scheduler-event-educacao-indicator",
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/core/messages/messages.pt-BR.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/core/messages/messages.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/features/settings/user-settings.model.ts",
+    "class": "token-schema",
+    "names": [
       "educacao",
       "financeiro",
       "sistemas"

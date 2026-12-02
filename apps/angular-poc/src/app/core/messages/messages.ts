@@ -1,4 +1,5 @@
 import { inject, InjectionToken } from '@angular/core';
+import type { NphRichTextEditorTexts } from '@iatec/nephos/nph-rich-text-editor';
 
 /** Every text of the interface. The names are English; the words are in the dictionary of the language, `messages.pt-BR.ts`. */
 export interface Messages {
@@ -125,6 +126,80 @@ export interface Messages {
     };
     readonly emptyHeading: string;
     readonly emptyDescription: string;
+  };
+  readonly richTextEditor: NphRichTextEditorTexts;
+  readonly settings: {
+    /** The accessible name of the page while it loads. */
+    readonly loading: string;
+    readonly profile: {
+      readonly heading: string;
+      readonly description: string;
+      readonly name: string;
+      readonly email: string;
+      readonly phone: string;
+      readonly phoneHelp: string;
+      readonly bio: string;
+      readonly bioLoading: string;
+      readonly nameRequired: string;
+      readonly nameShort: string;
+      readonly emailRequired: string;
+      readonly emailInvalid: string;
+      readonly phoneInvalid: string;
+      readonly bioLong: string;
+    };
+    readonly notifications: {
+      readonly heading: string;
+      readonly description: string;
+      readonly email: string;
+      readonly push: string;
+      readonly switches: string;
+      readonly digest: string;
+      readonly digestHelp: string;
+      readonly digests: {
+        readonly daily: string;
+        readonly weekly: string;
+        readonly never: string;
+      };
+      readonly topics: string;
+      readonly mentions: string;
+      readonly reports: string;
+      readonly dailyLimit: string;
+      /** With `{count}`. */
+      readonly dailyLimitHelp: string;
+      readonly digestRequired: string;
+      readonly dailyLimitMin: string;
+      readonly dailyLimitMax: string;
+    };
+    readonly appearance: {
+      readonly heading: string;
+      readonly description: string;
+      readonly brand: string;
+      readonly brandPlaceholder: string;
+      readonly brands: {
+        readonly sistemas: string;
+        readonly gerencial: string;
+        readonly educacao: string;
+        readonly comercial: string;
+        readonly financeiro: string;
+        readonly igrejas: string;
+        readonly rh: string;
+      };
+      readonly colorScheme: string;
+      readonly schemes: {
+        readonly light: string;
+        readonly dark: string;
+      };
+      readonly brandRequired: string;
+      readonly colorSchemeRequired: string;
+    };
+    readonly actions: {
+      readonly save: string;
+      readonly reset: string;
+    };
+    readonly toasts: {
+      readonly saved: string;
+      readonly failed: string;
+    };
   };
   readonly pages: {
     readonly dashboardDescription: string;
