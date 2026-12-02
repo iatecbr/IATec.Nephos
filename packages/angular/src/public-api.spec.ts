@@ -16,6 +16,7 @@ describe('@iatec/nephos-angular', () => {
       'makeNephosFeature',
       'mergeDefaults',
       'provideNephos',
+      'readLabel',
       'withLabels',
     ]);
   });

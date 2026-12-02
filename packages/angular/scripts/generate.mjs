@@ -491,6 +491,7 @@ export function renderEntryPoints(tags) {
     '.': './src/public-api.ts',
     './dialog': './dialog/dialog.ts',
     './router': './router/router.ts',
+    './toast': './toast/toast.ts',
     ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${tag}/${tag}.directive.ts`])),
   };
 }

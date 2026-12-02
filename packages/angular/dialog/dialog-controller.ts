@@ -1,6 +1,6 @@
-import { ApplicationRef, DestroyRef, EnvironmentInjector, ErrorHandler, Injectable, Injector, inject, isDevMode, signal, type Signal } from '@angular/core';
+import { ApplicationRef, DestroyRef, EnvironmentInjector, ErrorHandler, Injectable, Injector, inject, signal, type Signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { NPH_LABELS, mergeDefaults } from '@iatec/nephos-angular';
+import { NPH_LABELS, mergeDefaults, readLabel } from '@iatec/nephos-angular';
 import type { NphDialog } from '@iatec/nephos/nph-dialog';
 import { NPH_DIALOG_DEFAULTS, type NphDialogOptions, type NphDialogSurface } from './dialog-options';
 import { NphDialogOverlay, type NphDialogRole, type NphDialogRuntime } from './dialog-overlay';
@@ -56,11 +56,9 @@ export class NphDialogController {
     await import('@iatec/nephos/nph-dialog');
     const surface = mergeDefaults<NphDialogSurface>(mergeDefaults<NphDialogSurface>({}, this.defaults ?? {}), options);
     const closeLabel = surface.closeLabel ?? (this.labels?.closeLabel?.trim() || undefined);
-    if (closeLabel === undefined && surface.hideClose !== true && isDevMode()) {
+    if (closeLabel === undefined && surface.hideClose !== true) {
       /* The component draws no close button without a name and says so; the application gives the name once, in its labels. */
-      throw new Error(
-        `[@iatec/nephos-angular] NphDialogController needs the label "closeLabel". Add provideNephos(withLabels({ closeLabel: '...' })) to the providers of the application, or give closeLabel to the dialog.`,
-      );
+      readLabel(this.labels, 'closeLabel', 'NphDialogController');
     }
     const element = document.createElement('nph-dialog') as NphDialog;
     element.heading = options.heading;

@@ -5,6 +5,7 @@
  */
 import { Component, EnvironmentInjector, ErrorHandler, TemplateRef, createEnvironmentInjector, inputBinding, inject, input, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { userEvent } from 'vitest/browser';
 import { mergeDefaults, provideNephos, withLabels, type NephosFeature } from '@iatec/nephos-angular';
 import {
   NPH_DIALOG_DATA,
@@ -176,6 +177,12 @@ describe('NphDialogController', () => {
       expect(dialog.element.isConnected).toBe(false);
     });
 
+    it('closes by a real Escape key, with the role escape', async () => {
+      const dialog = await open(setup());
+      await userEvent.keyboard('{Escape}');
+      expect(await dialog.onDidDismiss()).toEqual({ role: 'escape' });
+    });
+
     it('closes by the close button, with the role close-button', async () => {
       const dialog = await open(setup());
       (dialog.element.shadowRoot?.querySelector('.close') as HTMLElement).click();
@@ -187,9 +194,8 @@ describe('NphDialogController', () => {
       [true, 'closes'],
     ])('with closeOnBackdrop %s a click on the veil %s', async (closeOnBackdrop, outcome) => {
       const dialog = await open(setup(), { closeOnBackdrop });
-      const window = panel(dialog.element);
-      window.dispatchEvent(new PointerEvent('pointerdown', { clientX: 1, clientY: 1, bubbles: true }));
-      window.dispatchEvent(new MouseEvent('click', { clientX: 1, clientY: 1, bubbles: true }));
+      /* A real click, with the pointer over the veil: the corner of the window of the browser, outside the box of the dialog. */
+      await userEvent.click(document.documentElement, { position: { x: 2, y: 2 } });
       if (outcome === 'closes') {
         expect(await dialog.onDidDismiss()).toEqual({ role: 'backdrop' });
       } else {

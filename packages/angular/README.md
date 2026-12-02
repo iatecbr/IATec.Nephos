@@ -2,8 +2,8 @@
 
 Nephos for Angular: the custom elements of [`@iatec/nephos`](../web-components), adapted to Angular (P146).
 
-It is not published yet. The directives, the form controls, `provideNephos` and the router and dialog entry points exist; the other controllers and the full guide come in
-later tasks (DSA-152, DSA-154 to DSA-160).
+It is not published yet. The directives, the form controls, `provideNephos` and the router, toast and dialog entry points exist; the other controllers and the full guide come in
+later tasks (DSA-154 to DSA-160).
 
 ## Entry points
 
@@ -81,6 +81,30 @@ readonly link = injectRouterHref();
 readonly reports = this.link(['/reports']);
 // <nph-sidebar-item label="Reports" [href]="reports.href" [active]="reports.active()" />
 ```
+
+## Toasts
+`@iatec/nephos-angular/toast` shows a toast in the region of the page, in the format of the toast controller of Ionic. `withToasts()`
+mounts one `nph-toast-region` at the start of the body when the application starts (its code is loaded on demand) and gives it the
+`toastRegionLabel` of `withLabels`. A toast needs a close label too: give it in `withLabels({ closeLabel })` or in `withToasts({ closeLabel })`.
+```ts
+import { provideNephos, withLabels } from '@iatec/nephos-angular';
+import { withToasts } from '@iatec/nephos-angular/toast';
+
+provideNephos(withLabels({ toastRegionLabel: 'Notifications', closeLabel: 'Close' }), withToasts());
+```
+```ts
+import { NphToastController } from '@iatec/nephos-angular/toast';
+
+const toast = await inject(NphToastController).create({ description: 'Report exported', severity: 'success' });
+await toast.present();
+const { role } = await toast.onDidDismiss(); // 'close-button', 'timeout', 'escape', 'primary', 'secondary' or what dismiss() was given
+```
+The options use the names of `nph-notification`: `description` (required), `heading`, `severity`, `emphasis`, `layout`, `action`,
+`secondaryAction` (`{ text, handler }`; a handler that returns `false` keeps the toast), `duration`, `timeBar`, `hideClose`, `closeLabel`
+and `id`. The text is plain text, never HTML. `update(options)` changes the toast on the same element, so a loading toast can turn into
+success or error and the region announces it again. `dismiss(data?, role?)` closes it; the element leaves the page after the exit of the
+region, not at once. An error, a loading toast and a toast with an action never close by themselves. The controller builds no queue, no
+position and no live region: the region shows three toasts and queues the rest.
 
 ## Dialogs
 `@iatec/nephos-angular/dialog` opens `nph-dialog` from a component or a template, in the format of the modal controller of Ionic, with

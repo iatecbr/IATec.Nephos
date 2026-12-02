@@ -10,7 +10,8 @@
     "paths": {
       "@iatec/nephos-angular": ["./src/public-api.ts"],
       "@iatec/nephos-angular/dialog": ["./dialog/dialog.ts"],
-      "@iatec/nephos-angular/router": ["./router/router.ts"]
+      "@iatec/nephos-angular/router": ["./router/router.ts"],
+      "@iatec/nephos-angular/toast": ["./toast/toast.ts"]
     }
   },
   "include": ["src/**/*.d.ts", "src/**/*.spec.ts"],

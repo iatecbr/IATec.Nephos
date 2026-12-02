@@ -303,6 +303,7 @@ describe('the entry points (DSA-149)', () => {
       '.': './src/public-api.ts',
       './dialog': './dialog/dialog.ts',
       './router': './router/router.ts',
+      './toast': './toast/toast.ts',
       './nph-b': './nph-b/nph-b.directive.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
     });
@@ -316,6 +317,7 @@ describe('the entry points (DSA-149)', () => {
       '.': './src/public-api.ts',
       './dialog': './dialog/dialog.ts',
       './router': './router/router.ts',
+      './toast': './toast/toast.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
     });
     assert.deepEqual(next.sideEffects, ['a']);
