@@ -365,15 +365,16 @@ describe('the settings page', () => {
 
     it('keeps the saved theme after saving, and restores it when the page closes with a choice that was not saved', async () => {
       const fixture = await start();
-      choose(brandSelect(fixture), 'gerencial');
+      choose(brandSelect(fixture), BRANDS[1]);
       await settle(fixture);
       buttons(fixture)[1]?.click();
-      await vi.waitFor(() => expect(toasts().length).toBe(1));
+      await vi.waitFor(() => expect(TestBed.inject(SettingsData).saved()?.appearance.brand).toBe(BRANDS[1]));
+      await settle(fixture);
       choose(brandSelect(fixture), 'rh');
       await settle(fixture);
-      expect(html.getAttribute('data-nph-brand')).toBe('rh');
+      await vi.waitFor(() => expect(html.getAttribute('data-nph-brand')).toBe('rh'));
       fixture.destroy();
-      expect(html.getAttribute('data-nph-brand')).toBe('gerencial');
+      expect(html.getAttribute('data-nph-brand')).toBe(BRANDS[1]);
     });
   });
 });

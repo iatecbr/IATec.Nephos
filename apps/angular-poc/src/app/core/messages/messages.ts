@@ -1,4 +1,5 @@
 import { inject, InjectionToken } from '@angular/core';
+import type { NphDatePickerLabels } from '@iatec/nephos/nph-date-picker';
 import type { NphRichTextEditorTexts } from '@iatec/nephos/nph-rich-text-editor';
 
 /** Every text of the interface. The names are English; the words are in the dictionary of the language, `messages.pt-BR.ts`. */
@@ -48,8 +49,6 @@ export interface Messages {
     readonly toastRegion: string;
   };
   readonly states: {
-    readonly comingSoonHeading: string;
-    readonly comingSoonDescription: string;
     readonly errorHeading: string;
     readonly errorDescription: string;
     readonly retry: string;
@@ -126,6 +125,108 @@ export interface Messages {
     };
     readonly emptyHeading: string;
     readonly emptyDescription: string;
+  };
+  readonly datePicker: NphDatePickerLabels;
+  readonly orders: {
+    /** The accessible name of the page while it loads. */
+    readonly loading: string;
+    readonly columns: {
+      readonly number: string;
+      readonly customer: string;
+      readonly status: string;
+      readonly total: string;
+      readonly createdAt: string;
+    };
+    readonly statuses: {
+      readonly pending: string;
+      readonly paid: string;
+      readonly shipped: string;
+      readonly canceled: string;
+    };
+    readonly filters: {
+      readonly label: string;
+      readonly search: string;
+      readonly searchPlaceholder: string;
+      readonly status: string;
+      readonly statusAll: string;
+      readonly from: string;
+    };
+    readonly table: {
+      readonly label: string;
+      readonly noValue: string;
+      readonly selectAll: string;
+      /** With `{name}`, the customer of the row. */
+      readonly select: string;
+      /** With `{count}` and `{total}`. */
+      readonly selected: string;
+      /** With `{name}`. */
+      readonly actions: string;
+      readonly toolbar: string;
+      readonly bulkToolbar: string;
+      readonly clearSelection: string;
+      readonly emptyHeading: string;
+      readonly emptyDescription: string;
+      readonly noResultsHeading: string;
+      readonly noResultsDescription: string;
+      readonly clearFilters: string;
+      readonly pagination: string;
+      /** With `{page}`. */
+      readonly page: string;
+      readonly first: string;
+      readonly previous: string;
+      readonly next: string;
+      readonly last: string;
+      /** With `{start}`, `{end}` and `{total}`. */
+      readonly position: string;
+      readonly pageSize: string;
+    };
+    readonly actions: {
+      readonly create: string;
+      readonly edit: string;
+      readonly trash: string;
+    };
+    readonly trash: {
+      readonly headingOne: string;
+      /** With `{count}`. */
+      readonly headingMany: string;
+      readonly description: string;
+      readonly confirm: string;
+      readonly cancel: string;
+    };
+    readonly form: {
+      readonly createHeading: string;
+      /** With `{number}`. */
+      readonly editHeading: string;
+      readonly createDescription: string;
+      readonly editDescription: string;
+      readonly statusLabel: string;
+      readonly customer: string;
+      readonly status: string;
+      readonly statusPlaceholder: string;
+      readonly total: string;
+      /** The currency written before the value of the total. */
+      readonly totalPrefix: string;
+      readonly createdAt: string;
+      readonly customerRequired: string;
+      readonly customerShort: string;
+      readonly statusRequired: string;
+      readonly totalInvalid: string;
+      readonly createdAtRequired: string;
+      readonly save: string;
+      readonly cancel: string;
+    };
+    readonly toasts: {
+      /** With `{number}`. */
+      readonly created: string;
+      /** With `{number}`. */
+      readonly updated: string;
+      readonly trashedOne: string;
+      /** With `{count}`. */
+      readonly trashedMany: string;
+      readonly createFailed: string;
+      readonly updateFailed: string;
+      readonly trashFailed: string;
+    };
   };
   readonly richTextEditor: NphRichTextEditorTexts;
   readonly settings: {
