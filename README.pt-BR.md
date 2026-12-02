@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=README.md | source-sha256=a59ccc64534e504888952d2b9f5cf3ad6b5cc35201346569b4faed6200fdd0a2 | status=revisado -->
+<!-- i18n: lang=pt-BR | source=README.md | source-sha256=fd8d4e732a2a93a704479da99ad47683bdb47ee367526d610d04293fb3dd0a8a | status=revisado -->
 
 # Nephos 5.0
 
@@ -90,7 +90,8 @@ O Nephos é publicado como `@iatec/nephos`. As release candidates (`5.0.0-rc.N`)
 para um feed privado do Azure DevOps Artifacts, sob a tag npm `rc`; a pipeline nunca as publica em `latest`;
 **todo consumidor precisa de um token npm do Font Awesome Pro**, porque `lit` e Font
 Awesome Pro são peer dependencies. A instalação, os tokens e a configuração para
-Angular, Vue, React e Blazor estão em [`docs/consuming.md`](docs/consuming.md).
+Angular, Vue, React e Blazor estão em [`docs/consuming.md`](docs/consuming.md). Uma aplicação Angular instala também o `@iatec/nephos-angular`, que
+é publicado em lockstep com o `@iatec/nephos` (mesma versão, mesmo feed, mesma tag): veja [Angular](docs/consuming.md#angular).
 
 ```bash
 npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
