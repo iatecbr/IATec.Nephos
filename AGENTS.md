@@ -106,6 +106,14 @@ Before analyzing, proposing, editing or implementing:
 
 - Every component is a Web Component written with Lit and with the `nph-`
   prefix.
+- Every new element is exposed to Angular in the same pull request that
+  creates it. After `npm run build:lib`, `npm run generate:angular` writes
+  `packages/angular/nph-<name>/` from the manifest and the source, and the
+  generated folder is committed with the component. An element that takes part
+  in a form also gets its line in
+  `packages/angular/scripts/form-controls.json`. The pull request is not ready
+  while `npm run generate:check -w @iatec/nephos-angular` or
+  `npm run test:angular` fails. Never edit the generated folder by hand (P146).
 - Components consume only semantic tokens; never literal values, `core/*` or
   `theme/*`.
 - Use **Font Awesome Pro**. **Classic** is the default family: every content,
