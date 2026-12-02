@@ -14,4 +14,5 @@ application that installed it would, so a build of the package comes first.
 
 - `src/app/core/messages/messages.pt-BR.ts` is the only file with words of the interface; every other name in the code is English.
 - The shell has `nph-sidebar` (the mobile mode when `NphPlatform.compact()`), `nph-breadcrumb` from the `title` of the routes, `nph-command` and the user menu.
-- The three pages (`/dashboard`, `/orders`, `/settings`) are empty for now: DSA-156 to DSA-158 build them.
+- `/dashboard` (DSA-156) and `/settings` (DSA-158) are built; `/orders` is empty until DSA-157 merges.
+- `/settings` is a form of three sections in Signal Forms. An error shows in `nph-field` once the field was touched or a save was tried: that is a choice of this application (`shared/forms/field-message.ts`), not a rule of the library. `nph-switch` is not a form control (a choice that goes with a submission is `nph-checkbox`), so the page reads and writes its value by hand. The brand and the color scheme are written to `data-nph-brand` and `data-nph-color-scheme` as they change, and the saved theme comes back when the page closes. Nothing is persisted.
