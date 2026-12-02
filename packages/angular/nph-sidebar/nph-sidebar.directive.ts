@@ -3,6 +3,7 @@
  * Manifest and the source of the element. Do not edit by hand: change the component and generate again (P146).
  */
 import { booleanAttribute, DestroyRef, Directive, effect, ElementRef, inject, input, type InputSignal, type InputSignalWithTransform, output, type OutputEmitterRef } from '@angular/core';
+import { NphRouterLinks } from '@iatec/nephos-angular/router';
 import '@iatec/nephos/nph-sidebar';
 import type { NphSidebar, NphSidebarCloseDetail, NphSidebarGroupToggleDetail, NphSidebarItemSelectDetail, NphSidebarModeChangeDetail, NphSidebarSearchChangeDetail } from '@iatec/nephos/nph-sidebar';
 
@@ -10,7 +11,7 @@ import type { NphSidebar, NphSidebarCloseDetail, NphSidebarGroupToggleDetail, Np
  * Typed inputs and outputs for `<nph-sidebar>`. An input that is not bound writes nothing, so the element keeps its
  * default and its static attribute; a native event, such as `change`, stays a native event.
  */
-@Directive({ selector: 'nph-sidebar', exportAs: 'nphSidebar' })
+@Directive({ selector: 'nph-sidebar', exportAs: 'nphSidebar', hostDirectives: [NphRouterLinks] })
 export class NphSidebarDirective {
   /** The `nph-sidebar` element of this directive. */
   readonly element: NphSidebar = inject<ElementRef<NphSidebar>>(ElementRef).nativeElement;

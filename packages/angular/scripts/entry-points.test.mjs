@@ -10,7 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { manifestTags, renderEntryPoints } from './generate.mjs';
+import { manifestTags, renderEntryPoints, ROUTER_LINK_TAGS } from './generate.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const built = join(packageRoot, 'dist', 'nephos-angular');
@@ -43,7 +43,8 @@ describe('the entry points of the output folder', () => {
 
   it('share no chunk: each bundle stands alone', () => {
     const bundles = readdirSync(join(built, 'fesm2022')).filter((name) => name.endsWith('.mjs'));
-    assert.equal(bundles.length, tags.length + 1);
+    /* The elements, the primary entry point and `/router` (DSA-151). */
+    assert.equal(bundles.length, tags.length + 2);
     for (const name of bundles) {
       assert.deepEqual(runtimeImports(read(built, 'fesm2022', name)).filter((module) => module.startsWith('.')), [], name);
     }
@@ -52,7 +53,9 @@ describe('the entry points of the output folder', () => {
   it('import, of the library, only their own element', () => {
     for (const tag of tags) {
       const library = runtimeImports(read(bundle(tag))).filter((module) => module.startsWith('@iatec/'));
-      assert.deepEqual(library, [`@iatec/nephos/${tag}`], tag);
+      /* The elements that draw links from data take `NphRouterLinks` as a host directive, from `/router` (DSA-151). */
+      const expected = ROUTER_LINK_TAGS.includes(tag) ? [`@iatec/nephos-angular/router`, `@iatec/nephos/${tag}`] : [`@iatec/nephos/${tag}`];
+      assert.deepEqual([...new Set(library)].sort(), expected, tag);
     }
   });
 
@@ -64,6 +67,20 @@ describe('the entry points of the output folder', () => {
     }
   });
 
+  it('have a router entry point that registers no element and imports only Angular and the primary entry point', () => {
+    assert.deepEqual(manifest.exports['./router'], {
+      types: './types/iatec-nephos-angular-router.d.ts',
+      default: './fesm2022/iatec-nephos-angular-router.mjs',
+    });
+    const imports = runtimeImports(read(built, 'fesm2022', 'iatec-nephos-angular-router.mjs'));
+    assert.deepEqual(
+      imports.filter((module) => module.startsWith('@iatec/')),
+      ['@iatec/nephos-angular'],
+    );
+    for (const module of imports.filter((name) => !name.startsWith('@iatec/'))) {
+      assert.match(module, /^@angular\/(core|common|router)$/, module);
+    }
+  });
   it('have a primary entry point that registers no element', () => {
     const imports = runtimeImports(read(bundle(null)));
     assert.deepEqual(
