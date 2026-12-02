@@ -11,27 +11,43 @@
     "class": "ui-text",
     "names": [
       "Abrir",
+      "Aparência",
       "Aplicar",
+      "Apresentação",
       "Atalhos",
       "Cancelado",
       "Cancelar",
+      "Citação",
+      "Claro",
       "Cliente",
       "Concluído",
       "Configurações",
       "Conversão",
       "Diferença",
+      "Diário",
       "Editar",
+      "Educação",
       "Enviado",
+      "Escuro",
       "Fechar",
+      "Financeiro",
+      "Formatação",
       "hoje",
       "Hoje",
       "indisponível",
       "Início",
+      "Itálico",
       "Limpar",
+      "Mais",
+      "Marca",
       "Navegar",
+      "Negrito",
+      "Nome",
       "Notificações",
+      "Nunca",
       "Ontem",
       "Painel",
+      "Parágrafo",
       "Pedido",
       "Pedidos",
       "Pendente",
@@ -40,7 +56,11 @@
       "Sair",
       "Salvar",
       "selecionado",
-      "Situação"
+      "Sistemas",
+      "Situação",
+      "Sublinhado",
+      "Tachado",
+      "Telefone"
     ]
   },
   {
@@ -162,16 +182,16 @@
       "<p>texto</p>",
       "<span>exemplo</span>",
       "Destino",
+      "dois",
       "Fonte:",
       "Interação",
       "Regra",
       "Tamanho",
       "Termo",
       "Texto",
+      "três",
       "Título",
-      "Usar",
-      "dois",
-      "três"
+      "Usar"
     ]
   },
   {
@@ -245,6 +265,33 @@
       "--nph-scheduler-event-educacao-focus-halo",
       "--nph-scheduler-event-educacao-foreground-hover",
       "--nph-scheduler-event-educacao-indicator",
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/core/messages/messages.pt-BR.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/core/messages/messages.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/angular-poc/src/app/features/settings/user-settings.model.ts",
+    "class": "token-schema",
+    "names": [
       "educacao",
       "financeiro",
       "sistemas"
