@@ -11,6 +11,7 @@ import { filter } from 'rxjs';
 import { injectMessages } from '../messages/messages';
 import { NAVIGATION_ITEMS } from '../navigation/navigation-items';
 import { AppHeader } from './app-header';
+import { DEMO_LOGO, DEMO_LOGO_MARK } from './demo-logo';
 
 /**
  * The frame of every page: the sidebar, the header and the outlet. On a compact screen the sidebar is the mobile menu, opened by the
@@ -22,6 +23,9 @@ import { AppHeader } from './app-header';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nph-sidebar
+      background="brand"
+      [logoSrc]="logo"
+      [logoMarkSrc]="logoMark"
       [mode]="mode()"
       [open]="menuOpen()"
       [items]="items()"
@@ -57,7 +61,15 @@ import { AppHeader } from './app-header';
   styles: `
     :host {
       display: flex;
+      gap: var(--nph-layout-margin-compact);
+      box-sizing: border-box;
       block-size: 100dvh;
+      padding: var(--nph-layout-margin-compact);
+    }
+    /* The sidebar panel is a floating card (radius, border, elevation): the shell gives it room, so its corners and shadow are not cut by the window. */
+    nph-sidebar {
+      align-self: stretch;
+      block-size: auto;
     }
     .content {
       display: flex;
@@ -68,11 +80,12 @@ import { AppHeader } from './app-header';
     main {
       flex: 1 1 auto;
       overflow: auto;
-      padding: var(--nph-layout-margin-default);
+      /* The shell already gives the side room, so the page lines up with the breadcrumb of the header. */
+      padding-block: var(--nph-layout-margin-default);
     }
     @media (width < 48rem) {
       main {
-        padding: var(--nph-layout-margin-compact);
+        padding-block: var(--nph-layout-margin-compact);
       }
     }
   `,
@@ -89,6 +102,8 @@ export class AppShell {
     return NAVIGATION_ITEMS.map((item) => ({ item, ...link([item.path]) }));
   })();
 
+  protected readonly logo = DEMO_LOGO;
+  protected readonly logoMark = DEMO_LOGO_MARK;
   protected readonly collapsed = signal(false);
   protected readonly menuOpen = signal(false);
   protected readonly mode = computed<NphSidebarMode>(() => (this.platform.compact() ? 'mobile' : this.collapsed() ? 'collapsed' : 'expanded'));
