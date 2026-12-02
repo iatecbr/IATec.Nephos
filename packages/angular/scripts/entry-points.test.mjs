@@ -43,8 +43,8 @@ describe('the entry points of the output folder', () => {
 
   it('share no chunk: each bundle stands alone', () => {
     const bundles = readdirSync(join(built, 'fesm2022')).filter((name) => name.endsWith('.mjs'));
-    /* The elements, the primary entry point, `/router` (DSA-151) and `/toast` (DSA-152). */
-    assert.equal(bundles.length, tags.length + 3);
+    /* The elements, the primary entry point, `/router` (DSA-151), `/toast` (DSA-152) and `/dialog` (DSA-153). */
+    assert.equal(bundles.length, tags.length + 4);
     for (const name of bundles) {
       assert.deepEqual(runtimeImports(read(built, 'fesm2022', name)).filter((module) => module.startsWith('.')), [], name);
     }
@@ -92,6 +92,19 @@ describe('the entry points of the output folder', () => {
     for (const module of imports.filter((name) => !name.startsWith('@iatec/'))) assert.equal(module, '@angular/core');
     assert.match(text, /import\(["']@iatec\/nephos\/nph-toast-region["']\)/);
     assert.match(text, /import\(["']@iatec\/nephos\/nph-notification["']\)/);
+  });
+  it('have a dialog entry point that imports Angular, the portal, rxjs and the primary entry point, and loads nph-dialog on demand', () => {
+    assert.deepEqual(manifest.exports['./dialog'], {
+      types: './types/iatec-nephos-angular-dialog.d.ts',
+      default: './fesm2022/iatec-nephos-angular-dialog.mjs',
+    });
+    const text = read(built, 'fesm2022', 'iatec-nephos-angular-dialog.mjs');
+    const imports = runtimeImports(text);
+    assert.deepEqual(imports.filter((module) => module.startsWith('@iatec/')), ['@iatec/nephos-angular']);
+    for (const module of imports.filter((name) => !name.startsWith('@iatec/'))) {
+      assert.match(module, /^(@angular\/(core|cdk\/portal)|rxjs)$/, module);
+    }
+    assert.match(text, /import\(["']@iatec\/nephos\/nph-dialog["']\)/);
   });
   it('have a primary entry point that registers no element', () => {
     const imports = runtimeImports(read(bundle(null)));

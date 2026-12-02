@@ -301,6 +301,7 @@ describe('the entry points (DSA-149)', () => {
   it('are the primary one and one per element, each with its directive as the file', () => {
     assert.deepEqual(renderEntryPoints(['nph-b', 'nph-a']), {
       '.': './src/public-api.ts',
+      './dialog': './dialog/dialog.ts',
       './router': './router/router.ts',
       './toast': './toast/toast.ts',
       './nph-b': './nph-b/nph-b.directive.ts',
@@ -314,6 +315,7 @@ describe('the entry points (DSA-149)', () => {
     assert.deepEqual(Object.keys(next), ['name', 'sideEffects', 'exports', 'scripts']);
     assert.deepEqual(next.exports, {
       '.': './src/public-api.ts',
+      './dialog': './dialog/dialog.ts',
       './router': './router/router.ts',
       './toast': './toast/toast.ts',
       './nph-a': './nph-a/nph-a.directive.ts',
