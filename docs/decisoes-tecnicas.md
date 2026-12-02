@@ -11214,6 +11214,10 @@ scope, "publishing the package, the version script and the pipeline of publicati
    date, the owner and the evidence; `triage.md` receives only a note of supersession.
 
 **Status.** Brought by `DSA-160` on 02/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+
+**Annotation of 02/12/2026 (DSA-154).** Item 13 holds. Task `DSA-154` (`NphAlertController`) was removed from the queue by Helielton on
+02/12/2026, because `nph-alert-dialog` does not exist and nobody schedules it; the task file is in the Git history. The package still has no
+alert controller and never builds an alert on `nph-dialog`. When `nph-alert-dialog` exists, a new task opens with its own number.
 ---
 ## How to change one of these decisions
 
