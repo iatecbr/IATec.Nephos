@@ -237,6 +237,7 @@ stages:
               npm run test:naming
               npm run test:operacao
               npm run test:i18n
+              npm run test:spelling
               node scripts/shard-rerun.mjs --self-test
             displayName: Typecheck and repository checks
             workingDirectory: $(Build.SourcesDirectory)

@@ -25,7 +25,7 @@ and SonarQube stages. It runs on the self-hosted pool `IATec-Builds-Agents-Linux
    `npm pack -w @iatec/nephos` and publishes the tarball as the pipeline artifact `npm-package`. It does
    not build Storybook (see [The Storybook pipeline](#the-storybook-pipeline)).
 2. **Test** (in parallel with Build): typecheck, `test:naming`,
-   `test:operacao`, `test:i18n` and the browser tests (Playwright Chromium).
+   `test:operacao`, `test:i18n`, `test:spelling` and the browser tests (Playwright Chromium).
 3. **Publish** (tag builds, or a manual run with `publish: true`; never on a
    pull request): a plain job, with no Azure DevOps environment and no
    approval step, so pushing a `v5.*` tag is the release decision. Its
