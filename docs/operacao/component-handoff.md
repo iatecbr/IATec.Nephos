@@ -57,7 +57,7 @@ when to use, required examples, do and do not, with the tokens of each part.
    `v/5.0.0`. If a token is missing or its value differs from Figma, **stop**
    and tell Indiane. Do not create or change a token: tokens come from Figma,
    through Claude.
-5. **Code.** `packages/web-components/src/components/nph-<name>/` — component, CSS, stories and test
+5. **Code.** `packages/web-components/src/components/nph-<name>/` (`packages/web-components/src/blocs/nph-<name>/` for a block, P150) — component, CSS, stories and test
    (P01, P02, P03).
    **Wrappers.** A component and a block are both delivered as a Web Component with its wrappers, in the same pull request. After
    `npm run build:lib`, run `npm run generate:wrappers` (it runs `generate:angular` and `generate:react`), and commit what they write:

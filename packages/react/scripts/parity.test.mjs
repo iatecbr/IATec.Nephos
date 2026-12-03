@@ -15,10 +15,16 @@ const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const angularRoot = join(packageRoot, '..', 'angular');
 const read = (...path) => readFileSync(join(...path), 'utf8');
 
-const reactElements = readdirSync(join(packageRoot, 'src', 'elements')).sort();
-const angularElements = readdirSync(angularRoot)
-  .filter((name) => existsSync(join(angularRoot, name, `${name}.directive.ts`)))
-  .sort();
+/* The blocks sit in `src/blocs` here and in `blocs/` there (DSA-163); the components in `src/elements` and at the package root. */
+const reactElements = [
+  ...readdirSync(join(packageRoot, 'src', 'elements')),
+  ...readdirSync(join(packageRoot, 'src', 'blocs')),
+].sort();
+const foldersWithDirective = (root) =>
+  readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.directive.ts`)))
+    .map((entry) => entry.name);
+const angularElements = [...foldersWithDirective(angularRoot), ...foldersWithDirective(join(angularRoot, 'blocs'))].sort();
 
 describe('the elements', () => {
   it('are the same ones the Angular package has a directive for', () => {
@@ -52,7 +58,7 @@ describe('the form controls', () => {
 
   it('take, as a prop, each event the Angular control listens to', () => {
     for (const [tag, entry] of controls) {
-      const wrapper = read(packageRoot, 'src', 'elements', tag, `${tag}.ts`);
+      const wrapper = read(packageRoot, 'src', existsSync(join(packageRoot, 'src', 'blocs', tag)) ? 'blocs' : 'elements', tag, `${tag}.ts`);
       for (const name of [...(entry.events ?? []), ...(entry.native ?? [])]) {
         assert.match(wrapper, new RegExp(`${nativePropName(name)}: '${name}' as EventName<Event>`), `${tag} lacks ${name}`);
       }

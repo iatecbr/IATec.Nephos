@@ -51,11 +51,11 @@
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { PropertyValues, TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import '../nph-button/nph-button';
-import '../nph-chip/nph-chip';
-import '../nph-icon/nph-icon';
-import '../nph-input/nph-input';
-import '../nph-toolbar/nph-toolbar';
+import '../../components/nph-button/nph-button';
+import '../../components/nph-chip/nph-chip';
+import '../../components/nph-icon/nph-icon';
+import '../../components/nph-input/nph-input';
+import '../../components/nph-toolbar/nph-toolbar';
 import filterBarCss from './nph-filter-bar.css?inline';
 
 const TAG = 'nph-filter-bar';

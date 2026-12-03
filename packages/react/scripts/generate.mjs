@@ -5,7 +5,8 @@
  * `scripts/lib/read.mjs`. The events and their `detail` come from the source of the component, and it fails, naming the element,
  * on an event it cannot name, an element that is not in the manifest and a detail type the module does not export.
  *
- * For each element it writes `src/elements/<tag>/<tag>.ts`: a component made by `createComponent` of `@lit/react`, with the
+ * For each element it writes `src/elements/<tag>/<tag>.ts` (`src/blocs/<tag>/<tag>.ts` for a block, an element of `src/blocs` in
+ * the core package, DSA-163): a component made by `createComponent` of `@lit/react`, with the
  * events as typed `on<Event>` props: each `nph-` event, and each native event the element fires (`input` and `change` always).
  * React 19 never binds `onInput` or `onChange` on a custom element, so the wrapper does (P147 item 5).
  *
@@ -16,7 +17,7 @@
  *
  * Run with: npm run generate:react (after npm run build:lib); npm run generate:react -- --check
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -50,6 +51,22 @@ export function propName(event) {
   return `on${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 }
 
+/**
+ * Where the wrapper of an element is written, relative to the package: `src/elements/<tag>/<tag>.ts`, or
+ * `src/blocs/<tag>/<tag>.ts` for a block (DSA-163). The entry point name, `./<tag>`, is the same for both.
+ */
+export function wrapperPath(tag, blocks = new Set()) {
+  return blocks.has(tag) ? `src/blocs/${tag}/${tag}.ts` : `src/elements/${tag}/${tag}.ts`;
+}
+/** The tags of the blocks: each folder of `src/blocs` of the core package with a source file of the same name. */
+export function blockTags() {
+  const root = join(componentsRoot, 'src', 'blocs');
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.ts`)))
+    .map((entry) => entry.name)
+    .sort();
+}
 /** The text of the wrapper of one element: `src/elements/<tag>/<tag>.ts`. */
 export function renderElement({ tag, events, native = [] }) {
   const element = className(tag);
@@ -99,11 +116,11 @@ export function renderElement({ tag, events, native = [] }) {
  * Each name is written with `satisfies keyof ComponentProps<typeof Component>`, so the compiler fails when a wrapper lacks a property of the
  * element or an event the source fires. It is the proof that the wrapper takes the same API the Angular directive takes.
  */
-export function renderElementsTable(elements) {
+export function renderElementsTable(elements, blocks = new Set()) {
   const lines = [
     NOTICE,
     "import type { ComponentProps } from 'react';",
-    ...elements.map(({ tag }) => `import { ${className(tag)} } from '../elements/${tag}/${tag}.js';`),
+    ...elements.map(({ tag }) => `import { ${className(tag)} } from '../${wrapperPath(tag, blocks).slice('src/'.length).replace(/\.ts$/, '.js')}';`),
     '',
     'export interface ElementCase {',
     '  readonly tag: string;',
@@ -136,19 +153,26 @@ export function renderElementsTable(elements) {
   return lines.join('\n');
 }
 
-/** The `exports` field of `package.json`: the primary entry point and one pattern for the elements, as `@iatec/nephos` does. */
-export function renderExports() {
+/**
+ * The `exports` field of `package.json`: the primary entry point, one pattern for the elements, as `@iatec/nephos` does, and one
+ * explicit entry per block, since a block lives in `dist/blocs/` and no pattern reaches both folders (DSA-163). An exact key wins
+ * over the pattern.
+ */
+export function renderExports(blocks = new Set()) {
   return {
     '.': { types: './dist/index.d.ts', import: './dist/index.js' },
     './nph-*': { types: './dist/elements/nph-*/nph-*.d.ts', import: './dist/elements/nph-*/nph-*.js' },
+    ...Object.fromEntries(
+      [...blocks].sort().map((tag) => [`./${tag}`, { types: `./dist/blocs/${tag}/${tag}.d.ts`, import: `./dist/blocs/${tag}/${tag}.js` }]),
+    ),
     './package.json': './package.json',
   };
 }
 
 /** The text of `package.json` with `exports` in step with the generator; every other field stays as it is. */
-export function renderPackageJson(currentText) {
+export function renderPackageJson(currentText, blocks = new Set()) {
   const manifest = JSON.parse(currentText);
-  manifest.exports = renderExports();
+  manifest.exports = renderExports(blocks);
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 
@@ -177,9 +201,10 @@ export function generateAll() {
     throw new GenerateError('manifest', `${relative(repositoryRoot, manifestPath)} does not exist. Run npm run build:lib first.`);
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const blocks = new Set(blockTags());
   const context = {
     manifest,
-    readSource: (tag) => readFileSync(join(componentsRoot, 'src', 'components', tag, `${tag}.ts`), 'utf8'),
+    readSource: (tag) => readFileSync(join(componentsRoot, 'src', blocks.has(tag) ? 'blocs' : 'components', tag, `${tag}.ts`), 'utf8'),
     readDeclarations: (tag) => readFileSync(join(componentsRoot, 'dist', tag, `${tag}.d.ts`), 'utf8'),
   };
   const files = new Map();
@@ -187,10 +212,10 @@ export function generateAll() {
   for (const tag of manifestTags(manifest)) {
     const element = resolveElement(tag, context);
     elements.push(element);
-    files.set(join('src', 'elements', tag, `${tag}.ts`), renderElement(element));
+    files.set(wrapperPath(tag, blocks), renderElement(element));
   }
-  files.set(join('src', 'testing', 'elements-table.ts'), renderElementsTable(elements));
-  files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8')));
+  files.set(join('src', 'testing', 'elements-table.ts'), renderElementsTable(elements, blocks));
+  files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8'), blocks));
   const design = readFileSync(join(repositoryRoot, 'design.md'), 'utf8');
   files.set(join('src', 'platform', 'breakpoints.ts'), renderBreakpoints(readBreakpoints(design)));
   return files;

@@ -11382,6 +11382,35 @@ name from it. One release candidate of overlap lets each product move without a 
 **Out of scope.** Markup inside the label, a named slot for a counter, removing the `text` property, and the same change in another piece (the
 `text` of `nph-togglebutton`, `nph-badge`, `nph-chip` and the others stays).
 **Status.** Brought by `DSA-166` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+## P150 — The blocks live in `src/blocs`, apart from the components, and a block may draw into its light DOM (extends P03, P144, P146 and P147)
+**Decision.** Where the code of a block is, in the three packages, and the one exception to open Shadow DOM that the App launcher block needs.
+1. **Source folder.** A block is a Web Component like any other (`nph-` prefix), but its code lives in `packages/web-components/src/blocs/<tag>/`,
+   with the same four files as a component (`<tag>.ts`, `.css`, `.stories.ts`, `.test.ts`, plus the `.demo.ts` when the stories need one). A block
+   imports the components it is made of by `../../components/<tag>/<tag>`. `src/components/` keeps only components.
+2. **What does not move.** The public names. The build still writes the flat `dist/<tag>/<tag>.js` and `dist/<tag>/<tag>.d.ts`, so the `exports`
+   pattern `./nph-*` of `@iatec/nephos`, and the manifest paths are the same as before (only the Storybook story IDs of the blocks change, below).
+   The build reads both folders (`vite.config.lib.ts`, `tsconfig.build.json` with `rootDir: "src"`, the analyzer globs); `scripts/build-lib.mjs`
+   flattens the declarations that `tsc` writes under `dist/components/` and `dist/blocs/`, and rewrites the `../../components/` specifiers of a
+   block's declaration to `../`.
+3. **The wrappers follow.** The Angular generator writes the directive of a block to `packages/angular/blocs/<tag>/<tag>.directive.ts`, and the React
+   generator writes its wrapper to `packages/react/src/blocs/<tag>/<tag>.ts`. The entry point name is the same (`@iatec/nephos-angular/<tag>`,
+   `@iatec/nephos-react/<tag>`): the Angular `exports` point to the new file, and the React `exports` get one explicit entry per block, which wins over
+   the `./nph-*` pattern. A block is the element found in `src/blocs`; nothing else marks it. The folders of the blocks already in the repository
+   (`nph-page-header`, `nph-filter-bar`, `nph-empty-and-loading-states`) moved with no change of code.
+4. **Light DOM for `nph-app-launcher` (M-PD18).** `nph-popover` looks its trigger up by `id` in its own root (P111). The App launcher block draws the
+   popover and its trigger lives in the top bar, so a popover inside a shadow root of the block would never find it. The block therefore renders into
+   its own light DOM (`createRenderRoot() { return this; }`), so the popover and the trigger share a root, and adopts its stylesheet once in the root
+   that holds it (`adoptedStyleSheets`, with a `<style>` as the fallback), as `nph-label` does with its global style (P62.1). Every selector of that
+   stylesheet starts with the tag, which a test proves. Every other block and every component keeps the open Shadow DOM of P01.
+**Reason.** A block is not reusable in any context: it solves a situation, and the repository already keeps its spec apart (`fichas/blocos/`). The code
+folder says the same thing, and the generators and the verifier can tell the two levels by the folder instead of by a list. The light DOM is the only way
+to keep `nph-popover` unchanged and still draw the panel from a trigger outside the block.
+**Storybook.** The four blocks are titled `Blocs/<tag>/Validation` (story IDs `blocs-<tag>-validation--…`), in a `Blocs` group after `Components`; the
+sidebar and claim keys of the three dictionaries follow.
+**Out of scope.** A
+`nph-popover` that accepts a trigger of another root; the same exception for another block, which needs its own decision.
+**Status.** Brought by `DSA-163` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval. M-PD18 stays open for Helielton
+to confirm the light DOM or ask for a change in `nph-popover`.
 ---
 ## How to change one of these decisions
 

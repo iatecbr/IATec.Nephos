@@ -48,7 +48,7 @@ const config = {
       },
     },
   }),
-  stories: ['../stories/**/*.stories.js', '../packages/web-components/src/components/**/*.stories.ts'],
+  stories: ['../stories/**/*.stories.js', '../packages/web-components/src/{components,blocs}/**/*.stories.ts'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: {
     name: '@storybook/web-components-vite',

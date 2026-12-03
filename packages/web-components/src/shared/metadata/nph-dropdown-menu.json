@@ -288,7 +288,8 @@
       "nph-spinner"
     ],
     "complements_block": [
-      "page-header"
+      "page-header",
+      "app-launcher"
     ],
     "appears_in": []
   },

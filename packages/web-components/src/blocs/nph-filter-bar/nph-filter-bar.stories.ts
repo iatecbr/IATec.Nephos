@@ -25,14 +25,14 @@ import { FRAME_WIDTHS, bothModes, filterBar, sidePanelFrame } from './nph-filter
 import type { FilterBarTexts, Scheme } from './nph-filter-bar.demo';
 
 const meta: Meta = {
-  title: 'Components/nph-filter-bar/Validation',
+  title: 'Blocs/nph-filter-bar/Validation',
   argTypes: { scheme: { control: 'radio', options: ['light', 'dark'] } },
   args: { scheme: 'light' },
 };
 export default meta;
 type Story = StoryObj;
 
-const FRAME_ID = 'components-nph-filter-bar-validation--side-panel-frame';
+const FRAME_ID = 'blocs-nph-filter-bar-validation--side-panel-frame';
 
 /** Shortcut: the dictionary of these stories in the chosen language. */
 function t(context: GlobalsContext | undefined) {
@@ -42,7 +42,7 @@ function textOf(context: GlobalsContext | undefined): FilterBarTexts {
   return t(context) as unknown as FilterBarTexts;
 }
 function frame(context: GlobalsContext | undefined, storyId: string, content: TemplateResult): TemplateResult {
-  return validationPage(context, { piece: 'nph-filter-bar', storyId: `components-nph-filter-bar-validation--${storyId}` }, content);
+  return validationPage(context, { piece: 'nph-filter-bar', storyId: `blocs-nph-filter-bar-validation--${storyId}` }, content);
 }
 
 /* Demonstration frame. Not a precedent for component CSS. */

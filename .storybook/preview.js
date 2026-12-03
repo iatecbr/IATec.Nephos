@@ -102,7 +102,7 @@ const preview = {
        * Inside each component, the reading page comes before the proof.
        */
       storySort: {
-        order: ['Start here', 'Foundations', 'Components', ['*', ['Docs', 'Validation']]],
+        order: ['Start here', 'Foundations', 'Components', ['*', ['Docs', 'Validation']], 'Blocs', ['*', ['Validation']]],
       },
     },
   },

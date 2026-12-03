@@ -6,6 +6,7 @@ import { Component, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NphAccordionDirective } from '../nph-accordion/nph-accordion.directive';
 import { NphAccordionItemDirective } from '../nph-accordion-item/nph-accordion-item.directive';
+import { NphAppLauncherDirective } from '../blocs/nph-app-launcher/nph-app-launcher.directive';
 import { NphAvatarDirective } from '../nph-avatar/nph-avatar.directive';
 import { NphAvatarStackDirective } from '../nph-avatar-stack/nph-avatar-stack.directive';
 import { NphBadgeDirective } from '../nph-badge/nph-badge.directive';
@@ -26,11 +27,11 @@ import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.direc
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
 import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
-import { NphEmptyAndLoadingStatesDirective } from '../nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
+import { NphEmptyAndLoadingStatesDirective } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
 import { NphFieldDirective } from '../nph-field/nph-field.directive';
 import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.directive';
 import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
-import { NphFilterBarDirective } from '../nph-filter-bar/nph-filter-bar.directive';
+import { NphFilterBarDirective } from '../blocs/nph-filter-bar/nph-filter-bar.directive';
 import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
 import { NphIconDirective } from '../nph-icon/nph-icon.directive';
 import { NphImageDirective } from '../nph-image/nph-image.directive';
@@ -43,7 +44,7 @@ import { NphMultiComboboxDirective } from '../nph-multi-combobox/nph-multi-combo
 import { NphNavigationMenuDirective } from '../nph-navigation-menu/nph-navigation-menu.directive';
 import { NphNotificationDirective } from '../nph-notification/nph-notification.directive';
 import { NphOptionDirective } from '../nph-option/nph-option.directive';
-import { NphPageHeaderDirective } from '../nph-page-header/nph-page-header.directive';
+import { NphPageHeaderDirective } from '../blocs/nph-page-header/nph-page-header.directive';
 import { NphPaginationDirective } from '../nph-pagination/nph-pagination.directive';
 import { NphPopconfirmDirective } from '../nph-popconfirm/nph-popconfirm.directive';
 import { NphPopoverDirective } from '../nph-popover/nph-popover.directive';
@@ -92,6 +93,14 @@ class NphAccordionHost {
   template: `<nph-accordion-item [label]="undefined" [description]="undefined" [start]="undefined" [icon]="undefined" [mediaSrc]="undefined" [startLabel]="undefined" [tag]="undefined" [status]="undefined" [statusLabel]="undefined" [indicator]="undefined" [open]="undefined" [disabled]="undefined" [persistent]="undefined" [size]="undefined" [headingLevel]="undefined" [region]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphAccordionItemHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphAppLauncherDirective],
+  template: `<nph-app-launcher [for]="undefined" [open]="undefined" [heading]="undefined" [areas]="undefined" [state]="undefined" [footerLabel]="undefined" [footerHref]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [errorText]="undefined" [retryLabel]="undefined" [loadingLabel]="undefined" />`,
+})
+class NphAppLauncherHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -666,6 +675,7 @@ class NphTreeTableHost {
 const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> = [
   ['nph-accordion', NphAccordionHost, NphAccordionDirective],
   ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemDirective],
+  ['nph-app-launcher', NphAppLauncherHost, NphAppLauncherDirective],
   ['nph-avatar', NphAvatarHost, NphAvatarDirective],
   ['nph-avatar-stack', NphAvatarStackHost, NphAvatarStackDirective],
   ['nph-badge', NphBadgeHost, NphBadgeDirective],

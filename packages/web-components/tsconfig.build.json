@@ -2,7 +2,8 @@
   /*
    * Declarations of the `@iatec/nephos` package (P70, amended by P75).
    *
-   * Emits only `.d.ts`, from the component sources, to `dist/<name>/<name>.d.ts`:
+   * Emits only `.d.ts`, from the component and block sources, to `dist/components/<name>/` and
+   * `dist/blocs/<name>/`; `scripts/build-lib.mjs` then flattens both to `dist/<name>/<name>.d.ts`:
    * the layout of the JavaScript that `vite.config.lib.ts` writes. Stories,
    * tests and demos are not part of the package. `vite/client` stays in `types`
    * (inherited) so the `?inline` imports type-check; it does not reach the
@@ -14,12 +15,15 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
-    "rootDir": "src/components"
+    "rootDir": "src"
   },
-  "include": ["src/components/**/*.ts"],
+  "include": ["src/components/**/*.ts", "src/blocs/**/*.ts"],
   "exclude": [
     "src/components/**/*.test.ts",
     "src/components/**/*.stories.ts",
-    "src/components/**/*.demo.ts"
+    "src/components/**/*.demo.ts",
+    "src/blocs/**/*.test.ts",
+    "src/blocs/**/*.stories.ts",
+    "src/blocs/**/*.demo.ts"
   ]
 }

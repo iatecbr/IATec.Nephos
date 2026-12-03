@@ -7,7 +7,7 @@
  * resolved by the `exports` field of `package.json` (a package can import itself by its own
  * name) and reaches the build, not `src/`.
  *
- * The virtual module `virtual:nephos-entries` lists one loader per component folder, written
+ * The virtual module `virtual:nephos-entries` lists one loader per component and block folder (`src/components`, `src/blocs`), written
  * as a static `import()` so that Vite resolves each specifier: a new component is covered by
  * adding its folder, as the build and the `exports` pattern take it.
  */
@@ -32,9 +32,12 @@ function entries(): Plugin {
     },
     load(id) {
       if (id !== RESOLVED_ENTRIES_ID) return null;
-      const names = readdirSync(`${root}src/components`, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
-        .map((entry) => entry.name)
+      const names = ['components', 'blocs']
+        .flatMap((folder) =>
+          readdirSync(`${root}src/${folder}`, { withFileTypes: true })
+            .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
+            .map((entry) => entry.name),
+        )
         .sort();
       const loaders = names.map(
         (name) => `  ${JSON.stringify(name)}: () => import(${JSON.stringify(`${pkg.name}/${name}`)}),`,

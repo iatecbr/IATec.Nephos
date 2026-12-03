@@ -27,7 +27,7 @@ import { block, bothModes, tableHeader } from './nph-empty-and-loading-states.de
 import type { StatesTexts, StatesWidth, TableTexts } from './nph-empty-and-loading-states.demo';
 
 const meta: Meta = {
-  title: 'Components/nph-empty-and-loading-states/Validation',
+  title: 'Blocs/nph-empty-and-loading-states/Validation',
 };
 export default meta;
 type Story = StoryObj;
@@ -55,7 +55,7 @@ function tableTextOf(context: GlobalsContext | undefined): TableTexts {
   return { name: v.columnName, unit: v.columnUnit };
 }
 function frame(context: GlobalsContext | undefined, storyId: string, content: TemplateResult): TemplateResult {
-  return validationPage(context, { piece: 'nph-empty-and-loading-states', storyId: `components-nph-empty-and-loading-states-validation--${storyId}` }, content);
+  return validationPage(context, { piece: 'nph-empty-and-loading-states', storyId: `blocs-nph-empty-and-loading-states-validation--${storyId}` }, content);
 }
 
 /* Demonstration frame. Not a precedent for component CSS. */

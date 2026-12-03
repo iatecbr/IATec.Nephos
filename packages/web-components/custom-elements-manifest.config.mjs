@@ -10,7 +10,7 @@
  */
 
 /**
- * The analyzer describes the sources (`src/components/<tag>/<tag>.ts`), which
+ * The analyzer describes the sources (`src/components/<tag>/<tag>.ts` and `src/blocs/<tag>/<tag>.ts`), which
  * the package does not ship. This plugin rewrites the manifest to describe what
  * is published, with paths relative to the package root, as the Custom
  * Elements Manifest specification asks:
@@ -36,10 +36,10 @@
 function publishedManifest() {
   const entryOf = (path) => {
     const tag = path.split('/').pop()?.replace(/\.ts$/, '') ?? '';
-    return /^nph-[a-z]+(?:-[a-z]+)*$/.test(tag) && path === `src/components/${tag}/${tag}.ts` ? tag : null;
+    return /^nph-[a-z]+(?:-[a-z]+)*$/.test(tag) && (path === `src/components/${tag}/${tag}.ts` || path === `src/blocs/${tag}/${tag}.ts`) ? tag : null;
   };
 
-  /** A module reference as a source path: `/src/components/x/x` and `src/components/x/x.ts` are the same file. */
+  /** A module reference as a source path: `/src/components/x/x` and `src/components/x/x.ts` are the same file (same for `src/blocs`). */
   const sourceOf = (reference) => {
     const path = reference.replace(/^\//, '');
     return path.endsWith('.ts') ? path : `${path}.ts`;
@@ -91,11 +91,11 @@ function publishedManifest() {
 }
 
 export default {
-  globs: ['src/components/**/*.ts'],
+  globs: ['src/components/**/*.ts', 'src/blocs/**/*.ts'],
   exclude: [
-    'src/components/**/*.test.ts',
-    'src/components/**/*.stories.ts',
-    'src/components/**/*.demo.ts',
+    'src/{components,blocs}/**/*.test.ts',
+    'src/{components,blocs}/**/*.stories.ts',
+    'src/{components,blocs}/**/*.demo.ts',
   ],
   outdir: 'dist',
   litelement: true,

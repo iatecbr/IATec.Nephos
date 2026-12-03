@@ -2,11 +2,12 @@
  * The generator of the Angular directives of `@iatec/nephos-angular` (P146 items 6, 9 and 11).
  *
  * For each element of the manifest it reads two sources and writes one directive, under
- * `packages/angular/<tag>/<tag>.directive.ts`:
+ * `packages/angular/<tag>/<tag>.directive.ts` (`packages/angular/blocs/<tag>/<tag>.directive.ts` for a block, an element of
+ * `src/blocs` in the core package, DSA-163):
  *
  * - the properties come from the Custom Elements Manifest, `packages/web-components/dist/custom-elements.json`,
  *   written by `npm run build:lib`;
- * - the events come from the source of the component, `packages/web-components/src/components/<tag>/<tag>.ts`:
+ * - the events come from the source of the component, `packages/web-components/src/components/<tag>/<tag>.ts` (or `src/blocs/<tag>/<tag>.ts`):
  *   each `new CustomEvent<Detail>(name)`, with the name written as a string or as a constant of the same file. The
  *   manifest names an event fired through a constant by the name of the constant and gives it no detail, so it
  *   cannot type the output alone.
@@ -101,6 +102,13 @@ export function outputName(event) {
   return event.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 }
 
+/**
+ * Where the directive of an element is written, relative to the package: `<tag>/<tag>.directive.ts`, or
+ * `blocs/<tag>/<tag>.directive.ts` for a block (DSA-163). The entry point name, `./<tag>`, is the same for both.
+ */
+export function directivePath(tag, blocks = new Set()) {
+  return blocks.has(tag) ? `blocs/${tag}/${tag}.directive.ts` : `${tag}/${tag}.directive.ts`;
+}
 /** The tag of every custom element of the manifest, sorted: each one has a directive (DSA-147). */
 export function manifestTags(manifest) {
   const tags = [];
@@ -486,20 +494,20 @@ export function resolveElement(tag, { manifest, readSource, readDeclarations, co
  * package from it: the primary one, and one secondary entry point per element, `./<tag>`, whose file is the directive. The
  * generator keeps this field, and only this field, in step with the elements of the manifest.
  */
-export function renderEntryPoints(tags) {
+export function renderEntryPoints(tags, blocks = new Set()) {
   return {
     '.': './src/public-api.ts',
     './dialog': './dialog/dialog.ts',
     './router': './router/router.ts',
     './toast': './toast/toast.ts',
-    ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${tag}/${tag}.directive.ts`])),
+    ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${directivePath(tag, blocks)}`])),
   };
 }
 
 /** The text of `package.json` with the entry points of the elements in `exports`; every other field stays as it is. */
-export function renderPackageJson(currentText, tags) {
+export function renderPackageJson(currentText, tags, blocks = new Set()) {
   const manifest = JSON.parse(currentText);
-  manifest.exports = renderEntryPoints(tags);
+  manifest.exports = renderEntryPoints(tags, blocks);
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 
@@ -520,13 +528,13 @@ export function generateElement(tag, context) {
  * directive, so a property or an event the directive does not declare fails to compile, and the test renders the
  * element and finds its directive. It is generated, so a new element gets its test with its directive.
  */
-export function renderElementsSpec(elements) {
+export function renderElementsSpec(elements, blocks = new Set()) {
   const hostName = (tag) => `${className(tag)}Host`;
   const lines = [
     NOTICE,
     "import { Component, type Type } from '@angular/core';",
     "import { TestBed } from '@angular/core/testing';",
-    ...elements.map(({ tag }) => `import { ${className(tag)}Directive } from '../${tag}/${tag}.directive';`),
+    ...elements.map(({ tag }) => `import { ${className(tag)}Directive } from '../${directivePath(tag, blocks).replace(/\.ts$/, '')}';`),
     '',
     '/* Every input is bound to `undefined`, which writes nothing: the element keeps its defaults. */',
   ];
@@ -667,13 +675,22 @@ export function checkFormControls(table, { manifest, tags, readSource, readSheet
   }
 }
 
-/** The tags of the components: each folder of `src/components` with a source file of the same name. */
-function componentTags() {
-  const root = join(componentsRoot, 'src', 'components');
+/** The tags of a source folder of the core package: each folder with a source file of the same name. */
+function sourceTags(folder) {
+  const root = join(componentsRoot, 'src', folder);
+  if (!existsSync(root)) return [];
   return readdirSync(root, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.ts`)))
     .map((entry) => entry.name)
     .sort();
+}
+/** The tags of the blocks: each folder of `src/blocs` with a source file of the same name (DSA-163). */
+export function blockTags() {
+  return sourceTags('blocs');
+}
+/** The tags of the elements: the components of `src/components` and the blocks of `src/blocs`. */
+function componentTags() {
+  return [...sourceTags('components'), ...blockTags()].sort();
 }
 
 /** The breakpoints of `tokens_breakpoint` in design.md, in px: the build values (DSA-150). */
@@ -718,10 +735,11 @@ export function generateAll() {
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const table = JSON.parse(readFileSync(join(packageRoot, 'scripts', 'form-controls.json'), 'utf8'));
+  const blocks = new Set(blockTags());
   const context = {
     manifest,
     controls: table.controls,
-    readSource: (tag) => readFileSync(join(componentsRoot, 'src', 'components', tag, `${tag}.ts`), 'utf8'),
+    readSource: (tag) => readFileSync(join(componentsRoot, 'src', blocks.has(tag) ? 'blocs' : 'components', tag, `${tag}.ts`), 'utf8'),
     readDeclarations: (tag) => readFileSync(join(componentsRoot, 'dist', tag, `${tag}.d.ts`), 'utf8'),
   };
   checkFormControls(table, {
@@ -731,9 +749,9 @@ export function generateAll() {
     readSheet: (tag) => readFileSync(join(repositoryRoot, 'fichas', `${tag}.md`), 'utf8'),
   });
   const tags = manifestTags(manifest);
-  const files = new Map(tags.map((tag) => [join(tag, `${tag}.directive.ts`), generateElement(tag, context)]));
-  files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8'), tags));
-  files.set(join('src', 'elements.spec.ts'), renderElementsSpec(tags.map((tag) => resolveElement(tag, context))));
+  const files = new Map(tags.map((tag) => [directivePath(tag, blocks), generateElement(tag, context)]));
+  files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8'), tags, blocks));
+  files.set(join('src', 'elements.spec.ts'), renderElementsSpec(tags.map((tag) => resolveElement(tag, context)), blocks));
   const controlEntries = Object.entries(table.controls)
     .filter(([, entry]) => entry.kind !== 'none')
     .sort(([a], [b]) => a.localeCompare(b))

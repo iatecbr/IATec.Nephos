@@ -228,7 +228,8 @@ to offer.
 
 ### 4.2 The title and the name state the claim
 
-Title in `Components/<piece>/Validation` or `Components/<piece>/Docs`. The story
+Title in `Components/<piece>/Validation` or `Components/<piece>/Docs`; a block (code in
+`src/blocs`, P150) uses `Blocs/<piece>/Validation`. The story
 name describes **what the page claims**, not the appearance: `Color
 inheritance`, `Invalid input`, `Association with the control`, `What the label
 does not do`.

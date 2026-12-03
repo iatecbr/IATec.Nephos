@@ -24,7 +24,7 @@ import {
   NphEmptyAndLoadingStates,
 } from './nph-empty-and-loading-states';
 import type { NphEmptyAndLoadingState } from './nph-empty-and-loading-states';
-import type { NphNotification } from '../nph-notification/nph-notification';
+import type { NphNotification } from '../../components/nph-notification/nph-notification';
 
 beforeAll(async () => {
   await document.fonts.load('400 14px "Noto Sans"');

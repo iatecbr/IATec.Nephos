@@ -4,7 +4,7 @@
  * Steps, in order. Any failure stops the build with its exit code:
  *   1. clean `dist/`;
  *   2. JavaScript, one ES module per component (`vite.config.lib.ts`);
- *   3. declarations, `.d.ts` (`tsconfig.build.json`), made valid for a consumer
+ *   3. declarations, `.d.ts` (`tsconfig.build.json`), flattened to `dist/<name>/` (components and blocks), made valid for a consumer
  *      that resolves as `node16`/`nodenext`: relative specifiers get the `.js`
  *      extension, and the stylesheet import (`import './nph-label.css'`) is
  *      dropped, because it says nothing about a type;
@@ -16,7 +16,7 @@
  * Check the result with: npm run test:package, then npm run pack:check
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,6 +47,23 @@ mkdirSync(dist, { recursive: true });
 run('javascript (vite)', entryOf('vite', 'vite'), ['build', '--config', 'vite.config.lib.ts']);
 run('declarations (tsc)', entryOf('typescript', 'tsc'), ['--project', 'tsconfig.build.json']);
 
+/**
+ * `tsc` writes the declarations under `dist/components/<name>/` and `dist/blocs/<name>/` (the two source folders). The package
+ * ships them flat, next to the JavaScript, `dist/<name>/<name>.d.ts`, which is what `exports` points to. A block's declaration
+ * that names a component (`../../components/nph-x/nph-x`) is written as its sibling (`../nph-x/nph-x`).
+ */
+function flattenDeclarations() {
+  for (const folder of ['components', 'blocs']) {
+    const from = join(dist, folder);
+    if (!existsSync(from)) continue;
+    for (const entry of readdirSync(from, { withFileTypes: true })) {
+      if (entry.isDirectory()) cpSync(join(from, entry.name), join(dist, entry.name), { recursive: true });
+    }
+    rmSync(from, { recursive: true, force: true });
+  }
+}
+console.log('\n> declarations: flat layout');
+flattenDeclarations();
 /** Declarations are written by `tsc` as the source imports them: no extension. */
 function fixDeclarations(folder) {
   for (const entry of readdirSync(folder, { withFileTypes: true })) {
@@ -56,6 +73,7 @@ function fixDeclarations(folder) {
     } else if (entry.name.endsWith('.d.ts')) {
       const text = readFileSync(path, 'utf8')
         .replace(/^import\s+['"]\.{1,2}\/[^'"]+\.css['"];\r?\n/gm, '')
+        .replace(/(['"])\.\.\/\.\.\/components\//g, '$1../')
         .replace(/((?:from|import)\s+['"])(\.{1,2}\/[^'"]+)(['"])/g, (match, open, specifier, close) =>
           /\.[cm]?js$/.test(specifier) ? match : `${open}${specifier}.js${close}`,
         );

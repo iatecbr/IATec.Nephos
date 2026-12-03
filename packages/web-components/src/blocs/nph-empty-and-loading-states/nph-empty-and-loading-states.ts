@@ -46,11 +46,11 @@
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import type { TemplateResult } from 'lit';
-import '../nph-button/nph-button';
-import '../nph-empty/nph-empty';
-import '../nph-notification/nph-notification';
-import '../nph-skeleton/nph-skeleton';
-import '../nph-spinner/nph-spinner';
+import '../../components/nph-button/nph-button';
+import '../../components/nph-empty/nph-empty';
+import '../../components/nph-notification/nph-notification';
+import '../../components/nph-skeleton/nph-skeleton';
+import '../../components/nph-spinner/nph-spinner';
 import statesCss from './nph-empty-and-loading-states.css?inline';
 
 const TAG = 'nph-empty-and-loading-states';

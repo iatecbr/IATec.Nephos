@@ -1,0 +1,250 @@
+/**
+ * Style of `nph-app-launcher`, adopted once by the root that holds the block (light DOM, M-PD18).
+ *
+ * Classes and selectors here are NOT public API (P02). The block exposes no `::part`, declares no
+ * custom property of its own and has no token layer: it reads the semantic tokens and the tokens
+ * of the pieces it is made of (DSA-163). Because the block is in the light DOM, every selector
+ * starts with the tag, so nothing of this file reaches another element.
+ *
+ * No literal design value goes in here, with one debt: the 42 px of the symbol square, which Figma
+ * draws bound to no token (M-PD15). It is written once, in `--_symbol-size`, until the design owner
+ * decides. The other written quantities are box relations and resets (`0`, `1`, `auto`, `none`,
+ * `100%`, `3` columns, `inset(50%)`), `calc(-1 * ...)` (the room of the focus ring), and the
+ * height of the scroll area, a ratio of the window and not a measure (`100dvh / 2`).
+ */
+nph-app-launcher {
+  /* The host takes no room: the panel is the top layer of the inner `nph-popover`. */
+  display: contents;
+  /* The size of the symbol square, Figma 42 x 42: bound to no token (M-PD15). */
+  --_symbol-size: 42px;
+  /* The room the focus ring needs on every side of a cell: border plus halo (M-PD17). */
+  --_ring-room: calc(var(--nph-border-width) + var(--nph-focus-ring-width));
+}
+
+/*
+ * The body scrolls here, never the panel: nph-popover does not limit its height, and the footer
+ * is another slot, so it stays outside. The inner space is the room of the focus ring, taken back
+ * with a negative margin, so the grid sits where the panel padding puts it and the ring of the
+ * first and third column and of the first and last row is not cut by the scroll container.
+ */
+nph-app-launcher .body {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  max-block-size: calc(100dvh / 2);
+  margin: calc(-1 * var(--_ring-room));
+  padding: var(--_ring-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--nph-scrollbar-thumb) var(--nph-scrollbar-track);
+}
+
+nph-app-launcher .areas,
+nph-app-launcher nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+}
+
+nph-app-launcher .area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+}
+
+/* The area title: the group label of the dropdown menu, provisionally (M-PD6). */
+nph-app-launcher .area-title {
+  margin: 0;
+  padding-inline: var(--nph-space-inline-tight);
+  color: var(--nph-dropdown-group-label-foreground);
+  font-family: var(--nph-text-label-sm-font-family);
+  font-size: var(--nph-text-label-sm-font-size);
+  font-weight: var(--nph-text-label-sm-font-weight);
+  line-height: var(--nph-text-label-sm-line-height);
+  letter-spacing: var(--nph-text-label-sm-letter-spacing);
+}
+
+/* Three cells per row. */
+nph-app-launcher .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--nph-space-stack-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nph-app-launcher .grid > li {
+  min-inline-size: 0;
+}
+
+/* ----- the cell: the whole cell is the link ------------------------------------------------- */
+nph-app-launcher .app {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nph-space-stack-snug);
+  inline-size: 100%;
+  padding-block: var(--nph-space-inline);
+  padding-inline: var(--nph-space-inline-tight);
+  border-radius: var(--nph-radius-container);
+  color: var(--nph-color-foreground);
+  text-decoration: none;
+  outline: none;
+}
+
+nph-app-launcher .app:hover {
+  background-color: var(--nph-color-accent);
+}
+
+/* The current app: the surface, besides the check and `aria-current`. */
+nph-app-launcher .app[aria-current='page'],
+nph-app-launcher .app[aria-current='page']:hover {
+  background-color: var(--nph-color-primary-surface);
+}
+
+/* The symbol square: in every state of the cell (V5). */
+nph-app-launcher .symbol {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_symbol-size);
+  block-size: var(--_symbol-size);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-surface);
+  background-color: var(--nph-color-muted);
+  overflow: hidden;
+}
+
+nph-app-launcher .logo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+nph-app-launcher .label-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nph-space-stack-tight);
+  max-inline-size: 100%;
+}
+
+nph-app-launcher .check {
+  flex: none;
+  color: var(--nph-color-primary-on-surface);
+}
+
+nph-app-launcher .label {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Focus: tight border and halo around the whole cell, keyboard only. */
+nph-app-launcher .app:focus-visible::before,
+nph-app-launcher .app:focus-visible::after,
+nph-app-launcher .footer-link:focus-visible::before,
+nph-app-launcher .footer-link:focus-visible::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+nph-app-launcher .app:focus-visible::before {
+  inset: calc(-1 * var(--nph-border-width));
+  border: var(--nph-border-width) solid var(--nph-focus-border);
+  border-radius: var(--nph-focus-border-radius-container);
+}
+
+nph-app-launcher .app:focus-visible::after {
+  inset: calc(-1 * var(--_ring-room));
+  border: var(--nph-focus-ring-width) solid var(--nph-focus-halo);
+  border-radius: var(--nph-focus-radius-container);
+}
+
+/* ----- the footer link: a text link with an arrow, no button box (V3) ------------------------- */
+nph-app-launcher .footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+  padding: var(--nph-space-inline-tight);
+  color: var(--nph-color-link);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  text-decoration: none;
+  outline: none;
+}
+
+nph-app-launcher .footer-link:hover {
+  text-decoration: underline;
+}
+
+nph-app-launcher .footer-link:focus-visible::before {
+  inset: calc(-1 * var(--nph-border-width));
+  border: var(--nph-border-width) solid var(--nph-focus-border);
+  border-radius: var(--nph-focus-border-radius-control);
+}
+
+nph-app-launcher .footer-link:focus-visible::after {
+  inset: calc(-1 * var(--_ring-room));
+  border: var(--nph-focus-ring-width) solid var(--nph-focus-halo);
+  border-radius: var(--nph-focus-radius-control-with-border);
+}
+
+/* ----- loading: the same shape as the grid ---------------------------------------------------- */
+nph-app-launcher .skeleton-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nph-space-stack-snug);
+  padding-block: var(--nph-space-inline);
+  padding-inline: var(--nph-space-inline-tight);
+  list-style: none;
+}
+
+nph-app-launcher .skeleton-symbol {
+  inline-size: var(--_symbol-size);
+  block-size: var(--_symbol-size);
+  border-radius: var(--nph-radius-surface);
+}
+
+nph-app-launcher .skeleton-label,
+nph-app-launcher .skeleton-title {
+  align-self: stretch;
+}
+
+/* The waiting notice: clipped, not `display: none`, so it is still announced. */
+nph-app-launcher .notice {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+nph-app-launcher[hidden],
+nph-app-launcher:not([data-nph-rendered]) {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  nph-app-launcher .app[aria-current='page'] {
+    outline: var(--nph-border-width) solid currentColor;
+  }
+}

@@ -10,10 +10,10 @@
  */
 import { html } from 'lit';
 import type { TemplateResult } from 'lit';
-import '../nph-checkbox/nph-checkbox';
-import '../nph-option/nph-option';
-import '../nph-radio/nph-radio';
-import '../nph-select/nph-select';
+import '../../components/nph-checkbox/nph-checkbox';
+import '../../components/nph-option/nph-option';
+import '../../components/nph-radio/nph-radio';
+import '../../components/nph-select/nph-select';
 import './nph-filter-bar';
 import type { NphFilterBarFilter } from './nph-filter-bar';
 
