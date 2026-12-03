@@ -1,0 +1,14 @@
+{
+  "name": "@iatec/nephos-react-poc",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The proof application of @iatec/nephos-react (P147). Private: it is never published and npm pack of the workspaces does not include it.",
+  "license": "Unlicense",
+  "scripts": {
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsc --noEmit"
+  }
+}
