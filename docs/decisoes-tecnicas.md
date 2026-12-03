@@ -11388,7 +11388,7 @@ name from it. One release candidate of overlap lets each product move without a 
    with the same four files as a component (`<tag>.ts`, `.css`, `.stories.ts`, `.test.ts`, plus the `.demo.ts` when the stories need one). A block
    imports the components it is made of by `../../components/<tag>/<tag>`. `src/components/` keeps only components.
 2. **What does not move.** The public names. The build still writes the flat `dist/<tag>/<tag>.js` and `dist/<tag>/<tag>.d.ts`, so the `exports`
-   pattern `./nph-*` of `@iatec/nephos`, the manifest paths and the manifest paths are the same as before (only the Storybook story IDs of the blocks change, below).
+   pattern `./nph-*` of `@iatec/nephos`, and the manifest paths are the same as before (only the Storybook story IDs of the blocks change, below).
    The build reads both folders (`vite.config.lib.ts`, `tsconfig.build.json` with `rootDir: "src"`, the analyzer globs); `scripts/build-lib.mjs`
    flattens the declarations that `tsc` writes under `dist/components/` and `dist/blocs/`, and rewrites the `../../components/` specifiers of a
    block's declaration to `../`.
