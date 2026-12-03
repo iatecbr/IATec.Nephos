@@ -45,6 +45,7 @@ import { NphNavigationMenuDirective } from '../nph-navigation-menu/nph-navigatio
 import { NphNotificationDirective } from '../nph-notification/nph-notification.directive';
 import { NphOptionDirective } from '../nph-option/nph-option.directive';
 import { NphPageHeaderDirective } from '../blocs/nph-page-header/nph-page-header.directive';
+import { NphPaginatedTableDirective } from '../blocs/nph-paginated-table/nph-paginated-table.directive';
 import { NphPaginationDirective } from '../nph-pagination/nph-pagination.directive';
 import { NphPopconfirmDirective } from '../nph-popconfirm/nph-popconfirm.directive';
 import { NphPopoverDirective } from '../nph-popover/nph-popover.directive';
@@ -409,6 +410,14 @@ class NphPageHeaderHost {
 }
 
 @Component({
+  imports: [NphPaginatedTableDirective],
+  template: `<nph-paginated-table [size]="undefined" [stickyHeader]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [columns]="undefined" [rows]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [clearLabel]="undefined" [loading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [sortKey]="undefined" [sortDirection]="undefined" [selectable]="undefined" [selected]="undefined" [selectAllLabel]="undefined" [selectLabel]="undefined" [selectedText]="undefined" [actions]="undefined" [actionsLabel]="undefined" [page]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [totalItems]="undefined" [paginationLabel]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [pageStatusText]="undefined" [sortAscendingText]="undefined" [sortDescendingText]="undefined" (nphSortChange)="record($event)" (nphSelectionChange)="record($event)" (nphRowAction)="record($event)" (nphFilterClear)="record($event)" (nphPageChange)="record($event)" (nphAction)="record($event)" />`,
+})
+class NphPaginatedTableHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphPaginationDirective],
   template: `<nph-pagination [type]="undefined" [page]="undefined" [pageCount]="undefined" [totalItems]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [goToPage]="undefined" [label]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [goToLabel]="undefined" (nphPageChange)="record($event)" />`,
 })
@@ -714,6 +723,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-notification', NphNotificationHost, NphNotificationDirective],
   ['nph-option', NphOptionHost, NphOptionDirective],
   ['nph-page-header', NphPageHeaderHost, NphPageHeaderDirective],
+  ['nph-paginated-table', NphPaginatedTableHost, NphPaginatedTableDirective],
   ['nph-pagination', NphPaginationHost, NphPaginationDirective],
   ['nph-popconfirm', NphPopconfirmHost, NphPopconfirmDirective],
   ['nph-popover', NphPopoverHost, NphPopoverDirective],

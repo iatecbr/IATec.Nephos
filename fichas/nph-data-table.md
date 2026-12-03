@@ -513,7 +513,7 @@ relations:
   combines_with: [nph-table, nph-toolbar, nph-input, nph-chip, nph-checkbox, nph-button, nph-dropdown-menu, nph-switch, nph-select, nph-pagination, nph-empty, nph-skeleton, nph-badge, nph-icon]
   parents: ["page", "card", "panel"]
   children: [nph-toolbar, nph-checkbox, nph-button, nph-dropdown-menu, nph-switch, nph-select, nph-pagination, nph-empty, nph-skeleton, nph-icon, nph-badge]
-  complements_block: []
+  complements_block: [paginated-table]
   appears_in: []
 anti_patterns:
   - "Leaving a search with no result with a blank body."
@@ -663,7 +663,7 @@ rules.
 table, the pieces of `nph-table` and the boxes, the more with its menu and the switches; the
 `nph-pagination` and the `nph-select` of the footer.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `paginated-table`, which sets up one instance of this piece as a list of records that the person searches, sorts, pages and acts on by row.
 
 **Appears in layouts:** none yet.
 

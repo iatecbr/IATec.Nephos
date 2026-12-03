@@ -52,6 +52,7 @@
     "./nph-notification": "./nph-notification/nph-notification.directive.ts",
     "./nph-option": "./nph-option/nph-option.directive.ts",
     "./nph-page-header": "./blocs/nph-page-header/nph-page-header.directive.ts",
+    "./nph-paginated-table": "./blocs/nph-paginated-table/nph-paginated-table.directive.ts",
     "./nph-pagination": "./nph-pagination/nph-pagination.directive.ts",
     "./nph-popconfirm": "./nph-popconfirm/nph-popconfirm.directive.ts",
     "./nph-popover": "./nph-popover/nph-popover.directive.ts",

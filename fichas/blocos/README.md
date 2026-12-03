@@ -3,8 +3,9 @@
 This directory holds the **block** specs: `fichas/blocos/<name>.md`, one file per
 block, as [`design.md`](../../design.md) declares in §9.
 
-> **Four blocks documented.** `page-header` is the first (DSA-133), `empty-and-loading-states`
-> the second (DSA-161), `filter-bar` the third (DSA-162) and `app-launcher` the fourth (DSA-163).
+> **Five blocks documented.** `page-header` is the first (DSA-133), `empty-and-loading-states`
+> the second (DSA-161), `filter-bar` the third (DSA-162), `app-launcher` the fourth (DSA-163) and
+> `paginated-table` the fifth (DSA-164).
 > The code of a block lives in `packages/web-components/src/blocs/<tag>/`, apart from the components.
 > The convention below stays as written,
 > and a new block is written here only after the origin restriction of section 4 is met.
