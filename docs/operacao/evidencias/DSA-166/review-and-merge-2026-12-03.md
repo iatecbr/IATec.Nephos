@@ -32,10 +32,11 @@ package and of the Angular proof app cleared first:
 - `npm run test:naming` and `npm run test:spelling`: exit 1, only in `docs/operacao/tarefas/DSA-167.md` (21 names) and
   `docs/operacao/evidencias/DSA-167/figma-docs-accepted-2026-12-02.md` (8 names), files this pull request does not touch, as in DSA-168.
 ## The pipelines
-The Build job and the Storybook pipeline passed. The Test job failed (40 s, build 650608). Its log was not read: the Azure DevOps API asks for a
-login this session does not have. The first step of that job, "Typecheck and repository checks", runs `npm run test:naming` and
-`npm run test:spelling` under `set -e`, and both fail on the base in the files of DSA-167 above, so that is the probable cause, not a
-proven one. The steps after it did not run in the pipeline; their result is the local one above.
+The Build job and the Storybook pipeline passed. The Test job failed (40 s, build 650608) in the step "Typecheck and repository checks" (log
+18, read on 2026-12-03 through the Azure DevOps API). `npm run typecheck` passed, and `npm run test:naming` stopped the step under
+`set -e`: 29 Portuguese words, all in `docs/operacao/tarefas/DSA-167.md` (21) and
+`docs/operacao/evidencias/DSA-167/figma-docs-accepted-2026-12-02.md` (8), and none in a file of this pull request. `npm run test:spelling`
+and the steps after the failed one did not run in the pipeline; their result is the local one above.
 ## Review
 The pull request had no review and no comment. The Copilot review was requested with `gh pr edit 274 --add-reviewer @copilot` and with
 the API, and GitHub never listed it, as in PR 270.
