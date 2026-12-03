@@ -499,7 +499,6 @@
   {
     "label": "extensao sem regra reprova",
     "files": {
-      "src/a.tsx": "export {};",
       "src/b.jsx": "x",
       "src/c.mts": "x",
       "src/d.cts": "x",
@@ -512,10 +511,6 @@
       "src/k.webp": "x"
     },
     "catches": [
-      {
-        "name": "*.tsx",
-        "role": "extension"
-      },
       {
         "name": "*.jsx",
         "role": "extension"
@@ -558,7 +553,6 @@
       }
     ],
     "exactly": [
-      "src/a.tsx:0 *.tsx (extension)",
       "src/b.jsx:0 *.jsx (extension)",
       "src/c.mts:0 *.mts (extension)",
       "src/d.cts:0 *.cts (extension)",
@@ -6339,6 +6333,15 @@
     },
     "exactly": [
       "packages/a/assets/imagem-vazia.png:0 imagem-vazia (file)"
+    ]
+  },
+  {
+    "label": "arquivo tsx e lido pela AST com JSX",
+    "files": {
+      "src/a.tsx": "export const botaoSalvar = () => <div className=\"x\">{botaoSalvar}</div>;"
+    },
+    "catches": [
+      "botaoSalvar"
     ]
   }
 ]
