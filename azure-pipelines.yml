@@ -64,9 +64,9 @@ variables:
   # Feed credentials: NPM_IATEC_HOST_COMMUNITY, NPM_Username, Base64_Password
   # and NPM_email, consumed by `.npmrc.pipeline` through replacetokens.
   - group: nuget-credentials
-  # Node version validated for the repository (24.18).
+  # Node version validated for the repository. Pinned: '24.x' resolved to a cached 24.14.1 on the agent, below the 24.15.0 that the Angular CLI requires.
   - name: nodeVersion
-    value: '24.x'
+    value: '24.18.0'
   - name: packageName
     value: '@iatec/nephos'
   - name: angularPackageName

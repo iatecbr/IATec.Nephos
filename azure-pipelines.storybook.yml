@@ -67,9 +67,9 @@ variables:
   # Font Awesome Pro token and feed credentials, consumed by `.npmrc.pipeline`
   # through replacetokens.
   - group: nuget-credentials
-  # Node version validated for the repository (24.18).
+  # Node version validated for the repository. Pinned: '24.x' resolved to a cached 24.14.1 on the agent, below the 24.15.0 that the Angular CLI requires.
   - name: nodeVersion
-    value: '24.x'
+    value: '24.18.0'
   # Name of the Build artifact. The release reads `<alias>/files`.
   - name: filesArtifactName
     value: 'files'
