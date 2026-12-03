@@ -1,0 +1,40 @@
+{
+  "name": "@iatec/nephos-react",
+  "version": "5.0.0-rc.4",
+  "description": "Nephos for React: the custom elements of @iatec/nephos, wrapped with @lit/react, and the hooks that read the platform (P147).",
+  "license": "Unlicense",
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "./dist/elements/**"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./nph-*": {
+      "types": "./dist/elements/nph-*/nph-*.d.ts",
+      "import": "./dist/elements/nph-*/nph-*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "test": "node --test scripts/generate.test.mjs scripts/parity.test.mjs && tsc --noEmit --project tsconfig.json && vitest run"
+  },
+  "dependencies": {
+    "@lit/react": "^1.0.8"
+  },
+  "peerDependencies": {
+    "@iatec/nephos": "5.0.0-rc.4",
+    "react": "^19.0.0"
+  }
+}
