@@ -1,0 +1,70 @@
+/**
+ * Internal style of `nph-empty-and-loading-states`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property of
+ * its own: it has no token layer (DSA-161).
+ *
+ * No literal design value goes in here. The only written quantity is the `inset(50%)` that clips
+ * the notice for the screen reader. The 768 px breakpoint is measured in the element, because the
+ * error layout is an attribute of another element, which a container query cannot set.
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/* The width is the container's: the block has no width and no minimum height of its own (E-PD11). */
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+  position: relative;
+}
+
+/* The notice for the screen reader: clipped, not `display: none`, so it is still announced. */
+.status {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Space above and below the state; the pieces of a state are `space/stack` apart. */
+.state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nph-space-stack);
+  padding-block: var(--nph-space-section);
+}
+
+/* Loading, known shape: the lines fill the width, as the content that is coming. */
+.lines {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+}
+
+/* Loading, unknown shape: the spinner and the waiting text on one line. */
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+}
+.waiting-text {
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+}
+
+/* The error fills the width of the container. */
+nph-notification {
+  align-self: stretch;
+}

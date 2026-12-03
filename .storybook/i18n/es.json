@@ -691,7 +691,12 @@
     "components-nph-page-header-validation--stacked": "Apilada",
     "components-nph-page-header-validation--item-header": "Encabezado de elemento",
     "components-nph-page-header-validation--long-title": "Título largo",
-    "components-nph-page-header-validation--required-examples": "Ejemplos obligatorios"
+    "components-nph-page-header-validation--required-examples": "Ejemplos obligatorios",
+    "components-nph-empty-and-loading-states-validation": "Validación",
+    "components-nph-empty-and-loading-states-validation--loading": "Cargando",
+    "components-nph-empty-and-loading-states-validation--empty-states": "Estados vacíos",
+    "components-nph-empty-and-loading-states-validation--error-state": "Error",
+    "components-nph-empty-and-loading-states-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9074,7 +9079,11 @@
       "components-nph-page-header-validation--stacked": "En un contenedor de 320 px, por debajo del punto de quiebre de 768 px, las acciones bajan debajo del título, al inicio, y nada sale del marco.",
       "components-nph-page-header-validation--item-header": "El subtítulo queda bajo el título y la insignia de estado al final de la columna del título, en los dos tamaños, lado a lado y apilado.",
       "components-nph-page-header-validation--long-title": "Un título largo se parte en líneas sin recortarse, y el estado queda en la primera línea, en un contenedor ancho y en uno estrecho.",
-      "components-nph-page-header-validation--required-examples": "Los tres ejemplos obligatorios: solo el título, título con dos acciones, y el disparador Más acciones con el menú abierto."
+      "components-nph-page-header-validation--required-examples": "Los tres ejemplos obligatorios: solo el título, título con dos acciones, y el disparador Más acciones con el menú abierto.",
+      "components-nph-empty-and-loading-states-validation--loading": "Cargando con forma conocida muestra líneas de skeleton estáticas; con forma desconocida muestra un spinner mediano con el texto de espera al lado. Modo claro y oscuro.",
+      "components-nph-empty-and-loading-states-validation--empty-states": "Vacío total muestra solo la pieza de vacío; sin resultados añade Limpiar filtros, un botón secundario con contorno junto a la pieza de vacío, como hermano.",
+      "components-nph-empty-and-loading-states-validation--error-state": "El error es una notificación en línea con Intentar de nuevo: en una línea en un contenedor ancho, apilado en un contenedor de 320 px, por debajo del punto de quiebre de 768 px.",
+      "components-nph-empty-and-loading-states-validation--required-examples": "Los dos ejemplos obligatorios: una lista que no carga, con y sin el encabezado de la tabla, mostrando el error con Intentar de nuevo; y una lista que no encuentra nada para el filtro, mostrando sin resultados con Limpiar filtros."
     }
   },
   "multiComboboxDocs": {
@@ -18492,5 +18501,23 @@
     "homeCaption": "Título sin acciones, como la pantalla Inicio.",
     "sendCaption": "Título con dos acciones, como la pantalla Enviar documento.",
     "menuCaption": "Título con Más acciones y el menú abierto."
+  },
+  "emptyAndLoadingStatesValidation": {
+    "loadingLabel": "Cargando la lista",
+    "emptyHeading": "Ningún documento por aquí",
+    "emptyDescription": "Cuando envíes uno, aparece en esta lista.",
+    "noResultsHeading": "Ningún resultado",
+    "noResultsDescription": "Cambia la búsqueda o limpia los filtros para ver más.",
+    "countText": "0 resultados",
+    "clearLabel": "Limpiar filtros",
+    "errorText": "No se pudo cargar la lista. Inténtalo de nuevo en unos instantes.",
+    "retryLabel": "Intentar de nuevo",
+    "columnName": "Documento",
+    "columnUnit": "Unidad",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "errorCaption": "Una lista de documentos no carga: el error con Intentar de nuevo.",
+    "errorTableCaption": "El mismo fallo con el encabezado de la tabla mantenido por la página.",
+    "noResultsCaption": "Una lista fuera de la tabla no encuentra nada para el filtro: sin resultados con Limpiar filtros."
   }
 }

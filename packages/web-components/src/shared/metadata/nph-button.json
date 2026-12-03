@@ -384,7 +384,8 @@
       "nph-tooltip"
     ],
     "complements_block": [
-      "page-header"
+      "page-header",
+      "empty-and-loading-states"
     ],
     "appears_in": []
   },

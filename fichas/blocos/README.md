@@ -3,9 +3,9 @@
 This directory holds the **block** specs: `fichas/blocos/<name>.md`, one file per
 block, as [`design.md`](../../design.md) declares in §9.
 
-> **One block documented.** `page-header` is the first (DSA-133). The convention below
-> stays as written, and a new block is written here only after the origin restriction of
-> section 4 is met.
+> **Two blocks documented.** `page-header` is the first (DSA-133) and `empty-and-loading-states`
+> the second (DSA-161). The convention below stays as written, and a new block is written here
+> only after the origin restriction of section 4 is met.
 
 ## 1. The template is the same as the component specs'
 

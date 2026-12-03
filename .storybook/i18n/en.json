@@ -691,7 +691,12 @@
     "components-nph-page-header-validation--stacked": "Stacked",
     "components-nph-page-header-validation--item-header": "Item header",
     "components-nph-page-header-validation--long-title": "Long title",
-    "components-nph-page-header-validation--required-examples": "Required examples"
+    "components-nph-page-header-validation--required-examples": "Required examples",
+    "components-nph-empty-and-loading-states-validation": "Validation",
+    "components-nph-empty-and-loading-states-validation--loading": "Loading",
+    "components-nph-empty-and-loading-states-validation--empty-states": "Empty states",
+    "components-nph-empty-and-loading-states-validation--error-state": "Error",
+    "components-nph-empty-and-loading-states-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9074,7 +9079,11 @@
       "components-nph-page-header-validation--stacked": "In a 320 px container, below the 768 px breakpoint, the actions go under the title, at the start, and nothing leaves the frame.",
       "components-nph-page-header-validation--item-header": "The subtitle sits under the title and the status badge at the end of the title column, in both sizes, side by side and stacked.",
       "components-nph-page-header-validation--long-title": "A long title wraps with no truncation, and the status stays on its first line, in a wide and in a narrow container.",
-      "components-nph-page-header-validation--required-examples": "The three required examples: title only, title with two actions, and the More actions trigger with its menu open."
+      "components-nph-page-header-validation--required-examples": "The three required examples: title only, title with two actions, and the More actions trigger with its menu open.",
+      "components-nph-empty-and-loading-states-validation--loading": "Loading with a known shape shows static skeleton lines; with an unknown shape it shows a medium spinner with the waiting text next to it. Light and dark mode.",
+      "components-nph-empty-and-loading-states-validation--empty-states": "Fully empty shows the empty piece alone; no results adds Clear filters, a secondary outline button next to the empty piece, as a sibling.",
+      "components-nph-empty-and-loading-states-validation--error-state": "The error is an inline notification with Try again: one line in a wide container, stacked in a 320 px container, below the 768 px breakpoint.",
+      "components-nph-empty-and-loading-states-validation--required-examples": "The two required examples: a list that fails to load, with and without the table header, showing the error with Try again; and a list that finds nothing for the filter, showing no results with Clear filters."
     }
   },
   "multiComboboxDocs": {
@@ -18492,5 +18501,23 @@
     "homeCaption": "Title with no actions, as the Home screen.",
     "sendCaption": "Title with two actions, as the Send document screen.",
     "menuCaption": "Title with More actions and the menu open."
+  },
+  "emptyAndLoadingStatesValidation": {
+    "loadingLabel": "Loading the list",
+    "emptyHeading": "No documents here",
+    "emptyDescription": "When you send one, it appears in this list.",
+    "noResultsHeading": "No results",
+    "noResultsDescription": "Change the search or clear the filters to see more.",
+    "countText": "0 results",
+    "clearLabel": "Clear filters",
+    "errorText": "The list could not be loaded. Try again in a moment.",
+    "retryLabel": "Try again",
+    "columnName": "Document",
+    "columnUnit": "Unit",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "errorCaption": "A list of documents fails to load: the error with Try again.",
+    "errorTableCaption": "The same failure with the header of the table kept by the page.",
+    "noResultsCaption": "A list outside the table finds nothing for the filter: no results with Clear filters."
   }
 }

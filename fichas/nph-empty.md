@@ -65,7 +65,7 @@ ai_hints:
   - "Use nph-empty when a list, a search or an area has no content to show; while the content loads, use the loading state of the piece that receives it."
   - "Write the heading as what is missing, such as No option found, never a vague word such as Empty."
   - "Use the description to say what to do; when there is nothing to suggest, leave it empty."
-  - "Do not put a button or a link inside or next to the piece as part of it: the piece has no action."
+  - "Do not put a button or a link inside the piece or as part of it: the piece has no action. A button that is a sibling of the piece, such as Clear filters in the empty and loading states block, is not part of it."
   - "Do not choose the illustration: it follows data-nph-color-scheme."
 accessibility:
   semantics: "The host has no role. The heading and the description are paragraphs of text and are read; the illustration is decorative, with an empty `alt` and `aria-hidden`. Announcing that a search found nothing belongs to the piece that receives the nph-empty."
@@ -82,7 +82,7 @@ relations:
   combines_with: [nph-combobox]
   parents: [nph-combobox, list, search, area]
   children: []
-  complements_block: []
+  complements_block: [empty-and-loading-states]
   appears_in: []
 anti_patterns:
   - "Writing a vague heading, such as Empty, instead of saying what is missing."
@@ -132,7 +132,7 @@ presence of a non-empty `description`.
 
 **By size and density:** `not_applicable`.
 
-**Do not combine with:** a button, a link or a loading indicator.
+**Do not combine with:** a button or a link inside the piece or as part of it, or a loading indicator. A button that is a sibling of the piece and belongs to the composition around it, such as Clear filters, does not make it part of the piece.
 
 ## States
 
@@ -178,7 +178,7 @@ gives the background and the position.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `empty-and-loading-states`, for the fully empty and the no results states of a list, table or area.
 
 **Appears in layouts:** none.
 

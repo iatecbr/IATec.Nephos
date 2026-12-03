@@ -26,6 +26,7 @@ import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.direc
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
 import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
+import { NphEmptyAndLoadingStatesDirective } from '../nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
 import { NphFieldDirective } from '../nph-field/nph-field.directive';
 import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.directive';
 import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
@@ -250,6 +251,14 @@ class NphDropdownMenuHost {
   template: `<nph-empty [heading]="undefined" [description]="undefined" />`,
 })
 class NphEmptyHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphEmptyAndLoadingStatesDirective],
+  template: `<nph-empty-and-loading-states [state]="undefined" [lines]="undefined" [loadingLabel]="undefined" [heading]="undefined" [description]="undefined" [countText]="undefined" [clearLabel]="undefined" [errorText]="undefined" [retryLabel]="undefined" (nphFilterClear)="record($event)" />`,
+})
+class NphEmptyAndLoadingStatesHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -668,6 +677,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-dialog', NphDialogHost, NphDialogDirective],
   ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
   ['nph-empty', NphEmptyHost, NphEmptyDirective],
+  ['nph-empty-and-loading-states', NphEmptyAndLoadingStatesHost, NphEmptyAndLoadingStatesDirective],
   ['nph-field', NphFieldHost, NphFieldDirective],
   ['nph-file-upload', NphFileUploadHost, NphFileUploadDirective],
   ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemDirective],

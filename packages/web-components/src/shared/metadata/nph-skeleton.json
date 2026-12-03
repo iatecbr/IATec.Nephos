@@ -96,7 +96,9 @@
       "paragraph"
     ],
     "children": [],
-    "complements_block": [],
+    "complements_block": [
+      "empty-and-loading-states"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

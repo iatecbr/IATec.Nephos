@@ -288,7 +288,7 @@ relations:
   combines_with: [nph-button, nph-icon, nph-spinner, nph-skeleton]
   parents: ["a form area or any area of the page, for inline", "the nph-toast-region, for toast"]
   children: [nph-icon, nph-spinner, nph-button, nph-skeleton]
-  complements_block: []
+  complements_block: [empty-and-loading-states]
   appears_in: []
 anti_patterns:
   - "Using help for the result of an operation."
@@ -487,7 +487,7 @@ for `toast`.
 **What is the child:** `nph-icon` or `nph-spinner`, `nph-button` and, on the time bar,
 `nph-skeleton`. They are internal: the piece has no slot.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `empty-and-loading-states`, for the inline error of a list, table or area that failed to load, with Try again.
 
 **Appears in layouts:** none.
 

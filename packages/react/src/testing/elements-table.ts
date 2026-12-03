@@ -25,6 +25,7 @@ import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
 import { NphEmpty } from '../elements/nph-empty/nph-empty.js';
+import { NphEmptyAndLoadingStates } from '../elements/nph-empty-and-loading-states/nph-empty-and-loading-states.js';
 import { NphField } from '../elements/nph-field/nph-field.js';
 import { NphFileUpload } from '../elements/nph-file-upload/nph-file-upload.js';
 import { NphFileUploadItem } from '../elements/nph-file-upload-item/nph-file-upload-item.js';
@@ -240,6 +241,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['heading' as const satisfies keyof ComponentProps<typeof NphEmpty>, 'description' as const satisfies keyof ComponentProps<typeof NphEmpty>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphEmpty>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphEmpty>, name: 'input' }],
+  },
+  {
+    tag: 'nph-empty-and-loading-states',
+    Component: NphEmptyAndLoadingStates,
+    inputs: ['state' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'lines' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'loadingLabel' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'heading' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'description' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'countText' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'clearLabel' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'errorText' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, 'retryLabel' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>],
+    events: [{ prop: 'onNphFilterClear' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, name: 'nph-filter-clear' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphEmptyAndLoadingStates>, name: 'input' }],
   },
   {
     tag: 'nph-field',
