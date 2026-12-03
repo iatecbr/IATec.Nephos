@@ -65,7 +65,7 @@ export function menuWith({ trigger, items, header = null, size = 'default', alig
     ? `calc(var(--nph-control-height-default) + ${rows} * (var(--nph-icon-size-md) + 2 * var(--nph-space-inline)) + var(--nph-space-section))`
     : 'auto';
   return html`<div style="display: flex; flex-direction: column; align-items: ${align === 'end' ? 'flex-end' : 'flex-start'}; min-block-size: ${room}; inline-size: var(--nph-layout-input-width); max-inline-size: 100%;">
-    <nph-button id=${id} severity="primary" emphasis="outline" icon-end="chevron-down" text=${trigger}></nph-button>
+    <nph-button id=${id} severity="primary" emphasis="outline" icon-end="chevron-down">${trigger}</nph-button>
     <nph-dropdown-menu for=${id} size=${size} align=${align} ?open=${open} .items=${items} .header=${header}></nph-dropdown-menu>
   </div>`;
 }

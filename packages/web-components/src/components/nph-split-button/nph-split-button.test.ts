@@ -85,7 +85,7 @@ describe('nph-split-button: API and invalid input', () => {
     expect(split.emphasis).toBe('solid');
     expect(split.size).toBe('default');
     expect(split.hasAttribute('data-nph-rendered')).toBe(true);
-    expect(main(split).getAttribute('text')).toBe('Save');
+    expect(main(split).textContent?.trim()).toBe('Save');
     expect(arrow(split).hasAttribute('data-nph-icon-only')).toBe(true);
   });
 

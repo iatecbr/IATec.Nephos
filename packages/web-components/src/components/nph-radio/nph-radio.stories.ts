@@ -195,8 +195,8 @@ function form(context: GlobalsContext | undefined, scheme: Scheme): TemplateResu
   return html`<form style="${stack} align-items: flex-start;" @submit=${onSubmit}>
     ${payment(v, `payment-${scheme}`)}
     <div style="display: flex; gap: var(--nph-space-inline);">
-      <nph-button text=${v.formSubmit} @click=${submit}></nph-button>
-      <nph-button emphasis="outline" text=${v.formReset} @click=${reset}></nph-button>
+      <nph-button @click=${submit}>${v.formSubmit}</nph-button>
+      <nph-button emphasis="outline" @click=${reset}>${v.formReset}</nph-button>
     </div>
     <output aria-live="polite" style=${statusStyle} .textContent=${v.formIdle}></output>
   </form>`;

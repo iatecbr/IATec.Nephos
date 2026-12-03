@@ -372,7 +372,7 @@ describe('the open trigger (DSA-67 D-2)', () => {
     const button = document.createElement('nph-button');
     button.id = 'more';
     button.setAttribute('severity', 'secondary');
-    button.setAttribute('text', 'More');
+    button.textContent = 'More';
     const menu = document.createElement('nph-dropdown-menu');
     menu.setAttribute('for', 'more');
     menu.items = ITEMS;
@@ -607,7 +607,7 @@ describe('opening and closing', () => {
   it('opens from an nph-button, whose own button takes the focus back', async () => {
     const button = document.createElement('nph-button');
     button.id = 'more';
-    button.setAttribute('text', 'More');
+    button.textContent = 'More';
     const menu = document.createElement('nph-dropdown-menu');
     menu.setAttribute('for', 'more');
     menu.items = ITEMS;
@@ -627,7 +627,7 @@ describe('an inactive trigger', () => {
   it('an nph-button in loading opens nothing, by click, Enter, Space or the arrows', async () => {
     const button = document.createElement('nph-button');
     button.id = 'busy';
-    button.setAttribute('text', 'More');
+    button.textContent = 'More';
     button.setAttribute('loading', '');
     const menu = document.createElement('nph-dropdown-menu');
     menu.setAttribute('for', 'busy');

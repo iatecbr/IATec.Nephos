@@ -139,7 +139,7 @@ describe('the table of the orders', () => {
       const bar = fixture.nativeElement.querySelector('nph-toolbar[slot="toolbar"]') as NphToolbar;
       expect(bar.type).toBe('page');
       expect(bar.label).toBe(texts.toolbar);
-      expect(bar.querySelector<NphButton>('#orders-create')?.text).toBe(messagesPtBr.orders.actions.create);
+      expect(bar.querySelector<NphButton>('#orders-create')?.textContent?.trim()).toBe(messagesPtBr.orders.actions.create);
       expect(fixture.nativeElement.querySelector('nph-toolbar[slot="bulk"]')).toBeNull();
     });
 
@@ -148,7 +148,7 @@ describe('the table of the orders', () => {
       const bar = fixture.nativeElement.querySelector('nph-toolbar[slot="bulk"]') as NphToolbar;
       expect(bar.type).toBe('bulk');
       expect(bar.label).toBe(texts.bulkToolbar);
-      expect(Array.from(bar.querySelectorAll<NphButton>('nph-button')).map((button) => button.text)).toEqual([texts.clearSelection, messagesPtBr.orders.actions.trash]);
+      expect(Array.from(bar.querySelectorAll<NphButton>('nph-button')).map((button) => button.textContent?.trim())).toEqual([texts.clearSelection, messagesPtBr.orders.actions.trash]);
       expect(bar.querySelector('#orders-trash-trigger')).not.toBeNull();
     });
   });

@@ -268,7 +268,7 @@ export function summaryCard(v: TimelineTexts, id: string): TemplateResult {
       { key: v.summaryKeyTotal, value: v.summaryValueTotal },
     ]}
   >
-    <nph-button slot="action" severity="secondary" size="compact" text=${v.summaryAction}></nph-button>
+    <nph-button slot="action" severity="secondary" size="compact">${v.summaryAction}</nph-button>
   </nph-card>`;
 }
 

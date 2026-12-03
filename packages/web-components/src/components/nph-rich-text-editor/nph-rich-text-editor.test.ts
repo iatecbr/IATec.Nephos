@@ -197,7 +197,7 @@ describe('nph-rich-text-editor: API and form', () => {
     editor.counter = '0/1000';
     const send = document.createElement('nph-button');
     send.setAttribute('slot', 'actions');
-    send.text = 'Send';
+    send.textContent = 'Send';
     editor.append(send);
     document.body.append(editor);
     await settle(editor);
@@ -627,7 +627,7 @@ describe('nph-rich-text-editor: the formatting commands', () => {
     area(editor).focus();
     await userEvent.keyboard('{Control>}{Home}{/Control}');
     await settle(editor);
-    expect(part(editor, 'block')?.getAttribute('text')).toBe('Heading 2');
+    expect(part(editor, 'block')?.textContent?.trim()).toBe('Heading 2');
     const menu = editor.shadowRoot?.querySelector('nph-dropdown-menu') as unknown as HTMLElement & { items: Array<{ value: string; checked?: boolean }> };
     expect(menu.getAttribute('for')).toBe('block');
     expect(menu.items.map((item) => [item.value, item.checked])).toEqual([
@@ -648,7 +648,7 @@ describe('nph-rich-text-editor: the formatting commands', () => {
     await userEvent.keyboard('{ArrowDown}{Enter}');
     await settle(editor);
     expect(editor.value).toBe('<h1>Heading</h1>');
-    expect(part(editor, 'block')?.getAttribute('text')).toBe('Heading 1');
+    expect(part(editor, 'block')?.textContent?.trim()).toBe('Heading 1');
   });
 
   it('pastes only the allowed marks: no color, font, table or image', async () => {
@@ -774,7 +774,7 @@ describe('nph-rich-text-editor: the link surface', () => {
     await settle(editor);
     await userEvent.click(nativeOf(part(editor, 'link')));
     await settle(editor);
-    expect(buttons(editor).map((button) => button.getAttribute('text'))).toEqual(['Remove link', 'Apply']);
+    expect(buttons(editor).map((button) => button.textContent?.trim())).toEqual(['Remove link', 'Apply']);
     expect(input(editor).value).toBe('https://example.com');
     buttons(editor)[0]?.click();
     await settle(editor);
@@ -786,7 +786,7 @@ describe('nph-rich-text-editor: the link surface', () => {
     area(editor).focus();
     await userEvent.click(nativeOf(part(editor, 'link')));
     await settle(editor);
-    expect(buttons(editor).map((button) => button.getAttribute('text'))).toEqual(['Apply']);
+    expect(buttons(editor).map((button) => button.textContent?.trim())).toEqual(['Apply']);
   });
 
   it('Ctrl+K in the text opens it, calls preventDefault and the nph-command does not open', async () => {

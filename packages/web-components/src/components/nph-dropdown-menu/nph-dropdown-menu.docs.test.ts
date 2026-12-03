@@ -76,7 +76,7 @@ function menuTexts(menus: NphDropdownMenu[]): string[] {
       return [item.text, item.description, item.shortcut, item.tag].filter((value): value is string => typeof value === 'string');
     });
     const header = menu.header === null ? [] : [menu.header.name, menu.header.status ?? ''];
-    return [trigger?.getAttribute('text') ?? '', ...entries, ...header];
+    return [trigger?.getAttribute('text') ?? (trigger?.localName === 'nph-button' ? trigger.textContent?.trim() : undefined) ?? '', ...entries, ...header];
   });
 }
 

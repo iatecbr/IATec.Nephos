@@ -767,18 +767,16 @@ export class NphPopconfirm extends LitElement {
           severity="secondary"
           emphasis="solid"
           size="default"
-          text=${this.cancelLabel.trim()}
           @click=${this.onCancelClick}
-        ></nph-button>
+        >${this.cancelLabel.trim()}</nph-button>
         <nph-button
           class="confirm"
           severity=${destructive ? 'danger' : 'primary'}
           emphasis="solid"
           size="default"
-          text=${this.confirmLabel.trim()}
           ?loading=${this.loading}
           @click=${this.onConfirmClick}
-        ></nph-button>
+        >${this.confirmLabel.trim()}</nph-button>
       </div>
       ${this.renderArrow()}
     </div>`;

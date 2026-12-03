@@ -130,8 +130,8 @@ export function OrderFormDialog() {
         />
       </form>
       <NphDialogFooter>
-        <NphButton severity="secondary" emphasis="outline" text={texts.cancel} disabled={saving} onClick={() => void overlay.dismiss(undefined, 'cancel')} />
-        <NphButton text={texts.save} loading={saving} onClick={() => void save()} />
+        <NphButton severity="secondary" emphasis="outline" disabled={saving} onClick={() => void overlay.dismiss(undefined, 'cancel')}>{texts.cancel}</NphButton>
+        <NphButton loading={saving} onClick={() => void save()}>{texts.save}</NphButton>
       </NphDialogFooter>
     </>
   );

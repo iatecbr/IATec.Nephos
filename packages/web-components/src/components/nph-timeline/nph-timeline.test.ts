@@ -848,7 +848,7 @@ describe('the action', () => {
     const button = item(timeline, 1).querySelector('nph-button') as HTMLElement;
     expect(button.getAttribute('severity')).toBe('secondary');
     expect(button.getAttribute('emphasis')).toBe('ghost');
-    expect(button.getAttribute('text')).toBe('See details');
+    expect(button.textContent?.trim()).toBe('See details');
     const text = item(timeline, 1).querySelector('.text') as HTMLElement;
     expect(button.getBoundingClientRect().top - text.getBoundingClientRect().bottom).toBe(px('--nph-timeline-action-gap'));
   });
@@ -955,7 +955,7 @@ describe('"Show more"', () => {
     expect(button.tagName).toBe('NPH-BUTTON');
     expect(button.getAttribute('severity')).toBe('secondary');
     expect(button.getAttribute('emphasis')).toBe('ghost');
-    expect(button.getAttribute('text')).toBe('Show more');
+    expect(button.textContent?.trim()).toBe('Show more');
     expect(list(timeline).contains(button)).toBe(false);
     expect(list(timeline).compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(more(await mount({ items: HISTORY }))).toBeNull();

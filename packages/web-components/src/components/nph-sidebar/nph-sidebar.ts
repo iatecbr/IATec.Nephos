@@ -1260,7 +1260,7 @@ export class NphSidebar extends LitElement {
     }
     return collapsed
       ? html`<nph-button class="corner" severity="primary" emphasis="solid" size="default" icon-start="plus" label=${label} @click=${() => this.onCorner()}></nph-button>`
-      : html`<nph-button class="corner" severity="primary" emphasis="solid" size="default" text=${label} @click=${() => this.onCorner()}></nph-button>`;
+      : html`<nph-button class="corner" severity="primary" emphasis="solid" size="default" @click=${() => this.onCorner()}>${label}</nph-button>`;
   }
 
   /** The options of a panel: links, and the options that open the third level. */

@@ -482,7 +482,7 @@ describe('table alternative', () => {
   it('swaps the area for the nph-table with the unit in the header, and the focus stays on the button', async () => {
     const chart = await mount({ goal: 75 });
     const button = q<HTMLElement>(chart, '.view-toggle') as HTMLElement;
-    expect(button.getAttribute('text')).toBe('View as table');
+    expect(button.textContent?.trim()).toBe('View as table');
     button.focus();
     button.click();
     await chart.updateComplete;
@@ -491,7 +491,7 @@ describe('table alternative', () => {
     expect(table?.columns.map((column) => column.header)).toEqual(['Month', 'Revenue (R$ thousand)', 'Goal (R$ thousand)', 'Difference']);
     expect(table?.rows).toHaveLength(6);
     expect(q(chart, '.plot')).toBeNull();
-    expect(q(chart, '.view-toggle')?.getAttribute('text')).toBe('View as chart');
+    expect(q(chart, '.view-toggle')?.textContent?.trim()).toBe('View as chart');
     expect(root(chart).activeElement).toBe(q(chart, '.view-toggle'));
   });
 

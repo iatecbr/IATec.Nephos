@@ -81,11 +81,12 @@ function readTotal(text: string): number {
       <nph-button
         severity="secondary"
         emphasis="outline"
-        [text]="messages.orders.form.cancel"
         [disabled]="data.saving()"
         [nphDialogClose]="undefined"
-      />
-      <nph-button [text]="messages.orders.form.save" [loading]="data.saving()" (click)="save()" />
+      >
+        {{ messages.orders.form.cancel }}
+      </nph-button>
+      <nph-button [loading]="data.saving()" (click)="save()">{{ messages.orders.form.save }}</nph-button>
     </ng-template>
   `,
   styles: `

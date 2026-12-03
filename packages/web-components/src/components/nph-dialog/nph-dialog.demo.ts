@@ -119,16 +119,16 @@ function body(example: Example, t: ExampleTexts): TemplateResult | typeof nothin
 }
 
 function footer(example: Example, t: ExampleTexts): TemplateResult {
-  const cancel = html`<nph-button slot="footer" severity="secondary" text=${t.cancel}></nph-button>`;
+  const cancel = html`<nph-button slot="footer" severity="secondary">${t.cancel}</nph-button>`;
   switch (example) {
     case 'send-for-approval':
-      return html`${cancel}<nph-button slot="footer" text=${t.send}></nph-button>`;
+      return html`${cancel}<nph-button slot="footer">${t.send}</nph-button>`;
     case 'import-contacts':
-      return html`${cancel}<nph-button slot="footer" text=${t.import}></nph-button>`;
+      return html`${cancel}<nph-button slot="footer">${t.import}</nph-button>`;
     case 'publishing':
-      return html`${cancel}<nph-button slot="footer" text=${t.publish} loading></nph-button>`;
+      return html`${cancel}<nph-button slot="footer" loading>${t.publish}</nph-button>`;
     default:
-      return html`${cancel}<nph-button slot="footer" text=${t.save}></nph-button>`;
+      return html`${cancel}<nph-button slot="footer">${t.save}</nph-button>`;
   }
 }
 

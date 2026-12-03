@@ -68,7 +68,7 @@ const day = (calendar: NphCalendar, date: string, outside = false): HTMLButtonEl
   root(calendar).querySelector<HTMLButtonElement>(`button.day[data-date="${date}"]${outside ? '[data-outside]' : ':not([data-outside])'}`) as HTMLButtonElement;
 const days = (calendar: NphCalendar): HTMLButtonElement[] => [...root(calendar).querySelectorAll<HTMLButtonElement>('button.day')];
 const titles = (calendar: NphCalendar): string[] =>
-  [...root(calendar).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text?: string }).text ?? title.textContent?.trim() ?? '');
+  [...root(calendar).querySelectorAll('.title')].map((title) => title.textContent?.trim() ?? '');
 const active = (): Element | null => {
   let node = document.activeElement;
   while (node?.shadowRoot?.activeElement) node = node.shadowRoot.activeElement;
@@ -622,7 +622,7 @@ describe('the two months of a range (D-5, D-11)', () => {
     for (let step = 0; step < 6; step += 1) {
       await userEvent.tab();
       const now = root(calendar).activeElement as HTMLElement | null;
-      visited.push(now?.getAttribute('label') ?? now?.getAttribute('text') ?? now?.dataset.date ?? '');
+      visited.push(now?.getAttribute('label') ?? (now?.localName === 'nph-button' ? now.textContent?.trim() : undefined) ?? now?.dataset.date ?? '');
     }
     expect(visited.slice(0, 4)).toEqual(['October 2026', '2026-10-14', 'November 2026', 'Next month']);
   });

@@ -946,10 +946,9 @@ export class NphCalendar extends LitElement {
           severity="secondary"
           emphasis="ghost"
           size=${size}
-          text=${this.monthTitle(monthFirst)}
           icon-end="chevron-down"
           @click=${() => this.openView('month', slot)}
-        ></nph-button>
+        >${this.monthTitle(monthFirst)}</nph-button>
       </div>
       ${this.arrow(1, this.text('nextMonth'), this.nextMonthDisabled, () => this.moveMonths(1), !this.hasNext(slot, this.shownMonths))}
     </div>`;
@@ -1114,10 +1113,9 @@ export class NphCalendar extends LitElement {
                 severity="secondary"
                 emphasis="ghost"
                 size=${size}
-                text=${label}
                 icon-end="chevron-down"
                 @click=${() => this.openView('year', this.viewSlot, column)}
-              ></nph-button>`
+              >${label}</nph-button>`
             : html`<span class="title-text">${label}</span>`}
         </div>
         ${this.arrow(

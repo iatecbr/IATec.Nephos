@@ -1153,7 +1153,7 @@
     "whenToUse": [
       "Para iniciar una acción identificada por texto, como guardar o enviar.",
       "Destacar la acción principal del bloque sobre las alternativas, mediante el énfasis.",
-      "Escriba en el texto lo que ocurre al hacer clic.",
+      "Escriba en el texto lo que ocurre al hacer clic, como contenido del botón: <nph-button>Guardar</nph-button>. La propiedad text está obsoleta.",
       "Elija el tipo por el significado de la acción, nunca por el color.",
       "Elija el énfasis por cuánto se destaca la acción: solid, outline, light o ghost.",
       "Use size large en pantallas táctiles.",
@@ -1190,8 +1190,12 @@
         "compact, default (predeterminado) o large. large cumple el objetivo táctil de 44 px. Se refleja en el atributo."
       ],
       [
+        "slot",
+        "El texto del botón, escrito como su contenido: <nph-button>Guardar</nph-button>. Dice lo que ocurre al hacer clic, ya localizado, y es el nombre accesible. Solo texto simple: negrita, un contador u otra marca dentro de la etiqueta no forman parte del contrato."
+      ],
+      [
         "text",
-        "Lo que ocurre al hacer clic, ya localizado. Es el nombre accesible."
+        "Obsoleto. El texto como propiedad, mantenido durante un release candidate como respaldo del slot predeterminado, que prevalece sobre ella. Avisa en desarrollo y se eliminará antes de la 5.0.0."
       ],
       [
         "icon-start",
@@ -1231,8 +1235,8 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-button severity=\"primary\" text=\"Guardar\"></nph-button>",
-    "usageTag": "La etiqueta de la pieza. No tiene slot: el texto y todo otro contenido llegan por atributo.",
+    "usageMarkup": "<nph-button severity=\"primary\">Guardar</nph-button>",
+    "usageTag": "La etiqueta de la pieza. El texto es su contenido, en el slot predeterminado; todo otro valor llega por atributo.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "Figma, marco nph-button (1197:5449); docs/decisoes-tecnicas.md › P70",
     "variantsTitle": "Tipo y énfasis",
@@ -5545,7 +5549,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-dialog heading=\"Editar perfil\" description=\"Cambie cómo aparece su nombre.\" close-label=\"Cerrar\">\n  <nph-button slot=\"footer\" severity=\"secondary\" text=\"Cancelar\"></nph-button>\n  <nph-button slot=\"footer\" text=\"Guardar\"></nph-button>\n</nph-dialog>",
+    "usageMarkup": "<nph-dialog heading=\"Editar perfil\" description=\"Cambie cómo aparece su nombre.\" close-label=\"Cerrar\">\n  <nph-button slot=\"footer\" severity=\"secondary\">Cancelar</nph-button>\n  <nph-button slot=\"footer\">Guardar</nph-button>\n</nph-dialog>",
     "usageTag": "El diálogo con los campos en el slot predeterminado y las acciones en el slot footer; él mismo registra nph-button. Se abre cuando se define open.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "ficha de nph-dialog; docs/decisoes-tecnicas.md › P70",
@@ -6354,7 +6358,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-button id=\"more\" text=\"Más acciones\"></nph-button>\n<nph-dropdown-menu for=\"more\"></nph-dropdown-menu>",
+    "usageMarkup": "<nph-button id=\"more\">Más acciones</nph-button>\n<nph-dropdown-menu for=\"more\"></nph-dropdown-menu>",
     "usageTag": "El menú se abre desde el nph-button que for nombra, importado aparte; los elementos llegan como datos en la propiedad items, definida por JavaScript.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "ficha de nph-dropdown-menu; docs/decisoes-tecnicas.md › P70",
@@ -10737,7 +10741,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-toolbar type=\"page\" label=\"Personas\">\n  <nph-button severity=\"secondary\" emphasis=\"ghost\" icon-start=\"filter\" text=\"Filtrar\"></nph-button>\n  <nph-button slot=\"end\" text=\"Nueva persona\"></nph-button>\n</nph-toolbar>",
+    "usageMarkup": "<nph-toolbar type=\"page\" label=\"Personas\">\n  <nph-button severity=\"secondary\" emphasis=\"ghost\" icon-start=\"filter\">Filtrar</nph-button>\n  <nph-button slot=\"end\">Nueva persona</nph-button>\n</nph-toolbar>",
     "usageTag": "La barra con sus piezas como hijos directos: el slot por defecto es el inicio y el slot end guarda las acciones a la derecha. La barra no registra las piezas: cada una se importa aparte.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "Figma, documentación 2944:6528; docs/decisoes-tecnicas.md › P70",
@@ -12857,7 +12861,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-button id=\"filters\" severity=\"secondary\" text=\"Filters\"></nph-button>\n<nph-popover for=\"filters\" heading=\"Filter results\" description=\"Narrow the list by status and owner.\">\n  <nph-button slot=\"footer\" size=\"compact\" severity=\"secondary\" text=\"Clear\"></nph-button>\n  <nph-button slot=\"footer\" size=\"compact\" text=\"Apply\"></nph-button>\n</nph-popover>",
+    "usageMarkup": "<nph-button id=\"filters\" severity=\"secondary\">Filters</nph-button>\n<nph-popover for=\"filters\" heading=\"Filter results\" description=\"Narrow the list by status and owner.\">\n  <nph-button slot=\"footer\" size=\"compact\" severity=\"secondary\">Clear</nph-button>\n  <nph-button slot=\"footer\" size=\"compact\">Apply</nph-button>\n</nph-popover>",
     "usageTag": "La etiqueta de la pieza y su disparador, un nph-button. for es el id del disparador. Las acciones del pie van en el slot footer, y una acción del pie cierra el popover definiendo open como false en su handler.",
     "usageImport": "Registra el componente con sus estilos. El CSS de los tokens generado se importa aparte.",
     "sourceUsage": "Figma, frame nph-popover (4749:5857); docs/decisoes-tecnicas.md › P111",
@@ -15448,7 +15452,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-card heading=\"Pedido 1042\" description=\"Realizado el 12 de marzo\" icon=\"folder\">\n  <p>Tres artículos, enviados al almacén en Recife.</p>\n  <nph-button slot=\"footer\" severity=\"secondary\" text=\"Cancelar\"></nph-button>\n  <nph-button slot=\"footer\" text=\"Aprobar\"></nph-button>\n</nph-card>",
+    "usageMarkup": "<nph-card heading=\"Pedido 1042\" description=\"Realizado el 12 de marzo\" icon=\"folder\">\n  <p>Tres artículos, enviados al almacén en Recife.</p>\n  <nph-button slot=\"footer\" severity=\"secondary\">Cancelar</nph-button>\n  <nph-button slot=\"footer\">Aprobar</nph-button>\n</nph-card>",
     "usageTag": "La tarjeta con el título, la descripción y el ícono de inicio, el contenido libre en el slot estándar y las acciones del pie en el slot footer, la secundaria antes de la principal. La tarjeta toma el ancho de su contenedor.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "Ficha del nph-card; docs/decisoes-tecnicas.md › P70",
@@ -15855,7 +15859,7 @@
       "Marcado e importación",
       "Qué hace"
     ],
-    "usageMarkup": "<nph-scheduler id=\"agenda\" view=\"work-week\" week-start=\"monday\">\n  <div slot=\"detail\">El producto muestra aquí los detalles del evento.</div>\n  <nph-button slot=\"detail-footer\" severity=\"secondary\" emphasis=\"solid\" size=\"compact\" text=\"Editar evento\"></nph-button>\n</nph-scheduler>\n<script>\n  const scheduler = document.getElementById('agenda');\n  scheduler.labels = {\n    today: 'Hoy', previous: 'Período anterior', next: 'Período siguiente',\n    newEvent: 'Nuevo evento', filter: 'Filtrar', sidePanel: 'Panel lateral',\n    view: 'Vista', viewWorkWeek: 'Semana laboral', viewWeek: 'Semana',\n    viewDay: 'Día', viewMonth: 'Mes', viewList: 'Lista',\n    allDay: 'Todo el día', cancelled: 'Cancelado:', cancelledName: 'cancelado',\n    repeats: 'se repite', more: '+{count} más', moreName: '{count} eventos más el {date}',\n    myCalendars: 'Mis calendarios', miniPrevious: 'Mes anterior', miniNext: 'Mes siguiente',\n    emptyTitle: 'Ningún evento esta semana', emptyHint: 'Los eventos aparecen aquí cuando se crean.', loading: 'Cargando eventos',\n    todayName: 'hoy',\n  };\n  scheduler.calendars = [{ id: 'team', name: 'Equipo', color: 'primary' }];\n  scheduler.events = [{ id: 'standup', title: 'Reunión diaria del equipo', start: '2026-11-09T09:00', end: '2026-11-09T10:00', calendar: 'team' }];\n  scheduler.addEventListener('nph-event-click', (event) => {\n    scheduler.openEvent = event.detail.id;\n  });\n</script>",
+    "usageMarkup": "<nph-scheduler id=\"agenda\" view=\"work-week\" week-start=\"monday\">\n  <div slot=\"detail\">El producto muestra aquí los detalles del evento.</div>\n  <nph-button slot=\"detail-footer\" severity=\"secondary\" emphasis=\"solid\" size=\"compact\">Editar evento</nph-button>\n</nph-scheduler>\n<script>\n  const scheduler = document.getElementById('agenda');\n  scheduler.labels = {\n    today: 'Hoy', previous: 'Período anterior', next: 'Período siguiente',\n    newEvent: 'Nuevo evento', filter: 'Filtrar', sidePanel: 'Panel lateral',\n    view: 'Vista', viewWorkWeek: 'Semana laboral', viewWeek: 'Semana',\n    viewDay: 'Día', viewMonth: 'Mes', viewList: 'Lista',\n    allDay: 'Todo el día', cancelled: 'Cancelado:', cancelledName: 'cancelado',\n    repeats: 'se repite', more: '+{count} más', moreName: '{count} eventos más el {date}',\n    myCalendars: 'Mis calendarios', miniPrevious: 'Mes anterior', miniNext: 'Mes siguiente',\n    emptyTitle: 'Ningún evento esta semana', emptyHint: 'Los eventos aparecen aquí cuando se crean.', loading: 'Cargando eventos',\n    todayName: 'hoy',\n  };\n  scheduler.calendars = [{ id: 'team', name: 'Equipo', color: 'primary' }];\n  scheduler.events = [{ id: 'standup', title: 'Reunión diaria del equipo', start: '2026-11-09T09:00', end: '2026-11-09T10:00', calendar: 'team' }];\n  scheduler.addEventListener('nph-event-click', (event) => {\n    scheduler.openEvent = event.detail.id;\n  });\n</script>",
     "usageTag": "La etiqueta de la pieza. Los datos llegan como propiedades, definidas desde JavaScript: los eventos, los calendarios, el `labels`, con todos los textos y los elementos del filtro. La pantalla escucha los eventos, cambia la vista y la fecha y pone el detalle del evento abierto en el slot detail; la pieza dibuja la grilla, mueve el foco y anuncia el período.",
     "usageImport": "Registra el componente con sus estilos. El CSS generado de los tokens se importa aparte.",
     "sourceUsage": "Figma, frame nph-scheduler (6151:11160); docs/decisoes-tecnicas.md › P120",

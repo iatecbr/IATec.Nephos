@@ -318,7 +318,7 @@ describe('nph-dialog Validation: text only from the dictionary', () => {
     expect(dialog.heading).toBe(v.editProfileHeading);
     expect(dialog.closeLabel).toBe(v.close);
     const trigger = target.querySelector('[data-nph-dialog-trigger]') as HTMLElement;
-    expect(trigger.getAttribute('text')).toBe(v.openDialog);
+    expect(trigger.textContent?.trim()).toBe(v.openDialog);
     trigger.click();
     await dialog.updateComplete;
     expect(dialog.open).toBe(true);
@@ -365,7 +365,7 @@ describe('nph-dialog Fixtures', () => {
         expect(allowed.has(dialog.description)).toBe(true);
         expect(dialog.closeLabel).toBe(v.close);
         for (const button of dialog.querySelectorAll('nph-button')) {
-          expect(allowed.has(button.getAttribute('text') ?? ''), `${example} ${locale}`).toBe(true);
+          expect(allowed.has(button.textContent?.trim() ?? ''), `${example} ${locale}`).toBe(true);
         }
         for (const label of dialog.querySelectorAll('label')) {
           expect(allowed.has(label.textContent?.trim() ?? '')).toBe(true);

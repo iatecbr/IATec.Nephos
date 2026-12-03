@@ -9,7 +9,7 @@ import { NphTogglebuttonDirective } from '../nph-togglebutton/nph-togglebutton.d
 
 @Component({
   imports: [NphButtonDirective],
-  template: `<nph-button #save="nphButton" text="Save" [severity]="severity()" [disabled]="disabled()" />`,
+  template: `<nph-button #save="nphButton" emphasis="outline" [severity]="severity()" [disabled]="disabled()">Save</nph-button>`,
 })
 class BoundButton {
   readonly severity = signal<NphButton['severity']>('danger');
@@ -18,7 +18,7 @@ class BoundButton {
 
 @Component({
   imports: [NphButtonDirective],
-  template: `<nph-button text="Save" />`,
+  template: `<nph-button>Save</nph-button>`,
 })
 class UnboundButton {}
 
@@ -74,8 +74,10 @@ describe('generated directives', () => {
   it('writes a static attribute and a property binding to the element', async () => {
     const fixture = await render(BoundButton);
     const button = host<NphButton>(fixture.nativeElement, 'nph-button');
-    expect(button.text).toBe('Save');
-    expect(button.getAttribute('text')).toBe('Save');
+    /* The text is the content of the button, in its default slot (DSA-166). */
+    expect(button.textContent).toBe('Save');
+    expect(button.emphasis).toBe('outline');
+    expect(button.getAttribute('emphasis')).toBe('outline');
     expect(button.severity).toBe('danger');
 
     fixture.componentInstance.severity.set('secondary');

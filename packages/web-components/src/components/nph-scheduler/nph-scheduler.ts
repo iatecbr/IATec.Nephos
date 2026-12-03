@@ -978,7 +978,7 @@ export class NphScheduler extends LitElement {
     return html`<div class="toolbar">
       <div class="toolbar-start">
         ${this.renderSidebarButton()}
-        <nph-button severity="secondary" emphasis="solid" text=${this.text('today')} @click=${() => this.onToday()}></nph-button>
+        <nph-button severity="secondary" emphasis="solid" @click=${() => this.onToday()}>${this.text('today')}</nph-button>
         ${this.text('previous') === '' ? nothing : html`<nph-button
           severity="secondary"
           emphasis="ghost"
@@ -997,11 +997,11 @@ export class NphScheduler extends LitElement {
       </div>
       <div class="toolbar-end">
         ${this.renderViewSelect()}
-        ${this.text('filter') === '' ? nothing : html`<nph-button id="filter" severity="secondary" emphasis="solid" icon-start="filter" text=${this.text('filter')} @click=${() => this.onFilterClick()}></nph-button>`}
+        ${this.text('filter') === '' ? nothing : html`<nph-button id="filter" severity="secondary" emphasis="solid" icon-start="filter" @click=${() => this.onFilterClick()}>${this.text('filter')}</nph-button>`}
         ${this.filterList.length > 0
           ? html`<nph-dropdown-menu for="filter" .items=${this.filterList} .label=${this.text('filter')} @nph-item-select=${(event: Event) => this.onFilterSelect(event)}></nph-dropdown-menu>`
           : nothing}
-        ${this.text('newEvent') === '' ? nothing : html`<nph-button severity="primary" emphasis="solid" icon-start="plus" text=${this.text('newEvent')} @click=${() => this.onNewEvent()}></nph-button>`}
+        ${this.text('newEvent') === '' ? nothing : html`<nph-button severity="primary" emphasis="solid" icon-start="plus" @click=${() => this.onNewEvent()}>${this.text('newEvent')}</nph-button>`}
       </div>
     </div>`;
   }
@@ -1176,7 +1176,7 @@ export class NphScheduler extends LitElement {
               ${this.loading ? this.renderSkeletons(2) : dayEvents.slice(0, lines).map((item) => this.renderEvent(item, 'line'))}
               ${!this.loading && hidden > 0
                 ? html`<div class="more" role="group" aria-label=${this.text('moreName', { count: String(hidden), date: this.dateNameText(day) })}>
-                    <nph-button severity="secondary" emphasis="ghost" size="compact" text=${this.text('more', { count: String(hidden) })} @click=${() => this.onMore(day)}></nph-button>
+                    <nph-button severity="secondary" emphasis="ghost" size="compact" @click=${() => this.onMore(day)}>${this.text('more', { count: String(hidden) })}</nph-button>
                   </div>`
                 : nothing}
             </div>`;

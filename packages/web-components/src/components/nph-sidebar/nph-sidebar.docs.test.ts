@@ -349,7 +349,7 @@ describe('nph-sidebar Validation: text only from the dictionary', () => {
           }
         }
         for (const button of phoneButtons(target)) {
-          expect(allowed.has((button as HTMLElement & { text: string }).text), `${name} ${locale}: button`).toBe(true);
+          expect(allowed.has(button.textContent?.trim() ?? ''), `${name} ${locale}: button`).toBe(true);
         }
         // The shape of the brand frames is proved in src/shared/tokens/brand-validation.test.ts.
         if (name === 'Brands') {

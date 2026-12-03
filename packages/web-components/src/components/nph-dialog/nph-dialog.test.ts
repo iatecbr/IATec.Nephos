@@ -256,7 +256,7 @@ async function axNode(element: Element): Promise<{ role: string; name: string; d
 
 const FORM = '<label for="name">Name</label><input id="name"><input id="email" aria-label="Email">';
 const ACTIONS =
-  '<nph-button severity="secondary" text="Cancel"></nph-button><nph-button text="Save"></nph-button>';
+  '<nph-button severity="secondary">Cancel</nph-button><nph-button>Save</nph-button>';
 
 describe('registration and API', () => {
   it('defines nph-dialog only once', () => {
@@ -430,7 +430,7 @@ describe('opening and closing', () => {
 
 describe('focus', () => {
   it('goes to the element with autofocus, in the content or in the footer', async () => {
-    const dialog = await mount({ content: FORM, footer: '<nph-button text="Save" autofocus></nph-button>' });
+    const dialog = await mount({ content: FORM, footer: '<nph-button autofocus>Save</nph-button>' });
     await openIt(dialog);
     expect(inside(focused(), dialog.querySelector('nph-button[autofocus]') as Element)).toBe(true);
   });
@@ -465,7 +465,7 @@ describe('focus', () => {
     const dialog = document.createElement('nph-dialog');
     dialog.heading = 'Edit profile';
     dialog.closeLabel = 'Close';
-    dialog.innerHTML = '<input id="field" aria-label="Name"><nph-button slot="footer" text="Save" autofocus></nph-button>';
+    dialog.innerHTML = '<input id="field" aria-label="Name"><nph-button slot="footer" autofocus>Save</nph-button>';
     dialog.open = true;
     document.body.append(dialog);
     await settle(dialog);
@@ -476,7 +476,7 @@ describe('focus', () => {
     const dialog = document.createElement('nph-dialog');
     dialog.heading = 'Edit profile';
     dialog.closeLabel = 'Close';
-    dialog.innerHTML = '<input id="field" aria-label="Name"><input id="other" aria-label="Other"><nph-button slot="footer" text="Save" autofocus></nph-button>';
+    dialog.innerHTML = '<input id="field" aria-label="Name"><input id="other" aria-label="Other"><nph-button slot="footer" autofocus>Save</nph-button>';
     dialog.open = true;
     document.body.append(dialog);
     await dialog.updateComplete;
@@ -491,7 +491,7 @@ describe('focus', () => {
     const dialog = document.createElement('nph-dialog');
     dialog.heading = 'Edit profile';
     dialog.closeLabel = 'Close';
-    dialog.innerHTML = '<test-delegating-pair></test-delegating-pair><nph-button slot="footer" text="Save" autofocus></nph-button>';
+    dialog.innerHTML = '<test-delegating-pair></test-delegating-pair><nph-button slot="footer" autofocus>Save</nph-button>';
     dialog.open = true;
     document.body.append(dialog);
     await dialog.updateComplete;
@@ -513,14 +513,14 @@ describe('focus', () => {
   });
 
   it('a shadow host with a negative tabindex is skipped with everything it draws; an ordinary ancestor keeps its children', async () => {
-    const dialog = await mount({ content: `<nph-button tabindex="-1" text="Skip"></nph-button>${FORM}` });
+    const dialog = await mount({ content: `<nph-button tabindex="-1">Skip</nph-button>${FORM}` });
     await openIt(dialog);
     expect(focused()?.id).toBe('name');
     dialog.open = false;
     await closed(dialog);
     const other = await mount({
       heading: 'Second',
-      content: '<nph-button tabindex="-1" text="Skip"></nph-button><div tabindex="-1"><input id="kept" aria-label="Kept"></div>',
+      content: '<nph-button tabindex="-1">Skip</nph-button><div tabindex="-1"><input id="kept" aria-label="Kept"></div>',
     });
     await openIt(other);
     expect(focused()?.id).toBe('kept');
@@ -544,7 +544,7 @@ describe('focus', () => {
   });
 
   it('a piece that hands the focus to a part turned off, such as a loading nph-button, gives way to the next field', async () => {
-    const dialog = await mount({ content: '<nph-button loading text="Saving"></nph-button><input id="enabled-after" aria-label="Name">' });
+    const dialog = await mount({ content: '<nph-button loading>Saving</nph-button><input id="enabled-after" aria-label="Name">' });
     await openIt(dialog);
     expect(focused()?.id).toBe('enabled-after');
   });
@@ -1084,7 +1084,7 @@ describe('window, header and spaces', () => {
     expect(part(dialog, '.footer')?.hidden).toBe(true);
     expect(part(dialog, '.line-footer')?.hidden).toBe(true);
     const save = document.createElement('nph-button');
-    save.text = 'Save';
+    save.textContent = 'Save';
     save.slot = 'footer';
     dialog.append(save);
     const paragraph = document.createElement('p');
@@ -1289,7 +1289,7 @@ describe('the solid secondary inside the window (DSA-64 D-1)', () => {
       const { rest } = await outside({ text: 'Browse' });
       expect(rest, scheme).toBe(resolved('background-color', '--nph-button-secondary-solid-background'));
       const dialog = await mount({
-        content: '<nph-button id="inner" severity="secondary" text="Browse"></nph-button>',
+        content: '<nph-button id="inner" severity="secondary">Browse</nph-button>',
         footer: ACTIONS,
       });
       await openIt(dialog);

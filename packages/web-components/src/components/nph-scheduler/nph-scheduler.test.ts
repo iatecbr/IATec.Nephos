@@ -173,7 +173,7 @@ const eventByTitle = (element: NphScheduler, title: string, kind?: string): HTML
 const textOf = (node: Element | null): string => (node?.textContent ?? '').replace(/\s+/g, ' ').trim();
 const nativeOf = (host: HTMLElement): HTMLButtonElement => host.shadowRoot?.querySelector('button') as HTMLButtonElement;
 const buttonByLabel = (element: NphScheduler, label: string): HTMLElement => {
-  const found = parts(element, 'nph-button').find((button) => button.getAttribute('text') === label || button.getAttribute('label') === label);
+  const found = parts(element, 'nph-button').find((button) => button.textContent?.trim() === label || button.getAttribute('label') === label);
   if (found === undefined) throw new Error(`no button "${label}"`);
   return found;
 };
@@ -461,7 +461,7 @@ describe('the toolbar and the date', () => {
   it('writes the primary action as the only primary button, the others secondary', async () => {
     const element = await mount();
     const primary = parts(element, 'nph-button[severity="primary"]');
-    expect(primary.map((button) => button.getAttribute('text'))).toEqual(['New event']);
+    expect(primary.map((button) => button.textContent?.trim())).toEqual(['New event']);
     expect(buttonByLabel(element, 'Today').getAttribute('severity')).toBe('secondary');
     expect(buttonByLabel(element, 'Today').getAttribute('emphasis')).toBe('solid');
     expect(buttonByLabel(element, 'Filter').getAttribute('emphasis')).toBe('solid');
@@ -1193,7 +1193,7 @@ describe('"+N more" in the month', () => {
     const more = list.querySelector('.more nph-button') as HTMLElement;
     expect(lines.length).toBeGreaterThan(0);
     expect(lines.length).toBeLessThan(7);
-    expect(more.getAttribute('text')).toBe(`+${7 - lines.length} more`);
+    expect(more.textContent?.trim()).toBe(`+${7 - lines.length} more`);
     expect(list.querySelector('.more')?.getAttribute('aria-label')).toBe(`${7 - lines.length} more events on Wednesday, November 18, 2026`);
     expect(list.querySelector('.more')?.getAttribute('role')).toBe('group');
     expect(more.getAttribute('size')).toBe('compact');
@@ -1650,7 +1650,7 @@ describe('the phone', () => {
     expect(part(element, '.date-grid[data-kind="compact"]')).not.toBeNull();
     expect(parts(element, '.day')).toHaveLength(0);
     expect(textOf(part(element, '.period'))).toBe('November 2026');
-    const labels = parts(element, '.toolbar nph-button').map((button) => button.getAttribute('text') ?? button.getAttribute('label'));
+    const labels = parts(element, '.toolbar nph-button').map((button) => button.textContent?.trim() || button.getAttribute('label'));
     expect(labels).toEqual(['Previous period', 'Next period', 'New event']);
     const create = buttonByLabel(element, 'New event');
     expect(create.getAttribute('severity')).toBe('primary');

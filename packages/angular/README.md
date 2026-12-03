@@ -86,7 +86,7 @@ import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton
   selector: 'app-example',
   imports: [NphButtonDirective, NphTogglebuttonDirective],
   template: `
-    <nph-button text="Save" severity="primary" [loading]="saving()" />
+    <nph-button severity="primary" [loading]="saving()">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
   `,
 })

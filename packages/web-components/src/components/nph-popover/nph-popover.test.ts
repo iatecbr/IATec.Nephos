@@ -59,14 +59,14 @@ interface Options {
   at?: { left: number; top: number };
 }
 
-const FOOTER = `<nph-button slot="footer" size="compact" severity="secondary" text="Clear"></nph-button>
-<nph-button slot="footer" size="compact" text="Apply"></nph-button>`;
+const FOOTER = `<nph-button slot="footer" size="compact" severity="secondary">Clear</nph-button>
+<nph-button slot="footer" size="compact">Apply</nph-button>`;
 
 async function mount(props: Partial<NphPopover> = {}, { body, footer, at = { left: 400, top: 300 } }: Options = {}): Promise<Setup> {
   const trigger = document.createElement('nph-button');
   trigger.id = 'trigger';
   trigger.severity = 'secondary';
-  trigger.text = 'Filters';
+  trigger.textContent = 'Filters';
   trigger.style.cssText = `position: fixed; left: ${at.left}px; top: ${at.top}px;`;
   const popover = document.createElement('nph-popover');
   popover.setAttribute('for', 'trigger');
@@ -95,6 +95,9 @@ async function open(setup: Setup): Promise<void> {
 const surface = (popover: NphPopover): HTMLElement => popover.shadowRoot?.querySelector('.surface') as HTMLElement;
 const part = (popover: NphPopover, selector: string): HTMLElement | null => popover.shadowRoot?.querySelector<HTMLElement>(selector) ?? null;
 const shown = (popover: NphPopover): boolean => surface(popover)?.matches(':popover-open') ?? false;
+/** The footer button whose text, in its default slot, is `text` (DSA-166). */
+const byText = (popover: HTMLElement, text: string): NphButton =>
+  [...popover.querySelectorAll<NphButton>('nph-button')].find((button) => button.textContent?.trim() === text) as NphButton;
 const control = (button: NphButton): HTMLButtonElement => button.shadowRoot?.querySelector('button') as HTMLButtonElement;
 
 /** Waits until a condition holds: the exit animation ends and takes the surface out of the top layer. */
@@ -712,7 +715,7 @@ describe('closing, and where the focus goes', () => {
   it('a footer action closes it by setting open to false, and the focus goes back to the trigger', async () => {
     const setup = await mount({}, { footer: FOOTER });
     const seen = closes(setup.popover);
-    const apply = setup.popover.querySelector('nph-button[text="Apply"]') as NphButton;
+    const apply = byText(setup.popover, 'Apply');
     apply.addEventListener('click', () => {
       setup.popover.open = false;
     });
@@ -839,7 +842,7 @@ describe('the focus rule on open (P87)', () => {
   it('an element with autofocus goes first, even in the footer', async () => {
     const setup = await mount(
       {},
-      { body: '<input id="a" />', footer: '<nph-button slot="footer" id="go" autofocus text="Apply"></nph-button>' },
+      { body: '<input id="a" />', footer: '<nph-button slot="footer" id="go" autofocus>Apply</nph-button>' },
     );
     await open(setup);
     expect(deepActive()).toBe(control(document.getElementById('go') as NphButton));
@@ -848,7 +851,7 @@ describe('the focus rule on open (P87)', () => {
   it('with no body control, it goes to the footer', async () => {
     const setup = await mount({ closable: true, closeLabel: 'Close' }, { footer: FOOTER });
     await open(setup);
-    const clear = setup.popover.querySelector('nph-button[text="Clear"]') as NphButton;
+    const clear = byText(setup.popover, 'Clear');
     expect(deepActive()).toBe(control(clear));
   });
 
@@ -1248,7 +1251,7 @@ describe('the parts and their measures', () => {
     await open(setup);
     const button = document.createElement('nph-button');
     button.slot = 'footer';
-    button.text = 'Apply';
+    button.textContent = 'Apply';
     setup.popover.append(button);
     await settle(setup.popover);
     expect((part(setup.popover, '.divider') as HTMLElement).hidden).toBe(false);
@@ -1282,8 +1285,8 @@ describe('the parts and their measures', () => {
   it('the footer actions sit at the end, popover/footer-gap apart, with popover/footer-padding around', async () => {
     const setup = await mount({}, { footer: FOOTER });
     await open(setup);
-    const clear = setup.popover.querySelector('nph-button[text="Clear"]') as NphButton;
-    const apply = setup.popover.querySelector('nph-button[text="Apply"]') as NphButton;
+    const clear = byText(setup.popover, 'Clear');
+    const apply = byText(setup.popover, 'Apply');
     const footer = part(setup.popover, '.footer') as HTMLElement;
     const a = clear.getBoundingClientRect();
     const b = apply.getBoundingClientRect();
@@ -1300,7 +1303,7 @@ describe('the parts and their measures', () => {
   it('the footer buttons are compact: 28 tall', async () => {
     const setup = await mount({}, { footer: FOOTER });
     await open(setup);
-    const clear = setup.popover.querySelector('nph-button[text="Clear"]') as NphButton;
+    const clear = byText(setup.popover, 'Clear');
     expect(clear.getBoundingClientRect().height).toBeCloseTo(px('--nph-control-height-compact'), 0);
   });
 
@@ -1311,7 +1314,7 @@ describe('the parts and their measures', () => {
     await open(setup);
     const footer = part(setup.popover, '.footer') as HTMLElement;
     footer.style.setProperty('--nph-control-height-compact', 'var(--nph-control-height-default)');
-    const clear = setup.popover.querySelector('nph-button[text="Clear"]') as NphButton;
+    const clear = byText(setup.popover, 'Clear');
     await clear.updateComplete;
     expect(clear.getBoundingClientRect().height).toBeCloseTo(px('--nph-control-height-default'), 0);
     expect(px('--nph-control-height-default')).toBe(36);
@@ -1472,7 +1475,7 @@ describe('the exit and the motion', () => {
   it('while it leaves, nothing in the surface takes focus or a click', async () => {
     const setup = await mount({}, { body: '<input id="field" />', footer: FOOTER });
     await open(setup);
-    const apply = setup.popover.querySelector('nph-button[text="Apply"]') as NphButton;
+    const apply = byText(setup.popover, 'Apply');
     const clicked = vi.fn();
     apply.addEventListener('click', clicked);
     await userEvent.keyboard('{Escape}');

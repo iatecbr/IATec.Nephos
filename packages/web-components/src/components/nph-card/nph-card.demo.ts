@@ -142,8 +142,7 @@ function menu(label: string): TemplateResult {
 
 /** The two footer actions: secondary first, the main one last. */
 function footer(d: CardText): TemplateResult {
-  return html`<nph-button slot="footer" severity="secondary" text=${d.cancel}></nph-button
-    ><nph-button slot="footer" text=${d.approve}></nph-button>`;
+  return html`<nph-button slot="footer" severity="secondary">${d.cancel}</nph-button><nph-button slot="footer">${d.approve}</nph-button>`;
 }
 
 function media(d: CardText, src: string = IMAGE_WIDE): TemplateResult {
@@ -226,7 +225,7 @@ export function sample(d: CardText, options: SampleOptions = {}): TemplateResult
       ${start === 'image' ? html`<nph-image slot="leading" src=${IMAGE_B} alt=${d.fileImageAlt}></nph-image>` : nothing}
       ${status ? html`<nph-badge slot="status" text=${d.status} severity="secondary" emphasis="light"></nph-badge>` : nothing}
       ${action && type === 'base' ? menu(d.menuLabel) : nothing}
-      ${action && isSection ? html`<nph-button slot="action" severity="secondary" size="compact" text=${d.edit}></nph-button>` : nothing}
+      ${action && isSection ? html`<nph-button slot="action" severity="secondary" size="compact">${d.edit}</nph-button>` : nothing}
       ${content && !isSection ? html`<span>${d.content}</span>` : nothing}
       ${section && !clickable
         ? html`<span slot="section" style="color: var(--nph-card-description-foreground);">${d.sectionLabel}</span
@@ -272,8 +271,8 @@ export function profile(d: CardText): TemplateResult {
   return inBlock(
     html`<nph-card heading=${d.personHeading} description=${d.personDescription}>
       <nph-avatar slot="leading" src=${PHOTO_A} label=${d.personHeading}></nph-avatar>
-      <nph-button slot="footer" severity="secondary" text=${d.personMessage}></nph-button>
-      <nph-button slot="footer" text=${d.personProfile}></nph-button>
+      <nph-button slot="footer" severity="secondary">${d.personMessage}</nph-button>
+      <nph-button slot="footer">${d.personProfile}</nph-button>
     </nph-card>`,
   );
 }

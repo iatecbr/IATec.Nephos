@@ -435,9 +435,8 @@ export class NphNotification extends LitElement {
                   severity=${ACTION_SEVERITY[this.severity as Exclude<NphNotificationSeverity, 'loading'>]}
                   emphasis="solid"
                   size=${sizeActions}
-                  text=${main}
                   @click=${() => this.fireAction('primary')}
-                ></nph-button>
+                >${main}</nph-button>
                 ${secondary === ''
                   ? nothing
                   : html`<nph-button
@@ -445,9 +444,8 @@ export class NphNotification extends LitElement {
                       severity=${SECONDARY_SEVERITY[this.severity as Exclude<NphNotificationSeverity, 'loading'>]}
                       emphasis="ghost"
                       size=${sizeActions}
-                      text=${secondary}
                       @click=${() => this.fireAction('secondary')}
-                    ></nph-button>`}
+                    >${secondary}</nph-button>`}
               </div>`}
         </div>
         ${this.closeShown

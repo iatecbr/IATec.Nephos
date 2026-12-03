@@ -149,7 +149,7 @@ describe('nph-input-otp Documentation', () => {
       /* D4 of DSA-41: the resend action is a common ghost button, enabled, then disabled in the countdown. */
       const resend = demos.slice(3).map((entry) => {
         const button = entry.querySelector('nph-button') as HTMLElement;
-        return { emphasis: button.getAttribute('emphasis'), text: button.getAttribute('text'), disabled: button.hasAttribute('disabled') };
+        return { emphasis: button.getAttribute('emphasis'), text: button.textContent?.trim(), disabled: button.hasAttribute('disabled') };
       });
       expect(resend).toEqual([
         { emphasis: 'ghost', text: d.resendText, disabled: false },

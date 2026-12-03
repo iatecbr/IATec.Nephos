@@ -156,7 +156,7 @@ describe('nph-chip Documentation', () => {
       ]);
       const clear = filtersFigure?.querySelector('nph-button');
       expect([clear?.getAttribute('severity'), clear?.getAttribute('emphasis'), clear?.getAttribute('size')]).toEqual(['secondary', 'ghost', 'compact']);
-      expect(clear?.getAttribute('text')).toBe(translations(locale).chipDocs.filters.clear);
+      expect(clear?.textContent?.trim()).toBe(translations(locale).chipDocs.filters.clear);
       const values = [...(fieldFigure?.querySelectorAll<NphChip>('nph-chip') ?? [])];
       expect(values.map((chip) => chip.text)).toEqual(translations(locale).chipDocs.field);
       expect(values.map((chip) => chip.invalid)).toEqual([false, false, true]);

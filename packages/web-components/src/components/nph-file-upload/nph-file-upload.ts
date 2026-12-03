@@ -871,7 +871,6 @@ export class NphFileUpload extends LitElement {
             severity="secondary"
             emphasis="solid"
             size=${this.size}
-            text=${text(this.buttonText)}
             description=${ruleText}
             ?disabled=${this.disabled || this.atLimit}
             @click=${() => this.openPicker()}
@@ -885,7 +884,7 @@ export class NphFileUpload extends LitElement {
             @focusout=${() => {
               this.focusOnButton = false;
             }}
-          ></nph-button>
+          >${text(this.buttonText)}</nph-button>
         </span>
         ${this.renderRule(state)}
         ${extra === '' ? nothing : html`<span class="hidden" id="description">${extra}</span>`}

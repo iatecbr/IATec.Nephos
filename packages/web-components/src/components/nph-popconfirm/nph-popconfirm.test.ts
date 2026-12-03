@@ -52,7 +52,7 @@ async function mount(props: Partial<NphPopconfirm> = {}, at = { left: 400, top: 
   const trigger = document.createElement('nph-button');
   trigger.id = 'trigger';
   trigger.severity = 'secondary';
-  trigger.text = 'Delete';
+  trigger.textContent = 'Delete';
   trigger.style.cssText = `position: fixed; left: ${at.left}px; top: ${at.top}px;`;
   const popconfirm = document.createElement('nph-popconfirm');
   popconfirm.setAttribute('for', 'trigger');
@@ -590,7 +590,7 @@ describe('events', () => {
     const heard = cancels(first.popconfirm);
     const secondTrigger = document.createElement('nph-button');
     secondTrigger.id = 'second-trigger';
-    secondTrigger.text = 'Second';
+    secondTrigger.textContent = 'Second';
     secondTrigger.style.cssText = 'position: fixed; left: 40px; top: 600px;';
     const second = document.createElement('nph-popconfirm');
     second.setAttribute('for', 'second-trigger');

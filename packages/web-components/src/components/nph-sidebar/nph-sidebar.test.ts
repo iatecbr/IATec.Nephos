@@ -439,7 +439,7 @@ describe('the expanded menu', () => {
   it('the corner button is an nph-button primary solid with the label, fires nph-corner-action and can be hidden', async () => {
     const sidebar = await mount();
     const corner = one(sidebar, '.corner') as HTMLElement & { text: string; severity: string; emphasis: string };
-    expect(corner.text).toBe('All applications');
+    expect(corner.textContent?.trim()).toBe('All applications');
     expect(corner.severity).toBe('primary');
     expect(corner.emphasis).toBe('solid');
     const seen = vi.fn();

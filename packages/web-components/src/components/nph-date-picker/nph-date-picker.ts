@@ -1195,10 +1195,10 @@ export class NphDatePicker extends LitElement {
     const size = this.panelSize === 'large' ? 'default' : 'compact';
     return html`<nph-separator class="divider"></nph-separator>
       <div class="footer">
-        <nph-button class="clear" severity="secondary" emphasis="ghost" size=${size} text=${this.text('clear')} @click=${this.onClear}></nph-button>
+        <nph-button class="clear" severity="secondary" emphasis="ghost" size=${size} @click=${this.onClear}>${this.text('clear')}</nph-button>
         <div class="actions">
-          <nph-button class="cancel" severity="secondary" emphasis="solid" size=${size} text=${this.text('cancel')} @click=${this.onCancel}></nph-button>
-          <nph-button class="apply" severity="primary" emphasis="solid" size=${size} text=${this.text('apply')} @click=${this.onApply}></nph-button>
+          <nph-button class="cancel" severity="secondary" emphasis="solid" size=${size} @click=${this.onCancel}>${this.text('cancel')}</nph-button>
+          <nph-button class="apply" severity="primary" emphasis="solid" size=${size} @click=${this.onApply}>${this.text('apply')}</nph-button>
         </div>
       </div>`;
   }

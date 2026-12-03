@@ -122,7 +122,7 @@ export function appliedFilters(text: ExampleText): TemplateResult {
     ${chip(removeLabel, filters.period, { icon: 'calendar-days' })}
     ${chip(removeLabel, filters.status, { severity: 'error' })}
     ${chip(removeLabel, filters.person, { avatar: true })}
-    <nph-button severity="secondary" emphasis="ghost" size="compact" text=${filters.clear}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" size="compact">${filters.clear}</nph-button>
   </div>`;
 }
 

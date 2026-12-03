@@ -152,18 +152,18 @@ function actions(t: DataTableText): NphDropdownMenuEntry[] {
 function pageBar(t: DataTableText, search = ''): TemplateResult {
   return html`<nph-toolbar slot="toolbar" type="page" label=${t.tableActions}>
     <nph-input type="search" label=${t.search} placeholder=${t.search} icon-start="magnifying-glass" .value=${search}></nph-input>
-    <nph-button severity="secondary" emphasis="ghost" icon-start="filter" text=${t.filter}></nph-button>
-    <nph-button slot="end" icon-start="plus" text=${t.newPerson}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" icon-start="filter">${t.filter}</nph-button>
+    <nph-button slot="end" icon-start="plus">${t.newPerson}</nph-button>
   </nph-toolbar>`;
 }
 
 /** The bulk bar, without its own checkbox: the select-all box is in the table header. */
 function bulkBar(t: DataTableText): TemplateResult {
   return html`<nph-toolbar slot="bulk" type="bulk" label=${t.selection}>
-    <nph-button severity="secondary" emphasis="ghost" text=${t.clearSelection} @click=${clearSelection}></nph-button>
-    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download" text=${t.download}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" @click=${clearSelection}>${t.clearSelection}</nph-button>
+    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download">${t.download}</nph-button>
     <nph-separator slot="end" orientation="vertical"></nph-separator>
-    <nph-button slot="end" severity="danger" emphasis="ghost" icon-start="trash" text=${t.delete}></nph-button>
+    <nph-button slot="end" severity="danger" emphasis="ghost" icon-start="trash">${t.delete}</nph-button>
   </nph-toolbar>`;
 }
 

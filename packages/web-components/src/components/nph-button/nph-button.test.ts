@@ -107,14 +107,23 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-async function mount(props: Props = { text: 'Save' }): Promise<NphButton> {
+/** The text goes where the consumer writes it: the default slot (DSA-166). `fallback` is the deprecated property. */
+async function mount(props: Props = { text: 'Save' }, fallback = false): Promise<NphButton> {
   const element = document.createElement('nph-button');
-  Object.assign(element, props);
+  const { text, ...rest } = props;
+  Object.assign(element, rest);
+  if (text !== undefined) {
+    if (fallback) element.text = text;
+    else element.textContent = text;
+  }
   document.body.append(element);
   await element.updateComplete;
   return element;
 }
 
+function control_or_null(element: NphButton): HTMLButtonElement | null {
+  return element.shadowRoot?.querySelector<HTMLButtonElement>('button') ?? null;
+}
 function control(element: NphButton): HTMLButtonElement {
   const button = element.shadowRoot?.querySelector<HTMLButtonElement>('button');
   if (!button) throw new Error('no inner <button>');
@@ -658,7 +667,8 @@ describe('loading', () => {
     expect([...button.children].map((node) => node.tagName.toLowerCase())).toEqual(['nph-spinner', 'span']);
     expect(button.querySelector('nph-spinner')?.getAttribute('size')).toBe('sm');
     expect(button.querySelector('nph-spinner')?.getAttribute('aria-hidden')).toBe('true');
-    expect(button.querySelector('.text')?.textContent).toBe('Save');
+    expect(element.textContent).toBe('Save');
+    expect(button.querySelector<HTMLSlotElement>('.text slot')?.assignedNodes().map((node) => node.textContent)).toEqual(['Save']);
   });
 
   it('stays focusable, announces busy and does not fire click', async () => {
@@ -882,7 +892,7 @@ describe('accessible name', () => {
   it('with text, the name is the text and there is no aria-label', async () => {
     const element = await mount({ text: 'Save', label: 'ignored' });
     expect(control(element).hasAttribute('aria-label')).toBe(false);
-    expect(control(element).textContent?.trim()).toBe('Save');
+    expect(await axName(control(element))).toBe('Save');
   });
 
   it('icon only: aria-label comes from label and the icon is decorative', async () => {
@@ -896,7 +906,7 @@ describe('accessible name', () => {
 
 describe('mount and invalid input', () => {
   it('removed or undefined text becomes icon only, without breaking the render', async () => {
-    const element = await mount({ text: 'Save', iconStart: 'plus', label: 'Add' });
+    const element = await mount({ text: 'Save', iconStart: 'plus', label: 'Add' }, true);
     element.removeAttribute('text');
     element.text = null as unknown as string;
     await element.updateComplete;
@@ -1690,10 +1700,148 @@ describe('the tooltip of an icon-only button that opens a menu (DSA-110)', () =>
   });
 });
 
+describe('the text in the default slot (DSA-166, P149)', () => {
+  it('the text written in the slot is the accessible name, read from the browser', async () => {
+    const element = await mount({ text: 'Save' });
+    expect(await axName(control(element))).toBe('Save');
+    expect(control(element).hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('text the framework writes in more than one node still names the button (markup is not part of the contract)', async () => {
+    const element = await mount({});
+    element.innerHTML = '<span>Send</span> order';
+    await vi.waitFor(() => expect(control_or_null(element)).not.toBeNull());
+    expect(await axName(control(element))).toBe('Send order');
+  });
+
+  it('text written after the first render is drawn and names the button', async () => {
+    const element = await mount({ iconStart: 'plus', label: 'Add' });
+    expect(element.hasAttribute('data-nph-icon-only')).toBe(true);
+    element.textContent = 'Add item';
+    await vi.waitFor(() => expect(element.hasAttribute('data-nph-icon-only')).toBe(false));
+    await element.updateComplete;
+    expect(await axName(control(element))).toBe('Add item');
+    expect(control(element).hasAttribute('aria-label')).toBe(false);
+    expect(element.shadowRoot?.querySelector('nph-tooltip')).toBeNull();
+  });
+
+  it('text edited in place changes the name', async () => {
+    const element = await mount({ text: 'Save' });
+    (element.firstChild as Text).data = 'Save draft';
+    await vi.waitFor(async () => expect(await axName(control(element))).toBe('Save draft'));
+  });
+
+  it('text taken away turns the button with an icon into the icon-only button', async () => {
+    const element = await mount({ text: 'Add', iconStart: 'plus', label: 'Add item' });
+    expect(element.hasAttribute('data-nph-icon-only')).toBe(false);
+    element.textContent = '';
+    await vi.waitFor(() => expect(element.hasAttribute('data-nph-icon-only')).toBe(true));
+    await element.updateComplete;
+    expect(await axName(control(element))).toBe('Add item');
+    expect(element.shadowRoot?.querySelector('slot')).toBeNull();
+  });
+
+  it('only spaces in the slot is no text: the icon-only button stays icon only', async () => {
+    const element = await mount({ iconStart: 'plus', label: 'Add' });
+    element.append(document.createTextNode('\n   '), document.createComment('note'));
+    await element.updateComplete;
+    await Promise.resolve();
+    await element.updateComplete;
+    expect(element.hasAttribute('data-nph-icon-only')).toBe(true);
+    expect(control(element).getAttribute('aria-label')).toBe('Add');
+  });
+
+  it('the text and a description: the name is the text and the description is read next to it', async () => {
+    const element = await mount({ text: 'Upload', description: 'PDF up to 5 MB' });
+    expect(await axName(control(element))).toBe('Upload');
+    expect(await axDescription(control(element))).toBe('PDF up to 5 MB');
+  });
+
+  it('loading and disabled keep the text from the slot', async () => {
+    const loading = await mount({ text: 'Save', loading: true });
+    expect(await axName(control(loading))).toBe('Save');
+    expect(control(loading).getAttribute('aria-busy')).toBe('true');
+    const disabled = await mount({ text: 'Remove', disabled: true });
+    expect(control(disabled).disabled).toBe(true);
+    expect(await axName(control(disabled))).toBe('Remove');
+  });
+
+  it('an empty slot with no icon is a mount: nothing and no error', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const element = await mount({});
+    expect(control_or_null(element)).toBeNull();
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it('an empty slot and two icons is still invalid input', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const element = await mount({ iconStart: 'plus', iconEnd: 'chevron-down' });
+    expect(control_or_null(element)).toBeNull();
+    expect(error).toHaveBeenCalled();
+  });
+
+  it('circular with text from the slot is invalid input, as with the property', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const element = await mount({ text: 'Save', shape: 'circular' });
+    expect(control_or_null(element)).toBeNull();
+    expect(error).toHaveBeenCalled();
+  });
+
+  it('the look does not change: the text is drawn on text/label-md, in the same box, as the property did', async () => {
+    const withSlot = await mount({ text: 'Save', iconStart: 'plus' });
+    const withProperty = await mount({ text: 'Save', iconStart: 'plus' }, true);
+    await Promise.all([visibleIcons(control(withSlot)), visibleIcons(control(withProperty))]);
+    const a = control(withSlot).getBoundingClientRect();
+    const b = control(withProperty).getBoundingClientRect();
+    expect([a.width, a.height]).toEqual([b.width, b.height]);
+    const span = withSlot.shadowRoot?.querySelector('.text') as HTMLElement;
+    expect(getComputedStyle(span).fontSize).toBe(getComputedStyle(withProperty.shadowRoot?.querySelector('.text') as HTMLElement).fontSize);
+    expect(getComputedStyle(control(withSlot)).fontFamily).toContain('Noto Sans');
+  });
+
+  it('the icon-only button is untouched: its name is label and its slot is not drawn', async () => {
+    const element = await mount({ iconStart: 'xmark', label: 'Close' });
+    expect(control(element).getAttribute('aria-label')).toBe('Close');
+    expect(element.shadowRoot?.querySelector('slot')).toBeNull();
+    expect(element.shadowRoot?.querySelector('nph-tooltip')).not.toBeNull();
+  });
+
+  it('a click on the slotted text reaches the consumer as a click of the button', async () => {
+    const element = await mount({ text: 'Save' });
+    const click = vi.fn();
+    element.addEventListener('click', click);
+    await userEvent.click(element);
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the text property, deprecated (DSA-166, PD1)', () => {
+  it('still draws and names the button, as a fallback of the slot', async () => {
+    const element = await mount({ text: 'Save' }, true);
+    expect(await axName(control(element))).toBe('Save');
+    expect(element.shadowRoot?.querySelector('.text slot')).not.toBeNull();
+  });
+
+  it('the slot wins over the property', async () => {
+    const element = await mount({ text: 'From property' }, true);
+    element.textContent = 'From slot';
+    await vi.waitFor(async () => expect(await axName(control(element))).toBe('From slot'));
+  });
+
+  it('with no slot left, the property is drawn again', async () => {
+    const element = await mount({ text: 'From property' }, true);
+    element.textContent = 'From slot';
+    await vi.waitFor(async () => expect(await axName(control(element))).toBe('From slot'));
+    element.textContent = '';
+    await vi.waitFor(async () => expect(await axName(control(element))).toBe('From property'));
+  });
+});
+
 describe('what the button does not have', () => {
-  it('has no slot or part', async () => {
+  it('has only the default slot of the text, and no part', async () => {
     const element = await mount();
-    expect(element.shadowRoot?.querySelector('slot, [part]')).toBeNull();
+    expect([...(element.shadowRoot?.querySelectorAll('slot') ?? [])].map((slot) => slot.name)).toEqual(['']);
+    expect(element.shadowRoot?.querySelector('[part]')).toBeNull();
   });
 });
 

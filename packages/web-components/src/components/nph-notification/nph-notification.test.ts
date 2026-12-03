@@ -95,7 +95,7 @@ function closeButton(note: NphNotification): NphButton {
 }
 
 /** The text a button draws, which is its `text` property. */
-const textOf = (button: NphButton): string => button.text;
+const textOf = (button: NphButton): string => button.textContent?.trim() ?? '';
 
 describe('registration and API', () => {
   it('defines nph-notification exactly once', () => {

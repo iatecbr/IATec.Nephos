@@ -117,7 +117,7 @@ const rect = (element: Element): DOMRect => element.getBoundingClientRect();
 const px = (value: string): number => Number.parseFloat(value);
 
 const ACTION = '<nph-button slot="action" severity="secondary" emphasis="ghost" size="compact" icon-start="ellipsis-vertical" label="More options for Order 1042"></nph-button>';
-const FOOTER = '<nph-button slot="footer" severity="secondary" text="Cancel"></nph-button><nph-button slot="footer" text="Approve"></nph-button>';
+const FOOTER = '<nph-button slot="footer" severity="secondary">Cancel</nph-button><nph-button slot="footer">Approve</nph-button>';
 
 /* ----- registration and API -------------------------------------------------------------------------------- */
 
@@ -378,7 +378,7 @@ describe('the parts that turn on and off', () => {
     const card = await mount();
     const footer = document.createElement('nph-button');
     footer.setAttribute('slot', 'footer');
-    footer.setAttribute('text', 'Approve');
+    footer.textContent = 'Approve';
     card.append(footer);
     await vi.waitFor(() => expect(has(card, '.divider')).toBe(true));
     footer.remove();
@@ -845,7 +845,7 @@ describe('the section type', () => {
   it('a header action with text is placed at the end of the header, with no change of size by the touch rule', async () => {
     const card = await mount({
       props: { type: 'section', items },
-      children: '<nph-button slot="action" severity="secondary" size="compact" text="Edit"></nph-button>',
+      children: '<nph-button slot="action" severity="secondary" size="compact">Edit</nph-button>',
     });
     expect(rect(card.querySelector('[slot="action"]') as HTMLElement).right).toBeLessThanOrEqual(rect(part(card, '.header')).right);
     expect(cssWithoutComments).toMatch(/:host\(\[type='base'\]\) ::slotted\(\[slot='action'\]\)/);

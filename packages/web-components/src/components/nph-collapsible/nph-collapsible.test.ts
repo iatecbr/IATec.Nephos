@@ -1049,7 +1049,7 @@ describe('the button type', () => {
     const button = trigger(piece) as NphButton;
     expect(button.tagName).toBe('NPH-BUTTON');
     expect([button.severity, button.emphasis, button.size]).toEqual(['secondary', 'ghost', 'default']);
-    expect(button.text).toBe('Show details');
+    expect(button.textContent?.trim()).toBe('Show details');
     expect(button.iconEnd).toBe('chevron-down');
     expect(button.iconStart).toBe('');
   });
@@ -1067,10 +1067,10 @@ describe('the button type', () => {
 
   it('the text of the button is the label, and `open-label` swaps it while open', async () => {
     const piece = await mount({ type: 'button', label: 'Show details', openLabel: 'Hide details' });
-    expect((trigger(piece) as NphButton).text).toBe('Show details');
+    expect((trigger(piece) as NphButton).textContent?.trim()).toBe('Show details');
     piece.open = true;
     await settle(piece);
-    expect((trigger(piece) as NphButton).text).toBe('Hide details');
+    expect((trigger(piece) as NphButton).textContent?.trim()).toBe('Hide details');
   });
 
   it('the native button carries aria-expanded and points to the content by aria-controls', async () => {
@@ -1190,7 +1190,7 @@ describe('the preview type', () => {
     const fits = await mount({ type: 'preview', label: 'Show more', openLabel: 'Show less', open: true }, '<p style="margin: 0">Short.</p>', '24rem');
     expect(root(fits).querySelector('nph-button')).toBeNull();
     const cut = await mount({ type: 'preview', label: 'Show more', openLabel: 'Show less', open: true }, LONG, '24rem');
-    expect(trigger(cut).getAttribute('text')).toBe('Show less');
+    expect(trigger(cut).textContent?.trim()).toBe('Show less');
   });
 
   it('the button is below the text, at the start, with the gap of the preview', async () => {
@@ -1211,13 +1211,13 @@ describe('the preview type', () => {
 
   it('swaps "Show more" for "Show less" and carries aria-expanded and aria-controls to the text', async () => {
     const piece = await mount({ type: 'preview', label: 'Show more', openLabel: 'Show less' }, LONG, '24rem');
-    expect((trigger(piece) as NphButton).text).toBe('Show more');
+    expect((trigger(piece) as NphButton).textContent?.trim()).toBe('Show more');
     expect(nativeOf(piece).getAttribute('aria-expanded')).toBe('false');
     expect((nativeOf(piece) as unknown as { ariaControlsElements: Element[] }).ariaControlsElements).toEqual([content(piece)]);
     expect(content(piece).classList.contains('preview-content')).toBe(true);
     await userEvent.click(trigger(piece));
     await settle(piece);
-    expect((trigger(piece) as NphButton).text).toBe('Show less');
+    expect((trigger(piece) as NphButton).textContent?.trim()).toBe('Show less');
     expect(nativeOf(piece).getAttribute('aria-expanded')).toBe('true');
     expect((trigger(piece) as NphButton).iconEnd).toBe('chevron-up');
   });
@@ -1232,7 +1232,7 @@ describe('the preview type', () => {
     const piece = await mount({ type: 'preview', label: 'Show more' }, LONG, '24rem');
     piece.open = true;
     await settle(piece);
-    expect((trigger(piece) as NphButton).text).toBe('Show more');
+    expect((trigger(piece) as NphButton).textContent?.trim()).toBe('Show more');
   });
 
   it('the event is fired once for each change by the person', async () => {

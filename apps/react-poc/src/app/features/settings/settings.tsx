@@ -210,14 +210,15 @@ export default function Settings({ source: given }: { readonly source?: Settings
           <NphButton
             severity="secondary"
             emphasis="outline"
-            text={messages.settings.actions.reset}
             disabled={saving}
             onClick={() => {
               setDraft(undefined);
               setTouched(NOT_TOUCHED);
             }}
-          />
-          <NphButton text={messages.settings.actions.save} loading={saving} onClick={() => void save()} />
+          >
+            {messages.settings.actions.reset}
+          </NphButton>
+          <NphButton loading={saving} onClick={() => void save()}>{messages.settings.actions.save}</NphButton>
         </div>
       </form>
     </>

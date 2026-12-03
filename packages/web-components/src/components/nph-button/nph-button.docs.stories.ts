@@ -85,7 +85,7 @@ export const Documentation: Story = {
             label: `emphasis: ${emphasis}`,
             cells: NPH_BUTTON_SEVERITIES.map((severity) =>
               exists(severity, emphasis)
-                ? html`<nph-button severity=${severity} emphasis=${emphasis} size="default" text=${save}></nph-button>`
+                ? html`<nph-button severity=${severity} emphasis=${emphasis} size="default">${save}</nph-button>`
                 : html``,
             ),
           })),
@@ -138,7 +138,7 @@ export const Documentation: Story = {
                   (emphasis) => html`<div style=${row}>
                     ${NPH_BUTTON_SEVERITIES.filter((severity) => exists(severity, emphasis)).map(
                       (severity) =>
-                        html`<nph-button severity=${severity} emphasis=${emphasis} size="default" text=${severity}></nph-button>`,
+                        html`<nph-button severity=${severity} emphasis=${emphasis} size="default">${severity}</nph-button>`,
                     )}
                   </div>`,
                 )}
@@ -161,8 +161,8 @@ export const Documentation: Story = {
               html`<div style=${column}>
                 ${NPH_BUTTON_SIZES.map(
                   (size) => html`<div style=${row}>
-                    <nph-button size=${size} text=${save}></nph-button>
-                    <nph-button size=${size} text=${create} icon-start="plus"></nph-button>
+                    <nph-button size=${size}>${save}</nph-button>
+                    <nph-button size=${size} icon-start="plus">${create}</nph-button>
                     <nph-button size=${size} icon-start="xmark" label=${close}></nph-button>
                     <code>${size}</code>
                   </div>`,
@@ -209,9 +209,9 @@ export const Documentation: Story = {
             ${table(d.statesHeader, d.states.map(([state, change]: [string, string]) => [state, change] as const))}
             ${demo(
               html`<div style=${row}>
-                <nph-button size="default" text=${save} disabled></nph-button>
-                <nph-button size="default" severity="secondary" text=${cancel} disabled></nph-button>
-                <nph-button size="default" text=${save} loading></nph-button>
+                <nph-button size="default" disabled>${save}</nph-button>
+                <nph-button size="default" severity="secondary" disabled>${cancel}</nph-button>
+                <nph-button size="default" loading>${save}</nph-button>
                 <nph-button size="default" icon-start="xmark" label=${close} loading></nph-button>
               </div>`,
               d.statesCaption,
@@ -244,12 +244,12 @@ export const Documentation: Story = {
           html`
             ${demo(
               html`<div style=${row}>
-                <nph-button size="default" text=${save}></nph-button>
-                <nph-button size="default" severity="secondary" text=${cancel}></nph-button>
+                <nph-button size="default">${save}</nph-button>
+                <nph-button size="default" severity="secondary">${cancel}</nph-button>
               </div>`,
               d.exampleForm,
             )}
-            ${demo(html`<nph-button size="default" severity="danger" text=${deleteAccount}></nph-button>`, d.exampleConsequence)}
+            ${demo(html`<nph-button size="default" severity="danger">${deleteAccount}</nph-button>`, d.exampleConsequence)}
             ${demo(
               html`<div style=${row}>
                 <nph-button size="compact" severity="secondary" emphasis="ghost" icon-start="eye" label=${viewDetails}></nph-button>

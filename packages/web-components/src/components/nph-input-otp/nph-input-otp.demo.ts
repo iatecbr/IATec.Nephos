@@ -91,6 +91,6 @@ export function withResend(options: WithResendOptions): TemplateResult {
   const { resend, waiting = false, ...rest } = options;
   return html`<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--nph-space-stack);">
     ${inField(rest)}
-    <nph-button emphasis="ghost" text=${resend} ?disabled=${waiting}></nph-button>
+    <nph-button emphasis="ghost" ?disabled=${waiting}>${resend}</nph-button>
   </div>`;
 }
