@@ -13,7 +13,7 @@
     "date": "2026-12-02",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Action result block on 2026-12-02: the Documentation frame 1848:2731 and the annex frame 1852:4753 of page 7:20 of the blocks file, saying the block may go up to the repository. The source frame is the root frame 1. RAIZ 1735:1477, whose visual the design owner accepted the same day, and the block is the COMPONENT_SET 1735:1475 \"nph-resultado-da-acao\", with the variant properties tipo (sucesso, aviso, erro) and apoio (nenhum, ordem), with no order in error. In the same round the design owner decided Pend. 25 (keep 8 px in space/stack-snug and widen its use to the title of a group and the content it names) and Pend. 26 (the result title wraps with no cut, which asks the nph-card code for a wrapping title mode). The block needs no new token and repoints none. This acceptance is the approved mock that the origin rule of fichas/blocos/README.md (section 4) asks for."
+    "converted_decision": "The design owner accepted the Action result block on 2026-12-02: the Documentation frame 1848:2731 and the annex frame 1852:4753 of page 7:20 of the blocks file, saying the block may go up to the repository. The source frame is the root frame 1. RAIZ 1735:1477, whose visual the design owner accepted the same day, and the block is the COMPONENT_SET 1735:1475 `nph-resultado-da-acao`, with the variant properties `tipo` (`sucesso`, `aviso`, `erro`) and `apoio` (`nenhum`, `ordem`), with no order in error. In the same round the design owner decided Pend. 25 (keep 8 px in space/stack-snug and widen its use to the title of a group and the content it names) and Pend. 26 (the result title wraps with no cut, which asks the nph-card code for a wrapping title mode). The block needs no new token and moves none. This acceptance is the approved mock that the origin rule of fichas/blocos/README.md (section 4) asks for."
   }
 }
 ```
@@ -39,4 +39,4 @@ as pending decisions for the code owner. Pend. 13, answered the same day, was re
 is not built in Figma) and goes to the task as R-PD13; the solid start icon in the status color goes
 to the task as a request to the nph-card code, like Pend. 26.
 
-No token was created or repointed with this task.
+No token was created or moved with this task.
