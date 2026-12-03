@@ -1,0 +1,137 @@
+/**
+ * Internal style of `nph-page-header`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom
+ * property of its own: it has no token layer (DSA-133).
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`,
+ * `1fr`, `auto`) and the 768 px breakpoint of `design.md`, which a container query cannot
+ * take from a custom property, so it is written as `48rem` as the other components do (P87).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/*
+ * The block measures its own width, not the window's: stacked below 768 px of container.
+ * `space/section` below it is the margin before the page content (C-PD8, provisional).
+ */
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+  container-type: inline-size;
+  margin-block-end: var(--nph-space-section);
+}
+
+:host([size='default']) {
+  --_title-line-height: var(--nph-text-heading-lg-line-height);
+}
+:host([size='compact']) {
+  --_title-line-height: var(--nph-text-heading-md-line-height);
+}
+
+/* An empty region takes no room; the selector outweighs the `display` of each region. */
+.header [hidden] {
+  display: none;
+}
+
+/* Side by side: the title column fills the width, the actions sit at the end, centered on it. */
+.header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nph-space-stack);
+}
+
+/*
+ * The title column. The DOM order is title, subtitle, status; the grid puts the status on the
+ * title row, at the end of the column, and lets the title take the free width and wrap.
+ */
+.titles {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--nph-space-inline);
+  row-gap: var(--nph-space-stack-snug);
+}
+.titles[data-status] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.title {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-heading-lg-font-family);
+  font-size: var(--nph-text-heading-lg-font-size);
+  font-weight: var(--nph-text-heading-lg-font-weight);
+  line-height: var(--nph-text-heading-lg-line-height);
+  letter-spacing: var(--nph-text-heading-lg-letter-spacing);
+  overflow-wrap: break-word;
+}
+:host([size='compact']) .title {
+  font-family: var(--nph-text-heading-md-font-family);
+  font-size: var(--nph-text-heading-md-font-size);
+  font-weight: var(--nph-text-heading-md-font-weight);
+  line-height: var(--nph-text-heading-md-line-height);
+  letter-spacing: var(--nph-text-heading-md-letter-spacing);
+}
+
+.subtitle {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--nph-color-muted-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  overflow-wrap: break-word;
+}
+
+/* The status is centered on the first line of the title, which can wrap into more lines. */
+.status {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  block-size: var(--_title-line-height);
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nph-space-inline);
+}
+
+/* Stacked: the title on top, the actions below it, at the start. */
+@container (width < 48rem) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .actions {
+    flex: none;
+    align-self: flex-start;
+  }
+}
+
+/*
+ * On a touch screen the buttons of the actions are large, 44 px (decision of 2026-11-24). The
+ * button reads `control/height-default` on its own host, and the value written here is the one
+ * it reads, as `nph-card` does for its menu action.
+ */
+@media (pointer: coarse) {
+  ::slotted(nph-button) {
+    --nph-control-height-default: var(--nph-control-height-large);
+  }
+}

@@ -685,7 +685,13 @@
     "components-nph-tree-table-validation--footer": "Rodapé",
     "components-nph-tree-table-validation--invalid-input": "Entrada inválida",
     "components-nph-tree-table-validation--examples": "Exemplos",
-    "components-nph-tree-table-validation--brands": "Marcas"
+    "components-nph-tree-table-validation--brands": "Marcas",
+    "components-nph-page-header-validation": "Validação",
+    "components-nph-page-header-validation--side-by-side": "Lado a lado",
+    "components-nph-page-header-validation--stacked": "Empilhada",
+    "components-nph-page-header-validation--item-header": "Cabeçalho de item",
+    "components-nph-page-header-validation--long-title": "Título longo",
+    "components-nph-page-header-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9063,7 +9069,12 @@
       "components-nph-tree-table-validation--footer": "O rodapé conta só as linhas do primeiro nível, e uma página só não desenha rodapé.",
       "components-nph-tree-table-validation--invalid-input": "Entrada inválida: um quarto nível fica de fora; uma linha que abre sem toggleLabel fica de fora; uma linha de erro sem textos desenha vazia e avisa. Cada uma com a sua mensagem em desenvolvimento.",
       "components-nph-tree-table-validation--examples": "Os três exemplos obrigatórios, cada um no modo claro e no escuro: unidades por região com um pai parcial, linhas selecionadas, um galho que carrega e um galho que falhou; uma busca sem resultado; e a primeira carga da tabela.",
-      "components-nph-tree-table-validation--brands": "As sete marcas no claro e no escuro: o foco, as linhas selecionadas e a linha de erro seguem a marca."
+      "components-nph-tree-table-validation--brands": "As sete marcas no claro e no escuro: o foco, as linhas selecionadas e a linha de erro seguem a marca.",
+      "components-nph-page-header-validation--side-by-side": "As doze variantes do conjunto num contêiner largo: dois tamanhos por três tipos de ações, com o título ocupando a largura e as ações no fim.",
+      "components-nph-page-header-validation--stacked": "Num contêiner de 320 px, abaixo do ponto de quebra de 768 px, as ações descem para baixo do título, no início, e nada sai do quadro.",
+      "components-nph-page-header-validation--item-header": "O subtítulo fica sob o título e o selo de status no fim da coluna do título, nos dois tamanhos, lado a lado e empilhado.",
+      "components-nph-page-header-validation--long-title": "Um título longo quebra de linha sem ser cortado, e o status fica na primeira linha, num contêiner largo e num estreito.",
+      "components-nph-page-header-validation--required-examples": "Os três exemplos obrigatórios: só o título, título com duas ações, e o gatilho Mais ações com o menu aberto."
     }
   },
   "multiComboboxDocs": {
@@ -18463,5 +18474,23 @@
       "Carla Dias",
       "Diego Rocha"
     ]
+  },
+  "pageHeaderValidation": {
+    "title": "Título da página",
+    "subtitle": "Texto de apoio sobre a página",
+    "status": "Rascunho",
+    "secondary": "Cancelar",
+    "primary": "Salvar rascunho",
+    "more": "Mais ações",
+    "menuFirst": "Duplicar",
+    "menuSecond": "Exportar",
+    "longTitle": "Relatório trimestral dos documentos assinados de todos os departamentos e de todas as regionais, com as assinaturas pendentes",
+    "homeTitle": "Início",
+    "sendTitle": "Enviar documento",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "homeCaption": "Título sem ações, como a tela Início.",
+    "sendCaption": "Título com duas ações, como a tela Enviar documento.",
+    "menuCaption": "Título com Mais ações e o menu aberto."
   }
 }

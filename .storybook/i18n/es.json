@@ -685,7 +685,13 @@
     "components-nph-tree-table-validation--footer": "Pie",
     "components-nph-tree-table-validation--invalid-input": "Entrada no válida",
     "components-nph-tree-table-validation--examples": "Ejemplos",
-    "components-nph-tree-table-validation--brands": "Marcas"
+    "components-nph-tree-table-validation--brands": "Marcas",
+    "components-nph-page-header-validation": "Validación",
+    "components-nph-page-header-validation--side-by-side": "Lado a lado",
+    "components-nph-page-header-validation--stacked": "Apilada",
+    "components-nph-page-header-validation--item-header": "Encabezado de elemento",
+    "components-nph-page-header-validation--long-title": "Título largo",
+    "components-nph-page-header-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9063,7 +9069,12 @@
       "components-nph-tree-table-validation--footer": "El pie cuenta solo las filas del primer nivel, y una sola página no dibuja pie.",
       "components-nph-tree-table-validation--invalid-input": "Entrada no válida: un cuarto nivel queda fuera; una fila que se abre sin toggleLabel queda fuera; una fila de error sin textos se dibuja vacía y avisa. Cada una con su mensaje en desarrollo.",
       "components-nph-tree-table-validation--examples": "Los tres ejemplos obligatorios, cada uno en modo claro y oscuro: unidades por región con un padre parcial, filas seleccionadas, una rama que carga y una rama que falló; una búsqueda sin resultado; y la primera carga de la tabla.",
-      "components-nph-tree-table-validation--brands": "Las siete marcas en claro y oscuro: el foco, las filas seleccionadas y la fila de error siguen la marca."
+      "components-nph-tree-table-validation--brands": "Las siete marcas en claro y oscuro: el foco, las filas seleccionadas y la fila de error siguen la marca.",
+      "components-nph-page-header-validation--side-by-side": "Las doce variantes del conjunto en un contenedor ancho: dos tamaños por tres tipos de acciones, con el título ocupando el ancho y las acciones al final.",
+      "components-nph-page-header-validation--stacked": "En un contenedor de 320 px, por debajo del punto de quiebre de 768 px, las acciones bajan debajo del título, al inicio, y nada sale del marco.",
+      "components-nph-page-header-validation--item-header": "El subtítulo queda bajo el título y la insignia de estado al final de la columna del título, en los dos tamaños, lado a lado y apilado.",
+      "components-nph-page-header-validation--long-title": "Un título largo se parte en líneas sin recortarse, y el estado queda en la primera línea, en un contenedor ancho y en uno estrecho.",
+      "components-nph-page-header-validation--required-examples": "Los tres ejemplos obligatorios: solo el título, título con dos acciones, y el disparador Más acciones con el menú abierto."
     }
   },
   "multiComboboxDocs": {
@@ -18463,5 +18474,23 @@
       "Carla Dias",
       "Diego Rocha"
     ]
+  },
+  "pageHeaderValidation": {
+    "title": "Título de la página",
+    "subtitle": "Texto de apoyo sobre la página",
+    "status": "Borrador",
+    "secondary": "Cancelar",
+    "primary": "Guardar borrador",
+    "more": "Más acciones",
+    "menuFirst": "Duplicar",
+    "menuSecond": "Exportar",
+    "longTitle": "Informe trimestral de los documentos firmados de todos los departamentos y de todas las regionales, con las firmas pendientes",
+    "homeTitle": "Inicio",
+    "sendTitle": "Enviar documento",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "homeCaption": "Título sin acciones, como la pantalla Inicio.",
+    "sendCaption": "Título con dos acciones, como la pantalla Enviar documento.",
+    "menuCaption": "Título con Más acciones y el menú abierto."
   }
 }

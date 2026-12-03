@@ -188,7 +188,7 @@ relations:
   combines_with: [nph-button, nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner]
   parents: ["a toolbar", "a page header", "a table row", "a card"]
   children: [nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner]
-  complements_block: []
+  complements_block: [page-header]
   appears_in: []
 anti_patterns:
   - "Using the menu as the main navigation of the screen."
@@ -338,7 +338,7 @@ takes the destructive item with the color change only.
 **What is the child:** `nph-icon`, `nph-avatar`, `nph-badge`, `nph-checkbox`, `nph-switch`,
 `nph-separator` and `nph-spinner`, drawn by the menu. The item is not a tag of its own.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `page-header`, for the More actions panel (optional).
 
 **Appears in layouts:** none yet.
 

@@ -40,6 +40,7 @@ import { NphMultiCombobox } from '../elements/nph-multi-combobox/nph-multi-combo
 import { NphNavigationMenu } from '../elements/nph-navigation-menu/nph-navigation-menu.js';
 import { NphNotification } from '../elements/nph-notification/nph-notification.js';
 import { NphOption } from '../elements/nph-option/nph-option.js';
+import { NphPageHeader } from '../elements/nph-page-header/nph-page-header.js';
 import { NphPagination } from '../elements/nph-pagination/nph-pagination.js';
 import { NphPopconfirm } from '../elements/nph-popconfirm/nph-popconfirm.js';
 import { NphPopover } from '../elements/nph-popover/nph-popover.js';
@@ -344,6 +345,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['secondary' as const satisfies keyof ComponentProps<typeof NphOption>, 'start' as const satisfies keyof ComponentProps<typeof NphOption>, 'icon' as const satisfies keyof ComponentProps<typeof NphOption>, 'src' as const satisfies keyof ComponentProps<typeof NphOption>, 'status' as const satisfies keyof ComponentProps<typeof NphOption>, 'marker' as const satisfies keyof ComponentProps<typeof NphOption>, 'rich' as const satisfies keyof ComponentProps<typeof NphOption>, 'description' as const satisfies keyof ComponentProps<typeof NphOption>, 'disabled' as const satisfies keyof ComponentProps<typeof NphOption>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphOption>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphOption>, name: 'input' }],
+  },
+  {
+    tag: 'nph-page-header',
+    Component: NphPageHeader,
+    inputs: ['size' as const satisfies keyof ComponentProps<typeof NphPageHeader>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphPageHeader>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphPageHeader>, name: 'input' }],
   },
   {
     tag: 'nph-pagination',
