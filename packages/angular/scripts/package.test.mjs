@@ -10,7 +10,7 @@ import { dirname, join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
-import { generateAll, manifestTags, readBreakpoints, renderBreakpoints } from './generate.mjs';
+import { blockTags, directivePath, generateAll, manifestTags, readBreakpoints, renderBreakpoints } from './generate.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repositoryRoot = join(packageRoot, '..', '..');
@@ -65,14 +65,18 @@ describe('the directives of the elements', () => {
   const tags = manifestTags(manifest);
   it('exist for every element of the manifest, and for no other', () => {
     assert.ok(tags.length > 0);
+    const blocks = new Set(blockTags());
     for (const tag of tags) {
-      assert.ok(existsSync(join(packageRoot, tag, `${tag}.directive.ts`)), `${tag} has no generated directive`);
+      assert.ok(existsSync(join(packageRoot, directivePath(tag, blocks))), `${tag} has no generated directive`);
     }
-    const folders = readdirSync(packageRoot, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && existsSync(join(packageRoot, entry.name, `${entry.name}.directive.ts`)))
-      .map((entry) => entry.name)
-      .sort();
+    /* The directives of the components sit in `<tag>/`, and those of the blocks in `blocs/<tag>/` (DSA-163). */
+    const foldersIn = (root) =>
+      readdirSync(root, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.directive.ts`)))
+        .map((entry) => entry.name);
+    const folders = [...foldersIn(packageRoot), ...foldersIn(join(packageRoot, 'blocs'))].sort();
     assert.deepEqual(folders, tags);
+    assert.deepEqual(foldersIn(join(packageRoot, 'blocs')).sort(), [...blocks].sort());
   });
   it('are the committed output of the generator', () => {
     for (const [path, text] of generateAll()) {

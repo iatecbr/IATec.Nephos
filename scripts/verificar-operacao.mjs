@@ -31,6 +31,8 @@ import { SpecError, readSpec } from './spec-lib.mjs';
 const OPERATIONS_ROOT = 'docs/operacao';
 const FIXTURES_ROOT = 'scripts/fixtures/operations';
 const COMPONENTS_ROOT = 'packages/web-components/src/components';
+/** The blocks live next to the components, in their own folder (DSA-163). The V27 scan reads both. */
+const BLOCS_ROOT = 'packages/web-components/src/blocs';
 const SPECS_ROOT = 'fichas';
 /** The Metadata is generated: only `--gerar-metadata` writes here. Never edit by hand. */
 const METADATA_ROOT = 'packages/web-components/src/shared/metadata';
@@ -227,6 +229,7 @@ export function validate(root, options = {}) {
     metadata: metadataDir = METADATA_ROOT,
     metadataRequired = true,
     components: componentsDir = COMPONENTS_ROOT,
+    blocs: blocsDir = BLOCS_ROOT,
     componentsRequired = true,
   } = options;
   const errors = [];
@@ -610,6 +613,7 @@ export function validate(root, options = {}) {
     fail('V27', componentsDir, 'the components folder does not exist: the scan for a competing contract would pass on nothing');
   }
   scanComponents(componentsDir);
+  scanComponents(blocsDir);
   for (const p of forbidden) {
     fail('V27', p, 'competing contract: the spec in `fichas/<name>.md` is the source, and the Metadata derives from it (PI-01)');
   }
@@ -837,6 +841,7 @@ function caseOptions(dir) {
     metadata: join(dir, 'metadata'),
     metadataRequired: false,
     components: join(dir, 'components'),
+    blocs: join(dir, 'blocs'),
     componentsRequired: false,
   };
 }

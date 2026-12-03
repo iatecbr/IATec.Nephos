@@ -166,9 +166,9 @@ anti_patterns:
 sources:
   design_md: "design.md, section 9, space/stack-snug, space/inline, space/stack, space/section, text/heading-lg, text/heading-md, text/body-md, color/foreground, color/muted-foreground and control/height-large"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-133; pending decisions C-PD1 to C-PD18"
-  tests: "packages/web-components/src/components/nph-page-header/nph-page-header.test.ts"
+  tests: "packages/web-components/src/blocs/nph-page-header/nph-page-header.test.ts"
   usage_evidence: "Signature: Home and Manage use the title with no actions, Send document uses two"
-  storybook: "packages/web-components/src/components/nph-page-header/nph-page-header.stories.ts"
+  storybook: "packages/web-components/src/blocs/nph-page-header/nph-page-header.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 2:8, documentation 350:5015 and COMPONENT_SET 285:1333"
 ---
 # page-header
@@ -274,8 +274,8 @@ status Draft and More actions before Save.
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner
   on 2026-11-30 (task DSA-133); C-PD1 to C-PD18 pending.
-- **Tests:** `packages/web-components/src/components/nph-page-header/nph-page-header.test.ts`.
+- **Tests:** `packages/web-components/src/blocs/nph-page-header/nph-page-header.test.ts`.
 - **Usage evidence:** Signature, Home and Manage (title only), Send document (two actions).
-- **Storybook:** `packages/web-components/src/components/nph-page-header/nph-page-header.stories.ts`.
+- **Storybook:** `packages/web-components/src/blocs/nph-page-header/nph-page-header.stories.ts`.
 - **Figma:** blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page `2:8`, documentation `350:5015`, set
   `285:1333`.

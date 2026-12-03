@@ -5,6 +5,7 @@
 import type { ComponentProps } from 'react';
 import { NphAccordion } from '../elements/nph-accordion/nph-accordion.js';
 import { NphAccordionItem } from '../elements/nph-accordion-item/nph-accordion-item.js';
+import { NphAppLauncher } from '../blocs/nph-app-launcher/nph-app-launcher.js';
 import { NphAvatar } from '../elements/nph-avatar/nph-avatar.js';
 import { NphAvatarStack } from '../elements/nph-avatar-stack/nph-avatar-stack.js';
 import { NphBadge } from '../elements/nph-badge/nph-badge.js';
@@ -25,11 +26,11 @@ import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
 import { NphEmpty } from '../elements/nph-empty/nph-empty.js';
-import { NphEmptyAndLoadingStates } from '../elements/nph-empty-and-loading-states/nph-empty-and-loading-states.js';
+import { NphEmptyAndLoadingStates } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js';
 import { NphField } from '../elements/nph-field/nph-field.js';
 import { NphFileUpload } from '../elements/nph-file-upload/nph-file-upload.js';
 import { NphFileUploadItem } from '../elements/nph-file-upload-item/nph-file-upload-item.js';
-import { NphFilterBar } from '../elements/nph-filter-bar/nph-filter-bar.js';
+import { NphFilterBar } from '../blocs/nph-filter-bar/nph-filter-bar.js';
 import { NphHoverCard } from '../elements/nph-hover-card/nph-hover-card.js';
 import { NphIcon } from '../elements/nph-icon/nph-icon.js';
 import { NphImage } from '../elements/nph-image/nph-image.js';
@@ -42,7 +43,7 @@ import { NphMultiCombobox } from '../elements/nph-multi-combobox/nph-multi-combo
 import { NphNavigationMenu } from '../elements/nph-navigation-menu/nph-navigation-menu.js';
 import { NphNotification } from '../elements/nph-notification/nph-notification.js';
 import { NphOption } from '../elements/nph-option/nph-option.js';
-import { NphPageHeader } from '../elements/nph-page-header/nph-page-header.js';
+import { NphPageHeader } from '../blocs/nph-page-header/nph-page-header.js';
 import { NphPagination } from '../elements/nph-pagination/nph-pagination.js';
 import { NphPopconfirm } from '../elements/nph-popconfirm/nph-popconfirm.js';
 import { NphPopover } from '../elements/nph-popover/nph-popover.js';
@@ -102,6 +103,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['label' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'description' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'start' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'icon' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'mediaSrc' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'startLabel' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'tag' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'status' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'statusLabel' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'indicator' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'open' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'disabled' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'persistent' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'size' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'headingLevel' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, 'region' as const satisfies keyof ComponentProps<typeof NphAccordionItem>],
     events: [{ prop: 'onNphToggle' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, name: 'nph-toggle' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphAccordionItem>, name: 'input' }],
+  },
+  {
+    tag: 'nph-app-launcher',
+    Component: NphAppLauncher,
+    inputs: ['for' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'open' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'heading' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'areas' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'state' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'footerLabel' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'footerHref' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'emptyHeading' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'emptyDescription' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'errorText' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'retryLabel' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, 'loadingLabel' as const satisfies keyof ComponentProps<typeof NphAppLauncher>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphAppLauncher>, name: 'input' }],
   },
   {
     tag: 'nph-avatar',

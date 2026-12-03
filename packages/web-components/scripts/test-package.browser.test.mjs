@@ -19,8 +19,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import entries, { packageName } from 'virtual:nephos-entries';
 
 /** The source CSS of each component, read as text: the reference the build must carry. */
-const sources = import.meta.glob('../src/components/*/*.css', { query: '?raw', import: 'default', eager: true });
+const sources = import.meta.glob(['../src/components/*/*.css', '../src/blocs/*/*.css'], { query: '?raw', import: 'default', eager: true });
 
+/** The elements with no shadow root: `nph-label` (P62.1) and the `nph-app-launcher` block (P150). Their CSS is on the document. */
+const LIGHT_DOM = new Set(['nph-label', 'nph-app-launcher']);
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -73,13 +75,13 @@ describe(`import '${packageName}/nph-<name>'`, () => {
       document.body.append(element);
       await element.updateComplete;
 
-      const source = sources[`../src/components/${name}/${name}.css`];
-      expect(source, `src/components/${name}/${name}.css`).toBeDefined();
+      const source = sources[`../src/components/${name}/${name}.css`] ?? sources[`../src/blocs/${name}/${name}.css`];
+      expect(source, `src/components/${name}/${name}.css or src/blocs/${name}/${name}.css`).toBeDefined();
       const expected = rulesOf(source);
       expect(expected.length, `${name}: its source CSS has no rule`).toBeGreaterThan(0);
-      if (name === 'nph-label') {
+      if (LIGHT_DOM.has(name)) {
         expect(element.shadowRoot).toBeNull();
-        expect(carries(document.adoptedStyleSheets, expected), 'the CSS of nph-label on the document').toBe(true);
+        expect(carries(document.adoptedStyleSheets, expected), `the CSS of ${name} on the document`).toBe(true);
       } else {
         const sheets = element.shadowRoot?.adoptedStyleSheets ?? [];
         expect(carries(sheets, expected), `${name}: its shadow root does not carry its own CSS`).toBe(true);

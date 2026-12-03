@@ -6,7 +6,8 @@
   "type": "module",
   "private": true,
   "sideEffects": [
-    "./dist/elements/**"
+    "./dist/elements/**",
+    "./dist/blocs/**"
   ],
   "exports": {
     ".": {
@@ -16,6 +17,22 @@
     "./nph-*": {
       "types": "./dist/elements/nph-*/nph-*.d.ts",
       "import": "./dist/elements/nph-*/nph-*.js"
+    },
+    "./nph-app-launcher": {
+      "types": "./dist/blocs/nph-app-launcher/nph-app-launcher.d.ts",
+      "import": "./dist/blocs/nph-app-launcher/nph-app-launcher.js"
+    },
+    "./nph-empty-and-loading-states": {
+      "types": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.d.ts",
+      "import": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js"
+    },
+    "./nph-filter-bar": {
+      "types": "./dist/blocs/nph-filter-bar/nph-filter-bar.d.ts",
+      "import": "./dist/blocs/nph-filter-bar/nph-filter-bar.js"
+    },
+    "./nph-page-header": {
+      "types": "./dist/blocs/nph-page-header/nph-page-header.d.ts",
+      "import": "./dist/blocs/nph-page-header/nph-page-header.js"
     },
     "./package.json": "./package.json"
   },

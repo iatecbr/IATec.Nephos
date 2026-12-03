@@ -92,7 +92,8 @@
     ],
     "children": [],
     "complements_block": [
-      "empty-and-loading-states"
+      "empty-and-loading-states",
+      "app-launcher"
     ],
     "appears_in": []
   },

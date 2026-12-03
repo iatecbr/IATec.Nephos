@@ -218,9 +218,9 @@ anti_patterns:
 sources:
   design_md: "design.md, section 9, space/section, space/stack, space/inline, text/body-md and color/foreground"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-161; pending decisions E-PD1 to E-PD14"
-  tests: "packages/web-components/src/components/nph-empty-and-loading-states/nph-empty-and-loading-states.test.ts"
+  tests: "packages/web-components/src/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.test.ts"
   usage_evidence: "A list of documents that fails to load, with and without the nph-data-table; a list that finds nothing for the filter"
-  storybook: "packages/web-components/src/components/nph-empty-and-loading-states/nph-empty-and-loading-states.stories.ts"
+  storybook: "packages/web-components/src/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 2:6, documentation 1592:856, delivery 1593:868 and COMPONENT_SET 226:43388"
 ---
 # empty-and-loading-states
@@ -340,9 +340,9 @@ no results with Clear filters.
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner
   on 2026-11-30 (task DSA-161); E-PD1 to E-PD14 pending.
-- **Tests:** `packages/web-components/src/components/nph-empty-and-loading-states/nph-empty-and-loading-states.test.ts`.
+- **Tests:** `packages/web-components/src/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.test.ts`.
 - **Usage evidence:** a list of documents that fails to load, with and without the
   `nph-data-table`; a list that finds nothing for the filter.
-- **Storybook:** `packages/web-components/src/components/nph-empty-and-loading-states/nph-empty-and-loading-states.stories.ts`.
+- **Storybook:** `packages/web-components/src/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.stories.ts`.
 - **Figma:** blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page `2:6`, documentation `1592:856`,
   delivery `1593:868`, set `226:43388`.

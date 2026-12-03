@@ -110,7 +110,7 @@
       "required": false,
       "default": "empty",
       "reflects": false,
-      "constraint": "The default slot is the body, an nph-field for instance. The footer slot takes the action buttons: a secondary solid and a primary solid compact nph-button. The divider comes with the footer; with no footer there is none."
+      "constraint": "The default slot is the body, an nph-field for instance. The footer slot takes the action buttons: a secondary solid and a primary solid compact nph-button. The footer can also hold one navigation link, a native link with an arrow, as the App launcher block does for its see-all link (M-PD8, provisional). The divider comes with the footer; with no footer there is none."
     },
     "nph-close": {
       "type": "event",
@@ -230,9 +230,12 @@
     "children": [
       "nph-button",
       "nph-field",
-      "nph-separator"
+      "nph-separator",
+      "nph-notification"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "app-launcher"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

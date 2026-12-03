@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { generateAll, nativePropName, propName, renderElement, renderExports } from './generate.mjs';
+import { generateAll, nativePropName, propName, renderElement, renderExports, wrapperPath } from './generate.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,21 +64,31 @@ describe('the generated package', () => {
   });
 
   it('has one wrapper per element of the manifest', () => {
-    const wrappers = readdirSync(join(packageRoot, 'src', 'elements'));
-    const generated = [...generateAll().keys()].filter((path) => path.startsWith(join('src', 'elements')));
+    const wrappers = [...readdirSync(join(packageRoot, 'src', 'elements')), ...readdirSync(join(packageRoot, 'src', 'blocs'))];
+    const generated = [...generateAll().keys()].filter((path) => path.startsWith(join('src', 'elements')) || path.startsWith(join('src', 'blocs')));
     assert.equal(wrappers.length, generated.length);
+  });
+  it('writes a block under src/blocs, and a component under src/elements (DSA-163)', () => {
+    const blocks = new Set(['nph-a']);
+    assert.equal(wrapperPath('nph-a', blocks), 'src/blocs/nph-a/nph-a.ts');
+    assert.equal(wrapperPath('nph-b', blocks), 'src/elements/nph-b/nph-b.ts');
   });
 
   it('exposes one entry point pattern for the elements and the hooks as the primary one', () => {
     const exports = renderExports();
     assert.deepEqual(Object.keys(exports), ['.', './nph-*', './package.json']);
   });
+  it('gives each block its own entry point, in dist/blocs', () => {
+    const exports = renderExports(new Set(['nph-b', 'nph-a']));
+    assert.deepEqual(Object.keys(exports), ['.', './nph-*', './nph-a', './nph-b', './package.json']);
+    assert.deepEqual(exports['./nph-a'], { types: './dist/blocs/nph-a/nph-a.d.ts', import: './dist/blocs/nph-a/nph-a.js' });
+  });
 
   it('registers no element in the primary entry point: an element is imported on demand, and its types only as types', () => {
     const walk = (dir) =>
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
         const path = join(dir, entry.name);
-        if (entry.isDirectory()) return entry.name === 'elements' ? [] : walk(path);
+        if (entry.isDirectory()) return entry.name === 'elements' || entry.name === 'blocs' ? [] : walk(path);
         return /\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name) ? [path] : [];
       });
     for (const file of walk(join(packageRoot, 'src'))) {

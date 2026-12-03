@@ -294,9 +294,9 @@ anti_patterns:
 sources:
   design_md: "design.md, section 9, layout/dialog-sm, breakpoint/md, color/dialog, color/popover, overlay/scrim, elevation/drawer and radius/overlay-anchored"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-162; the narrow screen V1 of 2026-12-01; pending decisions B-PD1 to B-PD26"
-  tests: "packages/web-components/src/components/nph-filter-bar/nph-filter-bar.test.ts"
+  tests: "packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.test.ts"
   usage_evidence: "The Signature `Gerenciar` screen proves the bar with the search and Filter; the panel, the strip and the states come from the approved mock"
-  storybook: "packages/web-components/src/components/nph-filter-bar/nph-filter-bar.stories.ts"
+  storybook: "packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 2:4, documentation 114:2, delivery 131:2, COMPONENT_SET 103:758 and narrow screen 1667:7512"
 ---
 # filter-bar
@@ -406,9 +406,9 @@ with Status, Signer and Deadline.
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner
   on 2026-11-30 and the narrow screen V1 of 2026-12-01 (task DSA-162); B-PD1 to B-PD26 pending.
-- **Tests:** `packages/web-components/src/components/nph-filter-bar/nph-filter-bar.test.ts`.
+- **Tests:** `packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.test.ts`.
 - **Usage evidence:** the Signature `Gerenciar` screen proves the bar with search and Filter; the
   panel, the strip and the states come from the approved mock.
-- **Storybook:** `packages/web-components/src/components/nph-filter-bar/nph-filter-bar.stories.ts`.
+- **Storybook:** `packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.stories.ts`.
 - **Figma:** blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page `2:4`, documentation `114:2`, delivery
   `131:2`, set `103:758`, narrow screen `1667:7512`.

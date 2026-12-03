@@ -21,7 +21,7 @@ Who does each step is in
   Helielton (and their agents)" in the handoff: it writes component code, CSS,
   stories, tests, the Storybook dictionary and the sheet of a component whose
   task is `ready`, under the review and merge of Elvys or Helielton. The
-  component lives in `packages/web-components/src/components/<name>/`, its
+  component lives in `packages/web-components/src/components/<name>/` (a block in `src/blocs/<name>/`, P150), its
   sheet in `fichas/<name>.md` and its dictionary in `.storybook/i18n/`.
 
 1. **Claude in Figma takes only tokens in the repository.** Only the tokens of

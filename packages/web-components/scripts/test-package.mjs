@@ -115,10 +115,14 @@ if (!existsSync(dist)) {
 }
 
 /* 2. Every component folder is reachable. */
-const componentsDir = join(PACKAGE_ROOT, 'src/components');
-const components = readdirSync(componentsDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
-  .map((entry) => entry.name)
+/* The elements are the folders of `src/components` and of `src/blocs`: both ship flat in `dist/<name>/`. */
+const sourceFolders = ['src/components', 'src/blocs'];
+const components = sourceFolders
+  .flatMap((folder) =>
+    readdirSync(join(PACKAGE_ROOT, folder), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
+      .map((entry) => entry.name),
+  )
   .sort();
 const manifest = existsSync(join(dist, 'custom-elements.json'))
   ? JSON.parse(readFileSync(join(dist, 'custom-elements.json'), 'utf8'))
@@ -335,9 +339,9 @@ function reachableTags(entry, seen = new Set()) {
 }
 
 for (const name of components) {
-  const source = readFileSync(join(componentsDir, name, `${name}.ts`), 'utf8');
+  const source = readFileSync(join(PACKAGE_ROOT, sourceFolders.find((folder) => existsSync(join(PACKAGE_ROOT, folder, name))) ?? 'src/components', name, `${name}.ts`), 'utf8');
   const expected = new Set([name]);
-  for (const match of source.matchAll(/import\s+['"]\.\.\/(nph-[a-z]+(?:-[a-z]+)*)\/\1['"]/g)) expected.add(match[1]);
+  for (const match of source.matchAll(/import\s+['"]\.\.\/(?:\.\.\/components\/)?(nph-[a-z]+(?:-[a-z]+)*)\/\1['"]/g)) expected.add(match[1]);
   const entry = join(PACKAGE_ROOT, resolveExport(`./${name}`, 'import') ?? `dist/${name}/${name}.js`);
   if (!existsSync(entry)) continue;
   const reached = reachableTags(entry);

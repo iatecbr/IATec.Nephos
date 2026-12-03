@@ -19,9 +19,9 @@ import '../../tokens/generated/tokens.css';
 import tokensCss from '../../tokens/generated/tokens.css?raw';
 import componentCss from './nph-page-header.css?raw';
 import { NPH_PAGE_HEADER_SIZES, NphPageHeader } from './nph-page-header';
-import '../nph-badge/nph-badge';
-import '../nph-button/nph-button';
-import '../nph-dropdown-menu/nph-dropdown-menu';
+import '../../components/nph-badge/nph-badge';
+import '../../components/nph-button/nph-button';
+import '../../components/nph-dropdown-menu/nph-dropdown-menu';
 
 beforeAll(async () => {
   await document.fonts.load('400 14px "Noto Sans"');

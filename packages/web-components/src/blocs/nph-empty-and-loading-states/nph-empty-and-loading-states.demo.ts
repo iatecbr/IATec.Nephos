@@ -11,7 +11,7 @@
  */
 import { html } from 'lit';
 import type { TemplateResult } from 'lit';
-import '../nph-data-table/nph-data-table';
+import '../../components/nph-data-table/nph-data-table';
 import './nph-empty-and-loading-states';
 import type { NphEmptyAndLoadingState } from './nph-empty-and-loading-states';
 

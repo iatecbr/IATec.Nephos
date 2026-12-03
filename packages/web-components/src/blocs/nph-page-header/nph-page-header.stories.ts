@@ -28,7 +28,7 @@ import type { PageHeaderActions, PageHeaderTexts, PageHeaderWidth } from './nph-
 import type { NphPageHeaderSize } from './nph-page-header';
 
 const meta: Meta = {
-  title: 'Components/nph-page-header/Validation',
+  title: 'Blocs/nph-page-header/Validation',
 };
 export default meta;
 type Story = StoryObj;
@@ -50,7 +50,7 @@ function textOf(context: GlobalsContext | undefined): PageHeaderTexts {
   };
 }
 function frame(context: GlobalsContext | undefined, storyId: string, content: TemplateResult): TemplateResult {
-  return validationPage(context, { piece: 'nph-page-header', storyId: `components-nph-page-header-validation--${storyId}` }, content);
+  return validationPage(context, { piece: 'nph-page-header', storyId: `blocs-nph-page-header-validation--${storyId}` }, content);
 }
 
 /* Demonstration frame. Not a precedent for component CSS. */

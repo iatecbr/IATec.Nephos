@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  directivePath,
   GenerateError,
   ROUTER_LINK_TAGS,
   checkManifestEvents,
@@ -309,6 +310,14 @@ describe('the entry points (DSA-149)', () => {
     });
   });
 
+  it('point a block to blocs/<tag>/, under the same entry point name (DSA-163)', () => {
+    const blocks = new Set(['nph-a']);
+    assert.equal(directivePath('nph-a', blocks), 'blocs/nph-a/nph-a.directive.ts');
+    assert.equal(directivePath('nph-b', blocks), 'nph-b/nph-b.directive.ts');
+    const entries = renderEntryPoints(['nph-b', 'nph-a'], blocks);
+    assert.equal(entries['./nph-a'], './blocs/nph-a/nph-a.directive.ts');
+    assert.equal(entries['./nph-b'], './nph-b/nph-b.directive.ts');
+  });
   it('replace only exports in package.json, and keep every other field and its order', () => {
     const current = `${JSON.stringify({ name: 'x', sideEffects: ['a'], exports: { '.': './old.ts', './gone': './gone.ts' }, scripts: { b: 'c' } }, null, 2)}\n`;
     const next = JSON.parse(renderPackageJson(current, ['nph-a']));

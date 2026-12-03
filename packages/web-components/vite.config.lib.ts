@@ -20,15 +20,16 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const componentsDir = `${root}src/components`;
-
-/** `src/components/<name>/<name>.ts` is the entry of the component `<name>`. */
+/** The two source folders of the package: the components and the blocks (`src/blocs`). Both write to the same flat `dist/`. */
+const sourceDirs = [`${root}src/components`, `${root}src/blocs`];
+/** `src/components/<name>/<name>.ts` and `src/blocs/<name>/<name>.ts` are the entries of the element `<name>`. */
 const entries = Object.fromEntries(
-  readdirSync(componentsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
-    .map((entry) => [`${entry.name}/${entry.name}`, `${componentsDir}/${entry.name}/${entry.name}.ts`]),
+  sourceDirs.flatMap((dir) =>
+    readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
+      .map((entry) => [`${entry.name}/${entry.name}`, `${dir}/${entry.name}/${entry.name}.ts`]),
+  ),
 );
-
 const GLOBAL_CSS_MARKER = '\0nephos-global-css:';
 /** The id must not end in `.css`, or Vite would treat the module as a stylesheet. */
 const GLOBAL_CSS_SUFFIX = '.js';

@@ -297,7 +297,7 @@ tokens_semantic:
     css: '--nph-color-muted'
     claro: core/surface/50
     escuro: core/slate/700
-    use: "Permanent background without emphasis: table header, disabled area. Also the background of the outline secondary nph-button and the rail of the segmented nph-tabs (tabs/list-background). Also the background of the pending nph-stepper step marker (stepper/marker-background), decorative: the number carries the status. Also the tonal section of the nph-card (card/section-background): it separates by background, with no border. Also the background of the disabled nph-rich-text-editor box (rich-text-editor/background-disabled)."
+    use: "Permanent background without emphasis: table header, disabled area. Also the background of the outline secondary nph-button and the rail of the segmented nph-tabs (tabs/list-background). Also the background of the pending nph-stepper step marker (stepper/marker-background), decorative: the number carries the status. Also the tonal section of the nph-card (card/section-background): it separates by background, with no border. Also the background of the disabled nph-rich-text-editor box (rich-text-editor/background-disabled). Also the symbol square of each app of the App launcher block, inside a floating panel, with an outline in color/border-subtle at border/width: in dark color/muted is the same as color/popover, and the outline keeps the square visible (DSA-163, M-PD16)."
     nao_use: "Hover: there it is color/accent, including the ghost secondary nph-button (button/secondary-ghost-background-hover, DSA-60). The nph-skeleton shape: there it is color/skeleton (skeleton/background, DSA-94); in dark, color/muted is the same as color/popover and the shape would vanish on a floating panel."
   color/skeleton:
     css: '--nph-color-skeleton'
@@ -519,7 +519,7 @@ tokens_semantic:
     css: '--nph-color-link'
     claro: theme/brand-600
     escuro: theme/brand-text-dark
-    use: "Text of an action that reads as a link inside a composition, such as the resend-code action below the nph-input-otp: a ghost nph-button with the label in color/link and underlined; the trigger link of nph-hover-card; and the link inside the nph-table cell (table/link-foreground). Meets 4.5:1 on color/background in light and dark in the seven brands. Do not use for the label of a regular nph-button or for body text: those keep their own tokens. Also a link inside the nph-rich-text-editor content, always underlined (rich-text-editor/link-foreground): 4.96:1 light and 8.87:1 dark in the worst brand."
+    use: "Text of an action that reads as a link inside a composition, such as the resend-code action below the nph-input-otp: a ghost nph-button with the label in color/link and underlined; the trigger link of nph-hover-card; and the link inside the nph-table cell (table/link-foreground). Meets 4.5:1 on color/background in light and dark in the seven brands. Do not use for the label of a regular nph-button or for body text: those keep their own tokens. Also a link inside the nph-rich-text-editor content, always underlined (rich-text-editor/link-foreground): 4.96:1 light and 8.87:1 dark in the worst brand. Also the footer link of the App launcher block, text and arrow, on color/popover: 4.96:1 light and 6.19:1 dark in the worst brand (DSA-163, M-PD16)."
   color/primary-hover:
     css: '--nph-color-primary-hover'
     claro: theme/brand-700
@@ -2127,7 +2127,7 @@ tokens_radius:
     css: '--nph-radius-container'
     alias: core/radius/400
     valor: 8
-    use: "USE on a container with a medium corner inside the page: table, pagination, floating toolbar and notification (except the toast, which is radius/overlay). DO NOT USE on a layer anchored to a trigger (popover, menu, option list, panel): that is radius/overlay-anchored. DO NOT USE on a card or content panel: those are radius/surface; a box fitted inside a card is radius/inset. DO NOT USE on a control. Also the corner of the nph-file-upload drop zone and of the nph-file-upload-item (file-upload/radius, file-upload-item/radius)."
+    use: "USE on a container with a medium corner inside the page: table, pagination, floating toolbar and notification (except the toast, which is radius/overlay). DO NOT USE on a layer anchored to a trigger (popover, menu, option list, panel): that is radius/overlay-anchored. DO NOT USE on a card or content panel: those are radius/surface; a box fitted inside a card is radius/inset. DO NOT USE on a control. Also the corner of the nph-file-upload drop zone and of the nph-file-upload-item (file-upload/radius, file-upload-item/radius). Also, as the one exception to the control rule, the corner of the app cell of the App launcher block: the cell is a link that fills a container, and its focus is drawn with focus/border-radius-container and focus/radius-container (DSA-163, M-PD16)."
   radius/overlay:
     css: '--nph-radius-overlay'
     alias: core/radius/450
@@ -2143,7 +2143,7 @@ tokens_radius:
     css: '--nph-radius-surface'
     alias: core/radius/600
     valor: 14
-    use: "USE on card, panel and sheet - the surface that carries content. Equivalent to the kit rounded-xl. DO NOT USE on a floating layer: dialog and modal are radius/overlay, the tooltip uses radius/inner, and a layer anchored to a trigger (popover, hover card, menu) uses radius/overlay-anchored. Also the corner of the nph-scheduler container (scheduler/radius). Also the corner of the nph-collapsible card appearance (collapsible/card-radius). Also the corner of the nph-card (card/radius). Also the corner of the nph-rich-option choice card and of its hover layer (rich-option/radius). Also the corner of the grouped nph-accordion and of each separated block (accordion/radius)."
+    use: "USE on card, panel and sheet - the surface that carries content. Equivalent to the kit rounded-xl. DO NOT USE on a floating layer: dialog and modal are radius/overlay, the tooltip uses radius/inner, and a layer anchored to a trigger (popover, hover card, menu) uses radius/overlay-anchored. Also the corner of the nph-scheduler container (scheduler/radius). Also the corner of the nph-collapsible card appearance (collapsible/card-radius). Also the corner of the nph-card (card/radius). Also the corner of the nph-rich-option choice card and of its hover layer (rich-option/radius). Also the corner of the grouped nph-accordion and of each separated block (accordion/radius). Also the corner of the symbol square of each app of the App launcher block (DSA-163, M-PD16)."
   radius/full:
     css: '--nph-radius-full'
     alias: core/radius/full

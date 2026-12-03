@@ -19,7 +19,7 @@ import '../../tokens/generated/tokens.css';
 import tokensCss from '../../tokens/generated/tokens.css?raw';
 import componentCss from './nph-filter-bar.css?raw';
 import './nph-filter-bar';
-import '../nph-checkbox/nph-checkbox';
+import '../../components/nph-checkbox/nph-checkbox';
 import type { NphFilterBar, NphFilterBarFilter } from './nph-filter-bar';
 
 beforeAll(async () => {

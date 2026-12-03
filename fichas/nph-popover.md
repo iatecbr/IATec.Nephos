@@ -121,7 +121,9 @@ api:
     constraint: >-
       The default slot is the body, an nph-field for instance. The footer slot takes the
       action buttons: a secondary solid and a primary solid compact
-      nph-button. The divider comes with the footer; with no footer there is none.
+      nph-button. The footer can also hold one navigation link, a native link with an arrow, as
+      the App launcher block does for its see-all link (M-PD8, provisional). The divider comes
+      with the footer; with no footer there is none.
   nph-close:
     type: event
     required: false
@@ -209,8 +211,8 @@ invalid_combinations:
 relations:
   combines_with: [nph-button, nph-field, nph-separator, nph-icon]
   parents: ["a page, a toolbar, a table row or a card, next to its trigger"]
-  children: [nph-button, nph-field, nph-separator]
-  complements_block: []
+  children: [nph-button, nph-field, nph-separator, nph-notification]
+  complements_block: [app-launcher]
   appears_in: []
 anti_patterns:
   - "Using the popover as a list of commands, as a modal dialog or as a short notice."
@@ -341,8 +343,10 @@ sits beside its trigger in the DOM and finds it by `for`.
 
 **What is the child:** the body and the footer actions, which the consumer slots in; `nph-separator`
 and the close `nph-button`, drawn by the piece. Its parts are its own: there is no `nph-card` inside.
+The body also takes an inline `nph-notification`, as the App launcher block does for the load error
+(M-PD2, provisional).
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `app-launcher`, whose shell it is: the title, the surface, the footer with its divider, the size and the focus.
 
 **Appears in layouts:** none yet.
 

@@ -11,9 +11,9 @@
  */
 import { html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
-import '../nph-badge/nph-badge';
-import '../nph-button/nph-button';
-import '../nph-dropdown-menu/nph-dropdown-menu';
+import '../../components/nph-badge/nph-badge';
+import '../../components/nph-button/nph-button';
+import '../../components/nph-dropdown-menu/nph-dropdown-menu';
 import './nph-page-header';
 import type { NphPageHeaderSize } from './nph-page-header';
 

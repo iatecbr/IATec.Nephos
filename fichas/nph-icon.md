@@ -108,7 +108,7 @@ relations:
   combines_with: [nph-button, nph-spinner, nph-input]
   parents: [nph-button, "the controls that contain it"]
   children: []
-  complements_block: [pending]
+  complements_block: [app-launcher]
   appears_in: [pending]
 
 anti_patterns:
@@ -223,10 +223,10 @@ draw an icon of this core.
 
 **What is the child:** nothing. `nph-icon` is a leaf — it contains no other piece.
 
-**Which block it complements:** `pending`. Phase 5 has not started and no block has been extracted
-from a real screen.
+**Which block it complements:** `app-launcher`, for the symbol of each app, the check of the current app and
+the arrow of the footer link.
 
-**Appears in layouts:** `pending`, for the same reason.
+**Appears in layouts:** `pending`: no layout has been extracted yet.
 
 **The dependency that orders the queue:** `nph-icon` comes **before** `nph-icon-button`,
 `nph-spinner` and `nph-badge`.
