@@ -41,6 +41,13 @@
  *   (`close-button`) or, with `close-on-backdrop`, a click on the veil (`backdrop`). A piece
  *   that mounts the dialog asks for the other origins with `requestClose(source)` (`open-key`,
  *   `command-run`). `preventDefault()` keeps it open. Setting `open` from code never fires it;
+ * - own event `nph-open-change` (bubbles, composed, not cancelable) with `detail: { open, source }`,
+ *   fired once per change of `open`, after the transition has finished (DSA-142, P148): `open: true`
+ *   after the entry (`motion/enter-duration`) and `open: false` after the exit (`motion/exit-duration`;
+ *   `motion/reduced-duration` with reduced motion), also when `open` changes from code. `source` is the
+ *   origin of the `nph-close` that started the exit, or `none` when the code changed `open` and for
+ *   every entry. An entry that a close interrupts fires no `open: true`; its exit still fires
+ *   `open: false`. It reports, it never asks: the cancelable moment is `nph-close`;
  * - no `::part` and no color property.
  *
  * LAYER — the window is a native `<dialog>` opened with `showModal()`: it lives in the
@@ -74,6 +81,9 @@ const TAG = 'nph-dialog';
 
 /** The event the dialog fires when the person asks to close it. */
 export const NPH_DIALOG_CLOSE_EVENT = 'nph-close';
+
+/** The event the dialog fires after its entry and after its exit have finished (DSA-142, P148). */
+export const NPH_DIALOG_OPEN_CHANGE_EVENT = 'nph-open-change';
 
 export const NPH_DIALOG_SIZES = ['sm', 'md', 'lg'] as const;
 export type NphDialogSize = (typeof NPH_DIALOG_SIZES)[number];
@@ -111,6 +121,15 @@ export type NphDialogCloseSource = (typeof NPH_DIALOG_CLOSE_SOURCES)[number];
 
 export interface NphDialogCloseDetail {
   readonly source: NphDialogCloseSource;
+}
+
+/** Why `open` changed: what the person used to ask for the close, or `none` when the code changed it. */
+export type NphDialogOpenChangeSource = NphDialogCloseSource | 'none';
+
+export interface NphDialogOpenChangeDetail {
+  /** The state after the transition: `true` once the entry finished, `false` once the exit finished. */
+  readonly open: boolean;
+  readonly source: NphDialogOpenChangeSource;
 }
 
 /** Native elements that can take focus; a host that delegates focus counts too. */
@@ -379,6 +398,11 @@ export class NphDialog extends LitElement {
   private closeShown = false;
   private shown = false;
   private closeTimer: number | undefined;
+  /* The entry that has not finished yet, and whether `nph-open-change` already said `open: true` (DSA-142). */
+  private openTimer: number | undefined;
+  private openAnnounced = false;
+  /* The origin of the `nph-close` that started the exit; `none` when the code changed `open`. */
+  private closeSource: NphDialogOpenChangeSource = 'none';
   private openings = 0;
   private initialFocus: Element | null = null;
   /*
@@ -566,6 +590,8 @@ export class NphDialog extends LitElement {
   /* ----- opening and closing -------------------------------------------------- */
 
   private enter(panel: HTMLDialogElement): void {
+    /* Open again: an exit the person asked for no longer happens, so its origin is old news. */
+    this.closeSource = 'none';
     if (this.closeTimer !== undefined) {
       clearTimeout(this.closeTimer);
       this.closeTimer = undefined;
@@ -583,7 +609,7 @@ export class NphDialog extends LitElement {
           panel.showModal();
         } catch {
           /* The browser refused to show it: nothing opened, so nothing is held. A later update tries again. */
-          this.leaveNow();
+          this.leaveNow(false);
           return;
         }
       }
@@ -593,11 +619,54 @@ export class NphDialog extends LitElement {
       void panel.offsetWidth;
     }
     panel.setAttribute('data-open', '');
+    this.announceOpenWhenEntered(panel);
+  }
+
+  /**
+   * Says `nph-open-change` with `open: true` once the entry has finished, on the duration the
+   * panel now has (`motion/enter-duration`, or `motion/reduced-duration` with reduced motion). Once
+   * per entry: an entry that is already announced or already waiting is left alone.
+   */
+  private announceOpenWhenEntered(panel: HTMLDialogElement): void {
+    if (this.openAnnounced || this.openTimer !== undefined) {
+      return;
+    }
+    const announce = (): void => {
+      this.openTimer = undefined;
+      this.openAnnounced = true;
+      this.fireOpenChange(true);
+    };
+    const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
+    if (!(duration > 0)) {
+      announce();
+      return;
+    }
+    this.openTimer = window.setTimeout(announce, duration);
+  }
+
+  /** Tells the consumer that the entry or the exit has finished. It reports; it cannot be canceled. */
+  private fireOpenChange(open: boolean): void {
+    const source = open ? 'none' : this.closeSource;
+    this.dispatchEvent(
+      new CustomEvent<NphDialogOpenChangeDetail>(NPH_DIALOG_OPEN_CHANGE_EVENT, {
+        bubbles: true,
+        composed: true,
+        detail: { open, source },
+      }),
+    );
+  }
+
+  private clearOpenTimer(): void {
+    if (this.openTimer !== undefined) {
+      clearTimeout(this.openTimer);
+      this.openTimer = undefined;
+    }
   }
 
   /** Starts the exit; the window leaves the top layer when the exit ends. */
   private leave(panel: HTMLDialogElement): void {
     panel.removeAttribute('data-open');
+    this.clearOpenTimer();
     if (this.closeTimer !== undefined) {
       return;
     }
@@ -613,8 +682,11 @@ export class NphDialog extends LitElement {
     this.closeTimer = window.setTimeout(finish, duration);
   }
 
-  /** Closes at once, releases the page and gives the focus back. */
-  private leaveNow(): void {
+  /**
+   * Closes at once, releases the page and gives the focus back, then says `nph-open-change` with
+   * `open: false`, unless `announce` is off: the browser refused to show the window, so nothing opened.
+   */
+  private leaveNow(announce = true): void {
     if (this.closeTimer !== undefined) {
       clearTimeout(this.closeTimer);
       this.closeTimer = undefined;
@@ -623,6 +695,8 @@ export class NphDialog extends LitElement {
       return;
     }
     this.shown = false;
+    this.clearOpenTimer();
+    this.openAnnounced = false;
     this.initialFocus = null;
     shownDialogs.delete(this);
     unlockScroll();
@@ -638,6 +712,11 @@ export class NphDialog extends LitElement {
     if (back instanceof HTMLElement && back.isConnected) {
       back.focus();
     }
+    /* Last, so a listener that reads the page finds it released and the focus already back. */
+    if (announce) {
+      this.fireOpenChange(false);
+    }
+    this.closeSource = 'none';
   }
 
   /** The focus rule of P87: autofocus, content, footer, close button, the window. */
@@ -691,7 +770,7 @@ export class NphDialog extends LitElement {
 
   /** Tells the consumer; returns whether the close may go on. */
   private fireClose(source: NphDialogCloseSource, cancelable: boolean): boolean {
-    return this.dispatchEvent(
+    const goOn = this.dispatchEvent(
       new CustomEvent<NphDialogCloseDetail>(NPH_DIALOG_CLOSE_EVENT, {
         bubbles: true,
         composed: true,
@@ -699,6 +778,11 @@ export class NphDialog extends LitElement {
         detail: { source },
       }),
     );
+    if (goOn) {
+      /* Kept for `nph-open-change`, which says why the exit happened once it has finished. */
+      this.closeSource = source;
+    }
+    return goOn;
   }
 
   /*
@@ -845,5 +929,6 @@ declare global {
   }
   interface HTMLElementEventMap {
     'nph-close': CustomEvent<NphDialogCloseDetail>;
+    'nph-open-change': CustomEvent<NphDialogOpenChangeDetail>;
   }
 }

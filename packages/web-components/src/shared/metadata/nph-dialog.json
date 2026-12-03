@@ -128,7 +128,7 @@
       "required": false,
       "default": false,
       "reflects": true,
-      "constraint": "The state, and the only way to open and close the dialog. The dialog sets it to false itself when the person closes it with Esc or with the close button. Setting it from code never fires the event."
+      "constraint": "The state, and the only way to open and close the dialog. The dialog sets it to false itself when the person closes it with Esc or with the close button. Setting it from code never fires nph-close; nph-open-change fires for every change of open, from code too."
     },
     "slot": {
       "type": "default slot",
@@ -150,6 +150,13 @@
       "default": "none",
       "reflects": false,
       "constraint": "Fired before the dialog closes when the person asks: Esc (detail.source escape), the close button (detail.source close-button) or, with close-on-backdrop, a click on the veil (detail.source backdrop). A piece that mounts the dialog asks for the other origins with requestClose: open-key and command-run. It bubbles, crosses the shadow root and is cancelable: preventDefault keeps the dialog open. The browser may refuse to hold a repeated Esc with no new activation by the person; then the event is not cancelable and the dialog closes."
+    },
+    "nph-open-change": {
+      "type": "event",
+      "required": false,
+      "default": "none",
+      "reflects": false,
+      "constraint": "Fired once per change of open, after the transition has finished: with detail.open true after the entry (motion/enter-duration) and with detail.open false after the exit (motion/exit-duration; motion/reduced-duration with reduced motion), also when open changes from code, and never twice for the same change. detail.source is the origin of the nph-close that started the exit (escape, close-button, backdrop, open-key or command-run), or none when the code changed open and for every entry. It bubbles, crosses the shadow root and is not cancelable: the cancelable moment is nph-close. It fires after the window left the top layer, the page was released and the focus went back. A close that interrupts the entry fires no open true; its exit still fires open false. A dialog removed from the page while open fires open false once. Setting open to the value it already has fires nothing."
     },
     "requestClose": {
       "type": "method",
@@ -187,6 +194,7 @@
     "The dialog is modal: the rest of the page is inert while it is open, and the page does not scroll.",
     "On open, the focus goes to the first element with autofocus in the content or the footer; otherwise to the first focusable element of the content, then of the footer, then to the close button, then to the window itself. On close, it goes back to the element that had it.",
     "Esc and the close button ask to close: the dialog fires nph-close and closes unless the event is canceled. A click on the veil does not close it, unless close-on-backdrop is on.",
+    "nph-open-change says that the entry or the exit has finished, once per change of open and also when the code changed it; it reports and cannot be canceled. To stop a close, cancel nph-close.",
     "Above layout/dialog-max-height only the content scrolls; the header and the footer stay.",
     "While the content scrolls and holds nothing focusable, it is a region named by the title in the Tab order, so the keyboard reaches the scroll; it is not a candidate of the focus rule on open.",
     "The width hugs the content between layout/dialog-min-width and the ceiling of the size; without the content area, the header text sets the width up to the ceiling.",
@@ -260,7 +268,8 @@
     "Use the solid secondary for Cancel, never outline: inside the dialog it keeps its own background, the same as outside; the label identifies it.",
     "Use the primary in loading while the action finishes, instead of closing or disabling it.",
     "To confirm a destructive action, choose nph-alert-dialog.",
-    "Open and close it only through open, and listen to nph-close to know when the person closed it."
+    "Open and close it only through open, and listen to nph-close to know when the person closed it.",
+    "To wait for the end of the entry or of the exit, listen to nph-open-change and read detail.open; never guess the duration of the animation."
   ],
   "accessibility": {
     "semantics": "A native dialog element opened as modal (role dialog, aria-modal), in the top layer; the rest of the page is inert. The title is an h2.",

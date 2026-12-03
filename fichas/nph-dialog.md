@@ -156,7 +156,7 @@ api:
     constraint: >-
       The state, and the only way to open and close the dialog. The dialog sets it to false
       itself when the person closes it with Esc or with the close button. Setting it from
-      code never fires the event.
+      code never fires nph-close; nph-open-change fires for every change of open, from code too.
   slot:
     type: "default slot"
     required: false
@@ -187,6 +187,22 @@ api:
       cancelable: preventDefault keeps the dialog open. The browser may refuse to hold a
       repeated Esc with no new activation by the person; then the event is not cancelable
       and the dialog closes.
+  nph-open-change:
+    type: event
+    required: false
+    default: "none"
+    reflects: false
+    constraint: >-
+      Fired once per change of open, after the transition has finished: with detail.open true after
+      the entry (motion/enter-duration) and with detail.open false after the exit (motion/exit-duration;
+      motion/reduced-duration with reduced motion), also when open changes from code, and never twice for
+      the same change. detail.source is the origin of the nph-close that started the exit (escape,
+      close-button, backdrop, open-key or command-run), or none when the code changed open and for every
+      entry. It bubbles, crosses the shadow root and is not cancelable: the cancelable moment is
+      nph-close. It fires after the window left the top layer, the page was released and the focus went
+      back. A close that interrupts the entry fires no open true; its exit still fires open false.
+      A dialog removed from the page while open fires open false once. Setting open to the value it
+      already has fires nothing.
   requestClose:
     type: method
     required: false
@@ -219,6 +235,7 @@ business_rules:
   - "The dialog is modal: the rest of the page is inert while it is open, and the page does not scroll."
   - "On open, the focus goes to the first element with autofocus in the content or the footer; otherwise to the first focusable element of the content, then of the footer, then to the close button, then to the window itself. On close, it goes back to the element that had it."
   - "Esc and the close button ask to close: the dialog fires nph-close and closes unless the event is canceled. A click on the veil does not close it, unless close-on-backdrop is on."
+  - "nph-open-change says that the entry or the exit has finished, once per change of open and also when the code changed it; it reports and cannot be canceled. To stop a close, cancel nph-close."
   - "Above layout/dialog-max-height only the content scrolls; the header and the footer stay."
   - "While the content scrolls and holds nothing focusable, it is a region named by the title in the Tab order, so the keyboard reaches the scroll; it is not a candidate of the focus rule on open."
   - "The width hugs the content between layout/dialog-min-width and the ceiling of the size; without the content area, the header text sets the width up to the ceiling."
@@ -257,6 +274,7 @@ ai_hints:
   - "Use the primary in loading while the action finishes, instead of closing or disabling it."
   - "To confirm a destructive action, choose nph-alert-dialog."
   - "Open and close it only through open, and listen to nph-close to know when the person closed it."
+  - "To wait for the end of the entry or of the exit, listen to nph-open-change and read detail.open; never guess the duration of the animation."
 accessibility:
   semantics: "A native dialog element opened as modal (role dialog, aria-modal), in the top layer; the rest of the page is inert. The title is an h2."
   accessible_name: "The heading names the dialog through aria-labelledby and the description completes it through aria-describedby. The close button is named by close-label."
@@ -369,6 +387,7 @@ duration is the one of `motion/reduced-duration`.
   ceiling. In a window smaller than the dialog, it keeps `layout/margin-compact` from each edge.
 - Esc and the close button ask to close: the dialog fires `nph-close` and closes unless the event
   is canceled. A click on the veil does not close it, unless `close-on-backdrop` is on.
+- `nph-open-change` says that the entry or the exit has finished (P148).
 
 **For a piece that mounts the dialog as its own surface** (`nph-command`, P123 and its amendment of DSA-85): four options, each off
 by default, and one method. `hide-heading` makes the title and the description readable by the screen
@@ -396,6 +415,14 @@ dialog of before.
 - `nph-close` says that the person asked to close it, with Esc, with the close button or, with
   `close-on-backdrop`, with a click on the veil (`detail.source` is `escape`, `close-button` or `backdrop`).
   Cancel it with `preventDefault()` to keep the dialog open, for example while a form has unsaved changes.
+- `nph-open-change` (P148) says that the entry or the exit has finished, with `detail { open, source }`. It fires
+  once per change of `open`: `open: true` after `motion/enter-duration` and `open: false` after
+  `motion/exit-duration` (`motion/reduced-duration` with reduced motion), also when the code changed `open`,
+  so a consumer that has to remove the element, return a promise or restore something waits for it instead of
+  guessing the duration. `source` repeats the origin of the `nph-close` that started the exit, and is `none` when
+  the code changed `open` and for every entry. It bubbles, crosses the shadow root and cannot be canceled; the
+  cancelable moment is `nph-close`. A close that interrupts the entry fires no `open: true`; its exit still fires
+  `open: false`.
 - **Known limits.** The browser may refuse to hold a repeated Esc with no new activation by the
   person: the event then comes not cancelable and the dialog closes. The width hugs the content,
   so content whose width is a percentage (a field at `100%`) shrinks to its own size: give the
@@ -471,6 +498,7 @@ a custom property (P87).
 - Use the primary in `loading` while the action finishes.
 - To confirm a destructive action, choose `nph-alert-dialog`.
 - Open and close it only through `open`, and listen to `nph-close`.
+- To wait for the end of the entry or of the exit, listen to `nph-open-change`; never guess the duration.
 
 ## Examples
 
@@ -499,8 +527,10 @@ sets the width; a wide content in `lg`, a list, with both lines on, where only t
   highlight icon (D3) change the code; D2, D4, D5 and D6 confirm it.
 - **The options of the palette:** P123 amends P87 with `hide-heading`, `no-padding`, `close-on-backdrop`
   and `requestClose`; the amendment of DSA-85 adds `top-offset`.
-- **Tests:** `packages/web-components/src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts` and
-  `nph-dialog.docs.test.ts`.
+- **The end of the transition:** P148 adds `nph-open-change` (DSA-142); its documentation was accepted by Indiane
+  on 03/12/2026 (`docs/operacao/evidencias/DSA-142/figma-docs-accepted-2026-12-03.md`).
+- **Tests:** `packages/web-components/src/components/nph-dialog/nph-dialog.test.ts`, `nph-dialog.options.test.ts`,
+  `nph-dialog.open-change.test.ts` and `nph-dialog.docs.test.ts`.
 - **Usage evidence:** pending — no approved screen consumes the dialog yet.
 - **Storybook:** `packages/web-components/src/components/nph-dialog/nph-dialog.stories.ts` and
   `nph-dialog.docs.stories.ts`, with the examples in `nph-dialog.fixtures.stories.ts`.
