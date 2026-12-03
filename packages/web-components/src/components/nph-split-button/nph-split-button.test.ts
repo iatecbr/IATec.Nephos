@@ -483,7 +483,8 @@ describe('nph-split-button: loading', () => {
     const split = await mount({ loading: true });
     const action = vi.fn();
     split.addEventListener('nph-main-action', action);
-    await userEvent.click(native(main(split))).catch(() => {});
+    /* A loading button is not actionable: the real click may wait for it. A short limit keeps a loaded agent from spending the whole test timeout here. */
+    await userEvent.click(native(main(split)), { timeout: 2000 }).catch(() => {});
     main(split).click();
     arrow(split).click();
     await settle(split);
