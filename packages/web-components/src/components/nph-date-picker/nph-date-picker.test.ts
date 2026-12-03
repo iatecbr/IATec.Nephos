@@ -151,6 +151,10 @@ async function open(picker: NphDatePicker): Promise<void> {
   await until(() => shown(picker));
   await settle(picker);
   await until(() => calendarRoot(picker).querySelector('button.day') !== null);
+  /* The panel gives the focus to a day after it draws (`focusIn`, which also resets the calendar to the days). On a loaded agent that
+     can land after a fixed pause, closing a view the test just opened: wait for the focus itself, then let the update settle. */
+  await until(() => calendarRoot(picker).activeElement?.matches('button.day') === true, 5000);
+  await settle(picker);
   await new Promise((resolve) => setTimeout(resolve, 60));
 }
 
