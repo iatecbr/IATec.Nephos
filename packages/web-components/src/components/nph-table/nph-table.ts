@@ -1167,10 +1167,9 @@ export class NphTable extends LitElement {
           severity="secondary"
           emphasis="solid"
           size="compact"
-          text=${cell.text}
           tabindex=${tab}
           @click=${() => this.act(row, cell.action.trim())}
-        ></nph-button>`;
+        >${cell.text}</nph-button>`;
       case 'actions':
         return html`<span class="pieces tight">
           <nph-button severity="secondary" emphasis="ghost" icon-start=${NPH_TABLE_ICONS.edit} label=${cell.editLabel} tabindex=${tab} @click=${() => this.act(row, 'edit')}></nph-button>
@@ -1178,7 +1177,7 @@ export class NphTable extends LitElement {
         </span>`;
       case 'mixed-actions':
         return html`<span class="pieces">
-          <nph-button severity="secondary" emphasis="solid" size="compact" text=${cell.text} tabindex=${tab} @click=${() => this.act(row, 'edit')}></nph-button>
+          <nph-button severity="secondary" emphasis="solid" size="compact" tabindex=${tab} @click=${() => this.act(row, 'edit')}>${cell.text}</nph-button>
           <nph-button
             severity="secondary"
             emphasis="solid"

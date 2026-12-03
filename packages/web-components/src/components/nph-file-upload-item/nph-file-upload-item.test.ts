@@ -205,7 +205,7 @@ describe('the lines of the item', () => {
     expect(textOf(part(item, '.status'))).toBe('Network failure while uploading.');
     expect(part(item, '.status nph-icon')?.getAttribute('name')).toBe('circle-xmark');
     const retry = part(item, '.retry') as HTMLElement;
-    expect(retry.getAttribute('text')).toBe('Try again');
+    expect(retry.textContent?.trim()).toBe('Try again');
     expect(retry.getAttribute('icon-start')).toBe('rotate-right');
     expect(retry.getAttribute('severity')).toBe('secondary');
     expect(retry.getAttribute('emphasis')).toBe('ghost');

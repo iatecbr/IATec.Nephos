@@ -743,7 +743,7 @@ describe('the panel of a range', () => {
   it('opens on the month of the Start, on the left, with the focus on the Start day (D-5)', async () => {
     const { picker } = await mount({ mode: 'range', start: '2027-01-05', end: '2027-03-09' });
     await open(picker);
-    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text: string }).text);
+    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => title.textContent?.trim());
     expect(titles).toEqual(['January 2027', 'February 2027']);
     expect(calendarRoot(picker).activeElement).toBe(day(picker, '2027-01-05'));
   });
@@ -751,7 +751,7 @@ describe('the panel of a range', () => {
   it('opens an empty range on the current month, on the left, with the focus on today (D-5)', async () => {
     const { picker } = await mount({ mode: 'range' });
     await open(picker);
-    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text: string }).text);
+    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => title.textContent?.trim());
     expect(titles).toEqual(['October 2026', 'November 2026']);
     expect(calendarRoot(picker).activeElement).toBe(day(picker, '2026-10-14'));
   });
@@ -759,7 +759,7 @@ describe('the panel of a range', () => {
   it('opens with only the End filled on the month of the End, on the right, with the focus on the End day (D-11)', async () => {
     const { picker } = await mount({ mode: 'range', end: '2027-05-05' });
     await open(picker);
-    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text: string }).text);
+    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => title.textContent?.trim());
     expect(titles).toEqual(['April 2027', 'May 2027']);
     expect(calendarRoot(picker).activeElement).toBe(day(picker, '2027-05-05'));
   });
@@ -776,7 +776,7 @@ describe('the panel of a range', () => {
     ]);
     arrows[3]?.click();
     await settle(picker);
-    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text: string }).text);
+    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => title.textContent?.trim());
     expect(titles).toEqual(['November 2026', 'December 2026']);
   });
 
@@ -877,7 +877,7 @@ describe('D-6 and the shortcuts', () => {
     const picker = await openRange();
     await userEvent.click(option(picker, 'Last month'));
     await settle(picker);
-    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => (title as HTMLElement & { text: string }).text);
+    const titles = [...calendarRoot(picker).querySelectorAll('.title')].map((title) => title.textContent?.trim());
     expect(titles).toEqual(['September 2026', 'October 2026']);
   });
 
@@ -1384,7 +1384,7 @@ describe('typing a date (D-4, D-13)', () => {
     await userEvent.tab();
     await settle(picker);
     await until(() => calendarRoot(picker).querySelector('.title') !== null);
-    expect((calendarRoot(picker).querySelector('.title') as HTMLElement & { text: string }).text).toBe('March 2027');
+    expect(calendarRoot(picker).querySelector('.title')?.textContent?.trim()).toBe('March 2027');
     expect(day(picker, '2027-03-05').hasAttribute('data-selected')).toBe(true);
     expect(picker.open).toBe(true);
   });

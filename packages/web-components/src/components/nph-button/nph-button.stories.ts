@@ -88,7 +88,7 @@ export const Matrix: Story = {
         context,
         'matrix',
         (severity, emphasis) =>
-          html`<nph-button severity=${severity} emphasis=${emphasis} size="default" text=${severity}></nph-button>`,
+          html`<nph-button severity=${severity} emphasis=${emphasis} size="default">${severity}</nph-button>`,
       ),
     ),
 };
@@ -108,8 +108,8 @@ export const Sizes: Story = {
           label: `size: ${size}`,
           cells: [
             html`<div style=${row}>
-              <nph-button size=${size} text=${v.save}></nph-button>
-              <nph-button size=${size} text=${v.add} icon-start="plus"></nph-button>
+              <nph-button size=${size}>${v.save}</nph-button>
+              <nph-button size=${size} icon-start="plus">${v.add}</nph-button>
               <nph-button size=${size} icon-start="xmark" label=${v.close}></nph-button>
             </div>`,
           ],
@@ -128,9 +128,9 @@ export const Icons: Story = {
       context,
       page('icons'),
       html`<div style=${row}>
-        <nph-button size="default" text=${v.add} icon-start="plus"></nph-button>
-        <nph-button size="default" emphasis="outline" text=${v.options} icon-end="chevron-down"></nph-button>
-        <nph-button size="default" emphasis="light" text=${v.filter} icon-start="filter" icon-end="chevron-down"></nph-button>
+        <nph-button size="default" icon-start="plus">${v.add}</nph-button>
+        <nph-button size="default" emphasis="outline" icon-end="chevron-down">${v.options}</nph-button>
+        <nph-button size="default" emphasis="light" icon-start="filter" icon-end="chevron-down">${v.filter}</nph-button>
         <nph-button size="default" icon-start="plus" label=${v.add}></nph-button>
       </div>`,
     );
@@ -148,7 +148,7 @@ export const Disabled: Story = {
         context,
         'disabled',
         (severity, emphasis) =>
-          html`<nph-button severity=${severity} emphasis=${emphasis} size="default" text=${severity} disabled></nph-button>`,
+          html`<nph-button severity=${severity} emphasis=${emphasis} size="default" disabled>${severity}</nph-button>`,
       ),
     ),
 };
@@ -165,7 +165,7 @@ export const Loading: Story = {
           context,
           'loading',
           (severity, emphasis) =>
-            html`<nph-button severity=${severity} emphasis=${emphasis} size="default" text=${severity} loading></nph-button>`,
+            html`<nph-button severity=${severity} emphasis=${emphasis} size="default" loading>${severity}</nph-button>`,
         )}
         <div style=${row}>
           ${NPH_BUTTON_SIZES.map(
@@ -233,7 +233,7 @@ export const Brands: Story = {
       brandFrames(
         validationTitle(context, 'nph-button', page('brands').storyId),
         () => html`${NPH_BUTTON_EMPHASES.map(
-          (emphasis) => html`<nph-button severity="primary" emphasis=${emphasis} size="default" text=${v.save}></nph-button>`,
+          (emphasis) => html`<nph-button severity="primary" emphasis=${emphasis} size="default">${v.save}</nph-button>`,
         )}`,
       ),
     );

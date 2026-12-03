@@ -474,10 +474,9 @@ export class NphFileUploadItem extends LitElement {
             emphasis="ghost"
             size=${this.size}
             icon-start="rotate-right"
-            text=${text(this.retryText)}
             ?disabled=${this.disabled}
             @click=${() => this.onRetry()}
-          ></nph-button>`
+          >${text(this.retryText)}</nph-button>`
         : nothing;
     return html`<span class="actions"
       >${retry}<nph-button

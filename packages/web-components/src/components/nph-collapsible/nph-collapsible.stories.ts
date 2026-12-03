@@ -143,7 +143,7 @@ export const Content: Story = {
             collapsible(v, {
               open: true,
               content: html`<p style="margin: 0;">${v.advancedBody}</p>
-                <div><nph-button text=${v.saveLabel}></nph-button></div>`,
+                <div><nph-button>${v.saveLabel}</nph-button></div>`,
             }),
           ],
         },
@@ -249,7 +249,7 @@ export const Brands: Story = {
         () => {
           /* The content is a button, not text: the gate cannot read the background behind a text of the light DOM
              slotted into a piece inside this matrix, and the brand shows in the trigger, the card and the button. */
-          const action = html`<div><nph-button text=${v.saveLabel}></nph-button></div>`;
+          const action = html`<div><nph-button>${v.saveLabel}</nph-button></div>`;
           return html`<div style="display: flex; flex-direction: column; gap: var(--nph-space-stack);">
             ${collapsible(v, { open: true, description: v.support, content: action })}
             ${collapsible(v, { appearance: 'card', open: true, content: action })}

@@ -302,7 +302,7 @@ describe('nph-textarea Validation: text only from the dictionary', () => {
             }
           }
           for (const button of piece.querySelectorAll('nph-button')) {
-            expect(allowed.has(button.getAttribute('text') ?? ''), `${name} ${locale}: ${button.outerHTML}`).toBe(true);
+            expect(allowed.has(button.textContent?.trim() ?? ''), `${name} ${locale}: ${button.outerHTML}`).toBe(true);
           }
           if (piece.counter !== '') {
             expect(piece.counter, `${name} ${locale}`).toMatch(/^\d+\/280$/);

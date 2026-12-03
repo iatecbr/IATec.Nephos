@@ -251,7 +251,7 @@ export function scheduler(texts: ExampleTexts, options: SchedulerOptions = {}): 
       ${openEvent === ''
         ? ''
         : html`<div slot="detail"><p style="margin: 0;">${texts.detailText}</p></div>
-            <nph-button slot="detail-footer" severity="secondary" emphasis="solid" size="compact" text=${texts.detailAction}></nph-button>`}
+            <nph-button slot="detail-footer" severity="secondary" emphasis="solid" size="compact">${texts.detailAction}</nph-button>`}
     </nph-scheduler>
   </div>`;
 }

@@ -731,7 +731,7 @@ describe('composite cells', () => {
   it('button: an nph-button secondary solid compact, and the cell takes table/action-cell-padding-block', async () => {
     const { td } = await single({ type: 'button', text: 'Pay', action: 'pay' });
     const button = td.querySelector('nph-button') as HTMLElement;
-    expect(['severity', 'emphasis', 'size', 'text'].map((name) => button.getAttribute(name))).toEqual(['secondary', 'solid', 'compact', 'Pay']);
+    expect([...['severity', 'emphasis', 'size'].map((name) => button.getAttribute(name)), button.textContent?.trim()]).toEqual(['secondary', 'solid', 'compact', 'Pay']);
     expect(parseFloat(getComputedStyle(td).paddingTop)).toBe(px('--nph-table-action-cell-padding-block'));
   });
 
@@ -751,7 +751,7 @@ describe('composite cells', () => {
   it('mixed actions: a written Edit and the more as nph-button secondary solid compact, at table/cell-gap', async () => {
     const { td } = await single({ type: 'mixed-actions', text: 'Edit', moreLabel: 'More actions of Ana Souza' });
     const [edit, more] = [...td.querySelectorAll('nph-button')] as HTMLElement[];
-    expect(['severity', 'emphasis', 'size', 'text'].map((name) => (edit as HTMLElement).getAttribute(name))).toEqual(['secondary', 'solid', 'compact', 'Edit']);
+    expect([...['severity', 'emphasis', 'size'].map((name) => (edit as HTMLElement).getAttribute(name)), (edit as HTMLElement).textContent?.trim()]).toEqual(['secondary', 'solid', 'compact', 'Edit']);
     expect(['severity', 'emphasis', 'size', 'icon-start', 'label'].map((name) => (more as HTMLElement).getAttribute(name))).toEqual([
       'secondary',
       'solid',
@@ -1147,7 +1147,7 @@ describe('treegrid (P101)', () => {
     await userEvent.keyboard('{Tab}');
     expect(root(element).activeElement).toBe(bodyRows(element)[0]?.querySelector('.chevron'));
     await userEvent.keyboard('{Tab}');
-    expect(root(element).activeElement?.getAttribute('text')).toBe('Report');
+    expect(root(element).activeElement?.textContent?.trim()).toBe('Report');
     expect(root(element).activeElement?.closest('tr')).toBe(bodyRows(element)[0]);
     await userEvent.keyboard('{Tab}');
     expect(document.activeElement).toBe(after);
@@ -1168,7 +1168,7 @@ describe('treegrid (P101)', () => {
     expect(curitiba.querySelector('a')?.hasAttribute('tabindex')).toBe(false);
     const south = bodyRows(element)[0] as HTMLTableRowElement;
     expect(south.querySelector('.chevron')?.getAttribute('tabindex')).toBe('-1');
-    expect(south.querySelector('nph-button[text="Report"]')?.getAttribute('tabindex')).toBe('-1');
+    expect([...south.querySelectorAll('nph-button')].find((button) => button.textContent?.trim() === 'Report')?.getAttribute('tabindex')).toBe('-1');
     await userEvent.keyboard('{Tab}');
     expect(root(element).activeElement).toBe(curitiba.querySelector('a'));
   });
@@ -1666,7 +1666,7 @@ describe('regression of the third review of PR 119', () => {
     element.columns = [{ key: 'note', header: 'Note' }, pay, refund];
     await element.updateComplete;
     expect(root(element).activeElement).toBe(button);
-    expect(button.getAttribute('text')).toBe('Pay');
+    expect(button.textContent?.trim()).toBe('Pay');
     const received: string[] = [];
     element.addEventListener('nph-row-action', (event) => received.push(event.detail.action));
     innerButton(button).click();

@@ -159,8 +159,7 @@ export interface CellOptions {
 
 /** The footer of the filter example: Clear, secondary solid, and Apply, primary solid, both compact. */
 export function filterFooter(clear: string, apply: string): TemplateResult {
-  return html`<nph-button slot="footer" size="compact" severity="secondary" text=${clear} @click=${closeFooter}></nph-button
-    ><nph-button slot="footer" size="compact" text=${apply} @click=${closeFooter}></nph-button>`;
+  return html`<nph-button slot="footer" size="compact" severity="secondary" @click=${closeFooter}>${clear}</nph-button><nph-button slot="footer" size="compact" @click=${closeFooter}>${apply}</nph-button>`;
 }
 
 /** A footer action closes the popover the way the contract says: the consumer sets `open` to `false`. */
@@ -185,7 +184,7 @@ export function cell(options: CellOptions): TemplateResult {
   return html`<div
     style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; inline-size: 100%; ${room}"
   >
-    <nph-button id=${id} severity="secondary" text=${options.trigger}></nph-button>
+    <nph-button id=${id} severity="secondary">${options.trigger}</nph-button>
     <nph-popover
       for=${id}
       heading=${options.title}

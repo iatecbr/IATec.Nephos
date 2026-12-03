@@ -56,11 +56,12 @@ const MIN_NAME_LENGTH = 3;
             <nph-button
               severity="secondary"
               emphasis="outline"
-              [text]="messages.settings.actions.reset"
               [disabled]="saving()"
               (click)="reset()"
-            />
-            <nph-button [text]="messages.settings.actions.save" [loading]="saving()" (click)="save()" />
+            >
+              {{ messages.settings.actions.reset }}
+            </nph-button>
+            <nph-button [loading]="saving()" (click)="save()">{{ messages.settings.actions.save }}</nph-button>
           </div>
         </form>
       }

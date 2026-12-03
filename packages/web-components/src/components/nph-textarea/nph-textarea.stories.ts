@@ -134,8 +134,8 @@ export const Footer: Story = {
     const v = t(context);
     const count = counterOf(context);
     const actions = (): TemplateResult =>
-      html`<nph-button slot="actions" emphasis="ghost" text=${v.attachText}></nph-button>
-        <nph-button slot="actions" text=${v.sendText}></nph-button>`;
+      html`<nph-button slot="actions" emphasis="ghost">${v.attachText}</nph-button>
+        <nph-button slot="actions">${v.sendText}</nph-button>`;
     const piece = (options: { counter?: boolean; actions?: boolean; readOnly?: boolean; disabled?: boolean }): TemplateResult =>
       html`<nph-textarea
         label=${v.commentLabel}
@@ -210,8 +210,8 @@ function form(context: GlobalsContext | undefined, disabled: boolean): TemplateR
       <nph-textarea label=${v.notesLabel} name="notes" required value=${v.notesValue}></nph-textarea>
     </fieldset>
     <div style=${row}>
-      <nph-button text=${v.submitText} @click=${submit}></nph-button>
-      <nph-button text=${v.resetText} emphasis="outline" severity="secondary" @click=${reset}></nph-button>
+      <nph-button @click=${submit}>${v.submitText}</nph-button>
+      <nph-button emphasis="outline" severity="secondary" @click=${reset}>${v.resetText}</nph-button>
     </div>
     <output aria-live="polite" style=${statusStyle} .textContent=${v.statusIdle}></output>
   </form>`;

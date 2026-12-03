@@ -251,7 +251,7 @@ export function captionTable(s: Sample, framed = false): TemplateResult {
     .rows=${basicRows(s)}
     .footer=${basicFooter(s)}
   >
-    <nph-button slot="action" severity="secondary" emphasis="outline" size="compact" text=${s.export}></nph-button>
+    <nph-button slot="action" severity="secondary" emphasis="outline" size="compact">${s.export}</nph-button>
   </nph-table>`;
 }
 

@@ -107,32 +107,32 @@ function warnings(): () => string[] {
 
 const BULK = `<nph-toolbar label="Table actions" count-text="2 of 6 selected">
   <nph-checkbox slot="checkbox" id="all" label="Select all"></nph-checkbox>
-  <nph-button id="clear" severity="secondary" emphasis="ghost" text="Clear selection"></nph-button>
-  <nph-button slot="end" id="export" severity="secondary" emphasis="ghost" icon-start="download" text="Export"></nph-button>
+  <nph-button id="clear" severity="secondary" emphasis="ghost">Clear selection</nph-button>
+  <nph-button slot="end" id="export" severity="secondary" emphasis="ghost" icon-start="download">Export</nph-button>
   <nph-separator slot="end" orientation="vertical"></nph-separator>
-  <nph-button slot="end" id="delete" severity="danger" emphasis="ghost" icon-start="trash" text="Delete"></nph-button>
+  <nph-button slot="end" id="delete" severity="danger" emphasis="ghost" icon-start="trash">Delete</nph-button>
 </nph-toolbar>`;
 
 const PAGE = `<button id="before">before</button>
 <nph-toolbar type="page" label="People">
   <nph-input id="search" type="search" label="Search people" icon-start="magnifying-glass"></nph-input>
-  <nph-button id="filter" severity="secondary" emphasis="ghost" icon-start="filter" text="Filter"></nph-button>
+  <nph-button id="filter" severity="secondary" emphasis="ghost" icon-start="filter">Filter</nph-button>
   <nph-toggle-group slot="center" id="view" label="View" value="list">
     <nph-togglebutton id="list" value="list" text="List"></nph-togglebutton>
     <nph-togglebutton id="grid" value="grid" text="Grid"></nph-togglebutton>
   </nph-toggle-group>
   <nph-button slot="end" id="download" severity="secondary" emphasis="ghost" icon-start="download" label="Download"></nph-button>
-  <nph-button slot="end" id="create" text="New person"></nph-button>
+  <nph-button slot="end" id="create">New person</nph-button>
 </nph-toolbar>
 <button id="after">after</button>`;
 
-const FILTERS = `<nph-button id="open-filters" severity="secondary" emphasis="ghost" text="Filter"></nph-button>
+const FILTERS = `<nph-button id="open-filters" severity="secondary" emphasis="ghost">Filter</nph-button>
 <nph-toolbar type="applied-filters" label="Applied filters" trigger="open-filters"
   removed-text="Filter removed: {text}" cleared-text="All filters removed">
   <nph-chip id="status" text="Status: Approved" remove-label="Remove filter"></nph-chip>
   <nph-chip id="unit" text="Unit: Central" remove-label="Remove filter"></nph-chip>
   <nph-chip id="year" text="Year: 2026" remove-label="Remove filter"></nph-chip>
-  <nph-button id="clear-filters" severity="secondary" emphasis="ghost" text="Clear filters"></nph-button>
+  <nph-button id="clear-filters" severity="secondary" emphasis="ghost">Clear filters</nph-button>
 </nph-toolbar>`;
 
 describe('nph-toolbar — API', () => {
@@ -241,7 +241,7 @@ describe('the paint of each type', () => {
 
 describe('the zones', () => {
   it('the center shows only with content, in the middle of the bar', async () => {
-    const without = await mount('<nph-toolbar type="page" label="People"><nph-button slot="end" text="New"></nph-button></nph-toolbar>');
+    const without = await mount('<nph-toolbar type="page" label="People"><nph-button slot="end">New</nph-button></nph-toolbar>');
     expect(getComputedStyle(part(without, '.center')).display).toBe('none');
     document.body.replaceChildren();
     const bar = await mount(PAGE, wide());
@@ -357,7 +357,7 @@ describe('the size every piece follows', () => {
   it('a child added later takes the size', async () => {
     const bar = await mount(PAGE.replace('type="page"', 'type="page" size="large"'));
     const added = document.createElement('nph-button');
-    added.setAttribute('text', 'Import');
+    added.textContent = 'Import';
     added.setAttribute('slot', 'end');
     bar.append(added);
     await settle();
@@ -397,7 +397,7 @@ describe('the hover of the bulk bar (D-1)', () => {
     );
   });
   it('the other bars keep the danger hover of the button', async () => {
-    const bar = await mount(`<nph-toolbar type="page" label="People"><nph-button id="remove" severity="danger" emphasis="ghost" text="Remove"></nph-button></nph-toolbar>`);
+    const bar = await mount(`<nph-toolbar type="page" label="People"><nph-button id="remove" severity="danger" emphasis="ghost">Remove</nph-button></nph-toolbar>`);
     const button = bar.querySelector('#remove') as HTMLElement;
     expect(getComputedStyle(button).getPropertyValue('--nph-color-destructive-surface').trim()).toBe(
       getComputedStyle(document.documentElement).getPropertyValue('--nph-color-destructive-surface').trim(),
@@ -516,9 +516,9 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
     const bar = await mount(`<button id="before">before</button>
       <nph-toolbar type="page" label="People">
         <nph-button id="empty"></nph-button>
-        <nph-button id="hidden" style="display: none" severity="secondary" emphasis="ghost" text="Hidden"></nph-button>
-        <nph-button id="filter" severity="secondary" emphasis="ghost" text="Filter"></nph-button>
-        <nph-button slot="end" id="create" text="New person"></nph-button>
+        <nph-button id="hidden" style="display: none" severity="secondary" emphasis="ghost">Hidden</nph-button>
+        <nph-button id="filter" severity="secondary" emphasis="ghost">Filter</nph-button>
+        <nph-button slot="end" id="create">New person</nph-button>
       </nph-toolbar>`);
     expect(bar.querySelector('#filter')?.hasAttribute('tabindex')).toBe(false);
     expect(bar.querySelector('#empty')?.getAttribute('tabindex')).toBe('-1');
@@ -527,7 +527,7 @@ describe('keyboard: the toolbar pattern of the APG (D-2)', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(focusedId()).toBe('filter');
     (document.getElementById('before') as HTMLElement).focus();
-    bar.querySelector('#filter')?.removeAttribute('text');
+    bar.querySelector('#filter')?.replaceChildren();
     await settle();
     expect(bar.querySelector('#create')?.hasAttribute('tabindex')).toBe(false);
     await userEvent.tab();
@@ -578,9 +578,9 @@ describe('the split button inside the bar (DSA-112)', () => {
   ];
   const SPLIT = `<button id="before">before</button>
 <nph-toolbar type="page" label="Document">
-  <nph-button id="open" severity="secondary" emphasis="ghost" text="Open"></nph-button>
+  <nph-button id="open" severity="secondary" emphasis="ghost">Open</nph-button>
   <nph-split-button id="save" text="Save" menu-label="More save options"></nph-split-button>
-  <nph-button slot="end" id="share" severity="secondary" emphasis="ghost" text="Share"></nph-button>
+  <nph-button slot="end" id="share" severity="secondary" emphasis="ghost">Share</nph-button>
 </nph-toolbar>
 <button id="after">after</button>`;
   async function mountSplit(markup = SPLIT): Promise<{ bar: NphToolbar; split: NphSplitButton }> {
@@ -983,19 +983,19 @@ describe('composition warnings: the bar still renders', () => {
 
   it('more than one main action warns once', async () => {
     const report = warnings();
-    await mount('<nph-toolbar type="page" label="People"><nph-button slot="end" text="A"></nph-button><nph-button slot="end" text="B"></nph-button></nph-toolbar>');
+    await mount('<nph-toolbar type="page" label="People"><nph-button slot="end">A</nph-button><nph-button slot="end">B</nph-button></nph-toolbar>');
     expect(report()).toEqual(['[nph-toolbar] more than one main action: use one primary solid and the others in ghost.']);
   });
 
   it('a divider that opens or closes the bar warns', async () => {
     const report = warnings();
-    await mount('<nph-toolbar type="tools" label="Editor"><nph-separator orientation="vertical"></nph-separator><nph-button text="Bold"></nph-button></nph-toolbar>');
+    await mount('<nph-toolbar type="tools" label="Editor"><nph-separator orientation="vertical"></nph-separator><nph-button>Bold</nph-button></nph-toolbar>');
     expect(report()).toEqual(['[nph-toolbar] a divider goes between groups of actions: it never opens or closes the bar.']);
   });
 
   it('the checkbox slot outside the bulk bar, or holding something else, warns', async () => {
     const report = warnings();
-    await mount('<nph-toolbar type="floating" label="Selection"><nph-button slot="checkbox" severity="secondary" emphasis="ghost" text="X"></nph-button></nph-toolbar>');
+    await mount('<nph-toolbar type="floating" label="Selection"><nph-button slot="checkbox" severity="secondary" emphasis="ghost">X</nph-button></nph-toolbar>');
     expect(report()).toEqual([
       '[nph-toolbar] the checkbox slot shows only in the bulk bar.',
       '[nph-toolbar] the checkbox slot takes one nph-checkbox.',
@@ -1005,11 +1005,11 @@ describe('composition warnings: the bar still renders', () => {
   it('the applied filters strip: other slots, other children, two buttons, the button first', async () => {
     const report = warnings();
     await mount(`<nph-toolbar type="applied-filters" label="Applied filters" trigger="t" removed-text="Removed {text}">
-      <nph-button severity="secondary" emphasis="ghost" text="Clear"></nph-button>
+      <nph-button severity="secondary" emphasis="ghost">Clear</nph-button>
       <nph-chip text="A: 1" remove-label="Remove"></nph-chip>
-      <nph-button severity="secondary" emphasis="ghost" text="Clear again"></nph-button>
+      <nph-button severity="secondary" emphasis="ghost">Clear again</nph-button>
       <span>other</span>
-      <nph-button slot="end" severity="secondary" emphasis="ghost" text="End"></nph-button>
+      <nph-button slot="end" severity="secondary" emphasis="ghost">End</nph-button>
     </nph-toolbar>`);
     expect(report()).toEqual([
       '[nph-toolbar] the applied filters strip has no checkbox, center or end slot: that content is not shown.',
@@ -1071,7 +1071,7 @@ describe('invalid input: it renders nothing and says why, once per cause', () =>
 
   it('an invalid bar manages no Tab stop', async () => {
     errors();
-    const bar = await mount('<nph-toolbar type="page"><nph-button text="A"></nph-button><nph-button text="B"></nph-button></nph-toolbar>');
+    const bar = await mount('<nph-toolbar type="page"><nph-button>A</nph-button><nph-button>B</nph-button></nph-toolbar>');
     for (const button of bar.querySelectorAll('nph-button')) {
       expect(button.hasAttribute('tabindex')).toBe(false);
     }

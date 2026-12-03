@@ -210,7 +210,7 @@ describe('the anatomy of the default format', () => {
   it('writes the phrase, the button and the rule the consumer gave', async () => {
     const zone = await mount();
     expect(textOf(part(zone, '.phrase'))).toBe('Drag files here or');
-    expect(choose(zone).getAttribute('text')).toBe('Choose files');
+    expect(choose(zone).textContent?.trim()).toBe('Choose files');
     expect(textOf(part(zone, '.rule'))).toBe('PDF, PNG or JPG · up to 5 MB · up to 5 files');
   });
 

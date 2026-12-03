@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=1b1a76fd538597d90b47fc53424b6f2234b9bc9c81c792a112ff8eadec2c57af | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=a649d85009e7b63dcdc5800ab088060a5ef2921884e4998c2cc5da89506ebb2e | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -100,10 +100,10 @@ import '@iatec/nephos/nph-button';
 ```
 
 ```html
-<nph-button text="Save" severity="primary"></nph-button>
+<nph-button severity="primary">Save</nph-button>
 ```
 
-O texto visível é um atributo, não conteúdo: os componentes não têm slot.
+O texto de um botão é o conteúdo dele, `<nph-button>Save</nph-button>`; é o nome acessível. Nos demais, o texto visível é um atributo, como `text` no `nph-togglebutton` ou `heading` no `nph-dialog`.
 `import '@iatec/nephos/nph-label'` também não pede uma segunda linha: a folha de
 estilo dele, que não pode viver em um Shadow DOM (P62.1), é adotada no documento pelo
 próprio módulo.
@@ -193,7 +193,7 @@ import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton
   selector: 'app-example',
   imports: [NphButtonDirective, NphTogglebuttonDirective],
   template: `
-    <nph-button text="Save" severity="primary" />
+    <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
   `,
 })
@@ -297,7 +297,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <nph-button text="Save" severity="primary"></nph-button>
+    <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" (nph-change)="onChange($event)"></nph-togglebutton>
   `,
 })
@@ -309,7 +309,7 @@ export class ExampleComponent {
 ```
 
 Carregue os tokens no `angular.json` como acima. O `nph-empty` carrega as duas ilustrações dentro do próprio JavaScript, como data URIs. Não há nada para copiar: nem glob de assets no `angular.json`, nem caminho base para definir, e uma aplicação publicada num subdiretório, como `--base-href /my-app/`, também as mostra.
-Defina uma propriedade no template com `[prop]`: `<nph-button [text]="label">`
+Defina uma propriedade no template com `[prop]`: `<nph-togglebutton [text]="label">`
 define a propriedade, `text="..."` define o atributo. Os dois funcionam.
 
 ## Vue 3
@@ -338,7 +338,7 @@ import '@iatec/nephos/nph-togglebutton';
 
 ```vue
 <template>
-  <nph-button text="Save" severity="primary" />
+  <nph-button severity="primary">Save</nph-button>
   <nph-togglebutton text="Bold" :pressed="bold" @nph-change="bold = $event.detail.pressed" />
 </template>
 ```
@@ -378,7 +378,7 @@ import '@iatec/nephos/nph-button';
 import '@iatec/nephos/nph-togglebutton';
 
 export function Example() {
-  return <nph-button text="Save" severity="primary" />;
+  return <nph-button severity="primary">Save</nph-button>;
 }
 ```
 
@@ -467,7 +467,7 @@ compilação.
 4. Use as tags em um arquivo `.razor`. Um atributo de texto funciona como está:
 
    ```razor
-   <nph-button text="Save" severity="primary"></nph-button>
+   <nph-button severity="primary">Save</nph-button>
    ```
 
    O Blazor não faz binding de propriedade ou evento de um custom element sozinho.

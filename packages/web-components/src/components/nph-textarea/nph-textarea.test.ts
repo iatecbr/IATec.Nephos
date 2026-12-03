@@ -124,7 +124,7 @@ function lines(count: number): string {
 /** Two actions in the footer, as the evidence names them. */
 async function withActions(props: Props = { label: 'Comment' }): Promise<{ element: NphTextarea; attach: Button; send: Button }> {
   const holder = await markup(
-    '<nph-textarea><nph-button slot="actions" emphasis="ghost" text="Attach"></nph-button><nph-button slot="actions" text="Send"></nph-button></nph-textarea>',
+    '<nph-textarea><nph-button slot="actions" emphasis="ghost">Attach</nph-button><nph-button slot="actions">Send</nph-button></nph-textarea>',
   );
   const element = holder.querySelector('nph-textarea') as NphTextarea;
   Object.assign(element, props);
@@ -683,7 +683,7 @@ describe('footer: counter and actions', () => {
     const element = await mount();
     const button = document.createElement('nph-button') as Button;
     button.setAttribute('slot', 'actions');
-    button.setAttribute('text', 'Send');
+    button.textContent = 'Send';
     element.append(button);
     await nextFrame();
     await element.updateComplete;
@@ -771,7 +771,7 @@ describe('footer: counter and actions', () => {
 
   it('a disabled fieldset disables the actions too', async () => {
     const holder = await markup(
-      '<fieldset disabled><nph-textarea label="Comment"><nph-button slot="actions" text="Send"></nph-button></nph-textarea></fieldset>',
+      '<fieldset disabled><nph-textarea label="Comment"><nph-button slot="actions">Send</nph-button></nph-textarea></fieldset>',
     );
     const element = holder.querySelector('nph-textarea') as NphTextarea;
     const send = holder.querySelector('nph-button') as Button;
@@ -794,7 +794,7 @@ describe('footer: counter and actions', () => {
     const element = await mount({ label: 'Comment', disabled: true });
     const button = document.createElement('nph-button') as Button;
     button.setAttribute('slot', 'actions');
-    button.setAttribute('text', 'Send');
+    button.textContent = 'Send';
     element.append(button);
     await nextFrame();
     await element.updateComplete;

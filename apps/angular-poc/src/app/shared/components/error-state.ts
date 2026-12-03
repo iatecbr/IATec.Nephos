@@ -10,7 +10,7 @@ import { NphEmptyDirective } from '@iatec/nephos-angular/nph-empty';
   template: `
     <nph-empty [heading]="heading()" [description]="description()" />
     <div class="actions">
-      <nph-button [text]="retryText()" severity="primary" emphasis="outline" (click)="retry.emit()" />
+      <nph-button severity="primary" emphasis="outline" (click)="retry.emit()">{{ retryText() }}</nph-button>
     </div>
   `,
   styles: `

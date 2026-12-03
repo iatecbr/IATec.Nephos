@@ -76,8 +76,8 @@ export function comment(text: CommentText): TemplateResult {
     ?disabled=${text.disabled ?? false}
     @input=${counting(text.limit, text.counter, 'textarea')}
   >
-    <nph-button slot="actions" emphasis="ghost" text=${text.attachText}></nph-button>
-    <nph-button slot="actions" text=${text.sendText}></nph-button>
+    <nph-button slot="actions" emphasis="ghost">${text.attachText}</nph-button>
+    <nph-button slot="actions">${text.sendText}</nph-button>
   </nph-textarea>`;
 }
 

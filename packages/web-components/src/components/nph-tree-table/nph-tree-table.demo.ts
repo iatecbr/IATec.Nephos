@@ -176,16 +176,16 @@ export function regionRows(
 function pageBar(t: TreeTableText, search = ''): TemplateResult {
   return html`<nph-toolbar slot="toolbar" type="page" label=${t.tableActions}>
     <nph-input type="search" label=${t.search} placeholder=${t.search} icon-start="magnifying-glass" .value=${search}></nph-input>
-    <nph-button severity="secondary" emphasis="ghost" icon-start="filter" text=${t.filter}></nph-button>
-    <nph-button slot="end" icon-start="plus" text=${t.newUnit}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" icon-start="filter">${t.filter}</nph-button>
+    <nph-button slot="end" icon-start="plus">${t.newUnit}</nph-button>
   </nph-toolbar>`;
 }
 
 /** The bulk bar, without its own checkbox: the select-all box is in the table header. */
 function bulkBar(t: TreeTableText): TemplateResult {
   return html`<nph-toolbar slot="bulk" type="bulk" label=${t.selection}>
-    <nph-button severity="secondary" emphasis="ghost" text=${t.clearSelection} @click=${clearSelection}></nph-button>
-    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download" text=${t.download}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" @click=${clearSelection}>${t.clearSelection}</nph-button>
+    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download">${t.download}</nph-button>
   </nph-toolbar>`;
 }
 

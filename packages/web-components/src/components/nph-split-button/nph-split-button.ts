@@ -454,13 +454,12 @@ export class NphSplitButton extends LitElement {
           severity=${this.severity}
           emphasis=${this.emphasis}
           size=${this.size}
-          text=${text}
           icon-start=${start}
           ?disabled=${mainOff && !mainSoft}
           ?loading=${this.loading}
           @click=${this.onMainClick}
           @focusout=${this.onMainFocusOut}
-        ></nph-button>
+        >${text}</nph-button>
         <nph-button
           id=${ARROW_ID}
           class="arrow"

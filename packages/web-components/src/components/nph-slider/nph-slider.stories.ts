@@ -252,8 +252,8 @@ function form(context: GlobalsContext | undefined, disabled: boolean): TemplateR
       ${priceRange({ label: v.priceLabel, startLabel: v.startLabel, endLabel: v.endLabel, name: 'price' })}
     </fieldset>
     <div style=${row}>
-      <nph-button text=${v.submitText} @click=${submit}></nph-button>
-      <nph-button text=${v.resetText} emphasis="outline" severity="secondary" @click=${reset}></nph-button>
+      <nph-button @click=${submit}>${v.submitText}</nph-button>
+      <nph-button emphasis="outline" severity="secondary" @click=${reset}>${v.resetText}</nph-button>
     </div>
     <output aria-live="polite" style=${statusStyle} .textContent=${v.statusIdle}></output>
   </form>`;

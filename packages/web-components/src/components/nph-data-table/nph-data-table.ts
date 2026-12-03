@@ -690,7 +690,7 @@ export class NphDataTable extends NphTable {
           <td colspan=${this.columnCount}>
             <div class="empty-search">
               <nph-empty heading=${this.emptyHeading.trim()} description=${trimmed(this.emptyDescription)}></nph-empty>
-              <nph-button severity="secondary" emphasis="outline" text=${clear} @click=${this.onClear}></nph-button>
+              <nph-button severity="secondary" emphasis="outline" @click=${this.onClear}>${clear}</nph-button>
             </div>
           </td>
         </tr>

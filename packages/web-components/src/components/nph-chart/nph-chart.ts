@@ -952,7 +952,7 @@ export class NphChart extends LitElement {
           <p class="error-message">
             <nph-icon class="error-icon" name="triangle-exclamation" size="sm" aria-hidden="true"></nph-icon>${this.errorMessage}
           </p>
-          <nph-button severity="secondary" emphasis="ghost" size="compact" text=${this.retryLabel} @click=${() => this.retry()}></nph-button>
+          <nph-button severity="secondary" emphasis="ghost" size="compact" @click=${() => this.retry()}>${this.retryLabel}</nph-button>
         </div>
       </div>`;
     }
@@ -982,12 +982,11 @@ export class NphChart extends LitElement {
             severity="secondary"
             emphasis="ghost"
             size="compact"
-            text=${this.showTable ? this.viewChartLabel : this.viewTableLabel}
             @click=${() => {
               this.showTable = !this.showTable;
               this.tip = null;
             }}
-          ></nph-button>`
+          >${this.showTable ? this.viewChartLabel : this.viewTableLabel}</nph-button>`
         : nothing;
     const legend = stateful && !this.showTable ? this.renderLegend(scene) : nothing;
     return html`<div class="chart" data-type=${this.type}>

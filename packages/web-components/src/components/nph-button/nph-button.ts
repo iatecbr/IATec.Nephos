@@ -13,13 +13,17 @@
  *   `outline` and `ghost` exist only in primary, secondary and danger, and `light` only in
  *   primary and danger: the secondary light emphasis was removed (B1, DSA-64);
  * - `size`: `compact`, `default` (default, via T4) or `large`;
- * - `text`: says what happens on click. It is the accessible name;
+ * - the text, in the default slot (DSA-166, P149, amends P68): `<nph-button>Save</nph-button>`. It says what
+ *   happens on click and it is the accessible name, computed by the browser on the flat tree, so nothing is
+ *   copied. Plain text only: the slotted text keeps `text/label-md`, and bold, a counter or other markup inside
+ *   the label is not part of the contract. The `text` property is deprecated: it stays for one release
+ *   candidate as the fallback of the slot, which wins over it, and says so in development;
  * - `icon-start` and `icon-end`: one `nph-icon` core name each, at
  *   `icon/size-sm` with text. They can coexist (B6). They draw the `light` variant
  *   and switch to `solid` in hover-active, with text (21-10-2026) and in the icon
  *   only (26-10-2026), P88 and its amendment;
- * - without text, the button is the "icon only" (B5): a single icon that follows the box
- *   (sm in compact, md in default, lg in large), and `label` is required as the
+ * - without text, with an empty slot and no `text`, the button is the "icon only" (B5): a single icon that
+ *   follows the box (sm in compact, md in default, lg in large), and `label` is required as the
  *   accessible name (P68);
  * - `shape` (the `forma`), icon only: `square` (default) on `radius/control` or
  *   `circular` on `radius/full`; the focus border and halo follow the corners and
@@ -39,7 +43,7 @@
  *   state, icons included, and hands the two attributes to the native button, which is the
  *   element with a role. It is a state read from the attributes, not a variant. Any other
  *   `aria-haspopup` changes nothing;
- * - no slot, no own event, no color property and no `::part`. The
+ * - no named slot, no own event, no color property and no `::part`. The
  *   click is the native `click`, which crosses the shadow root;
  * - the trigger of a disclosure (P121, amends P68 after P111 and P116; DSA-78): a button whose host carries
  *   `aria-expanded` and no `aria-haspopup` hands `aria-expanded` to the native button and draws nothing new: no
@@ -131,6 +135,9 @@ const ICON_ONLY_SPINNER_SIZE: Readonly<Record<NphButtonSize, 'sm' | 'md'>> = {
   large: 'md',
 };
 
+/** The `text` property is deprecated (DSA-166): it says so once per page, not once per button. */
+let warnedText = false;
+
 /** Development error; outside a bundler with `import.meta.env`, it stays silent. */
 function devError(message: string): void {
   if (import.meta.env?.DEV) {
@@ -182,7 +189,10 @@ export class NphButton extends LitElement {
   declare severity: NphButtonSeverity;
   declare emphasis: NphButtonEmphasis;
   declare size: NphButtonSize;
-  /** What happens on click, already localized by the consuming application. */
+  /**
+   * @deprecated Write the text as the content of the button, `<nph-button>Save</nph-button>` (DSA-166, P149). It stays for
+   * one release candidate as the fallback of the default slot, which wins over it, and will be removed before 5.0.0.
+   */
   declare text: string;
   declare iconStart: string;
   declare iconEnd: string;
@@ -199,6 +209,13 @@ export class NphButton extends LitElement {
 
   private valid = false;
   private iconOnly = false;
+  /*
+   * A text node edited in place fires no `slotchange`, so the light DOM of the host is watched: whether the
+   * default slot holds text decides if the button is icon only, and that is read before the first render.
+   */
+  private readonly contentWatch = new MutationObserver(() => {
+    this.requestUpdate();
+  });
   /** The balloon stays hidden: the menu is open, or it closed and no new hover or keyboard focus has come (DSA-110). */
   private held = false;
   /** Watches the `open` of the own tooltip while it is held: the tooltip opens itself on the focus return. */
@@ -245,10 +262,17 @@ export class NphButton extends LitElement {
     const emphasis = this.emphasis ?? '';
     const size = this.size ?? '';
     const shape = this.shape ?? '';
-    const text = (this.text ?? '').trim();
+    const fallback = (this.text ?? '').trim();
+    /* The slot wins over the property; either one makes the button a button with text. */
+    const text = this.slottedText || fallback !== '' ? 'text' : '';
     const start = (this.iconStart ?? '').trim();
     const end = (this.iconEnd ?? '').trim();
     let valid = true;
+
+    if (fallback !== '' && !warnedText) {
+      warnedText = true;
+      devError('text is deprecated: write the text as the content of the button, <nph-button>Save</nph-button>. The slot wins over it, and it will be removed before 5.0.0.');
+    }
 
     if (!oneOf(NPH_BUTTON_SEVERITIES, severity)) {
       devError(`severity "${severity}" does not exist. Use ${NPH_BUTTON_SEVERITIES.join(', ')}.`);
@@ -357,15 +381,29 @@ export class NphButton extends LitElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.contentWatch.disconnect();
     this.holdObserver?.disconnect();
     this.heldTooltip = null;
   }
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this.contentWatch.observe(this, { childList: true, characterData: true, subtree: true });
     if (this.hasUpdated) {
       this.requestUpdate();
     }
+  }
+
+  /**
+   * The default slot holds the text of the button: a text node with something other than spaces, or an element
+   * that is not for another slot. Read from the light DOM, so it is known before the shadow root draws.
+   */
+  private get slottedText(): boolean {
+    return [...this.childNodes].some((node) =>
+      node.nodeType === Node.TEXT_NODE
+        ? (node.textContent ?? '').trim() !== ''
+        : node instanceof Element && !node.hasAttribute('slot'),
+    );
   }
 
   /** The `aria-haspopup` of a popover (`dialog`) or of a menu (`menu`) trigger on the host, or `null` (P111, DSA-67). */
@@ -417,7 +455,7 @@ export class NphButton extends LitElement {
       return nothing;
     }
     const size = this.size;
-    const text = (this.text ?? '').trim();
+    const fallback = (this.text ?? '').trim();
     const start = (this.iconStart ?? '').trim();
     const end = (this.iconEnd ?? '').trim();
 
@@ -429,7 +467,7 @@ export class NphButton extends LitElement {
     } else {
       const lead = this.loading ? this.spinner('sm') : start !== '' ? this.glyphPair(start, 'sm') : nothing;
       const tail = !this.loading && end !== '' ? this.glyphPair(end, 'sm') : nothing;
-      content = html`${lead}<span class="text">${text}</span>${tail}`;
+      content = html`${lead}<span class="text"><slot>${fallback}</slot></span>${tail}`;
     }
 
     const label = (this.label ?? '').trim();

@@ -1181,10 +1181,9 @@ export class NphRichTextEditor extends LitElement {
           severity="secondary"
           emphasis="ghost"
           size="compact"
-          text=${this.blockText()}
           icon-end="chevron-down"
           ?disabled=${!this.editing}
-        ></nph-button>`,
+        >${this.blockText()}</nph-button>`,
       },
       divider('divider-block'),
       { key: 'bold', template: this.toggle('bold', 'bold', this.text('bold'), shortcut('B'), state.bold, () => this.format('bold')) },
@@ -1287,9 +1286,9 @@ export class NphRichTextEditor extends LitElement {
             </nph-field>
             <div slot="footer" class="link-actions">
               ${this.linkHasAddress
-                ? html`<nph-button severity="secondary" emphasis="ghost" size="compact" text=${this.text('removeLink')} @click=${() => this.removeLink()}></nph-button>`
+                ? html`<nph-button severity="secondary" emphasis="ghost" size="compact" @click=${() => this.removeLink()}>${this.text('removeLink')}</nph-button>`
                 : nothing}
-              <nph-button severity="primary" size="compact" text=${this.text('apply')} @click=${() => this.applyLink()}></nph-button>
+              <nph-button severity="primary" size="compact" @click=${() => this.applyLink()}>${this.text('apply')}</nph-button>
             </div>
           </nph-popover>`
         : nothing}

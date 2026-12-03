@@ -235,7 +235,7 @@ describe('it is an nph-table', () => {
   });
 
   it('caption, bar, table and footer are data-table/stack-gap apart', async () => {
-    const element = await mount({ ...PAGES }, '<nph-toolbar slot="toolbar" type="page" label="Table actions"><nph-button text="New"></nph-button></nph-toolbar>');
+    const element = await mount({ ...PAGES }, '<nph-toolbar slot="toolbar" type="page" label="Table actions"><nph-button>New</nph-button></nph-toolbar>');
     expect(getComputedStyle(element).rowGap).toBe(`${px('--nph-data-table-stack-gap')}px`);
     const caption = root(element).querySelector('.caption') as HTMLElement;
     const bars = root(element).querySelector('.bars') as HTMLElement;
@@ -519,8 +519,8 @@ describe('selection', () => {
 });
 
 describe('the bars', () => {
-  const BARS = `<nph-toolbar slot="toolbar" type="page" label="Table actions"><nph-button text="New person"></nph-button></nph-toolbar>
-    <nph-toolbar slot="bulk" type="bulk" label="Selection"><nph-button severity="secondary" emphasis="ghost" text="Clear selection"></nph-button></nph-toolbar>`;
+  const BARS = `<nph-toolbar slot="toolbar" type="page" label="Table actions"><nph-button>New person</nph-button></nph-toolbar>
+    <nph-toolbar slot="bulk" type="bulk" label="Selection"><nph-button severity="secondary" emphasis="ghost">Clear selection</nph-button></nph-toolbar>`;
 
   it('the page bar shows above the table and the bulk bar does not, while no row is selected', async () => {
     const element = await mount(SELECTION, BARS);
@@ -677,7 +677,7 @@ describe('loading and empty by search', () => {
     const empty = root(element).querySelector('nph-empty') as HTMLElement;
     const button = root(element).querySelector('.empty-search nph-button') as NphButton;
     expect(empty.getAttribute('heading')).toBe('No result for "zz"');
-    expect(button.text).toBe('Clear filter');
+    expect(button.textContent?.trim()).toBe('Clear filter');
     expect(Math.round(button.getBoundingClientRect().top - empty.getBoundingClientRect().bottom)).toBe(px('--nph-data-table-empty-gap'));
     expect(shown(root(element).querySelector('thead') as HTMLElement)).toBe(true);
     const spy = vi.fn();

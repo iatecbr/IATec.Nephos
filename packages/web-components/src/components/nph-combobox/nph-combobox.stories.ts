@@ -306,8 +306,8 @@ function form(context: GlobalsContext | undefined, disabled: boolean): TemplateR
       ${chosen({ label: v.countryLabel, help: v.countryHelp, placeholder: v.placeholder, clearLabel: v.clearLabel, options: countries(context), value: 'c2' })}
     </fieldset>
     <div style=${row}>
-      <nph-button text=${v.submitText} @click=${submit}></nph-button>
-      <nph-button text=${v.resetText} emphasis="outline" severity="secondary" @click=${reset}></nph-button>
+      <nph-button @click=${submit}>${v.submitText}</nph-button>
+      <nph-button emphasis="outline" severity="secondary" @click=${reset}>${v.resetText}</nph-button>
     </div>
     <output aria-live="polite" style=${statusStyle} .textContent=${v.statusIdle}></output>
     <output data-events aria-live="polite" style=${statusStyle} .textContent=${v.statusNoEvent}></output>

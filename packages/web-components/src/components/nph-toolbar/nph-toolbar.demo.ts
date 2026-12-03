@@ -117,11 +117,11 @@ export function bulkBar(t: ToolbarText, options: BarOptions = {}): TemplateResul
     ${checkbox ? html`<nph-checkbox slot="checkbox" label=${t.selectAll} .indeterminate=${true}></nph-checkbox>` : nothing}
     ${clearIcon
       ? html`<nph-button severity="secondary" emphasis="ghost" icon-start="xmark" label=${t.clearSelection}></nph-button>`
-      : html`<nph-button severity="secondary" emphasis="ghost" text=${t.clearSelection}></nph-button>`}
+      : html`<nph-button severity="secondary" emphasis="ghost">${t.clearSelection}</nph-button>`}
     ${center ? viewSwitch(t) : nothing}
-    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download" text=${t.export}></nph-button>
+    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download">${t.export}</nph-button>
     <nph-separator slot="end" orientation="vertical"></nph-separator>
-    <nph-button slot="end" severity="danger" emphasis="ghost" icon-start="trash" text=${t.delete}></nph-button>
+    <nph-button slot="end" severity="danger" emphasis="ghost" icon-start="trash">${t.delete}</nph-button>
   </nph-toolbar>`;
 }
 
@@ -135,18 +135,16 @@ export function pageBar(t: ToolbarText, options: BarOptions & { triggerId?: stri
       severity="secondary"
       emphasis="ghost"
       icon-start="filter"
-      text=${t.filter}
-    ></nph-button>
+    >${t.filter}</nph-button>
     ${center ? viewSwitch(t) : nothing}
     <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download" label=${t.download}></nph-button>
     <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="gear" label=${t.settings}></nph-button>
     <nph-button
       slot="end"
       icon-start="plus"
-      text=${t.newPerson}
       ?disabled=${createState === 'disabled'}
       ?loading=${createState === 'loading'}
-    ></nph-button>
+    >${t.newPerson}</nph-button>
   </nph-toolbar>`;
 }
 
@@ -171,7 +169,7 @@ export function floatingBar(t: ToolbarText, options: BarOptions = {}): TemplateR
   const { size = 'default', center = false, count = t.count } = options;
   return html`<nph-toolbar type="floating" size=${size} label=${t.selection} count-text=${count}>
     ${center ? viewSwitch(t) : nothing}
-    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download" text=${t.export}></nph-button>
+    <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="download">${t.export}</nph-button>
     <nph-separator slot="end" orientation="vertical"></nph-separator>
     <nph-button slot="end" severity="danger" emphasis="ghost" icon-start="trash" label=${t.delete}></nph-button>
     <nph-button slot="end" severity="secondary" emphasis="ghost" icon-start="xmark" label=${t.close}></nph-button>
@@ -203,7 +201,7 @@ export function appliedFiltersStrip(t: ToolbarText, options: { size?: NphToolbar
     @nph-remove=${removeChip}
   >
     ${t.filters.map((filter) => html`<nph-chip text=${filter} remove-label=${t.removeFilter}></nph-chip>`)}
-    <nph-button severity="secondary" emphasis="ghost" text=${t.clearFilters} @click=${clearChips}></nph-button>
+    <nph-button severity="secondary" emphasis="ghost" @click=${clearChips}>${t.clearFilters}</nph-button>
   </nph-toolbar>`;
 }
 

@@ -317,7 +317,7 @@ describe('nph-toolbar Validation: text only from the dictionary', () => {
     expect(new Set(ids).size).toBe(6);
     for (const strip of strips) {
       const trigger = document.getElementById(strip.trigger);
-      expect(trigger?.getAttribute('text')).toBe(translations('en').toolbarValidation.filter);
+      expect(trigger?.textContent?.trim()).toBe(translations('en').toolbarValidation.filter);
       expect(trigger?.closest('nph-toolbar')?.getAttribute('type')).toBe('page');
     }
   });

@@ -153,7 +153,7 @@ export function advancedExample(texts: ExampleTexts): TemplateResult {
   return html`<div style="inline-size: ${MATRIX_WIDTH}; max-inline-size: 100%;">
     <nph-collapsible label=${texts.advancedTitle} description=${texts.advancedSupport} icon="gear" open>
       <p style="margin: 0;">${texts.advancedBody}</p>
-      <div><nph-button text=${texts.saveLabel}></nph-button></div>
+      <div><nph-button>${texts.saveLabel}</nph-button></div>
     </nph-collapsible>
   </div>`;
 }

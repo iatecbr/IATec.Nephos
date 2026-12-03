@@ -104,6 +104,7 @@ P62.4 subsection for the detail).
 | **P146** | The Angular package `@iatec/nephos-angular`, the proof app and the rules that allow them (amends P144 items 1 and 9; extends P75 and P145) | 01/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the form of the configuration or the routing principle after the first application uses them requires redoing every consumer | Brought by `DSA-141`. Reviewed in the pull request that brings it |
 | **P147** | The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146) | 03/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-168`. Reviewed in the pull request that brings it |
 | **P148** | `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87) | 03/12/2026 | Low. It only adds API: no look, token, variant or state changes. Renaming the event or changing its detail after a consumer listens to it requires changing the consumer | Brought by `DSA-142`. Reviewed in the pull request that brings it |
+| **P149** | `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68) | 03/12/2026 | Medium. Every consumer of the button writes its text; the property stays for one release candidate so a consumer moves at its own pace, and removing it later breaks the consumer that did not move | Brought by `DSA-166`. Reviewed in the pull request that brings it |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -1162,6 +1163,8 @@ its own decision, as in P66. The names follow P64.
     CSS selects by them.
   - `text`: what happens on click, and the accessible name. It stays on one line
     (`white-space: nowrap`), because the height is fixed by the control token.
+    *(Amended by P149: the text of `nph-button` is its content, in the default slot, and the
+    `text` property is deprecated. `nph-badge` keeps `text` and no slot.)*
   - `icon-start` and `icon-end` (properties `iconStart` and `iconEnd`): one core
     name each, in `icon/size-sm` when there is text, and they can coexist (B6).
   - **Icon only (B5).** *(Amended by P86: the icon-only button is square or circular, through
@@ -1336,7 +1339,7 @@ line (DSA-30, D2) would name a path that does not resolve.
   of the accepted frame and the import line. The page reads the package name from
   `package.json`; nobody writes it by hand.
 - The visible text in the markup is an attribute, because the components have no slot
-  (P62.3, P65, P66, P68).
+  (P62.3, P65, P66, P68). *(For `nph-button`, superseded by P149: its text is its content, in the default slot.)*
 
 **Reason.** A design system read by agents has to say, on the page, how the piece is
 consumed. The import line has to be true on the day it is written, so the entry points
@@ -11351,6 +11354,34 @@ it with a check of `open`.
 **Out of scope.** The event in another piece (the dropdown menu, the tooltip, the navigation menu: other tasks of B-03), the `[(open)]` binding of Angular, a
 change to `nph-close`, to `requestClose` or to the focus, and moving the Angular controller to the event.
 **Status.** Brought by `DSA-142` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+## P149 — `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68)
+**Technical conflict.** P68 gave `nph-button` no slot and its text in the `text` property, because the button drew its own text inside its root to
+name itself. The proof of DSA-166 (`docs/operacao/evidencias/DSA-166/slot-name-proof-2026-12-02.md`) read in Chromium that the name of a native
+`<button>` is computed over the flat tree, slotted nodes included, so the text the consumer writes as content is the name and nothing has to be copied.
+The property costs the consumer an unusual API: every framework writes text between tags, and Angular had to bind `[text]` on every button.
+**Decision.** Brought by task `DSA-166` on 03/12/2026. Indiane accepted the documentation on 03/12/2026, for plain text only
+(`docs/operacao/evidencias/DSA-166/figma-docs-accepted-2026-12-03.md`, frame `1197:5449`, `COMPONENT_SET` `461:13009`).
+1. **The text is the content.** `<nph-button>Save</nph-button>`. The button draws a default `<slot>` where it drew the text, inside the same
+   `<span class="text">`, so the look does not change: `text/label-md`, one line, the same spaces and icons. The accessible name comes from the
+   slotted text; `aria-label` and `aria-labelledby` stay out of the button with text.
+2. **Plain text only.** Bold, a counter or other markup inside the label is not part of the contract. A counter, if needed, comes back as a new request
+   with a place of its own, decided in Figma.
+3. **Icon only.** A button whose slot holds no text (only spaces and comments count as none), with no `text` and one icon, is the icon-only button of
+   P86, named by `label`; its slot is not drawn. The button reads its light DOM before it draws and watches it (a `MutationObserver` on its children
+   and their text), so text added, edited in place or removed after the first render switches between the two forms.
+4. **Invalid input.** The rules of P68 and P86 hold with "text" read as "the slot holds text or `text` is set": no text and no icon is the mount,
+   with no error; no text and two icons, no text and one icon without `label`, and `circular` with text draw nothing and emit `console.error` in
+   development.
+5. **The `text` property.** The code follows the recommendation of PD1 of `DSA-166`, which stays open until Helielton answers it: kept for one release candidate as the fallback of the slot: the slot wins over it, and with the slot empty the
+   property is drawn as before. Setting it emits `console.error` in development, once per page. It is removed before 5.0.0, in its own task.
+6. **Unchanged.** `description` and its `aria-describedby` (P127), `label`, the icon-only button (P86), the events, the tokens, the variants and the
+   states. The Angular directive keeps its `text` input while the property exists. The pieces of the repository that draw an `nph-button` write
+   their text as its content.
+**Reason.** Web Awesome, Material Web, Spectrum, Ionic, Carbon and Fluent take the label of the button as its contents, and the platform computes the
+name from it. One release candidate of overlap lets each product move without a breaking change inside the rc line.
+**Out of scope.** Markup inside the label, a named slot for a counter, removing the `text` property, and the same change in another piece (the
+`text` of `nph-togglebutton`, `nph-badge`, `nph-chip` and the others stays).
+**Status.** Brought by `DSA-166` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 

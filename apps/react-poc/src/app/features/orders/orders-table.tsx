@@ -151,12 +151,12 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
         onNphFilterClear={props.onFilterClear}
       >
         <NphToolbar slot="toolbar" type="page" label={table.toolbar}>
-          <NphButton ref={createButton} slot="end" id="orders-create" iconStart="plus" text={messages.orders.actions.create} onClick={props.onCreate} onPointerEnter={props.onCreateIntent} onFocus={props.onCreateIntent} />
+          <NphButton ref={createButton} slot="end" id="orders-create" iconStart="plus" onClick={props.onCreate} onPointerEnter={props.onCreateIntent} onFocus={props.onCreateIntent}>{messages.orders.actions.create}</NphButton>
         </NphToolbar>
         {count > 0 ? (
           <NphToolbar slot="bulk" type="bulk" label={table.bulkToolbar}>
-            <NphButton severity="secondary" emphasis="ghost" text={table.clearSelection} onClick={() => props.onSelectionChange([])} />
-            <NphButton slot="end" severity="danger" emphasis="ghost" iconStart="trash" id={TRASH_TRIGGER_ID} text={messages.orders.actions.trash} />
+            <NphButton severity="secondary" emphasis="ghost" onClick={() => props.onSelectionChange([])}>{table.clearSelection}</NphButton>
+            <NphButton slot="end" severity="danger" emphasis="ghost" iconStart="trash" id={TRASH_TRIGGER_ID}>{messages.orders.actions.trash}</NphButton>
           </NphToolbar>
         ) : null}
       </NphDataTable>

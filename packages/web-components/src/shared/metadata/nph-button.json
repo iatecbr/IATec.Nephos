@@ -6,7 +6,7 @@
   "use_when": [
     "To start an action identified by text, such as save or send.",
     "Highlighting the main action of a block over the alternatives, through emphasis.",
-    "Write in the text what happens on click.",
+    "Write in the text what happens on click, as the content of the button: <nph-button>Save</nph-button>. The text property is deprecated.",
     "Choose the severity by the meaning of the action, never by color.",
     "Choose the emphasis by how much the action stands out: solid, outline, light or ghost.",
     "Use size large on touch screens.",
@@ -65,12 +65,19 @@
       "reflects": true,
       "constraint": "The default value default comes from P68, through T4: compact stays tied to the dense context. large meets the touch target of 44 px; compact is never the main target on a touch screen. A field and a button side by side use the same size. A value outside the list draws nothing and emits console.error in development."
     },
+    "slot": {
+      "type": "default slot",
+      "required": false,
+      "default": "none",
+      "reflects": false,
+      "constraint": "The text of the button, written as its content: <nph-button>Save</nph-button>. It says what happens on click, already localized by the consuming application, and it is the accessible name, computed by the browser over the flat tree, so nothing is copied. Plain text only: it keeps text/label-md, and bold, a counter or other markup inside the label is not part of the contract. It stays on one line. With the slot empty, no text property and one icon, the button is the icon-only button, whose name is label. Only spaces count as empty. A text node edited in place, added or removed after the first render is read again."
+    },
     "text": {
       "type": "string",
       "required": false,
       "default": "empty",
       "reflects": false,
-      "constraint": "What happens on click, already localized by the consuming application. It is the accessible name. It stays on one line. Without text, the button is the icon-only button."
+      "constraint": "Deprecated (DSA-166, P149). The same text as a property, kept for one release candidate as the fallback of the default slot, which wins over it. Setting it emits console.error in development, once per page, and it will be removed before 5.0.0. Write the text as the content instead."
     },
     "icon-start": {
       "type": "string",
@@ -329,6 +336,7 @@
     "Choose severity by the meaning of the action, never by the color.",
     "One main action per block, in primary solid; the action beside it goes in secondary solid, the default of secondary. Outline is not the default Cancel, and secondary has no light.",
     "Set size large on a touch screen and the same size as the field beside it.",
+    "Write the text as the content of the button, <nph-button>Save</nph-button>; the text property is deprecated and the slot wins over it.",
     "Without text, fill in label: it is the accessible name and the text of the tooltip the button renders.",
     "An action with a consequence has text, except in the actions column of a table, where the icon-only button and its tooltip give the name.",
     "While the action takes time, use loading instead of turning the button off without explanation.",
@@ -336,7 +344,7 @@
   ],
   "accessibility": {
     "semantics": "A native button inside the component, with type=button. Never a div with a click. In loading, the native button carries aria-disabled and aria-busy.",
-    "accessible_name": "The visible text. Without text, the label, mandatory, which is also the text of the nph-tooltip the button renders: the tooltip names the native button through aria-labelledby, and the name is announced once. On touch the tooltip does not open, so the icon-only button has no visible name there, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text.",
+    "accessible_name": "The visible text, written in the default slot; the browser computes the name over the flat tree, so the text of the slot is the name and nothing is copied. Without text, the label, mandatory, which is also the text of the nph-tooltip the button renders: the tooltip names the native button through aria-labelledby, and the name is announced once. On touch the tooltip does not open, so the icon-only button has no visible name there, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text.",
     "keyboard": [
       "Tab enters and leaves the button.",
       "Enter activates.",

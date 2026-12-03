@@ -341,7 +341,7 @@ describe('nph-command Validation: text only from the dictionary', () => {
     expect(palette.label).toBe(v.label);
     expect(palette.hintNavigate).toBe(v.hintNavigate);
     const trigger = target.querySelector('[data-nph-command-trigger]') as HTMLElement;
-    expect(trigger.getAttribute('text')).toBe(v.openPalette);
+    expect(trigger.textContent?.trim()).toBe(v.openPalette);
     trigger.click();
     await palette.updateComplete;
     expect(palette.open).toBe(true);

@@ -216,7 +216,7 @@ function formDemo(context: GlobalsContext | undefined): TemplateResult {
     ${checkbox({ text: v.consent, name: 'consent', value: 'yes', checked: true })}
     ${checkbox({ text: v.email, name: 'channel', value: 'email' })} ${checkbox({ text: v.sms, name: 'channel', value: 'sms' })}
     <output aria-live="polite" style=${statusStyle} .textContent=${format(v.formData, { data: 'consent=yes' })}></output>
-    <nph-button severity="secondary" emphasis="outline" text=${v.reset} @click=${onReset}></nph-button>
+    <nph-button severity="secondary" emphasis="outline" @click=${onReset}>${v.reset}</nph-button>
   </form>`;
 }
 

@@ -105,8 +105,7 @@ export const Documentation: Story = {
         ?readonly=${attributes.readOnly ?? false}
         ?disabled=${attributes.disabled ?? false}
         >${attributes.footer
-          ? html`<nph-button slot="actions" emphasis="ghost" text=${d.attachText}></nph-button
-              ><nph-button slot="actions" text=${d.sendText}></nph-button>`
+          ? html`<nph-button slot="actions" emphasis="ghost">${d.attachText}</nph-button><nph-button slot="actions">${d.sendText}</nph-button>`
           : ''}</nph-textarea
       >`;
     };

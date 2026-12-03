@@ -8,7 +8,7 @@ solves: >-
 use_when:
   - "To start an action identified by text, such as save or send."
   - "Highlighting the main action of a block over the alternatives, through emphasis."
-  - "Write in the text what happens on click."
+  - "Write in the text what happens on click, as the content of the button: <nph-button>Save</nph-button>. The text property is deprecated."
   - "Choose the severity by the meaning of the action, never by color."
   - "Choose the emphasis by how much the action stands out: solid, outline, light or ghost."
   - "Use size large on touch screens."
@@ -58,14 +58,28 @@ api:
       of 44 px; compact is never the main target on a touch screen. A field and a
       button side by side use the same size. A value outside the list draws
       nothing and emits console.error in development.
+  slot:
+    type: "default slot"
+    required: false
+    default: "none"
+    reflects: false
+    constraint: >-
+      The text of the button, written as its content: <nph-button>Save</nph-button>. It says what
+      happens on click, already localized by the consuming application, and it is the accessible name,
+      computed by the browser over the flat tree, so nothing is copied. Plain text only: it keeps
+      text/label-md, and bold, a counter or other markup inside the label is not part of the contract.
+      It stays on one line. With the slot empty, no text property and one icon, the button is the
+      icon-only button, whose name is label. Only spaces count as empty. A text node edited in place,
+      added or removed after the first render is read again.
   text:
     type: string
     required: false
     default: "empty"
     reflects: false
     constraint: >-
-      What happens on click, already localized by the consuming application. It is the
-      accessible name. It stays on one line. Without text, the button is the icon-only button.
+      Deprecated (DSA-166, P149). The same text as a property, kept for one release candidate as the
+      fallback of the default slot, which wins over it. Setting it emits console.error in development,
+      once per page, and it will be removed before 5.0.0. Write the text as the content instead.
   icon-start:
     type: string
     required: false
@@ -224,13 +238,14 @@ ai_hints:
   - "Choose severity by the meaning of the action, never by the color."
   - "One main action per block, in primary solid; the action beside it goes in secondary solid, the default of secondary. Outline is not the default Cancel, and secondary has no light."
   - "Set size large on a touch screen and the same size as the field beside it."
+  - "Write the text as the content of the button, <nph-button>Save</nph-button>; the text property is deprecated and the slot wins over it."
   - "Without text, fill in label: it is the accessible name and the text of the tooltip the button renders."
   - "An action with a consequence has text, except in the actions column of a table, where the icon-only button and its tooltip give the name."
   - "While the action takes time, use loading instead of turning the button off without explanation."
   - "Do not choose the icon color: it inherits the text color."
 accessibility:
   semantics: "A native button inside the component, with type=button. Never a div with a click. In loading, the native button carries aria-disabled and aria-busy."
-  accessible_name: "The visible text. Without text, the label, mandatory, which is also the text of the nph-tooltip the button renders: the tooltip names the native button through aria-labelledby, and the name is announced once. On touch the tooltip does not open, so the icon-only button has no visible name there, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text."
+  accessible_name: "The visible text, written in the default slot; the browser computes the name over the flat tree, so the text of the slot is the name and nothing is copied. Without text, the label, mandatory, which is also the text of the nph-tooltip the button renders: the tooltip names the native button through aria-labelledby, and the name is announced once. On touch the tooltip does not open, so the icon-only button has no visible name there, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text."
   keyboard:
     - "Tab enters and leaves the button."
     - "Enter activates."
@@ -392,7 +407,7 @@ screen defines.
 | Criterion | Rule |
 |---|---|
 | Semantics | A native button inside the component, with `type=button`. Never a `div` with a click. In `loading`, the native button carries `aria-disabled` and `aria-busy` |
-| Accessible name | The visible text. Without text, the `label`, mandatory, which is also the text of the tooltip: the tooltip names the native button and the name is announced once. On touch the tooltip does not open, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text |
+| Accessible name | The visible text, written in the default slot: the browser computes the name over the flat tree, so the text of the slot is the name and nothing is copied. Without text, the `label`, mandatory, which is also the text of the tooltip: the tooltip names the native button and the name is announced once. On touch the tooltip does not open, an accepted exception: the icon must be easy to recognize, and an ambiguous action uses a button with text |
 | Keyboard | Tab enters and leaves; Enter and Space activate. In the icon-only button, focus opens the tooltip at once and Esc closes it |
 | Focus | Keyboard only: a border in the color of the type and a halo outside, without changing the size. In dark mode, the border of `primary` falls below 3:1 against the background in `Gerencial`, `Recursos Humanos` and `Igrejas` (open item of 02-10-2026) |
 | Contrast | Text and icon pass 4.5:1 in every type and emphasis, in both schemes and in every brand; the lowest value is 4.78:1, in `primary` `outline` and `light` of the light scheme. The `primary` and `danger` `outline` borders pass 3:1; the `secondary` `outline` border is 1.93:1 in the light scheme and 4.18:1 in the dark one, an accepted exception, because the text, or the icon with its label and tooltip, identifies the button |
@@ -405,7 +420,7 @@ screen defines.
 **What is the parent:** form, action bar and dialog footer.
 
 **What is the child:** `nph-icon`, through `icon-start` and `icon-end`, `nph-spinner`, in
-`loading`, and, in the icon-only button, `nph-tooltip`, with the `label`. The button has no slot.
+`loading`, and, in the icon-only button, `nph-tooltip`, with the `label`. Its only slot is the default one, which takes the text (P149).
 
 **Which block this piece complements:** none yet.
 
@@ -441,6 +456,7 @@ in P68: the `use` of some tokens in `design.md` does not cite this usage yet.
 - Choose `severity` by the meaning of the action, never by the color.
 - One main action per block, in `primary` `solid`; the action beside it goes in `secondary` `solid`, the default of `secondary`. `outline` is not the default Cancel, and `secondary` has no `light`.
 - Set `size` `large` on a touch screen and the same size as the field beside it.
+- Write the text as the content of the button, `<nph-button>Save</nph-button>`; the `text` property is deprecated and the slot wins over it.
 - Without text, fill in `label`: it is the accessible name and the text of the tooltip.
 - An action with a consequence has text, except in the actions column of a table, where the
   icon-only button and its tooltip give the name.
@@ -494,6 +510,10 @@ circular icon-only button in `primary` `solid`.
   04-11-2026 she fixed the `secondary` `solid` and `outline` colors on component tokens and made
   `secondary` `solid` the default of the type (DSA-64); on 09-11-2026 she decided that, inside `nph-dialog`, the `secondary` `solid` keeps its own background, with no overlay (DSA-64 D-1). P86 adds the `shape` of the icon-only button and its tooltip, from the
   `nph-icon-button` board accepted in Figma, with the textual audit approved.
+- **The text in the default slot:** P149 amends P68 (DSA-166): the text is the content of the button and the `text`
+  property is deprecated for one release candidate. Indiane accepted the documentation on 03/12/2026, for plain text
+  only (`docs/operacao/evidencias/DSA-166/figma-docs-accepted-2026-12-03.md`); the proof that the slotted text names the
+  native button is in `docs/operacao/evidencias/DSA-166/slot-name-proof-2026-12-02.md`.
 - **Tests:** `packages/web-components/src/components/nph-button/nph-button.test.ts`, `nph-button.first-tooltip.test.ts` and
   `nph-button.docs.test.ts`.
 - **Usage evidence:** pending — no approved screen consumes the button yet.

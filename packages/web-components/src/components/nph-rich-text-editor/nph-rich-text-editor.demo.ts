@@ -101,7 +101,7 @@ export function editor(options: EditorOptions): TemplateResult {
     >
       ${actions.map(
         (action) =>
-          html`<nph-button slot="actions" size="default" severity=${action.primary === true ? 'primary' : 'secondary'} emphasis=${action.primary === true ? 'solid' : 'ghost'} text=${action.text}></nph-button>`,
+          html`<nph-button slot="actions" size="default" severity=${action.primary === true ? 'primary' : 'secondary'} emphasis=${action.primary === true ? 'solid' : 'ghost'}>${action.text}</nph-button>`,
       )}
     </nph-rich-text-editor>
   </nph-field>`;

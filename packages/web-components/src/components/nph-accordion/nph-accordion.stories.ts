@@ -316,7 +316,7 @@ export const Brands: Story = {
               start: 'tile',
               icon: 'folder',
               open: true,
-              content: html`<div><nph-button text=${v.saveLabel}></nph-button></div>`,
+              content: html`<div><nph-button>${v.saveLabel}</nph-button></div>`,
             },
             { label: v.sectionTwo, start: 'tile', icon: 'folder' },
           ],

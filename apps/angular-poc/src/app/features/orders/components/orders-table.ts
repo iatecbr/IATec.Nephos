@@ -68,24 +68,26 @@ const TRASH_TRIGGER_ID = 'orders-trash-trigger';
       (nphFilterClear)="filterClear.emit()"
     >
       <nph-toolbar slot="toolbar" type="page" [label]="messages.orders.table.toolbar">
-        <nph-button #createButton="nphButton" slot="end" id="orders-create" iconStart="plus" [text]="messages.orders.actions.create" (click)="create.emit()" />
+        <nph-button #createButton="nphButton" slot="end" id="orders-create" iconStart="plus" (click)="create.emit()">{{ messages.orders.actions.create }}</nph-button>
       </nph-toolbar>
       @if (selected().length > 0) {
         <nph-toolbar slot="bulk" type="bulk" [label]="messages.orders.table.bulkToolbar">
           <nph-button
             severity="secondary"
             emphasis="ghost"
-            [text]="messages.orders.table.clearSelection"
             (click)="selectionChange.emit([])"
-          />
+          >
+            {{ messages.orders.table.clearSelection }}
+          </nph-button>
           <nph-button
             slot="end"
             severity="danger"
             emphasis="ghost"
             iconStart="trash"
             [attr.id]="triggerId"
-            [text]="messages.orders.actions.trash"
-          />
+          >
+            {{ messages.orders.actions.trash }}
+          </nph-button>
         </nph-toolbar>
       }
     </nph-data-table>

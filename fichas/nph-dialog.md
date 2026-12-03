@@ -405,8 +405,8 @@ dialog of before.
 ```html
 <nph-dialog heading="Edit profile" description="Change how your name appears." close-label="Close">
   <!-- fields -->
-  <nph-button slot="footer" severity="secondary" text="Cancel"></nph-button>
-  <nph-button slot="footer" text="Save"></nph-button>
+  <nph-button slot="footer" severity="secondary">Cancel</nph-button>
+  <nph-button slot="footer">Save</nph-button>
 </nph-dialog>
 ```
 

@@ -163,7 +163,7 @@ export const SplitButton: Story = {
   render: (_args, context: GlobalsContext) => {
     const v = t(context);
     const bar = (size: 'compact' | 'default' | 'large') => html`<nph-toolbar type="page" size=${size} label=${v.people}>
-      <nph-button severity="secondary" emphasis="ghost" icon-start="filter" text=${v.filter}></nph-button>
+      <nph-button severity="secondary" emphasis="ghost" icon-start="filter">${v.filter}</nph-button>
       <nph-split-button
         text=${v.save}
         menu-label=${v.moreSaveOptions}
@@ -207,7 +207,7 @@ export const InvalidInput: Story = {
   name: 'Invalid input',
   render: (_args, context: GlobalsContext) => {
     const v = t(context);
-    const action = html`<nph-button slot="end" severity="secondary" emphasis="ghost" text=${v.export}></nph-button>`;
+    const action = html`<nph-button slot="end" severity="secondary" emphasis="ghost">${v.export}</nph-button>`;
     const cases: Array<[string, TemplateResult]> = [
       ['type: vertical', html`<nph-toolbar type="vertical" label=${v.tableActions}>${action}</nph-toolbar>`],
       ['size: small', html`<nph-toolbar size="small" label=${v.tableActions}>${action}</nph-toolbar>`],

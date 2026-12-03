@@ -134,7 +134,7 @@ export const FocusAndEscape: Story = {
       'focus-and-escape',
       html`${caption(v.focusCaption)}
         <div style="display: flex; justify-content: center; padding-block: var(--nph-space-section);">
-          <nph-button data-nph-dialog-trigger text=${v.openDialog} @click=${open}></nph-button>
+          <nph-button data-nph-dialog-trigger @click=${open}>${v.openDialog}</nph-button>
           ${example('edit-profile', v, {}, false)}
         </div>`,
     );
@@ -159,7 +159,7 @@ export const Brands: Story = {
       'brands',
       brandFrames(
         validationTitle(context, 'nph-dialog', 'components-nph-dialog-validation--brands'),
-        () => html`<nph-button text=${v.openDialog} @click=${open}></nph-button>${example('import-contacts', v, {}, false)}`,
+        () => html`<nph-button @click=${open}>${v.openDialog}</nph-button>${example('import-contacts', v, {}, false)}`,
       ),
     );
   },

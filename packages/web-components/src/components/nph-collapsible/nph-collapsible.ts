@@ -531,12 +531,11 @@ export class NphCollapsible extends LitElement {
         severity="secondary"
         emphasis="ghost"
         size="default"
-        text=${opened ? text(this.openLabel) : text(this.label)}
         icon-end=${this.open ? 'chevron-up' : 'chevron-down'}
         aria-expanded=${String(this.open)}
         ?disabled=${this.disabled}
         @click=${this.activate}
-      ></nph-button>
+      >${opened ? text(this.openLabel) : text(this.label)}</nph-button>
     </div>`;
   }
 

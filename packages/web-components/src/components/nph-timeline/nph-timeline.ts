@@ -535,10 +535,9 @@ export class NphTimeline extends LitElement {
       class="action"
       severity="secondary"
       emphasis="ghost"
-      text=${label}
       ?disabled=${item.actionDisabled === true}
       @click=${() => this.onAction(index)}
-    ></nph-button>`;
+    >${label}</nph-button>`;
   }
 
   private renderItem(item: NphTimelineItem, index: number): TemplateResult {
@@ -599,7 +598,7 @@ export class NphTimeline extends LitElement {
     } else {
       body = html`${this.renderList()}${this.hasMore
         ? html`<div class="more-row">
-            <nph-button class="more" severity="secondary" emphasis="ghost" text=${text(this.moreLabel)} @click=${() => this.onMore()}></nph-button>
+            <nph-button class="more" severity="secondary" emphasis="ghost" @click=${() => this.onMore()}>${text(this.moreLabel)}</nph-button>
           </div>`
         : nothing}`;
     }

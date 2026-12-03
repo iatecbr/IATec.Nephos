@@ -7,7 +7,7 @@ export function ErrorState({ heading, description, retryText, onRetry }: { reado
     <>
       <NphEmpty heading={heading} description={description ?? ''} />
       <div style={{ display: 'flex', justifyContent: 'center', marginBlockStart: 'var(--nph-space-stack)' }}>
-        <NphButton text={retryText} severity="primary" emphasis="outline" onClick={onRetry} />
+        <NphButton severity="primary" emphasis="outline" onClick={onRetry}>{retryText}</NphButton>
       </div>
     </>
   );

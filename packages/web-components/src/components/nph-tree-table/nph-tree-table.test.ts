@@ -773,7 +773,7 @@ describe('what it takes from the data table', () => {
   it('draws the empty by search with the nph-empty and the button that clears the search', async () => {
     const element = await mount({ rows: [], emptyHeading: 'No region found', emptyDescription: 'Clear the filter.', clearLabel: 'Clear filter' });
     expect(root(element).querySelector('tbody nph-empty')?.getAttribute('heading')).toBe('No region found');
-    expect(root(element).querySelector('tbody nph-button')?.getAttribute('text')).toBe('Clear filter');
+    expect(root(element).querySelector('tbody nph-button')?.textContent?.trim()).toBe('Clear filter');
   });
 
   it('sorts through the header and says so, as the data table does', async () => {

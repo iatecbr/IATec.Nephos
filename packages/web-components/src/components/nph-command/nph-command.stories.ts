@@ -79,7 +79,7 @@ export const OpenByKey: Story = {
       'open-by-key',
       html`${caption(v.openByKeyCaption)}
         <div style="display: flex; justify-content: center; padding-block: var(--nph-space-section);">
-          <nph-button data-nph-command-trigger text=${v.openPalette} @click=${openSibling}></nph-button>
+          <nph-button data-nph-command-trigger @click=${openSibling}>${v.openPalette}</nph-button>
           ${example('groups', v, {}, false)}
         </div>`,
     );
@@ -151,7 +151,7 @@ export const FocusAndEscape: Story = {
       'focus-and-escape',
       html`${caption(v.focusCaption)}
         <div style="display: flex; justify-content: center; padding-block: var(--nph-space-section);">
-          <nph-button data-nph-command-trigger text=${v.openPalette} @click=${openSibling}></nph-button>
+          <nph-button data-nph-command-trigger @click=${openSibling}>${v.openPalette}</nph-button>
           ${example('groups', v, {}, false)}
         </div>`,
     );
@@ -172,7 +172,7 @@ export const Brands: Story = {
       'brands',
       brandFrames(
         validationTitle(context, 'nph-command', 'components-nph-command-validation--brands'),
-        () => html`<nph-button text=${v.openPalette} @click=${openSibling}></nph-button>${example('destructive', v, {}, false)}`,
+        () => html`<nph-button @click=${openSibling}>${v.openPalette}</nph-button>${example('destructive', v, {}, false)}`,
       ),
     );
   },

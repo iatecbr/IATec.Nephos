@@ -297,7 +297,7 @@ export function phone(text: SidebarText, options: Options = {}): TemplateResult 
     }
   };
   return html`<div style="display: flex; flex-direction: column; gap: var(--nph-space-inline); align-items: flex-start;">
-    <nph-button severity="primary" emphasis="outline" text=${text.openMenu} @click=${open}></nph-button>
+    <nph-button severity="primary" emphasis="outline" @click=${open}>${text.openMenu}</nph-button>
     <nph-sidebar
       mode="mobile"
       navigation=${options.navigation ?? 'flyout'}

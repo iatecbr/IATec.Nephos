@@ -181,7 +181,7 @@ export function cell(options: CellOptions): TemplateResult {
   return html`<div
     style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; inline-size: 100%; ${room}"
   >
-    <nph-button id=${id} severity="secondary" text=${options.texts.verb}></nph-button>
+    <nph-button id=${id} severity="secondary">${options.texts.verb}</nph-button>
     <nph-popconfirm
       for=${id}
       type=${options.type ?? 'default'}

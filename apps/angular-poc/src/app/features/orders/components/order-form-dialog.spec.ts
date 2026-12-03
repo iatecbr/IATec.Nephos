@@ -94,8 +94,8 @@ describe('the form of an order in the dialog', () => {
     it('has Cancel and Save in the footer, the secondary one first', async () => {
       const { dialog } = await open();
       const { cancel, save } = footerButtons(dialog);
-      expect((cancel as unknown as { text: string }).text).toBe(texts.cancel);
-      expect((save as unknown as { text: string }).text).toBe(texts.save);
+      expect(cancel.textContent?.trim()).toBe(texts.cancel);
+      expect(save.textContent?.trim()).toBe(texts.save);
     });
   });
 
