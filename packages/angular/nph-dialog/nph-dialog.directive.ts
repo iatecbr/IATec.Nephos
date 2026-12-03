@@ -4,7 +4,7 @@
  */
 import { booleanAttribute, DestroyRef, Directive, effect, ElementRef, inject, input, type InputSignal, type InputSignalWithTransform, output, type OutputEmitterRef } from '@angular/core';
 import '@iatec/nephos/nph-dialog';
-import type { NphDialog, NphDialogCloseDetail } from '@iatec/nephos/nph-dialog';
+import type { NphDialog, NphDialogCloseDetail, NphDialogOpenChangeDetail } from '@iatec/nephos/nph-dialog';
 
 /**
  * Typed inputs and outputs for `<nph-dialog>`. An input that is not bound writes nothing, so the element keeps its
@@ -29,6 +29,7 @@ export class NphDialogDirective {
   readonly closeOnBackdrop: InputSignalWithTransform<NphDialog['closeOnBackdrop'] | undefined, unknown> = input<NphDialog['closeOnBackdrop'] | undefined, unknown>(undefined, { transform: booleanAttribute });
   readonly topOffset: InputSignalWithTransform<NphDialog['topOffset'] | undefined, unknown> = input<NphDialog['topOffset'] | undefined, unknown>(undefined, { transform: booleanAttribute });
   readonly open: InputSignalWithTransform<NphDialog['open'] | undefined, unknown> = input<NphDialog['open'] | undefined, unknown>(undefined, { transform: booleanAttribute });
+  readonly nphOpenChange: OutputEmitterRef<CustomEvent<NphDialogOpenChangeDetail>> = output<CustomEvent<NphDialogOpenChangeDetail>>();
   readonly nphClose: OutputEmitterRef<CustomEvent<NphDialogCloseDetail>> = output<CustomEvent<NphDialogCloseDetail>>();
 
   constructor() {
@@ -119,6 +120,7 @@ export class NphDialogDirective {
     });
     /* Only the events of this element: the same event bubbling from an element inside it is not its own. */
     const listeners: Array<[string, (event: Event) => void]> = [
+      ['nph-open-change', (event) => event.target === element && this.nphOpenChange.emit(event as CustomEvent<NphDialogOpenChangeDetail>)],
       ['nph-close', (event) => event.target === element && this.nphClose.emit(event as CustomEvent<NphDialogCloseDetail>)],
     ];
     for (const [name, listener] of listeners) {

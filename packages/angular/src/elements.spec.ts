@@ -230,7 +230,7 @@ class NphDatePickerHost {
 
 @Component({
   imports: [NphDialogDirective],
-  template: `<nph-dialog [heading]="undefined" [description]="undefined" [size]="undefined" [status]="undefined" [actions]="undefined" [hideClose]="undefined" [closeLabel]="undefined" [headerSeparator]="undefined" [footerSeparator]="undefined" [hideHeading]="undefined" [noPadding]="undefined" [closeOnBackdrop]="undefined" [topOffset]="undefined" [open]="undefined" (nphClose)="record($event)" />`,
+  template: `<nph-dialog [heading]="undefined" [description]="undefined" [size]="undefined" [status]="undefined" [actions]="undefined" [hideClose]="undefined" [closeLabel]="undefined" [headerSeparator]="undefined" [footerSeparator]="undefined" [hideHeading]="undefined" [noPadding]="undefined" [closeOnBackdrop]="undefined" [topOffset]="undefined" [open]="undefined" (nphOpenChange)="record($event)" (nphClose)="record($event)" />`,
 })
 class NphDialogHost {
   record(_event: CustomEvent<unknown>): void {}

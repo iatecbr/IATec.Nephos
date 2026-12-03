@@ -185,6 +185,7 @@ describe('nph-dialog Documentation', () => {
         'slot',
         'slot footer',
         'nph-close',
+        'nph-open-change',
         'requestClose',
       ]);
     });

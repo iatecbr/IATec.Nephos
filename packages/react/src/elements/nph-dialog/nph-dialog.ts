@@ -5,7 +5,7 @@
 import { createComponent, type EventName } from '@lit/react';
 import * as React from 'react';
 import { NphDialog as NphDialogElement } from '@iatec/nephos/nph-dialog';
-import type { NphDialogCloseDetail } from '@iatec/nephos/nph-dialog';
+import type { NphDialogCloseDetail, NphDialogOpenChangeDetail } from '@iatec/nephos/nph-dialog';
 import { ownEvents } from '../../internal/own-events.js';
 
 /**
@@ -18,10 +18,11 @@ export const NphDialog = ownEvents(createComponent({
   tagName: 'nph-dialog',
   elementClass: NphDialogElement,
   events: {
+    onNphOpenChange: 'nph-open-change' as EventName<CustomEvent<NphDialogOpenChangeDetail>>,
     onNphClose: 'nph-close' as EventName<CustomEvent<NphDialogCloseDetail>>,
     onChange: 'change' as EventName<Event>,
     onInput: 'input' as EventName<Event>,
   },
-}), ['onNphClose', 'onChange', 'onInput']);
+}), ['onNphOpenChange', 'onNphClose', 'onChange', 'onInput']);
 
 export type { NphDialogElement };
