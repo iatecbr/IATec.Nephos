@@ -691,7 +691,12 @@
     "components-nph-page-header-validation--stacked": "Empilhada",
     "components-nph-page-header-validation--item-header": "Cabeçalho de item",
     "components-nph-page-header-validation--long-title": "Título longo",
-    "components-nph-page-header-validation--required-examples": "Exemplos obrigatórios"
+    "components-nph-page-header-validation--required-examples": "Exemplos obrigatórios",
+    "components-nph-empty-and-loading-states-validation": "Validação",
+    "components-nph-empty-and-loading-states-validation--loading": "Carregando",
+    "components-nph-empty-and-loading-states-validation--empty-states": "Estados vazios",
+    "components-nph-empty-and-loading-states-validation--error-state": "Erro",
+    "components-nph-empty-and-loading-states-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9074,7 +9079,11 @@
       "components-nph-page-header-validation--stacked": "Num contêiner de 320 px, abaixo do ponto de quebra de 768 px, as ações descem para baixo do título, no início, e nada sai do quadro.",
       "components-nph-page-header-validation--item-header": "O subtítulo fica sob o título e o selo de status no fim da coluna do título, nos dois tamanhos, lado a lado e empilhado.",
       "components-nph-page-header-validation--long-title": "Um título longo quebra de linha sem ser cortado, e o status fica na primeira linha, num contêiner largo e num estreito.",
-      "components-nph-page-header-validation--required-examples": "Os três exemplos obrigatórios: só o título, título com duas ações, e o gatilho Mais ações com o menu aberto."
+      "components-nph-page-header-validation--required-examples": "Os três exemplos obrigatórios: só o título, título com duas ações, e o gatilho Mais ações com o menu aberto.",
+      "components-nph-empty-and-loading-states-validation--loading": "Carregando com forma conhecida mostra linhas de skeleton estáticas; com forma desconhecida mostra um spinner médio com o texto de espera ao lado. Modo claro e escuro.",
+      "components-nph-empty-and-loading-states-validation--empty-states": "Vazio total mostra só a peça de vazio; sem resultados acrescenta Limpar filtros, um botão secundário com contorno ao lado da peça de vazio, como irmão.",
+      "components-nph-empty-and-loading-states-validation--error-state": "O erro é uma notificação inline com Tentar de novo: em uma linha em um contêiner largo, empilhado em um contêiner de 320 px, abaixo do ponto de quebra de 768 px.",
+      "components-nph-empty-and-loading-states-validation--required-examples": "Os dois exemplos obrigatórios: uma lista que não carrega, com e sem o cabeçalho da tabela, mostrando o erro com Tentar de novo; e uma lista que não acha nada para o filtro, mostrando sem resultados com Limpar filtros."
     }
   },
   "multiComboboxDocs": {
@@ -18492,5 +18501,23 @@
     "homeCaption": "Título sem ações, como a tela Início.",
     "sendCaption": "Título com duas ações, como a tela Enviar documento.",
     "menuCaption": "Título com Mais ações e o menu aberto."
+  },
+  "emptyAndLoadingStatesValidation": {
+    "loadingLabel": "Carregando a lista",
+    "emptyHeading": "Nenhum documento por aqui",
+    "emptyDescription": "Quando você enviar um, ele aparece nesta lista.",
+    "noResultsHeading": "Nenhum resultado",
+    "noResultsDescription": "Mude a busca ou limpe os filtros para ver mais.",
+    "countText": "0 resultados",
+    "clearLabel": "Limpar filtros",
+    "errorText": "Não foi possível carregar a lista. Tente de novo em instantes.",
+    "retryLabel": "Tentar de novo",
+    "columnName": "Documento",
+    "columnUnit": "Unidade",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "errorCaption": "Uma lista de documentos não carrega: o erro com Tentar de novo.",
+    "errorTableCaption": "A mesma falha com o cabeçalho da tabela mantido pela página.",
+    "noResultsCaption": "Uma lista fora da tabela não acha nada para o filtro: sem resultados com Limpar filtros."
   }
 }

@@ -74,7 +74,7 @@ relations:
   combines_with: [nph-icon, nph-button]
   parents: [nph-button]
   children: [nph-icon]
-  complements_block: []
+  complements_block: [empty-and-loading-states]
   appears_in: []
 anti_patterns:
   - "Using the spinner as the only sign of waiting."
@@ -156,7 +156,7 @@ it follows the color of the control's text.
 
 **What is the child:** `nph-icon`, with the `circle-notch` in the same `size`.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with an unknown shape, with the waiting text next to it.
 
 **Appears in layouts:** none.
 

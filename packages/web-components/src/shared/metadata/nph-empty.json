@@ -64,7 +64,7 @@
     "Use nph-empty when a list, a search or an area has no content to show; while the content loads, use the loading state of the piece that receives it.",
     "Write the heading as what is missing, such as No option found, never a vague word such as Empty.",
     "Use the description to say what to do; when there is nothing to suggest, leave it empty.",
-    "Do not put a button or a link inside or next to the piece as part of it: the piece has no action.",
+    "Do not put a button or a link inside the piece or as part of it: the piece has no action. A button that is a sibling of the piece, such as Clear filters in the empty and loading states block, is not part of it.",
     "Do not choose the illustration: it follows data-nph-color-scheme."
   ],
   "accessibility": {
@@ -91,7 +91,9 @@
       "area"
     ],
     "children": [],
-    "complements_block": [],
+    "complements_block": [
+      "empty-and-loading-states"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

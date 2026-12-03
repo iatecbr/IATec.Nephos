@@ -33,6 +33,7 @@
     "./nph-dialog": "./nph-dialog/nph-dialog.directive.ts",
     "./nph-dropdown-menu": "./nph-dropdown-menu/nph-dropdown-menu.directive.ts",
     "./nph-empty": "./nph-empty/nph-empty.directive.ts",
+    "./nph-empty-and-loading-states": "./nph-empty-and-loading-states/nph-empty-and-loading-states.directive.ts",
     "./nph-field": "./nph-field/nph-field.directive.ts",
     "./nph-file-upload": "./nph-file-upload/nph-file-upload.directive.ts",
     "./nph-file-upload-item": "./nph-file-upload-item/nph-file-upload-item.directive.ts",

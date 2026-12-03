@@ -71,7 +71,7 @@ relations:
   combines_with: [nph-avatar, nph-spinner]
   parents: [list, card, paragraph]
   children: []
-  complements_block: []
+  complements_block: [empty-and-loading-states]
   appears_in: []
 anti_patterns:
   - "Using the skeleton as an empty state."
@@ -171,7 +171,7 @@ container carries `aria-busy`.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with a known shape.
 
 **Appears in layouts:** none.
 
