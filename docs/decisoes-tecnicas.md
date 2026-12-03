@@ -102,6 +102,7 @@ P62.4 subsection for the detail).
 | **P144** | The repository as an npm workspaces monorepo, with `@iatec/nephos` in `packages/web-components` (amends P03 and P75) | 30/11/2026 | Medium. Every path of the package changes once, in `DSA-134`; changing the folder, the names or the lockstep later moves the package and its documents again, and the framework packages will depend on them | Agreed by Helielton and Elvys on 27/11/2026. Reviewed in the pull request that brings it, where Indiane's confirmation is requested, because she adopted P03 |
 | **P145** | The behaviors package `@iatec/nephos-behaviors`, private and bundled into `@iatec/nephos` (extends P03 and P144) | 30/11/2026 | Medium. Every migrated component imports it, and changing the three layers, the names or the rule that a migration is identical later requires redoing every consumer | Agreed by Helielton on 30/11/2026. Reviewed in the pull request that brings it |
 | **P146** | The Angular package `@iatec/nephos-angular`, the proof app and the rules that allow them (amends P144 items 1 and 9; extends P75 and P145) | 01/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the form of the configuration or the routing principle after the first application uses them requires redoing every consumer | Brought by `DSA-141`. Reviewed in the pull request that brings it |
+| **P147** | The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146) | 03/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-168`. Reviewed in the pull request that brings it |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -11218,6 +11219,109 @@ scope, "publishing the package, the version script and the pipeline of publicati
 **Annotation of 02/12/2026 (DSA-154).** Item 13 holds. Task `DSA-154` (`NphAlertController`) was removed from the queue by Helielton on
 02/12/2026, because `nph-alert-dialog` does not exist and nobody schedules it; the task file is in the Git history. The package still has no
 alert controller and never builds an alert on `nph-dialog`. When `nph-alert-dialog` exists, a new task opens with its own number.
+---
+## P147 — The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146)
+
+**Technical conflict.** `docs/consuming.md` teaches React 19 to use the tag directly, and that leaves three gaps a template alone
+cannot close: TypeScript does not know the tag or its properties, an `nph-` event needs a `ref` and a listener written by hand, and
+the viewport (the compact layout below `md`) has to be read again by each application. P146 gave Angular a package for the same
+gaps and left "A React or Vue package" out of scope, and `AGENTS.md` lists no directory for a React package, so the next task
+would be invention.
+**Decision.** Brought by task `DSA-168` on 03/12/2026, at the request of the code owners.
+1. **What the package is.** `@iatec/nephos-react`, in `packages/react`, adapts the custom elements of `@iatec/nephos` to React:
+   typed components, typed events and hooks. It has no markup, CSS or visual of its own. Keyboard, focus and ARIA stay in the
+   components and in `packages/behaviors` (P145). A component is still written only in Lit. The wording of P146 item 1 holds.
+2. **`@lit/react`.** Each component is made by `createComponent` of `@lit/react` (`^1.0.8`), the library of the Lit team for this.
+   It sets each prop as a property of the element and binds the events listed to it. The package depends on it, as a
+   dependency and not a peer, because it is runtime code that the consumer never writes. `react` is a peer (`^19.0.0`); the
+   `devDependencies` of React stay in the root `package.json` (P144 item 6).
+3. **Generated, from the same facts as Angular.** `@lit-labs/gen-wrapper-react` is not the source: the generator in
+   `packages/react/scripts/generate.mjs` reuses the readers of the Angular one, so the properties come from the manifest and the
+   events and their `detail` come from the source of the component (P146 item 9). It writes `packages/react/src/elements/<tag>/<tag>.ts`,
+   committed, marked with the notice of generated code and never edited by hand. `npm run generate:react` runs after `build:lib`, and
+   `npm run generate:check -w @iatec/nephos-react` fails when the committed files differ from the output or when an element, an
+   event or a detail type cannot be resolved.
+4. **Names and entry points.** The component of `<nph-button>` is `NphButton`, exported from `@iatec/nephos-react/nph-button`, one
+   entry point per element, as `@iatec/nephos/nph-*` does. The class of the element is exported beside it as the type
+   `NphButtonElement`, for a `ref`. The primary entry point registers no element: importing the wrapper imports the element.
+5. **Events.** Each `nph-` event is a prop named `on` and the PascalCase of the event, `nph-tab-change` is `onNphTabChange`, typed
+   `CustomEvent<Detail>`; an event with no detail is `CustomEvent<null>`. Each native event the element fires is a prop too, typed
+   `Event`: `input` and `change` on every element, and the others the source fires (`cancel`, `error`, `scroll`, `resize`,
+   `beforematch`). React 19 does **not** bind `onInput` or `onChange` on a custom element, because its change plugin knows only the
+   native controls (checked in `packages/react/src/elements.test.ts`), so the wrapper binds them itself; `onClick`, `onFocus` and
+   `onBlur` stay the ones of React. A handler runs only for the event of the element itself, never for the same event of an element
+   inside it (`nph-item-select`, `nph-toggle` and `nph-close` exist in more than one piece, and `input` and `change` bubble): the
+   check is `event.target === event.currentTarget`, in `src/internal/own-events.ts`, and an event that crosses a shadow root is
+   already retargeted to its host. A form control takes `value` or `checked` as a prop and `onInput` or `onChange` for what the person
+   types, so the form table of Angular (`form-controls.json`) is not reused and no integration with a form library is built.
+6. **React 19.** The peer is `^19.0.0`. React 18 and earlier do not pass a prop to a custom element as a property, and the
+   wrapper of `@lit/react` does not cover a native event there. `docs/consuming.md` keeps its text for those versions.
+7. **The platform hooks.** `useNphMediaQuery(query)`, `useNphCompact()` and `useNphAtLeast(breakpoint)`, the equivalent of `NphPlatform`
+   of Angular, built on `useSyncExternalStore` with one `MediaQueryList` per query. The breakpoints are written by the generator from
+   `tokens_breakpoint` in `design.md`, in rem, as the media queries of the components write them.
+8. **The provider and the services.** `<NphProvider>` is the equivalent of `provideNephos`: `labels` (the texts the services write on
+   the elements, already localized), `toasts` (mounts the one `nph-toast-region`, with the defaults of the toasts), `dialogs` (the surface
+   every dialog starts with), `navigate` and `basePath` (the router) and `onError`. The hooks `useNphToast()` and `useNphDialog()` give
+   the controllers, the same object on every render, in the format of the controllers of Ionic that P146 follows (`create`, `present`,
+   `dismiss`, `update`, `onDidDismiss`). The overlays are the same ones of the Angular package, written again for React in plain DOM:
+   they build no queue, no position and no live region. The code of `nph-dialog`, `nph-notification` and `nph-toast-region` is
+   loaded on demand, when a service first needs it, and `preload()` on each controller loads it ahead, on the intent of the person. A hook
+   outside the provider throws and names the hook. The code follows the rules of `vercel-react-best-practices` that apply to a client-only
+   package (re-render, bundle and JavaScript); the `server-*` rules do not apply.
+9. **The content of a dialog is React.** `create({ heading, render, data })` renders `render(overlay)` in a portal into the `nph-dialog`,
+   inside the provider, so it keeps the context of the application and uses hooks. `useNphDialogOverlay()` gives the overlay (`data`,
+   `dismiss`), `useNphDialogState()` its state, and `<NphDialogFooter>` renders its children in the `footer` slot, in a box with
+   `display: contents`, because the slot takes only direct children of the dialog. The dialog opens only after the content is
+   committed, so the focus rule of the component finds the fields. An unmount of the provider closes every open dialog.
+10. **The router.** The package knows no router. `navigate(to)` of the provider receives the address inside `basePath`, with the search and
+    the hash, for the click on a link that an element draws from data: `nph-sidebar`, `nph-breadcrumb`, `nph-navigation-menu`, and any
+    element with `data-nph-router-links` (the tables with link cells). It follows the rules of `RouterLink.onClick` that the Angular
+    package follows: main button only, no modifier key, `target` empty or `_self`, same origin, no `download`, no fragment of the same
+    page, inside the base. `nph-file-upload-item` never takes part: its `href` is a file.
+11. **Server.** On the server and before hydration the hooks of the platform answer `false`, so the page renders the wide layout first.
+    Server-side rendering of the wrappers (`@lit-labs/ssr-react`) is out of scope.
+12. **Tests.** The wrappers, the hooks and the services are tested in Chromium, through the `vitest.config.ts` of the package, run by
+    `npm run test:react`. The root `npm test` does not run them, because they import the built `@iatec/nephos`. The generator has its
+    own test with `node --test`.
+13. **The proof app.** `apps/react-poc`, private and never published, is a Vite application with React Router: the shell with the
+    sidebar (mobile mode on `useNphCompact()`), and the dashboard, orders and settings pages of `apps/angular-poc`, written again with
+    the wrappers, the provider, the toast and the dialog. It imports the packages from their built output, as an application that
+    installed them would. Its interface texts are in Portuguese, in one dictionary, `messages.pt-BR.ts`, as P146 item 14 says.
+14. **Private for now.** The package is `private: true`. It is not packed or published, and it is not in the lockstep of
+    `scripts/version-lockstep.mjs`; the version of `package.json` is that of `@iatec/nephos`. The pipeline builds and tests it.
+15. **A new component and a new block bring their wrappers.** Every new component and every new block is a Web Component and is delivered in
+    the same pull request with its Angular directive and its React component, written by the two generators and committed. The pipeline
+    fails when either differs from the output (`generate:check`), and `npm run test:react` fails when a property or an event of an
+    element is missing from its wrapper, when the two packages cover different elements, when the elements that draw links from data
+    differ, and when a form control of the Angular table has an event the wrapper does not bind.
+16. **The rules of the repository.** `AGENTS.md` lists `packages/react/`, `packages/react/scripts/` and `apps/react-poc/` among the places
+    the agent may write, and `packages/react/src/elements/` among those it never writes. `npm run test:naming` and the language proof
+    read `packages/react` and `apps/react-poc`; the naming proof reads `.tsx` files since this decision, with its self-test case.
+**The generator of the Lit team.** `@lit-labs/gen-wrapper-react` (0.3.5, with `@lit-labs/cli` 0.6.6) was run on `packages/web-components` on
+03/12/2026 and is not the source of the wrappers. It runs only with a `tsconfig` that emits JavaScript: the analyzer asks the compiler for the
+`.js` of each source, and `tsconfig.build.json` has `emitDeclarationOnly`, which gives "Could not determine output filename". With such a
+`tsconfig` it wrote 71 files, and none of them is usable:
+- `tagName: 'undefined'` in all 71. The components register with `customElements.define(TAG, Class)` after `customElements.get(TAG)`, and
+  the analyzer reads only `@customElement('literal')` and `customElements.define('literal', Class)`.
+- `events: {}` in all 71. The analyzer takes events from `@fires` in the JSDoc, and the components have none: they fire with
+  `dispatchEvent(new CustomEvent(...))`. No `nph-` event and no native event (`input`, `change`) reaches a prop, and React 19 binds neither
+  `onInput` nor `onChange` on a custom element.
+- The import is `@iatec/nephos/dist/nph-tabs/nph-tabs.js`, a path the `exports` of the package does not allow (`@iatec/nephos/nph-tabs` is).
+- It has no filter for the event of a child (`ownEvents`), no table of the elements and no test.
+Using it would mean a `@fires` on each of the 70 components, a literal tag in each one, and a script that rewrites every file it writes, which is
+the generator this package has already, with a second tool in front of it. It generates the same call, `createComponent` of `@lit/react`, which is
+the part the package takes from the Lit team. To revisit when the analyzer reads `TAG` constants and `dispatchEvent`, run, from a folder with the
+two packages installed and a `tsconfig` that extends `tsconfig.build.json` with `emitDeclarationOnly: false`:
+`npx lit labs gen --framework=react --package=<that tsconfig> --out=<folder>`, and count the files with `tagName: 'undefined'`.
+**Fidelity.** The generated wrapper of an element has no code of the Angular package: `packages/react/scripts/lib/read.mjs` reads the
+manifest and the source by itself, so a change to one generator cannot break the other.
+**Reason.** `@lit/react` is the way the Lit team gives React a custom element, so the package keeps one maintained behavior for
+properties and events and writes only what is ours: which elements, which events and which details. Generating it from the manifest
+and the source keeps one source of truth per element, as P146 does, and a new element reaches React and Angular from the same change.
+**Out of scope.** Publishing the package, the version script and the pipeline of publication. `nph-alert-dialog` (P146 item 13 holds).
+Server-side rendering and hydration. React 18 and earlier. An integration with a form library. A Vue package. The command palette,
+the breadcrumb and the rich text editor in the proof app.
+**Status.** Brought by `DSA-168` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 

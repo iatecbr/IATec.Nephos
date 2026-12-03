@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=b53c622c5992968766bf53a17cbf62c6bdbde0b0525d2167fa4e496b15d3aa8e | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=1b1a76fd538597d90b47fc53424b6f2234b9bc9c81c792a112ff8eadec2c57af | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -344,6 +344,29 @@ import '@iatec/nephos/nph-togglebutton';
 ```
 
 ## React
+
+**Wrappers tipados (`@iatec/nephos-react`).** O repositório tem um pacote React, `packages/react` (P147), que envolve cada elemento com
+`@lit/react`: as props são tipadas a partir do componente, e um evento `nph-` é uma prop (`nph-tab-change` é `onNphTabChange`). Cada elemento
+tem o seu entry point, um evento nativo como `input` ou `change` também é uma prop (`onInput`, `onChange`), e os hooks `useNphCompact()` e `useNphAtLeast('md')` leem a viewport.
+O pacote é privado e ainda não é publicado; até lá, use a tag como abaixo.
+
+```tsx
+import { NphTabs } from '@iatec/nephos-react/nph-tabs';
+import { useNphCompact } from '@iatec/nephos-react';
+
+export function Example() {
+  const compact = useNphCompact();
+  return (
+    <>
+      <NphTabs onNphTabChange={(event) => console.log(event.detail)} />
+      {compact ? <small>compact</small> : null}
+    </>
+  );
+}
+```
+
+O resto desta seção é o caminho sem o pacote.
+
 
 O React 19 suporta custom elements: use a tag diretamente, e uma propriedade que seja
 string, número ou booleano é passada ao elemento. Importar o componente uma vez, por
