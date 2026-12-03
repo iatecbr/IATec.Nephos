@@ -696,7 +696,13 @@
     "components-nph-empty-and-loading-states-validation--loading": "Cargando",
     "components-nph-empty-and-loading-states-validation--empty-states": "Estados vacíos",
     "components-nph-empty-and-loading-states-validation--error-state": "Error",
-    "components-nph-empty-and-loading-states-validation--required-examples": "Ejemplos obligatorios"
+    "components-nph-empty-and-loading-states-validation--required-examples": "Ejemplos obligatorios",
+    "components-nph-filter-bar-validation": "Validación",
+    "components-nph-filter-bar-validation--variants": "Variantes",
+    "components-nph-filter-bar-validation--narrow-screen": "Pantalla estrecha",
+    "components-nph-filter-bar-validation--side-panel": "Panel lateral",
+    "components-nph-filter-bar-validation--side-panel-frame": "Marco del panel lateral",
+    "components-nph-filter-bar-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9083,7 +9089,12 @@
       "components-nph-empty-and-loading-states-validation--loading": "Cargando con forma conocida muestra líneas de skeleton estáticas; con forma desconocida muestra un spinner mediano con el texto de espera al lado. Modo claro y oscuro.",
       "components-nph-empty-and-loading-states-validation--empty-states": "Vacío total muestra solo la pieza de vacío; sin resultados añade Limpiar filtros, un botón secundario con contorno junto a la pieza de vacío, como hermano.",
       "components-nph-empty-and-loading-states-validation--error-state": "El error es una notificación en línea con Intentar de nuevo: en una línea en un contenedor ancho, apilado en un contenedor de 320 px, por debajo del punto de quiebre de 768 px.",
-      "components-nph-empty-and-loading-states-validation--required-examples": "Los dos ejemplos obligatorios: una lista que no carga, con y sin el encabezado de la tabla, mostrando el error con Intentar de nuevo; y una lista que no encuentra nada para el filtro, mostrando sin resultados con Limpiar filtros."
+      "components-nph-empty-and-loading-states-validation--required-examples": "Los dos ejemplos obligatorios: una lista que no carga, con y sin el encabezado de la tabla, mostrando el error con Intentar de nuevo; y una lista que no encuentra nada para el filtro, mostrando sin resultados con Limpiar filtros.",
+      "components-nph-filter-bar-validation--variants": "Las variantes del conjunto en ventana ancha: panel cerrado o megamenú, con y sin la franja de filtros aplicados. Modo claro y oscuro.",
+      "components-nph-filter-bar-validation--narrow-screen": "En 320, 375, 640 y 768 px la búsqueda y Filtrar comparten una línea, con el conteo en la etiqueta de Filtrar; Filtrar baja a una línea nueva cuando no hay espacio.",
+      "components-nph-filter-bar-validation--side-panel": "Por debajo de 768 px el panel es lateral, a la derecha, sobre la lista, con el velo: la pantalla completa en 320 y 375 px, y el ancho del diálogo en 640 px. Modo claro y oscuro.",
+      "components-nph-filter-bar-validation--side-panel-frame": "La barra con el panel lateral abierto, en el esquema del argumento scheme. Es lo que cargan los marcos de la historia Panel lateral.",
+      "components-nph-filter-bar-validation--required-examples": "Los dos ejemplos obligatorios: la barra en reposo con la franja de filtros aplicados, y el megamenú abierto con Estado, Firmante y Plazo."
     }
   },
   "multiComboboxDocs": {
@@ -18519,5 +18530,53 @@
     "errorCaption": "Una lista de documentos no carga: el error con Intentar de nuevo.",
     "errorTableCaption": "El mismo fallo con el encabezado de la tabla mantenido por la página.",
     "noResultsCaption": "Una lista fuera de la tabla no encuentra nada para el filtro: sin resultados con Limpiar filtros."
+  },
+  "filterBarValidation": {
+    "label": "Filtrar documentos",
+    "searchLabel": "Buscar documentos",
+    "placeholder": "Buscar documento, firmante o ID",
+    "filterLabel": "Filtrar",
+    "panelTitle": "Filtros",
+    "panelDescription": "Refina la lista de documentos.",
+    "closeLabel": "Cerrar filtros",
+    "clearLabel": "Limpiar filtros",
+    "cancelLabel": "Cancelar",
+    "applyLabel": "Aplicar",
+    "appliedLabel": "Filtros aplicados",
+    "removeLabel": "Quitar filtro",
+    "removedText": "Filtro {text} quitado",
+    "clearedText": "Se limpiaron todos los filtros",
+    "resultText": "12 documentos",
+    "groupStatus": "Estado",
+    "statusSigned": "Firmado",
+    "statusRefused": "Rechazado",
+    "statusPending": "Pendiente",
+    "groupSigner": "Firmante",
+    "signerPlaceholder": "Elige un firmante",
+    "signers": [
+      "Ana Souza",
+      "Bruno Lima",
+      "Carla Mendes",
+      "Daniel Rocha",
+      "Elisa Prado",
+      "Fábio Nunes"
+    ],
+    "groupDeadline": "Plazo",
+    "deadlines": [
+      "Cualquiera",
+      "Hoy",
+      "Esta semana",
+      "Este mes"
+    ],
+    "onlyWaiting": "Solo esperando tu acción",
+    "applied": [
+      "Estado: Firmado",
+      "Estado: Rechazado"
+    ],
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "sidePanelCaption": "El ancho del panel es el del diálogo, como máximo la pantalla completa; Cancelar es un botón secundario con contorno en el panel lateral.",
+    "recommendedCaption": "Una lista de documentos con la búsqueda, Filtrar y la franja con dos filtros aplicados.",
+    "alternativeCaption": "La misma barra con el megamenú abierto: Estado, Firmante y Plazo."
   }
 }

@@ -203,7 +203,7 @@ relations:
   combines_with: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip, nph-separator, nph-dropdown-menu]
   parents: ["the area it controls: table, list or editor"]
   children: [nph-checkbox, nph-input, nph-button, nph-toggle-group, nph-split-button, nph-chip, nph-separator]
-  complements_block: []
+  complements_block: [filter-bar]
   appears_in: []
 anti_patterns:
   - "Two main actions."
@@ -335,7 +335,7 @@ sits over the content, near the selection, or pinned to the foot of the area.
 **What is the child:** the pieces above, as direct children, in the default slot (the start),
 `center`, `end` and, in the bulk bar, `checkbox`.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `filter-bar`, for the search and Filter line (type page) and the strip of applied filters (type applied-filters).
 
 **Appears in layouts:** none yet.
 

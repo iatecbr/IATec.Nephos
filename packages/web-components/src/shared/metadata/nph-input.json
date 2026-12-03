@@ -290,7 +290,9 @@
     "children": [
       "nph-icon"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "filter-bar"
+    ],
     "appears_in": []
   },
   "anti_patterns": [
