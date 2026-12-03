@@ -685,7 +685,13 @@
     "components-nph-tree-table-validation--footer": "Footer",
     "components-nph-tree-table-validation--invalid-input": "Invalid input",
     "components-nph-tree-table-validation--examples": "Examples",
-    "components-nph-tree-table-validation--brands": "Brands"
+    "components-nph-tree-table-validation--brands": "Brands",
+    "components-nph-page-header-validation": "Validation",
+    "components-nph-page-header-validation--side-by-side": "Side by side",
+    "components-nph-page-header-validation--stacked": "Stacked",
+    "components-nph-page-header-validation--item-header": "Item header",
+    "components-nph-page-header-validation--long-title": "Long title",
+    "components-nph-page-header-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9063,7 +9069,12 @@
       "components-nph-tree-table-validation--footer": "The footer counts only the rows of the first level, and a single page draws no footer.",
       "components-nph-tree-table-validation--invalid-input": "Invalid input: a fourth level is left out; a row that opens with no toggleLabel is left out; an error row with no texts draws empty and warns. Each one with its message in development.",
       "components-nph-tree-table-validation--examples": "The three required examples, each in light and dark mode: units by region with a partial parent, selected rows, a branch that loads and a branch that failed; a search with no result; and the first load of the table.",
-      "components-nph-tree-table-validation--brands": "The seven brands in light and dark: the focus, the selected rows and the error row follow the brand."
+      "components-nph-tree-table-validation--brands": "The seven brands in light and dark: the focus, the selected rows and the error row follow the brand.",
+      "components-nph-page-header-validation--side-by-side": "The twelve variants of the set at a wide container: two sizes by three kinds of actions, with the title taking the width and the actions at the end.",
+      "components-nph-page-header-validation--stacked": "In a 320 px container, below the 768 px breakpoint, the actions go under the title, at the start, and nothing leaves the frame.",
+      "components-nph-page-header-validation--item-header": "The subtitle sits under the title and the status badge at the end of the title column, in both sizes, side by side and stacked.",
+      "components-nph-page-header-validation--long-title": "A long title wraps with no truncation, and the status stays on its first line, in a wide and in a narrow container.",
+      "components-nph-page-header-validation--required-examples": "The three required examples: title only, title with two actions, and the More actions trigger with its menu open."
     }
   },
   "multiComboboxDocs": {
@@ -18463,5 +18474,23 @@
       "Carla Dias",
       "Diego Rocha"
     ]
+  },
+  "pageHeaderValidation": {
+    "title": "Page title",
+    "subtitle": "Supporting text about the page",
+    "status": "Draft",
+    "secondary": "Cancel",
+    "primary": "Save draft",
+    "more": "More actions",
+    "menuFirst": "Duplicate",
+    "menuSecond": "Export",
+    "longTitle": "Quarterly report of the signed documents of every department and every regional office, with the pending signatures",
+    "homeTitle": "Home",
+    "sendTitle": "Send document",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "homeCaption": "Title with no actions, as the Home screen.",
+    "sendCaption": "Title with two actions, as the Send document screen.",
+    "menuCaption": "Title with More actions and the menu open."
   }
 }

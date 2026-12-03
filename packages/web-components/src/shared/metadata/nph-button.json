@@ -383,7 +383,9 @@
       "nph-spinner",
       "nph-tooltip"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "page-header"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

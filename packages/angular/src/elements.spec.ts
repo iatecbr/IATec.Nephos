@@ -41,6 +41,7 @@ import { NphMultiComboboxDirective } from '../nph-multi-combobox/nph-multi-combo
 import { NphNavigationMenuDirective } from '../nph-navigation-menu/nph-navigation-menu.directive';
 import { NphNotificationDirective } from '../nph-notification/nph-notification.directive';
 import { NphOptionDirective } from '../nph-option/nph-option.directive';
+import { NphPageHeaderDirective } from '../nph-page-header/nph-page-header.directive';
 import { NphPaginationDirective } from '../nph-pagination/nph-pagination.directive';
 import { NphPopconfirmDirective } from '../nph-popconfirm/nph-popconfirm.directive';
 import { NphPopoverDirective } from '../nph-popover/nph-popover.directive';
@@ -373,6 +374,14 @@ class NphOptionHost {
 }
 
 @Component({
+  imports: [NphPageHeaderDirective],
+  template: `<nph-page-header [size]="undefined" />`,
+})
+class NphPageHeaderHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphPaginationDirective],
   template: `<nph-pagination [type]="undefined" [page]="undefined" [pageCount]="undefined" [totalItems]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [goToPage]="undefined" [label]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [goToLabel]="undefined" (nphPageChange)="record($event)" />`,
 })
@@ -674,6 +683,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-navigation-menu', NphNavigationMenuHost, NphNavigationMenuDirective],
   ['nph-notification', NphNotificationHost, NphNotificationDirective],
   ['nph-option', NphOptionHost, NphOptionDirective],
+  ['nph-page-header', NphPageHeaderHost, NphPageHeaderDirective],
   ['nph-pagination', NphPaginationHost, NphPaginationDirective],
   ['nph-popconfirm', NphPopconfirmHost, NphPopconfirmDirective],
   ['nph-popover', NphPopoverHost, NphPopoverDirective],
