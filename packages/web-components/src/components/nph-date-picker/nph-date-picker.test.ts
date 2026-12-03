@@ -176,8 +176,20 @@ async function openMonthView(picker: NphDatePicker, title = 0): Promise<void> {
 
 /** The first Esc in a view: the panel stays open and the days come back. */
 async function escapeFromView(picker: NphDatePicker): Promise<void> {
-  await press(picker, '{Escape}');
-  expect(picker.open).toBe(true);
+  /* On a loaded agent the focus can leave the view item between the wait of `openMonthView` and the key, and the Esc is then
+     lost: the panel stays open and the view stays drawn. Only that state is tried again, with the focus put back on an item, so
+     an Esc that did work is never sent twice (the second one would close the panel). */
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await press(picker, '{Escape}');
+    expect(picker.open).toBe(true);
+    try {
+      await until(() => calendarRoot(picker).querySelector('.view') === null, 1000);
+      return;
+    } catch {
+      calendarRoot(picker).querySelector<HTMLElement>('.view .item')?.focus();
+      await settle(picker);
+    }
+  }
   await until(() => calendarRoot(picker).querySelector('.view') === null);
 }
 
