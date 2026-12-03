@@ -5540,6 +5540,10 @@
         "Fired before the dialog closes when the person asks, with Esc, the close button or, with close-on-backdrop, a click on the veil (detail.source). It bubbles, crosses the shadow root and can be canceled to keep the dialog open."
       ],
       [
+        "nph-open-change",
+        "Fired once per change of open, after the transition has finished: open true after the entry, open false after the exit, also when open changes from code. detail is { open, source }: source is the origin of the nph-close that asked to close, or none when the code changed open. It bubbles, crosses the shadow root and cannot be canceled; the cancelable moment is nph-close. A close that interrupts the entry fires no open true; the exit still fires open false."
+      ],
+      [
         "requestClose",
         "requestClose(source) asks the dialog to close as Esc does, for a piece that mounts it: the sources are escape, close-button, backdrop, open-key and command-run. It fires nph-close and closes unless it is canceled."
       ]

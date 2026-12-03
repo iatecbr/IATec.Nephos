@@ -5540,6 +5540,10 @@
         "Disparado antes de o diálogo fechar quando a pessoa pede, com o Esc, o botão de fechar ou, com close-on-backdrop, o clique no véu (detail.source). Sobe na árvore, atravessa o shadow root e pode ser cancelado para manter o diálogo aberto."
       ],
       [
+        "nph-open-change",
+        "Disparado uma vez a cada mudança de open, depois que a transição terminou: open true após a entrada, open false após a saída, também quando open muda pelo código. O detail é { open, source }: source é a origem do nph-close que pediu o fechamento, ou none quando o código mudou open. Sobe na árvore, atravessa o shadow root e não pode ser cancelado; o momento cancelável é o nph-close. Um fechamento que interrompe a entrada não dispara open true; a saída ainda dispara open false."
+      ],
+      [
         "requestClose",
         "requestClose(source) pede ao diálogo que feche como o Esc faz, para a peça que o monta: as origens são escape, close-button, backdrop, open-key e command-run. Dispara nph-close e fecha, a menos que seja cancelado."
       ]

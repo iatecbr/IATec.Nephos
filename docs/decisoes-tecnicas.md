@@ -103,6 +103,7 @@ P62.4 subsection for the detail).
 | **P145** | The behaviors package `@iatec/nephos-behaviors`, private and bundled into `@iatec/nephos` (extends P03 and P144) | 30/11/2026 | Medium. Every migrated component imports it, and changing the three layers, the names or the rule that a migration is identical later requires redoing every consumer | Agreed by Helielton on 30/11/2026. Reviewed in the pull request that brings it |
 | **P146** | The Angular package `@iatec/nephos-angular`, the proof app and the rules that allow them (amends P144 items 1 and 9; extends P75 and P145) | 01/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the form of the configuration or the routing principle after the first application uses them requires redoing every consumer | Brought by `DSA-141`. Reviewed in the pull request that brings it |
 | **P147** | The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146) | 03/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-168`. Reviewed in the pull request that brings it |
+| **P148** | `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87) | 03/12/2026 | Low. It only adds API: no look, token, variant or state changes. Renaming the event or changing its detail after a consumer listens to it requires changing the consumer | Brought by `DSA-142`. Reviewed in the pull request that brings it |
 | **P149** | `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68) | 03/12/2026 | Medium. Every consumer of the button writes its text; the property stays for one release candidate so a consumer moves at its own pace, and removing it later breaks the consumer that did not move | Brought by `DSA-166`. Reviewed in the pull request that brings it |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
@@ -11325,6 +11326,34 @@ and the source keeps one source of truth per element, as P146 does, and a new el
 Server-side rendering and hydration. React 18 and earlier. An integration with a form library. A Vue package. The command palette,
 the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-168` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+## P148 — `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87)
+**Technical conflict.** `nph-dialog` has only `nph-close`, which fires before the dialog closes and can be canceled. Nothing says that the entry or the exit
+has finished, so whoever opens the dialog from code and has to remove the element, return a promise or restore the focus after the exit must guess the
+duration of the animation. The Angular `NphDialogController` reads `--nph-motion-exit-duration`, a value copied out of the component. Only the component
+knows when its transition ended, so this is API of the component (item B-03 of `docs/validation/angular-rc2/triage.md`).
+**Decision.** Brought by task `DSA-142` on 03/12/2026. The shape was decided by Helielton, a code owner, on 02/12/2026
+(`docs/operacao/evidencias/DSA-142/decision-two-events-2026-12-02.md`); the documentation was accepted by Indiane on 03/12/2026
+(`docs/operacao/evidencias/DSA-142/figma-docs-accepted-2026-12-03.md`).
+1. **One event.** `nph-open-change`, with `detail { open: boolean, source }`. It follows the `nph-<noun>` pattern of `nph-change` and `nph-close`. The two
+   events with the names of Ionic were considered and not built: one event is one surface in the sheet and in the manifest, and the `toggle` event of the
+   native dialog and popover also carries the new state.
+2. **When it fires.** Once per change of `open`, after the transition has finished: `open: true` after `motion/enter-duration` and `open: false` after
+   `motion/exit-duration`, both `motion/reduced-duration` with reduced motion. The duration is read from the computed style of the window, so the event
+   follows the CSS and no value is copied. It also fires when `open` changes from code, and never twice for the same change. Setting `open` to the value it
+   has fires nothing.
+3. **`source`.** `escape`, `close-button`, `backdrop`, `open-key` or `command-run` when the exit follows an `nph-close` that was not canceled (the origin of
+   that event), and `none` when the code changed `open` and for every entry.
+4. **Not cancelable.** It bubbles and crosses the shadow root. The cancelable moment stays `nph-close`.
+5. **Order.** For an exit asked by the person, `nph-close` comes first and `nph-open-change` after the exit. `open: false` is said last: the window has left
+   the top layer, the page is released and the focus has gone back to the element that had it.
+6. **Interrupted transitions.** A close that comes before the entry finished fires no `open: true`; its exit still fires `open: false`. Opened again
+   during the exit, the dialog stays open and the exit says nothing; the entry is announced if it has not been yet. A dialog removed from the page while open
+   or during its exit fires `open: false` once. A dialog the browser refused to show, or an invalid one, fires nothing.
+**Reason.** The consumer needs one signal for "the transition ended", and the controller of the Angular package can build `onDidPresent` and `onDidDismiss` on
+it with a check of `open`.
+**Out of scope.** The event in another piece (the dropdown menu, the tooltip, the navigation menu: other tasks of B-03), the `[(open)]` binding of Angular, a
+change to `nph-close`, to `requestClose` or to the focus, and moving the Angular controller to the event.
+**Status.** Brought by `DSA-142` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ## P149 — `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68)
 **Technical conflict.** P68 gave `nph-button` no slot and its text in the `text` property, because the button drew its own text inside its root to
 name itself. The proof of DSA-166 (`docs/operacao/evidencias/DSA-166/slot-name-proof-2026-12-02.md`) read in Chromium that the name of a native

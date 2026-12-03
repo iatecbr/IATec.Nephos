@@ -223,7 +223,7 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     tag: 'nph-dialog',
     Component: NphDialog,
     inputs: ['heading' as const satisfies keyof ComponentProps<typeof NphDialog>, 'description' as const satisfies keyof ComponentProps<typeof NphDialog>, 'size' as const satisfies keyof ComponentProps<typeof NphDialog>, 'status' as const satisfies keyof ComponentProps<typeof NphDialog>, 'actions' as const satisfies keyof ComponentProps<typeof NphDialog>, 'hideClose' as const satisfies keyof ComponentProps<typeof NphDialog>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphDialog>, 'headerSeparator' as const satisfies keyof ComponentProps<typeof NphDialog>, 'footerSeparator' as const satisfies keyof ComponentProps<typeof NphDialog>, 'hideHeading' as const satisfies keyof ComponentProps<typeof NphDialog>, 'noPadding' as const satisfies keyof ComponentProps<typeof NphDialog>, 'closeOnBackdrop' as const satisfies keyof ComponentProps<typeof NphDialog>, 'topOffset' as const satisfies keyof ComponentProps<typeof NphDialog>, 'open' as const satisfies keyof ComponentProps<typeof NphDialog>],
-    events: [{ prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'nph-close' }],
+    events: [{ prop: 'onNphOpenChange' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'nph-open-change' }, { prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'nph-close' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'input' }],
   },
   {
