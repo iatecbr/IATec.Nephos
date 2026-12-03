@@ -267,7 +267,7 @@ relations:
   combines_with: [nph-icon, nph-spinner, nph-tooltip, nph-input, nph-field]
   parents: ["form", "action bar", "dialog footer"]
   children: [nph-icon, nph-spinner, nph-tooltip]
-  complements_block: [page-header, empty-and-loading-states]
+  complements_block: [page-header, empty-and-loading-states, filter-bar]
   appears_in: []
 anti_patterns:
   - "Showing a field error on the button."
@@ -422,7 +422,7 @@ screen defines.
 **What is the child:** `nph-icon`, through `icon-start` and `icon-end`, `nph-spinner`, in
 `loading`, and, in the icon-only button, `nph-tooltip`, with the `label`. Its only slot is the default one, which takes the text (P149).
 
-**Which block this piece complements:** `page-header`, for the actions of the page (optional), and `empty-and-loading-states`, for Clear filters next to the empty piece (optional).
+**Which block this piece complements:** `page-header`, for the actions of the page (optional), `empty-and-loading-states`, for Clear filters next to the empty piece (optional), and `filter-bar`, for Filter, Clear filters, Cancel, Apply and the close of the side panel.
 
 **Appears in layouts:** none yet.
 

@@ -30,6 +30,7 @@ import { NphEmptyAndLoadingStatesDirective } from '../nph-empty-and-loading-stat
 import { NphFieldDirective } from '../nph-field/nph-field.directive';
 import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.directive';
 import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
+import { NphFilterBarDirective } from '../nph-filter-bar/nph-filter-bar.directive';
 import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
 import { NphIconDirective } from '../nph-icon/nph-icon.directive';
 import { NphImageDirective } from '../nph-image/nph-image.directive';
@@ -283,6 +284,14 @@ class NphFileUploadHost {
   template: `<nph-file-upload-item [name]="undefined" [status]="undefined" [kind]="undefined" [format]="undefined" [bytes]="undefined" [progress]="undefined" [reason]="undefined" [href]="undefined" [thumbnail]="undefined" [size]="undefined" [disabled]="undefined" [fileId]="undefined" [uploadingText]="undefined" [sentText]="undefined" [doneText]="undefined" [retryText]="undefined" [removeLabel]="undefined" [cancelLabel]="undefined" (nphFileUploadRemove)="record($event)" (nphFileUploadRetry)="record($event)" />`,
 })
 class NphFileUploadItemHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphFilterBarDirective],
+  template: `<nph-filter-bar [label]="undefined" [searchLabel]="undefined" [placeholder]="undefined" [value]="undefined" [filterLabel]="undefined" [count]="undefined" [open]="undefined" [panelTitle]="undefined" [panelDescription]="undefined" [closeLabel]="undefined" [clearLabel]="undefined" [cancelLabel]="undefined" [applyLabel]="undefined" [appliedLabel]="undefined" [removeLabel]="undefined" [removedText]="undefined" [clearedText]="undefined" [resultText]="undefined" [filters]="undefined" (nphFilterOpenChange)="record($event)" (nphFilterCancel)="record($event)" (nphFilterApply)="record($event)" (nphFilterSearch)="record($event)" (nphFilterRemove)="record($event)" (nphFilterClear)="record($event)" />`,
+})
+class NphFilterBarHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -681,6 +690,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-field', NphFieldHost, NphFieldDirective],
   ['nph-file-upload', NphFileUploadHost, NphFileUploadDirective],
   ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemDirective],
+  ['nph-filter-bar', NphFilterBarHost, NphFilterBarDirective],
   ['nph-hover-card', NphHoverCardHost, NphHoverCardDirective],
   ['nph-icon', NphIconHost, NphIconDirective],
   ['nph-image', NphImageHost, NphImageDirective],

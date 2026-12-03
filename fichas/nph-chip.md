@@ -267,7 +267,7 @@ relations:
   combines_with: [nph-icon, nph-avatar, nph-tooltip, nph-button, nph-badge]
   parents: [nph-toolbar, nph-field]
   children: [nph-icon, nph-avatar, nph-tooltip]
-  complements_block: []
+  complements_block: [filter-bar]
   appears_in: []
 anti_patterns:
   - "Using a chip for a system status with no action: use nph-badge."
@@ -403,7 +403,7 @@ yet.
 
 **What is the child:** `nph-icon`, `nph-avatar` and `nph-tooltip`.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `filter-bar`, for the removable chip of each applied filter.
 
 **Appears in layouts:** none yet.
 

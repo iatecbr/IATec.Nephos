@@ -307,7 +307,9 @@
       "nph-avatar",
       "nph-tooltip"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "filter-bar"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

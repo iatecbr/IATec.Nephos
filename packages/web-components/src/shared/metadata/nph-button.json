@@ -385,7 +385,8 @@
     ],
     "complements_block": [
       "page-header",
-      "empty-and-loading-states"
+      "empty-and-loading-states",
+      "filter-bar"
     ],
     "appears_in": []
   },
