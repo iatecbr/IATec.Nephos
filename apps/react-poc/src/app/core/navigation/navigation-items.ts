@@ -1,0 +1,16 @@
+import type { Messages } from '../messages/messages';
+
+/** One page of the main menu. `icon` is a core name of `nph-icon`. */
+export interface NavigationItem {
+  readonly id: 'dashboard' | 'orders' | 'settings';
+  readonly path: string;
+  readonly icon: string;
+  readonly label: (messages: Messages) => string;
+}
+
+/** The pages of the application, in the order of the menu. */
+export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
+  { id: 'dashboard', path: '/dashboard', icon: 'grid-2', label: (messages) => messages.navigation.dashboard },
+  { id: 'orders', path: '/orders', icon: 'clipboard', label: (messages) => messages.navigation.orders },
+  { id: 'settings', path: '/settings', icon: 'gear', label: (messages) => messages.navigation.settings },
+];

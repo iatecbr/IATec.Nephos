@@ -36,6 +36,7 @@ Thumbs.db
 
 # The README of the Angular package is its own (P146); the other packages copy the root one at pack time
 !/packages/angular/README.md
+!/packages/react/README.md
 # Cache and intermediate output of the Angular CLI
 .angular
 out-tsc

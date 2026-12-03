@@ -342,6 +342,29 @@ import '@iatec/nephos/nph-togglebutton';
 
 ## React
 
+**Typed wrappers (`@iatec/nephos-react`).** The repository has a React package, `packages/react` (P147), that wraps each element with
+`@lit/react`: props are typed from the component, and an `nph-` event is a prop (`nph-tab-change` is `onNphTabChange`). Each element has its
+own entry point, a native event such as `input` or `change` is a prop too (`onInput`, `onChange`), and the hooks `useNphCompact()` and `useNphAtLeast('md')` read the viewport.
+The package is private and is not published yet; until it is, use the tag as below.
+
+```tsx
+import { NphTabs } from '@iatec/nephos-react/nph-tabs';
+import { useNphCompact } from '@iatec/nephos-react';
+
+export function Example() {
+  const compact = useNphCompact();
+  return (
+    <>
+      <NphTabs onNphTabChange={(event) => console.log(event.detail)} />
+      {compact ? <small>compact</small> : null}
+    </>
+  );
+}
+```
+
+The rest of this section is the way in with no package.
+
+
 React 19 supports custom elements: use the tag directly, and a property that is a
 string, number or boolean is passed to the element. Importing the component once,
 for example in `src/main.tsx`, registers it.

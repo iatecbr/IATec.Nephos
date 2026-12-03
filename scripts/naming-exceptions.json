@@ -296,5 +296,103 @@
       "financeiro",
       "sistemas"
     ]
+  },
+  {
+    "file": "apps/react-poc/src/app/core/messages/messages.pt-BR.ts",
+    "class": "ui-text",
+    "names": [
+      "Abrir",
+      "Aparência",
+      "Aplicar",
+      "Apresentação",
+      "Atalhos",
+      "Cancelado",
+      "Cancelar",
+      "Citação",
+      "Claro",
+      "Cliente",
+      "Concluído",
+      "Configurações",
+      "Conversão",
+      "Diferença",
+      "Diário",
+      "Editar",
+      "Educação",
+      "Enviado",
+      "Escuro",
+      "Fechar",
+      "Financeiro",
+      "Formatação",
+      "hoje",
+      "Hoje",
+      "indisponível",
+      "Início",
+      "Itálico",
+      "Limpar",
+      "Mais",
+      "Marca",
+      "Navegar",
+      "Negrito",
+      "Nome",
+      "Notificações",
+      "Nunca",
+      "Ontem",
+      "Painel",
+      "Parágrafo",
+      "Pedido",
+      "Pedidos",
+      "Pendente",
+      "Perfil",
+      "Personalizado",
+      "Sair",
+      "Salvar",
+      "selecionado",
+      "Sistemas",
+      "Situação",
+      "Sublinhado",
+      "Tachado",
+      "Telefone"
+    ]
+  },
+  {
+    "file": "apps/react-poc/src/app/core/messages/messages.pt-BR.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/react-poc/src/app/core/messages/messages.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/react-poc/src/app/features/settings/user-settings.model.ts",
+    "class": "token-schema",
+    "names": [
+      "educacao",
+      "financeiro",
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/react-poc/src/app/features/settings/settings-data.ts",
+    "class": "token-schema",
+    "names": [
+      "sistemas"
+    ]
+  },
+  {
+    "file": "apps/react-poc/index.html",
+    "class": "token-schema",
+    "names": [
+      "sistemas"
+    ]
   }
 ]

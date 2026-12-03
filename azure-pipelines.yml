@@ -157,6 +157,13 @@ stages:
               npm run pack:check -w @iatec/nephos-angular
             displayName: Build the Angular package and check it
             workingDirectory: $(Build.SourcesDirectory)
+          # The React wrappers (P147) follow the same rule as the directives above: the same manifest and the same source of the
+          # components, so a component that arrives with no `npm run generate:wrappers` fails here, in the build, and not only in the tests.
+          - bash: |
+              set -euo pipefail
+              npm run generate:check -w @iatec/nephos-react
+            displayName: Check the React wrappers
+            workingDirectory: $(Build.SourcesDirectory)
 
           # Version guard. On a tag build the tag must be `v<package.json version>`,
           # read from the package (`packages/web-components/package.json`): the root
@@ -379,6 +386,18 @@ stages:
               npm ls typescript
               (cd packages/angular && npx --no-install ng version)
             displayName: Angular package (build, test, pack)
+            workingDirectory: $(Build.SourcesDirectory)
+          # The React package (P147) is private and is not packed or published yet. Like the Angular
+          # one, it is generated from the manifest of build:lib and the source of the components, so the
+          # step fails when the committed wrappers differ from the output, and it runs in a real browser.
+          - bash: |
+              set -euo pipefail
+              npm run build:lib
+              npm run generate:check -w @iatec/nephos-react
+              npm run build:react
+              node scripts/in-private-netns.mjs npm run test:react
+              npm run build -w @iatec/nephos-react-poc
+            displayName: React package and proof app (build, test)
             workingDirectory: $(Build.SourcesDirectory)
 
           - task: CmdLine@2

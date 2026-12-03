@@ -4,7 +4,7 @@
  * comments, messages, test descriptions and documentation (amendment of 06/10/2026).
  *
  * Checks, in packages/, apps/, stories/, .storybook/ and scripts/ (and in a src/ at the root, which fails by itself):
- *   - every code identifier (.ts, .js, .mjs, .cjs), through the TypeScript AST;
+ *   - every code identifier (.ts, .tsx, .js, .mjs, .cjs), through the TypeScript AST;
  *   - every literal and regex literal without a space (technical value: id, key, state,
  *     path), including templates with ${...};
  *   - in markup (html``/svg`` template, .html, string with an attribute or a closing tag): component tag,
@@ -26,7 +26,7 @@
  *     Error, process output, fail/warn with text), every test description and the prose
  *     of the documentation. Each Portuguese word is a hit (roles comment, message, doc).
  *
- * Extension outside KNOWN_EXTENSIONS fails: a file of a new type (.tsx, .scss, .mdx,
+ * Extension outside KNOWN_EXTENSIONS fails: a file of a new type (.scss, .mdx,
  * .svg...) only gets in after this rule learns to read it, with a case in the self-test.
  * A file without an extension (LICENSE, script with #!) also fails. A hidden file counts by its
  * extension (.config.yaml fails); a hidden file without an extension (.gitkeep) is checked by name only.
@@ -99,7 +99,7 @@ const SKIPPED_DIRS = new Set([
   'packages/web-components/src/shared/metadata',
 ]);
 /** File types this rule can read. Any other type fails until the rule learns it. */
-const CODE_EXTENSIONS = new Set(['ts', 'js', 'mjs', 'cjs']);
+const CODE_EXTENSIONS = new Set(['ts', 'tsx', 'js', 'mjs', 'cjs']);
 /** `png` is an asset of the package (the `nph-empty` illustrations): only its name is read. */
 const KNOWN_EXTENSIONS = new Set([...CODE_EXTENSIONS, 'css', 'html', 'json', 'md', 'png']);
 /** Directories of the checker contract (V28, V30, V31): exempt only in scripts/fixtures/operations/. */
@@ -615,7 +615,7 @@ function scan(root = '.') {
 
     /* Code: a .ts/.js file, or a piece of code inside .html (<script> and on*). */
     const scanCode = (file, src, lineOffset = 0) => {
-      const kind = file.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
+      const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : file.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
       const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kind);
       const line = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 + lineOffset;
       const isDictionary = DICTIONARIES.has(file);

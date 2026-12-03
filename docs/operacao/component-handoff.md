@@ -59,11 +59,11 @@ when to use, required examples, do and do not, with the tokens of each part.
    through Claude.
 5. **Code.** `packages/web-components/src/components/nph-<name>/` — component, CSS, stories and test
    (P01, P02, P03).
-   **Angular.** The same pull request exposes the element to Angular: run
-   `npm run build:lib` and `npm run generate:angular`, and commit
-   `packages/angular/nph-<name>/` with the component. A form element also gets
-   its line in `packages/angular/scripts/form-controls.json`. Do not edit the
-   generated folder by hand (P146).
+   **Wrappers.** A component and a block are both delivered as a Web Component with its wrappers, in the same pull request. After
+   `npm run build:lib`, run `npm run generate:wrappers` (it runs `generate:angular` and `generate:react`), and commit what they write:
+   `packages/angular/nph-<name>/`, and `packages/react/src/elements/<name>/` with `packages/react/src/testing/elements-table.ts`.
+   A form element also gets its line in `packages/angular/scripts/form-controls.json`. Do not edit a generated folder or file by hand
+   (P146, P147).
 6. **Storybook.** Follow the rules below.
 7. **Sheet.** `fichas/nph-<name>.md`, from `fichas/_modelo.md`, filled in from
    the Figma documentation. The sheet may come before the code: the Figma
@@ -72,7 +72,8 @@ when to use, required examples, do and do not, with the tokens of each part.
 8. **Proof.** `npm run build:tokens`, `npm run test:tokens`, `npm test`,
    `npm run typecheck`, `npm run test:i18n`, `npm run test:naming`,
    `npm run test:operacao`, `npm run build-storybook`,
-   `npm run generate:check -w @iatec/nephos-angular`, `npm run test:angular`
+   `npm run generate:check -w @iatec/nephos-angular`, `npm run test:angular`,
+   `npm run generate:check -w @iatec/nephos-react`, `npm run test:react`
    and `git diff --check` exit 0.
 9. **Pull request** from a short branch off `origin/v/5.0.0` to `v/5.0.0`,
    title and description in Portuguese. Copilot reviews it, under the pull

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Generate the Angular and React wrappers",
+      "trigger": "Stop",
+      "description": "When a file of packages/web-components/src/components changed, build the library and run both wrapper generators, so the directives and the React components are never left behind.",
+      "action": {
+        "type": "command",
+        "command": "if git status --porcelain -- packages/web-components/src/components | grep -qE '\\.ts$'; then npm run generate:wrappers; fi",
+        "timeout": 600
+      }
+    }
+  ]
+}
