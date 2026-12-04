@@ -718,7 +718,13 @@
     "blocs-nph-action-result-validation--variants": "Variantes",
     "blocs-nph-action-result-validation--narrow": "Estreita",
     "blocs-nph-action-result-validation--containers": "Contêineres",
-    "blocs-nph-action-result-validation--required-examples": "Exemplos obrigatórios"
+    "blocs-nph-action-result-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-footer-action-bar-validation": "Validação",
+    "blocs-nph-footer-action-bar-validation--row": "Linha",
+    "blocs-nph-footer-action-bar-validation--stacked": "Empilhada",
+    "blocs-nph-footer-action-bar-validation--states": "Estados",
+    "blocs-nph-footer-action-bar-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Barra fixa"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9122,7 +9128,12 @@
       "blocs-nph-action-result-validation--variants": "As cinco variantes do conjunto: sucesso, aviso e erro, com ou sem a ordem da fila, nunca em um erro, com o ícone do tipo na cor do seu status. Modo claro e escuro.",
       "blocs-nph-action-result-validation--narrow": "Em um contêiner de 320 px o título do resultado quebra em várias linhas sem corte, e as duas ações se empilham na largura inteira com a principal no topo.",
       "blocs-nph-action-result-validation--containers": "Os três contêineres: uma região da página logo depois da ação, a página inteira e o modal, só para um erro ou um aviso que pede uma resposta.",
-      "blocs-nph-action-result-validation--required-examples": "Os três exemplos obrigatórios: documento enviado com a ordem, enviado com uma pendência com a ordem e documento não enviado. Modo claro e escuro."
+      "blocs-nph-action-result-validation--required-examples": "Os três exemplos obrigatórios: documento enviado com a ordem, enviado com uma pendência com a ordem e documento não enviado. Modo claro e escuro.",
+      "blocs-nph-footer-action-bar-validation--row": "As oito variantes do conjunto em linha: Voltar isolado ou agrupado, a ação principal como botão ou botão dividido, no fundo divider com a linha superior e no fundo card com o contorno suave. Modo claro e escuro.",
+      "blocs-nph-footer-action-bar-validation--stacked": "As mesmas oito variantes em uma barra de 320 px, abaixo da largura mínima da linha: cada botão na largura inteira da barra, a ação principal no topo, sem espaço elástico.",
+      "blocs-nph-footer-action-bar-validation--states": "Padrão, carregamento da ação principal com o anúncio, sempre habilitada com o aviso de validação acima da barra, erro de envio com Tentar de novo, o teto de três ações com um rótulo longo e Mais ações, e empilhada abaixo da largura mínima.",
+      "blocs-nph-footer-action-bar-validation--required-examples": "Os três exemplos obrigatórios: um passo de um fluxo com Voltar, a ação secundária e a ação principal; um formulário com Cancelar e a ação principal, agrupados; e um primeiro passo com Cancelar, Salvar rascunho e a ação principal, agrupados.",
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "A barra fica colada no fim do contêiner de rolagem da coluna de conteúdo enquanto o conteúdo passa por baixo, e o contêiner mantém o preenchimento de rolagem inferior da altura da barra para que um campo com foco nunca fique escondido."
     }
   },
   "multiComboboxDocs": {
@@ -18726,6 +18737,43 @@
     "exampleList": "A lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé.",
     "exampleShort": "Uma lista curta sem paginação.",
     "exampleNoResults": "Uma busca que não encontra nada, com Limpar filtro ao lado da peça vazia."
+  },
+  "footerActionBarValidation": {
+    "back": "Voltar",
+    "secondary": "Ver o convite",
+    "main": "Enviar para assinatura",
+    "mainGrouped": "Enviar para aprovação",
+    "cancel": "Cancelar",
+    "draft": "Salvar rascunho",
+    "more": "Mais ações",
+    "menuLabel": "Mais opções de envio",
+    "menuFirst": "Enviar depois",
+    "menuSecond": "Salvar como modelo",
+    "label": "Ações do passo",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "defaultCaption": "Padrão: Voltar, a ação secundária e a ação principal.",
+    "loadingCaption": "Carregando: o spinner no início da ação principal; o texto do anúncio vai para a região de status.",
+    "loadingStatus": "Enviando o documento",
+    "validationCaption": "Sempre habilitada, validação no clique: o aviso acima da barra, de responsabilidade do formulário.",
+    "validationHeading": "Preencha os campos obrigatórios",
+    "validationDescription": "O destinatário e o documento são obrigatórios para enviar.",
+    "errorCaption": "Erro de envio: um aviso persistente acima da barra, com Tentar de novo.",
+    "errorHeading": "O documento não foi enviado",
+    "errorDescription": "A conexão caiu. Seus dados foram salvos como rascunho.",
+    "retry": "Tentar de novo",
+    "closeLabel": "Fechar",
+    "ceilingCaption": "Teto de três ações com rótulo longo: duas ações e Mais ações; a ação secundária, Cancelar e Salvar rascunho vão para o menu.",
+    "longMain": "Continuar para os campos do segundo passo",
+    "stackedCaption": "Empilhada abaixo da largura mínima: largura inteira, a ação principal no topo.",
+    "stepCaption": "Um passo de um fluxo: Voltar, a ação secundária e a ação principal.",
+    "formCaption": "Um formulário: Cancelar e a ação principal, agrupados.",
+    "formMain": "Salvar modelo",
+    "firstStepCaption": "Um primeiro passo: Cancelar, Salvar rascunho e a ação principal, agrupados.",
+    "firstMain": "Continuar para os campos",
+    "fixedCaption": "Role a caixa: a barra fica no fim e o conteúdo passa por baixo.",
+    "fixedContent": "Conteúdo do passo. Role até o campo: a barra nunca o esconde.",
+    "fieldLabel": "Campo no fim do passo"
   },
   "actionResultValidation": {
     "description": "Contrato de prestação de serviços 2026-114",

@@ -718,7 +718,13 @@
     "blocs-nph-action-result-validation--variants": "Variantes",
     "blocs-nph-action-result-validation--narrow": "Estrecha",
     "blocs-nph-action-result-validation--containers": "Contenedores",
-    "blocs-nph-action-result-validation--required-examples": "Ejemplos obligatorios"
+    "blocs-nph-action-result-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-footer-action-bar-validation": "Validación",
+    "blocs-nph-footer-action-bar-validation--row": "Fila",
+    "blocs-nph-footer-action-bar-validation--stacked": "Apilada",
+    "blocs-nph-footer-action-bar-validation--states": "Estados",
+    "blocs-nph-footer-action-bar-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Barra fija"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9122,7 +9128,12 @@
       "blocs-nph-action-result-validation--variants": "Las cinco variantes del conjunto: éxito, aviso y error, con o sin el orden de la cola, nunca en un error, con el ícono del tipo en el color de su estado. Modo claro y oscuro.",
       "blocs-nph-action-result-validation--narrow": "En un contenedor de 320 px el título del resultado se divide en varias líneas sin corte, y las dos acciones se apilan al ancho completo con la principal arriba.",
       "blocs-nph-action-result-validation--containers": "Los tres contenedores: una región de la página justo después de la acción, la página completa y el modal, solo para un error o un aviso que pide una respuesta.",
-      "blocs-nph-action-result-validation--required-examples": "Los tres ejemplos obligatorios: documento enviado con el orden, enviado con una pendencia con el orden y documento no enviado. Modo claro y oscuro."
+      "blocs-nph-action-result-validation--required-examples": "Los tres ejemplos obligatorios: documento enviado con el orden, enviado con una pendencia con el orden y documento no enviado. Modo claro y oscuro.",
+      "blocs-nph-footer-action-bar-validation--row": "Las ocho variantes del conjunto en fila: Volver aislado o agrupado, la acción principal como botón o botón dividido, en el fondo divider con su línea superior y en el fondo card con su contorno suave. Modo claro y oscuro.",
+      "blocs-nph-footer-action-bar-validation--stacked": "Las mismas ocho variantes en una barra de 320 px, por debajo del ancho mínimo de la fila: cada botón al ancho completo de la barra, la acción principal arriba, sin espacio elástico.",
+      "blocs-nph-footer-action-bar-validation--states": "Predeterminado, carga de la acción principal con el anuncio, siempre habilitada con el aviso de validación sobre la barra, error de envío con Reintentar, el techo de tres acciones con una etiqueta larga y Más acciones, y apilada por debajo del ancho mínimo.",
+      "blocs-nph-footer-action-bar-validation--required-examples": "Los tres ejemplos obligatorios: un paso de un flujo con Volver, la acción secundaria y la acción principal; un formulario con Cancelar y la acción principal, agrupados; y un primer paso con Cancelar, Guardar borrador y la acción principal, agrupados.",
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "La barra queda pegada al final del contenedor de desplazamiento de la columna de contenido mientras el contenido pasa por debajo, y el contenedor mantiene el relleno de desplazamiento inferior con la altura de la barra para que un campo con foco nunca quede oculto."
     }
   },
   "multiComboboxDocs": {
@@ -18726,6 +18737,43 @@
     "exampleList": "La lista completa con búsqueda, filtro, columnas ordenables, acción de la fila y pie.",
     "exampleShort": "Una lista corta sin paginación.",
     "exampleNoResults": "Una búsqueda que no encuentra nada, con Limpiar filtro junto a la pieza vacía."
+  },
+  "footerActionBarValidation": {
+    "back": "Volver",
+    "secondary": "Ver la invitación",
+    "main": "Enviar para firma",
+    "mainGrouped": "Enviar para aprobación",
+    "cancel": "Cancelar",
+    "draft": "Guardar borrador",
+    "more": "Más acciones",
+    "menuLabel": "Más opciones de envío",
+    "menuFirst": "Enviar después",
+    "menuSecond": "Guardar como plantilla",
+    "label": "Acciones del paso",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "defaultCaption": "Predeterminado: Volver, la acción secundaria y la acción principal.",
+    "loadingCaption": "Cargando: el spinner al inicio de la acción principal; el texto del anuncio va a la región de estado.",
+    "loadingStatus": "Enviando el documento",
+    "validationCaption": "Siempre habilitada, validación al hacer clic: el aviso sobre la barra, a cargo del formulario.",
+    "validationHeading": "Complete los campos obligatorios",
+    "validationDescription": "El destinatario y el documento son obligatorios para enviar.",
+    "errorCaption": "Error de envío: un aviso persistente sobre la barra, con Reintentar.",
+    "errorHeading": "El documento no fue enviado",
+    "errorDescription": "Se cayó la conexión. Sus datos se guardaron como borrador.",
+    "retry": "Reintentar",
+    "closeLabel": "Cerrar",
+    "ceilingCaption": "Techo de tres acciones con etiqueta larga: dos acciones y Más acciones; la acción secundaria, Cancelar y Guardar borrador van al menú.",
+    "longMain": "Continuar a los campos del segundo paso",
+    "stackedCaption": "Apilada por debajo del ancho mínimo: ancho completo, la acción principal arriba.",
+    "stepCaption": "Un paso de un flujo: Volver, la acción secundaria y la acción principal.",
+    "formCaption": "Un formulario: Cancelar y la acción principal, agrupados.",
+    "formMain": "Guardar plantilla",
+    "firstStepCaption": "Un primer paso: Cancelar, Guardar borrador y la acción principal, agrupados.",
+    "firstMain": "Continuar a los campos",
+    "fixedCaption": "Desplace la caja: la barra queda al final y el contenido pasa por debajo.",
+    "fixedContent": "Contenido del paso. Desplácese hasta el campo: la barra nunca lo oculta.",
+    "fieldLabel": "Campo al final del paso"
   },
   "actionResultValidation": {
     "description": "Contrato de prestación de servicios 2026-114",
