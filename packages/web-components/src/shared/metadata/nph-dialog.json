@@ -303,7 +303,9 @@
       "nph-button",
       "nph-separator"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "action-result"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

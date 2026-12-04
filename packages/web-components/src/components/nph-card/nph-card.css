@@ -196,6 +196,20 @@
   color: var(--nph-card-icon-container-foreground);
 }
 
+/* A status tone: the solid icon in `status/<tone>` on `status/<tone>-surface`, with no border (DSA-167, DSA-44 D3). */
+:host([icon-tone='success']) .icon-box {
+  background: var(--nph-status-success-surface);
+  color: var(--nph-status-success);
+}
+:host([icon-tone='warning']) .icon-box {
+  background: var(--nph-status-warning-surface);
+  color: var(--nph-status-warning);
+}
+:host([icon-tone='error']) .icon-box {
+  background: var(--nph-status-error-surface);
+  color: var(--nph-status-error);
+}
+
 .icon-box nph-icon {
   inline-size: var(--nph-card-icon-size);
   block-size: var(--nph-card-icon-size);
@@ -244,6 +258,14 @@
   letter-spacing: var(--nph-text-heading-md-letter-spacing);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The wrapping title (DSA-167, Pend. 26): as many lines as it needs, never cut. */
+:host([wrap-heading]) .heading {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 :host([density='compact']) .heading {

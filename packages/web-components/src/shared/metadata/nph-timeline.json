@@ -323,7 +323,9 @@
       "nph-separator, nph-icon, nph-avatar, nph-button, nph-skeleton and nph-empty, drawn by the timeline",
       "nph-card, base or section, slotted by the consumer below the text of an item"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "action-result"
+    ],
     "appears_in": [
       "the progress of a request and its approval",
       "the activity history of a record",

@@ -13,6 +13,11 @@
  *   title is a heading of the collection or of the page), `description`. `icon` is the start icon, a core
  *   name of `nph-icon`, drawn in the tonal box. An avatar or an image at the start goes in the `leading`
  *   slot instead: one piece at a time;
+ * - `wrap-heading` (DSA-167, Pend. 26): the title wraps on as many lines as it needs and is never cut. Off by default: the
+ *   title keeps one line with an ellipsis. Reflects, because the internal CSS selects the title by it;
+ * - `icon-tone` (DSA-167): `default` (default), `success`, `warning` or `error`. With a status the start icon is solid, in
+ *   `status/<tone>` on the box `status/<tone>-surface`, with no border (DSA-44 D3). It changes only the `icon` of the
+ *   tonal box, never the piece of the `leading` slot. Reflects;
  * - `href` (the destination of the title link, `clickable` only), `disabled` (`clickable` only: no `href`,
  *   `role="link"`, `aria-disabled="true"`, out of the focus order), `loading` (`aria-busy`, skeleton in
  *   place of the content) and `loading-label` (the hidden word, already localized);
@@ -74,6 +79,9 @@ export type NphCardMedia = (typeof NPH_CARD_MEDIA)[number];
 export const NPH_CARD_DENSITIES = ['default', 'compact'] as const;
 export type NphCardDensity = (typeof NPH_CARD_DENSITIES)[number];
 
+/** The tone of the start icon: `default` is the light icon of the tonal box; the other three are the statuses (DSA-167). */
+export const NPH_CARD_ICON_TONES = ['default', 'success', 'warning', 'error'] as const;
+export type NphCardIconTone = (typeof NPH_CARD_ICON_TONES)[number];
 export const NPH_CARD_HEADING_LEVELS = [2, 3, 4, 5, 6] as const;
 export type NphCardHeadingLevel = (typeof NPH_CARD_HEADING_LEVELS)[number];
 
@@ -159,6 +167,8 @@ export class NphCard extends LitElement {
     density: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
+    wrapHeading: { type: Boolean, attribute: 'wrap-heading', reflect: true },
+    iconTone: { type: String, attribute: 'icon-tone', reflect: true },
     heading: { type: String },
     headingLevel: { type: Number, attribute: 'heading-level' },
     description: { type: String },
@@ -177,6 +187,10 @@ export class NphCard extends LitElement {
   declare density: NphCardDensity;
   declare disabled: boolean;
   declare loading: boolean;
+  /** The title wraps on several lines and is never cut. Off by default. */
+  declare wrapHeading: boolean;
+  /** The tone of the start icon: `default` or a status. */
+  declare iconTone: NphCardIconTone;
   /** The title, already localized. Required unless the card is loading. */
   declare heading: string;
   /** The level of the title: 2 to 6, 3 by default. */
@@ -206,6 +220,8 @@ export class NphCard extends LitElement {
     this.density = 'default';
     this.disabled = false;
     this.loading = false;
+    this.wrapHeading = false;
+    this.iconTone = 'default';
     this.heading = '';
     this.headingLevel = 3;
     this.description = '';
@@ -295,6 +311,7 @@ export class NphCard extends LitElement {
     const media = this.media ?? '';
     const density = this.density ?? '';
     const level: unknown = this.headingLevel;
+    const tone = this.iconTone ?? '';
     const icon = text(this.icon);
     const href = text(this.href);
     let valid = true;
@@ -317,6 +334,10 @@ export class NphCard extends LitElement {
     }
     if (!oneOf(NPH_CARD_HEADING_LEVELS, level)) {
       this.report('error', `heading-level "${String(level)}" does not exist. Use ${NPH_CARD_HEADING_LEVELS.join(', ')}.`);
+      valid = false;
+    }
+    if (!oneOf(NPH_CARD_ICON_TONES, tone)) {
+      this.report('error', `icon-tone "${tone}" does not exist. Use ${NPH_CARD_ICON_TONES.join(', ')}.`);
       valid = false;
     }
     if (icon !== '' && !isCoreName(icon)) {
@@ -373,6 +394,9 @@ export class NphCard extends LitElement {
     if (this.present.media && (this.media === 'none' || this.type === 'section')) {
       this.report('warn', 'a piece in the `media` slot is not drawn while `media` is "none" or the type is section.');
     }
+    if (this.iconTone !== 'default' && text(this.icon) === '') {
+      this.report('warn', 'icon-tone is the tone of the start `icon`: without an `icon` it is ignored.');
+    }
     if (text(this.icon) !== '' && this.present.leading) {
       this.report('warn', 'the start takes one piece at a time: `icon` is ignored while the `leading` slot has content.');
     }
@@ -397,7 +421,9 @@ export class NphCard extends LitElement {
     return html`<div class="leading" data-slot="leading" aria-hidden=${this.type === 'clickable' ? 'true' : nothing}>
       ${this.present.leading
         ? html`<slot name="leading"></slot>`
-        : html`<span class="icon-box"><nph-icon name=${icon} size=${dense ? 'sm' : 'lg'}></nph-icon></span>`}
+        : html`<span class="icon-box"
+            ><nph-icon name=${icon} size=${dense ? 'sm' : 'lg'} variant=${this.iconTone === 'default' ? 'light' : 'solid'}></nph-icon
+          ></span>`}
     </div>`;
   }
 

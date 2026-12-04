@@ -18,6 +18,10 @@
       "types": "./dist/elements/nph-*/nph-*.d.ts",
       "import": "./dist/elements/nph-*/nph-*.js"
     },
+    "./nph-action-result": {
+      "types": "./dist/blocs/nph-action-result/nph-action-result.d.ts",
+      "import": "./dist/blocs/nph-action-result/nph-action-result.js"
+    },
     "./nph-app-launcher": {
       "types": "./dist/blocs/nph-app-launcher/nph-app-launcher.d.ts",
       "import": "./dist/blocs/nph-app-launcher/nph-app-launcher.js"

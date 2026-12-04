@@ -297,7 +297,7 @@ relations:
   combines_with: [nph-button, nph-separator, nph-icon]
   parents: []
   children: [nph-button, nph-separator]
-  complements_block: []
+  complements_block: [action-result]
   appears_in: []
 anti_patterns:
   - "Using the dialog for a long flow, which belongs to a page."
@@ -452,7 +452,7 @@ dialog of before.
 **What is the child:** the `nph-button` of the close button and of the footer, and the
 `nph-separator` of the lines.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `action-result`, for the modal of an error or a warning that asks for an answer.
 
 **Appears in layouts:** none.
 

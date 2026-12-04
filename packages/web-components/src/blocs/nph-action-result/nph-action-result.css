@@ -1,0 +1,125 @@
+/**
+ * Internal style of `nph-action-result`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom
+ * property of its own: it has no token layer (DSA-167).
+ *
+ * No literal design value goes in here. The only written quantities are box relations (`0`, `1fr`,
+ * `100%`, `auto`).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/* The card and the order take the reading width, aligned to the start (R-PD22). */
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+  max-inline-size: var(--nph-layout-max-reading);
+}
+
+:host([container='modal']) {
+  max-inline-size: none;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-section);
+}
+
+/* A target for the focus by script, never a Tab stop: no ring, as the window of nph-dialog (R-PD27). */
+.result:focus {
+  outline: none;
+}
+
+.live {
+  display: block;
+}
+
+/* Title to description: 4 px in the block, through the public hook of the card (R-PD19). */
+nph-card {
+  display: block;
+  --nph-card-header-gap: var(--nph-space-stack-tight);
+}
+
+/* The result text: one sentence, in the card text color. It wraps and nothing is cut. */
+.text {
+  margin: 0;
+  color: var(--nph-card-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+/* The footer: the secondary action, then the main one, at the end; stacked, at full width, main on top (R-PD23). */
+.footer-actions {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+}
+
+.actions {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--nph-card-footer-gap);
+}
+
+.actions[hidden] {
+  display: none;
+}
+
+::slotted(*) {
+  flex: none;
+}
+
+:host([data-nph-stacked]) .actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:host([data-nph-stacked]) ::slotted(*) {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+/* The order: label and list, 8 px apart, below the card (Pend. 25). */
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+}
+
+.order[hidden] {
+  display: none;
+}
+
+.order-label {
+  margin: 0;
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-heading-sm-font-family);
+  font-size: var(--nph-text-heading-sm-font-size);
+  font-weight: var(--nph-text-heading-sm-font-weight);
+  line-height: var(--nph-text-heading-sm-line-height);
+  letter-spacing: var(--nph-text-heading-sm-letter-spacing);
+}
+
+/* The modal: the content and the footer of nph-dialog, whose own rules stack the footer (R-PD24). */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-section);
+}
+
+.modal-actions {
+  display: contents;
+}

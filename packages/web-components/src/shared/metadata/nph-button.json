@@ -387,7 +387,8 @@
       "page-header",
       "empty-and-loading-states",
       "filter-bar",
-      "footer-action-bar"
+      "footer-action-bar",
+      "action-result"
     ],
     "appears_in": []
   },
