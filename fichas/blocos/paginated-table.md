@@ -401,7 +401,7 @@ anti_patterns:
   - "Choosing the footer by the window instead of the table area."
 sources:
   design_md: "design.md, section 9, space/stack; the data-table/* and table/* tokens by the specs of nph-data-table and nph-table"
-  decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-164; the choices V4 and V6 of 2026-12-01; pending decisions T-PD1 to T-PD14"
+  decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-164; the choices V4 and V6 of 2026-12-01; pending decisions T-PD1 to T-PD14 (T-PD3, T-PD4, T-PD11, T-PD13 and T-PD14 closed on 2026-12-04)"
   tests: "packages/web-components/src/blocs/nph-paginated-table/nph-paginated-table.test.ts"
   usage_evidence: "A list of documents to sign, with search, sort, row action and pages; the same list with no result for the search and with the load error"
   storybook: "packages/web-components/src/blocs/nph-paginated-table/nph-paginated-table.stories.ts"
@@ -451,12 +451,13 @@ and to the pieces it carries; the block adds nothing and never moves the focus.
 - One `role="status"` region says the page, the sort and the empty list; `aria-busy` is on the host
   while loading.
 **Domain error states:** the failed load, drawn as the error state.
-**Provisional decisions:** the items marked T-PD in the task DSA-164 (status as text or badge, the
-row action, the accessible name of Edit, the texts of the status region, the button of the fully
-empty state, the short list inside a card, the narrow table area, the fixed width columns, the
-colors of the Composition frame, the count of the signers, where the load error lives, the error
-configuration, the caption with the total, and the development message of the empty body) follow
-the provisional behavior until the deciders answer; a change goes back to this spec.
+**Decisions:** T-PD3 (the Edit button is named by its visible text), T-PD4 (the texts of the status
+region), T-PD11 (the load error under the header, outside the instance), T-PD13 (the total in the caption
+without pagination) and T-PD14 (the development message of the empty body is accepted) were closed by the
+code owner on 2026-12-04 (task DSA-164, `decision_refs`). The other items marked T-PD (status as text or
+badge, the row action, the button of the fully empty state, the short list inside a card, the narrow table
+area, the fixed width columns, the colors of the Composition frame, the count of the signers and the error
+configuration) follow the provisional behavior until the deciders answer; a change goes back to this spec.
 ## Accessibility
 | Criterion | Rule |
 |---|---|
@@ -522,7 +523,7 @@ Clear filter beside the `nph-empty`.
 ## Sources and decisions
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner on
-  2026-11-30 (task DSA-164) and the choices V4 and V6 of 2026-12-01; T-PD1 to T-PD14 pending.
+  2026-11-30 (task DSA-164) and the choices V4 and V6 of 2026-12-01; T-PD1 to T-PD14 (T-PD3, T-PD4, T-PD11, T-PD13 and T-PD14 closed on 2026-12-04; the rest pending).
 - **Tests:** `packages/web-components/src/blocs/nph-paginated-table/nph-paginated-table.test.ts`.
 - **Usage evidence:** a list of documents to sign, with search, sort, row action and pages; the same
   list with no result for the search and with the load error.
