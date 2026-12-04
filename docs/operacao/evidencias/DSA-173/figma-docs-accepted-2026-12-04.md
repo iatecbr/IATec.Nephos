@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Draggable item palette block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2526:6459, with the Annex frame 2526:6461, on page 7:16 of the blocks file, and the block is the COMPONENT_SET 1993:862 \"Paleta de itens arrastáveis\" (variant properties estado: com pessoa or sem pessoa, and layout: lista or grade; the grid is refused and not implemented). The palette is a vertical toolbar (role toolbar with aria-orientation vertical, named by its title through aria-labelledby, each group a role group named by its own title), as the WAI-ARIA Authoring Practices Guide toolbar pattern allows (https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). The function comes from the screens E4a 1838:47679 and 1838:50889 of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1993:169 makes it the approved mock required by fichas/blocos/README.md (section 4)."
+    "converted_decision": "The design owner accepted the Draggable item palette block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2526:6459, with the Annex frame 2526:6461, on page 7:16 of the blocks file, and the block is the COMPONENT_SET 1993:862 \"Paleta de itens arrastáveis\" (variant properties estado: com pessoa or sem pessoa, and layout: lista or grade; the grid is refused and not implemented). The palette is a vertical toolbar (role toolbar with aria-orientation vertical, named by the text of its title, each group a role group named by its own title), as the WAI-ARIA Authoring Practices Guide toolbar pattern allows (https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). The function comes from the screens E4a 1838:47679 and 1838:50889 of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1993:169 makes it the approved mock required by fichas/blocos/README.md (section 4)."
   }
 }
 ```
@@ -40,7 +40,7 @@ The Figma QA and the textual audit ran with an independent reviewer: a first rou
 reviewers, approved it with no blocking item. The Figma checklist passed with 0 failures.
 
 The accessibility roles the final review asked to carry to the code: `role="toolbar"`,
-`aria-orientation="vertical"` and a name from the title (`aria-labelledby`); each group `role="group"`
+`aria-orientation="vertical"` and a name from the title; each group `role="group"`
 with `aria-labelledby` to the group title.
 
 The first work on the page, by the blocks designer, was kept: it moved to the section "Para apagar
