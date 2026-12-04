@@ -507,6 +507,28 @@ describe('focus and keyboard', () => {
       expect(document.activeElement, state).toBe(outside);
     }
   });
+  it('keeps the focus in the block when Try again goes away with the state change (E-PD10)', async () => {
+    const { block } = await mount({ state: 'error' });
+    const retry = notification(block).shadowRoot?.querySelector('nph-button') as HTMLElement;
+    retry.focus();
+    expect(block.matches(':focus-within')).toBe(true);
+    block.state = 'loading';
+    await settled(block);
+    expect(document.activeElement).toBe(block);
+    expect(block.shadowRoot?.activeElement ?? null).toBeNull();
+    block.blur();
+    expect(block.hasAttribute('tabindex')).toBe(false);
+  });
+  it('does not take the focus when it was elsewhere on the page (E-PD10)', async () => {
+    const outside = document.createElement('button');
+    document.body.append(outside);
+    const { block } = await mount({ state: 'error' });
+    outside.focus();
+    block.state = 'loading';
+    await settled(block);
+    expect(document.activeElement).toBe(outside);
+    expect(block.hasAttribute('tabindex')).toBe(false);
+  });
 });
 
 describe('space', () => {

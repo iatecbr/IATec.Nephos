@@ -151,7 +151,7 @@ business_rules:
   - "The alert of the error belongs to the nph-notification and is never repeated in the status region."
   - "The spinner is never the only signal: the waiting text goes next to it."
   - "The skeleton is static and has the shape of the final content."
-  - "The block never moves the focus (E-PD10): it stays on the control the person used."
+  - "The block does not move the focus when a state appears (E-PD10): it stays on the control the person used. One exception: when Try again had the focus and goes away with the state change, the focus goes to the block, so it does not fall to the start of the page."
   - "The action goes outside the nph-empty. Clear filters is a sibling of it; the action to create, when there is one, is the button of the page."
   - "The table header, the pagination and the filter chips belong to the consumer, not to the block (E-PD2)."
   - "Inside the nph-data-table the block is mounted only for the error: loading and empty belong to the component (E-PD12)."
@@ -177,7 +177,7 @@ accessibility:
   keyboard:
     - "Only the controls of the state take focus: Clear filters in no-results, Try again in error. Loading and empty have none."
     - "Enter or Space on Clear filters fires nph-filter-clear; on Try again, nph-action."
-  focus: "The block draws no focus of its own and never moves it. Focus when the error appears and after Try again is open (E-PD10); the provisional behavior leaves it on the control the person used."
+  focus: "The block draws no focus of its own. It does not move the focus when a state appears; it only keeps it in the block when the control that had it, Try again, goes away with the state change (E-PD10, decided 2026-12-04)."
   contrast: "The waiting text uses color/foreground; each piece holds 4.5:1 by its own spec. The contrast of the block was not measured on its own (E-PD13); check it in the block stories."
   color_alternative: "Every message is text. The illustration of the nph-empty and the icon of the notification only reinforce it."
 invalid_combinations:
@@ -214,7 +214,7 @@ anti_patterns:
   - "Putting an illustration in the error."
   - "Drawing the table header, the pagination or the filter chips inside the block."
   - "Giving the block a background, a border, a minimum height or a token of its own."
-  - "Moving the focus when a state appears."
+  - "Moving the focus when a state appears, except to keep it in the block when the control that had it goes away."
 sources:
   design_md: "design.md, section 9, space/section, space/stack, space/inline, text/body-md and color/foreground"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-161; pending decisions E-PD1 to E-PD14"
@@ -270,17 +270,16 @@ focus.
 - The spinner is never the only signal.
 - The action stays outside the `nph-empty`; Clear filters is its sibling.
 **Domain error states:** the failed load, drawn as the `error` state.
-**Provisional decisions:** the items marked E-PD in the task DSA-161 (echo of the searched term,
-table header, delay before the skeleton, reload with data, filters while loading, long loading,
-texts, the Try again event, partial error, focus, minimum height, announcement inside the
-`nph-data-table`, contrast and the `nph-empty` line) follow the provisional behavior until the
-deciders answer; a change goes back to this spec.
+**Decisions:** E-PD2 to E-PD6, E-PD8 to E-PD11, E-PD13 and E-PD14 were decided by the code owner on
+2026-12-04 (task DSA-161, `decision_refs`). Still open, with the provisional behavior: E-PD1 (echo of
+the searched term) and E-PD7 (texts), for the design owner, and E-PD12 (announcement inside the
+`nph-data-table`), which waits for its own task; a change goes back to this spec.
 ## Accessibility
 | Criterion | Rule |
 |---|---|
 | Semantics | One `role="status"` region and `aria-busy` on the host while loading; no landmark and no heading of its own; the error keeps the `role="alert"` of the `nph-notification` |
 | Accessible name | Clear filters and Try again by their visible text; the spinner and its text are hidden from assistive technology |
-| Keyboard and focus | Only Clear filters (`no-results`) and Try again (`error`) take focus; the block does not move it |
+| Keyboard and focus | Only Clear filters (`no-results`) and Try again (`error`) take focus; the block does not move it, except to keep it in the block when Try again goes away |
 | Contrast | Each piece holds 4.5:1 by its spec; the block as a whole was not measured (E-PD13) |
 | Alternative to color | Every message is text; the illustration and the icon only reinforce it |
 | Touch target | Each control is the `nph-button` of its own spec |
@@ -335,7 +334,7 @@ no results with Clear filters.
 - **Do not put an illustration in the error.**
 - **Do not draw the table header, the pagination or the filter chips inside the block.**
 - **Do not give the block a background, a border, a minimum height or a token of its own.**
-- **Do not move the focus when a state appears.**
+- **Do not move the focus when a state appears** — except to keep it in the block when the control that had it goes away.
 ## Sources and decisions
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner
