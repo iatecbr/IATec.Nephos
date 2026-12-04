@@ -214,7 +214,7 @@ relations:
   combines_with: [nph-button, nph-dropdown-menu, nph-tooltip, nph-icon]
   parents: ["form footer", "list header", "nph-toolbar"]
   children: [nph-button, nph-dropdown-menu]
-  complements_block: []
+  complements_block: [footer-action-bar]
   appears_in: []
 anti_patterns:
   - "Unrelated actions in the menu, such as Save with Print, Share and Delete."
@@ -305,7 +305,7 @@ shows whole over the gap.
 of the arrow, drawn by the icon-only `nph-button`) and `nph-icon`.
 **What is the parent:** a form footer, a list header or an `nph-toolbar`.
 **What is the child:** two `nph-button` and one `nph-dropdown-menu`, drawn inside the group.
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `footer-action-bar`, as the main action with variations (an acceptable variation).
 **Appears in layouts:** none yet.
 ## Tokens, intent and AI hints
 | Part | Token |

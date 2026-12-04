@@ -31,6 +31,7 @@ import { NphField } from '../elements/nph-field/nph-field.js';
 import { NphFileUpload } from '../elements/nph-file-upload/nph-file-upload.js';
 import { NphFileUploadItem } from '../elements/nph-file-upload-item/nph-file-upload-item.js';
 import { NphFilterBar } from '../blocs/nph-filter-bar/nph-filter-bar.js';
+import { NphFooterActionBar } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.js';
 import { NphHoverCard } from '../elements/nph-hover-card/nph-hover-card.js';
 import { NphIcon } from '../elements/nph-icon/nph-icon.js';
 import { NphImage } from '../elements/nph-image/nph-image.js';
@@ -286,6 +287,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['label' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'searchLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'placeholder' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'value' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'filterLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'count' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'open' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'panelTitle' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'panelDescription' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'clearLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'cancelLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'applyLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'appliedLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'removeLabel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'removedText' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'clearedText' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'resultText' as const satisfies keyof ComponentProps<typeof NphFilterBar>, 'filters' as const satisfies keyof ComponentProps<typeof NphFilterBar>],
     events: [{ prop: 'onNphFilterOpenChange' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-open-change' }, { prop: 'onNphFilterCancel' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-cancel' }, { prop: 'onNphFilterApply' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-apply' }, { prop: 'onNphFilterSearch' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-search' }, { prop: 'onNphFilterRemove' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-remove' }, { prop: 'onNphFilterClear' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'nph-filter-clear' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphFilterBar>, name: 'input' }],
+  },
+  {
+    tag: 'nph-footer-action-bar',
+    Component: NphFooterActionBar,
+    inputs: ['backPosition' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'background' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'moreLabel' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'status' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'label' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, name: 'input' }],
   },
   {
     tag: 'nph-hover-card',
