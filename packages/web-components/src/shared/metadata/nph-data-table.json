@@ -532,7 +532,9 @@
       "nph-icon",
       "nph-badge"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "paginated-table"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

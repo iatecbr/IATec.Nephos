@@ -34,6 +34,10 @@
       "types": "./dist/blocs/nph-page-header/nph-page-header.d.ts",
       "import": "./dist/blocs/nph-page-header/nph-page-header.js"
     },
+    "./nph-paginated-table": {
+      "types": "./dist/blocs/nph-paginated-table/nph-paginated-table.d.ts",
+      "import": "./dist/blocs/nph-paginated-table/nph-paginated-table.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
