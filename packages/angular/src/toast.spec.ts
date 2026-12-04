@@ -157,13 +157,22 @@ describe('NphToastController', () => {
   it('closes by time, with the role timeout, and not before', async () => {
     const controller = await setup();
     const toast = await controller.create({ description: 'x', duration: 6000 });
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    /*
+     * `Date` is faked with the timers: a pause of the toast keeps what was left by `Date.now()`, and with the real clock a pause
+     * that came late on a loaded agent armed the whole time again past the end of the advances (build 651491).
+     */
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     await toast.present();
     await toast.element.updateComplete;
     await vi.advanceTimersByTimeAsync(5000);
     expect(toast.element.isConnected).toBe(true);
     await vi.advanceTimersByTimeAsync(1100);
     await vi.advanceTimersByTimeAsync(EXIT_MS + 10);
+    /* What is still in flight after the advances (an update, the exit) goes on in steps of fake time. */
+    await vi.waitFor(async () => {
+      await vi.advanceTimersByTimeAsync(EXIT_MS);
+      expect(toast.element.isConnected).toBe(false);
+    });
     expect(await toast.onDidDismiss()).toEqual({ role: 'timeout' });
     expect(toast.element.isConnected).toBe(false);
   });
