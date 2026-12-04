@@ -105,7 +105,8 @@ describe('the orders page', () => {
       expect(table(fixture).totalItems).toBe(28);
       expect(table(fixture).rows[0]?.cells['customer']).toBe('New Customer');
       expect(table(fixture).rows[0]?.cells['number']).toBe('#1028');
-      expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.created, { number: '#1028' }) }]);
+      /* The toast controller loads its element on demand: the toast comes after the list changed. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.created, { number: '#1028' }) }]));
     });
 
     it('brings the focus back to the button that opened the dialog', async () => {
@@ -223,7 +224,8 @@ describe('the orders page', () => {
       await fixture.whenStable();
       expect(table(fixture).rows[0]?.cells['customer']).toBe('Another Person');
       expect(table(fixture).totalItems).toBe(27);
-      expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.updated, { number: String(first?.cells['number']) }) }]);
+      /* The toast controller loads its element on demand: the toast comes after the list changed. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.updated, { number: String(first?.cells['number']) }) }]));
     });
 
     it('tells a failure to save in an error toast and keeps the dialog open', async () => {
@@ -274,7 +276,8 @@ describe('the orders page', () => {
       await fixture.whenStable();
       expect(table(fixture).selected).toEqual([]);
       expect(root(fixture).querySelector('nph-toolbar[type="bulk"]')).toBeNull();
-      expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.trashedMany, { count: '2' }) }]);
+      /* The toast controller loads its element on demand: the toast comes after the list changed. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.trashedMany, { count: '2' }) }]));
       await vi.waitFor(() => expect(popconfirm(fixture).open).toBe(false));
       expect(hasFocus(createButton(fixture))).toBe(true);
     });
