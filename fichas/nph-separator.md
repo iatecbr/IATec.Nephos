@@ -58,7 +58,7 @@ relations:
   combines_with: [nph-button]
   parents: [menu, action bar, card]
   children: []
-  complements_block: [app-launcher]
+  complements_block: [app-launcher, footer-action-bar]
   appears_in: []
 anti_patterns:
   - "Using the divider as a field border."
@@ -138,7 +138,7 @@ header and content.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** `app-launcher`, for the divider between the areas.
+**Which block this piece complements:** `app-launcher`, for the divider between the areas, and `footer-action-bar`, for the top line of the divider background.
 
 **Appears in layouts:** none.
 

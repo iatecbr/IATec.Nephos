@@ -713,7 +713,13 @@
     "blocs-nph-paginated-table-validation--structures": "Estruturas",
     "blocs-nph-paginated-table-validation--states": "Estados",
     "blocs-nph-paginated-table-validation--footer-by-width": "Rodapé por largura",
-    "blocs-nph-paginated-table-validation--required-examples": "Exemplos obrigatórios"
+    "blocs-nph-paginated-table-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-footer-action-bar-validation": "Validação",
+    "blocs-nph-footer-action-bar-validation--row": "Linha",
+    "blocs-nph-footer-action-bar-validation--stacked": "Empilhada",
+    "blocs-nph-footer-action-bar-validation--states": "Estados",
+    "blocs-nph-footer-action-bar-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Barra fixa"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9113,7 +9119,12 @@
       "blocs-nph-paginated-table-validation--structures": "As quatro estruturas do conjunto: completa, sem barra, sem paginação e com seleção em massa. A estrutura é o que o consumidor entrega: o slot da barra da página, os dados do rodapé e a seleção. Modo claro e escuro.",
       "blocs-nph-paginated-table-validation--states": "Padrão, carregando com o cabeçalho mantido, vazio total, sem resultados com Limpar filtro, e o erro de carregamento como notificação inline com Tentar de novo sob o cabeçalho: uma linha em contêiner largo, empilhado em contêiner de 320 px.",
       "blocs-nph-paginated-table-validation--footer-by-width": "O rodapé é escolhido pela largura da área da tabela, não da janela: o tipo tabela com o tamanho da página a partir de 850 px, o rótulo e o seletor do tamanho da página mais o tipo intervalo a partir de 420 px, e só o tipo intervalo abaixo disso.",
-      "blocs-nph-paginated-table-validation--required-examples": "Os três exemplos obrigatórios: a lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé; a lista curta sem paginação; e sem resultados com Limpar filtro ao lado da peça vazia."
+      "blocs-nph-paginated-table-validation--required-examples": "Os três exemplos obrigatórios: a lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé; a lista curta sem paginação; e sem resultados com Limpar filtro ao lado da peça vazia.",
+      "blocs-nph-footer-action-bar-validation--row": "As oito variantes do conjunto em linha: Voltar isolado ou agrupado, a ação principal como botão ou botão dividido, no fundo divider com a linha superior e no fundo card com o contorno suave. Modo claro e escuro.",
+      "blocs-nph-footer-action-bar-validation--stacked": "As mesmas oito variantes em uma barra de 320 px, abaixo da largura mínima da linha: cada botão na largura inteira da barra, a ação principal no topo, sem espaço elástico.",
+      "blocs-nph-footer-action-bar-validation--states": "Padrão, carregamento da ação principal com o anúncio, sempre habilitada com o aviso de validação acima da barra, erro de envio com Tentar de novo, o teto de três ações com um rótulo longo e Mais ações, e empilhada abaixo da largura mínima.",
+      "blocs-nph-footer-action-bar-validation--required-examples": "Os três exemplos obrigatórios: um passo de um fluxo com Voltar, a ação secundária e a ação principal; um formulário com Cancelar e a ação principal, agrupados; e um primeiro passo com Cancelar, Salvar rascunho e a ação principal, agrupados.",
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "A barra fica colada no fim do contêiner de rolagem da coluna de conteúdo enquanto o conteúdo passa por baixo, e o contêiner mantém o preenchimento de rolagem inferior da altura da barra para que um campo com foco nunca fique escondido."
     }
   },
   "multiComboboxDocs": {
@@ -18717,5 +18728,42 @@
     "exampleList": "A lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé.",
     "exampleShort": "Uma lista curta sem paginação.",
     "exampleNoResults": "Uma busca que não encontra nada, com Limpar filtro ao lado da peça vazia."
+  },
+  "footerActionBarValidation": {
+    "back": "Voltar",
+    "secondary": "Ver o convite",
+    "main": "Enviar para assinatura",
+    "mainGrouped": "Enviar para aprovação",
+    "cancel": "Cancelar",
+    "draft": "Salvar rascunho",
+    "more": "Mais ações",
+    "menuLabel": "Mais opções de envio",
+    "menuFirst": "Enviar depois",
+    "menuSecond": "Salvar como modelo",
+    "label": "Ações do passo",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "defaultCaption": "Padrão: Voltar, a ação secundária e a ação principal.",
+    "loadingCaption": "Carregando: o spinner no início da ação principal; o texto do anúncio vai para a região de status.",
+    "loadingStatus": "Enviando o documento",
+    "validationCaption": "Sempre habilitada, validação no clique: o aviso acima da barra, de responsabilidade do formulário.",
+    "validationHeading": "Preencha os campos obrigatórios",
+    "validationDescription": "O destinatário e o documento são obrigatórios para enviar.",
+    "errorCaption": "Erro de envio: um aviso persistente acima da barra, com Tentar de novo.",
+    "errorHeading": "O documento não foi enviado",
+    "errorDescription": "A conexão caiu. Seus dados foram salvos como rascunho.",
+    "retry": "Tentar de novo",
+    "closeLabel": "Fechar",
+    "ceilingCaption": "Teto de três ações com rótulo longo: duas ações e Mais ações; a ação secundária, Cancelar e Salvar rascunho vão para o menu.",
+    "longMain": "Continuar para os campos do segundo passo",
+    "stackedCaption": "Empilhada abaixo da largura mínima: largura inteira, a ação principal no topo.",
+    "stepCaption": "Um passo de um fluxo: Voltar, a ação secundária e a ação principal.",
+    "formCaption": "Um formulário: Cancelar e a ação principal, agrupados.",
+    "formMain": "Salvar modelo",
+    "firstStepCaption": "Um primeiro passo: Cancelar, Salvar rascunho e a ação principal, agrupados.",
+    "firstMain": "Continuar para os campos",
+    "fixedCaption": "Role a caixa: a barra fica no fim e o conteúdo passa por baixo.",
+    "fixedContent": "Conteúdo do passo. Role até o campo: a barra nunca o esconde.",
+    "fieldLabel": "Campo no fim do passo"
   }
 }

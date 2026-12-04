@@ -237,7 +237,9 @@
       "nph-button",
       "nph-dropdown-menu"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "footer-action-bar"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

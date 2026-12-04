@@ -289,7 +289,8 @@
     ],
     "complements_block": [
       "page-header",
-      "app-launcher"
+      "app-launcher",
+      "footer-action-bar"
     ],
     "appears_in": []
   },

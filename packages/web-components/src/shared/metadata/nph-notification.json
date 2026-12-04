@@ -333,7 +333,8 @@
     ],
     "complements_block": [
       "empty-and-loading-states",
-      "app-launcher"
+      "app-launcher",
+      "footer-action-bar"
     ],
     "appears_in": []
   },

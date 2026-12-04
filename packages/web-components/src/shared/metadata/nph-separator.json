@@ -78,7 +78,8 @@
     ],
     "children": [],
     "complements_block": [
-      "app-launcher"
+      "app-launcher",
+      "footer-action-bar"
     ],
     "appears_in": []
   },

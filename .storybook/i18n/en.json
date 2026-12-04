@@ -713,7 +713,13 @@
     "blocs-nph-paginated-table-validation--structures": "Structures",
     "blocs-nph-paginated-table-validation--states": "States",
     "blocs-nph-paginated-table-validation--footer-by-width": "Footer by width",
-    "blocs-nph-paginated-table-validation--required-examples": "Required examples"
+    "blocs-nph-paginated-table-validation--required-examples": "Required examples",
+    "blocs-nph-footer-action-bar-validation": "Validation",
+    "blocs-nph-footer-action-bar-validation--row": "Row",
+    "blocs-nph-footer-action-bar-validation--stacked": "Stacked",
+    "blocs-nph-footer-action-bar-validation--states": "States",
+    "blocs-nph-footer-action-bar-validation--required-examples": "Required examples",
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Fixed bar"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9113,7 +9119,12 @@
       "blocs-nph-paginated-table-validation--structures": "The four structures of the set: complete, without bar, without pagination and with bulk selection. The structure is what the consumer gives: the page bar slot, the footer data and the selection. Light and dark mode.",
       "blocs-nph-paginated-table-validation--states": "Default, loading with the header kept, fully empty, no results with Clear filter, and the load error as an inline notification with Try again under the header: one line in a wide container, stacked in a 320 px container.",
       "blocs-nph-paginated-table-validation--footer-by-width": "The footer is chosen by the width of the table area, not of the window: the table type with the page size from 850 px, the page size label and select plus the range type from 420 px, and the range type only below that.",
-      "blocs-nph-paginated-table-validation--required-examples": "The three required examples: the complete list with search, filter, sortable columns, row action and footer; the short list without pagination; and no results with Clear filter beside the empty piece."
+      "blocs-nph-paginated-table-validation--required-examples": "The three required examples: the complete list with search, filter, sortable columns, row action and footer; the short list without pagination; and no results with Clear filter beside the empty piece.",
+      "blocs-nph-footer-action-bar-validation--row": "The eight variants of the set in a row: Back isolated or grouped, the main action as a button or a split button, on the divider background with its top line and on the card background with its soft outline. Light and dark mode.",
+      "blocs-nph-footer-action-bar-validation--stacked": "The same eight variants in a 320 px bar, below the minimum width of the row: every button at the full width of the bar, the main action on top, no elastic space.",
+      "blocs-nph-footer-action-bar-validation--states": "Default, loading of the main action with the announcement, always enabled with the validation notice above the bar, send error with Try again, the three-action ceiling with a long label and More actions, and stacked below the minimum width.",
+      "blocs-nph-footer-action-bar-validation--required-examples": "The three required examples: a step of a flow with Back, the secondary action and the main action; a form with Cancel and the main action, grouped; and a first step with Cancel, Save draft and the main action, grouped.",
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "The bar sticks to the bottom of the scroll container of the content column while the content passes under it, and the container keeps the bottom scroll padding of the bar height so a focused field is never hidden."
     }
   },
   "multiComboboxDocs": {
@@ -18717,5 +18728,42 @@
     "exampleList": "The complete list with search, filter, sortable columns, row action and footer.",
     "exampleShort": "A short list without pagination.",
     "exampleNoResults": "A search that finds nothing, with Clear filter beside the empty piece."
+  },
+  "footerActionBarValidation": {
+    "back": "Back",
+    "secondary": "View the invite",
+    "main": "Send for signature",
+    "mainGrouped": "Send for approval",
+    "cancel": "Cancel",
+    "draft": "Save draft",
+    "more": "More actions",
+    "menuLabel": "More options for sending",
+    "menuFirst": "Send later",
+    "menuSecond": "Save as template",
+    "label": "Step actions",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "defaultCaption": "Default: Back, the secondary action and the main action.",
+    "loadingCaption": "Loading: the spinner at the start of the main action; the announcement text goes to the status region.",
+    "loadingStatus": "Sending the document",
+    "validationCaption": "Always enabled, validation on click: the notice above the bar, owned by the form.",
+    "validationHeading": "Fill in the required fields",
+    "validationDescription": "The recipient and the document are required to send.",
+    "errorCaption": "Send error: a persistent notice above the bar, with Try again.",
+    "errorHeading": "The document was not sent",
+    "errorDescription": "The connection dropped. Your data was saved as a draft.",
+    "retry": "Try again",
+    "closeLabel": "Close",
+    "ceilingCaption": "Three-action ceiling with a long label: two actions and More actions; the secondary action, Cancel and Save draft go to the menu.",
+    "longMain": "Continue to the fields of the second step",
+    "stackedCaption": "Stacked below the minimum width: full width, the main action on top.",
+    "stepCaption": "A step of a flow: Back, the secondary action and the main action.",
+    "formCaption": "A form: Cancel and the main action, grouped.",
+    "formMain": "Save template",
+    "firstStepCaption": "A first step: Cancel, Save draft and the main action, grouped.",
+    "firstMain": "Continue to the fields",
+    "fixedCaption": "Scroll the box: the bar stays at the bottom and the content passes under it.",
+    "fixedContent": "Content of the step. Scroll down to the field: the bar never hides it.",
+    "fieldLabel": "Field at the end of the step"
   }
 }
