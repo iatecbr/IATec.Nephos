@@ -263,7 +263,9 @@
       "nph-icon",
       "any piece in the content slot"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "collapsible-option-group"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

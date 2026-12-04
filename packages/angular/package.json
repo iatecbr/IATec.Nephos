@@ -27,6 +27,7 @@
     "./nph-checkbox": "./nph-checkbox/nph-checkbox.directive.ts",
     "./nph-chip": "./nph-chip/nph-chip.directive.ts",
     "./nph-collapsible": "./nph-collapsible/nph-collapsible.directive.ts",
+    "./nph-collapsible-option-group": "./blocs/nph-collapsible-option-group/nph-collapsible-option-group.directive.ts",
     "./nph-combobox": "./nph-combobox/nph-combobox.directive.ts",
     "./nph-command": "./nph-command/nph-command.directive.ts",
     "./nph-context-menu": "./nph-context-menu/nph-context-menu.directive.ts",

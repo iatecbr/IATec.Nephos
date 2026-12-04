@@ -20,6 +20,7 @@ import { NphChartDirective } from '../nph-chart/nph-chart.directive';
 import { NphCheckboxDirective } from '../nph-checkbox/nph-checkbox.directive';
 import { NphChipDirective } from '../nph-chip/nph-chip.directive';
 import { NphCollapsibleDirective } from '../nph-collapsible/nph-collapsible.directive';
+import { NphCollapsibleOptionGroupDirective } from '../blocs/nph-collapsible-option-group/nph-collapsible-option-group.directive';
 import { NphComboboxDirective } from '../nph-combobox/nph-combobox.directive';
 import { NphCommandDirective } from '../nph-command/nph-command.directive';
 import { NphContextMenuDirective } from '../nph-context-menu/nph-context-menu.directive';
@@ -208,6 +209,14 @@ class NphChipHost {
   template: `<nph-collapsible [type]="undefined" [appearance]="undefined" [indicator]="undefined" [size]="undefined" [open]="undefined" [disabled]="undefined" [label]="undefined" [openLabel]="undefined" [description]="undefined" [icon]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphCollapsibleHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphCollapsibleOptionGroupDirective],
+  template: `<nph-collapsible-option-group [open]="undefined" [size]="undefined" [disabled]="undefined" [loading]="undefined" [label]="undefined" [description]="undefined" [optionalLabel]="undefined" />`,
+})
+class NphCollapsibleOptionGroupHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -716,6 +725,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-checkbox', NphCheckboxHost, NphCheckboxDirective],
   ['nph-chip', NphChipHost, NphChipDirective],
   ['nph-collapsible', NphCollapsibleHost, NphCollapsibleDirective],
+  ['nph-collapsible-option-group', NphCollapsibleOptionGroupHost, NphCollapsibleOptionGroupDirective],
   ['nph-combobox', NphComboboxHost, NphComboboxDirective],
   ['nph-command', NphCommandHost, NphCommandDirective],
   ['nph-context-menu', NphContextMenuHost, NphContextMenuDirective],

@@ -1,0 +1,57 @@
+/**
+ * Internal style of `nph-collapsible-option-group`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom
+ * property of its own: it has no token layer (DSA-169). The trigger, its focus, the spaces
+ * around the content and the motion belong to `nph-collapsible`.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1fr`,
+ * `100%`, `auto`).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+}
+
+nph-collapsible {
+  display: block;
+}
+
+/* The rows: stacked, `collapsible/content-gap` apart. The block never reaches into a row. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-collapsible-content-gap);
+}
+
+.loading-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-collapsible-content-gap);
+}
+
+/* A loading row: the outlined surface of the card, with two skeleton lines (G-PD8). */
+.loading-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-card-header-gap);
+  padding: var(--nph-card-padding);
+  border: var(--nph-card-border-width) solid var(--nph-card-border);
+  border-radius: var(--nph-card-radius);
+  background: var(--nph-card-background);
+}
+
+.title {
+  inline-size: 40%;
+}
+
+.second {
+  inline-size: 100%;
+}
