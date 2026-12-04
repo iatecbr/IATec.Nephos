@@ -34,7 +34,9 @@
  * - events: Clear filters fires `nph-filter-clear` on the host, with the same name and meaning as
  *   the `nph-data-table`. Try again is the `nph-action` of the `nph-notification`, which is
  *   composed and reaches the host, so the consumer listens to it there; the two stay apart (E-PD8).
- *   The block moves no focus (E-PD10);
+ *   The block moves no focus (E-PD10), with one exception: when the control the person used (Try
+ *   again) goes away with the state change and the focus was inside the block, the focus goes to the
+ *   host, so it does not fall to the start of the page;
  * - the error is an inline `nph-notification`, severity `error`, emphasis `subtle`, with no close
  *   button and no illustration. It is single-line from 768 px of container and stacked below it;
  * - the space above and below the state is `space/section`, between its pieces `space/stack`. The
@@ -45,7 +47,7 @@
  *   development, once while it lasts: the spinner would be the only signal.
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
-import type { TemplateResult } from 'lit';
+import type { PropertyValues, TemplateResult } from 'lit';
 import '../../components/nph-button/nph-button';
 import '../../components/nph-empty/nph-empty';
 import '../../components/nph-notification/nph-notification';
@@ -140,6 +142,7 @@ export class NphEmptyAndLoadingStates extends LitElement {
   private waitingWarned = false;
   private linesReported = false;
   private stateReported: string | null = null;
+  private hadFocus = false;
 
   constructor() {
     super();
@@ -176,6 +179,8 @@ export class NphEmptyAndLoadingStates extends LitElement {
   }
 
   protected override willUpdate(): void {
+    /* Read before the render: the control that has the focus may leave with this update (E-PD10). */
+    this.hadFocus = this.matches(':focus-within');
     const stateValid = isState(this.state ?? '');
     const linesValid = Number.isInteger(this.lines) && this.lines >= 1;
     if (!stateValid) {
@@ -212,6 +217,14 @@ export class NphEmptyAndLoadingStates extends LitElement {
     if (!waiting) this.waitingWarned = false;
   }
 
+  protected override updated(changed: PropertyValues): void {
+    /* The focus was on a control of the block and the state change took it away: keep it in the block (E-PD10). */
+    if (changed.has('state') && this.hadFocus && !this.matches(':focus-within') && this.hasAttribute(RENDERED_ATTRIBUTE)) {
+      this.setAttribute('tabindex', '-1');
+      this.addEventListener('blur', () => this.removeAttribute('tabindex'), { once: true });
+      this.focus({ preventScroll: true });
+    }
+  }
   protected override firstUpdated(): void {
     /* The region is empty on the first render; the text arrives one frame later, as a change. */
     this.frame = requestAnimationFrame(() => {
