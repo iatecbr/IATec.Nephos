@@ -122,7 +122,7 @@ api:
       The default slot is the body, an nph-field for instance. The footer slot takes the
       action buttons: a secondary solid and a primary solid compact
       nph-button. The footer can also hold one navigation link, a native link with an arrow, as
-      the App launcher block does for its see-all link (M-PD8, provisional). The divider comes
+      the App launcher block does for its see-all link (M-PD8, decided 2026-12-04). The divider comes
       with the footer; with no footer there is none.
   nph-close:
     type: event
@@ -344,7 +344,7 @@ sits beside its trigger in the DOM and finds it by `for`.
 **What is the child:** the body and the footer actions, which the consumer slots in; `nph-separator`
 and the close `nph-button`, drawn by the piece. Its parts are its own: there is no `nph-card` inside.
 The body also takes an inline `nph-notification`, as the App launcher block does for the load error
-(M-PD2, provisional).
+(M-PD2, decided 2026-12-04).
 
 **Which block this piece complements:** `app-launcher`, whose shell it is: the title, the surface, the footer with its divider, the size and the focus.
 

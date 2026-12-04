@@ -292,15 +292,15 @@ around the footer link with the radii of a control, as the `nph-button` does.
 - Loading, empty and error swap only the body.
 **Domain error states:** the failed load, drawn as the error body; a person with no app, drawn as
 the empty body.
-**Provisional decisions:** the items marked M-PD in the task DSA-163 follow the provisional behavior
-until the deciders answer. This pass added M-PD18, the light DOM of the block (see the
-Accessibility and Sources sections), and recorded these as built: M-PD2 (the inline notification in
-the popover body), M-PD3 (empty is `ready` with no app; error and loading are values of `state`),
-M-PD5 (no scroll indicator beyond the native scrollbar), M-PD6 (local text with the group label
-tokens), M-PD7 (each list named by its title), M-PD8 (the footer link in the footer slot), M-PD10
-(`md` below 768 px of the window), M-PD11 (a decorative symbol), M-PD15 (the 42 px square, with no
-token) and M-PD17 (the room of the focus ring in the scroll container). A change goes back to this
-spec.
+**Decisions:** M-PD1 to M-PD8, M-PD10 to M-PD12 and M-PD16 to M-PD18 were decided by the code owner
+on 2026-12-04 (task DSA-163, `decision_refs`), as built: M-PD2 (the inline notification in the popover
+body), M-PD3 (empty is `ready` with no app; error and loading are values of `state`), M-PD5 (no scroll
+indicator beyond the native scrollbar), M-PD6 (local text with the group label tokens), M-PD7 (each list
+named by its title), M-PD8 (the footer link in the footer slot), M-PD10 (`md` below 768 px of the window),
+M-PD11 (a decorative symbol), M-PD17 (the room of the focus ring in the scroll container) and M-PD18 (the
+light DOM of the block). Still open: M-PD9 (the destination, for the product), M-PD13 and M-PD14 (for the
+blocks designer) and M-PD15 (the 42 px square with no token, for the design owner); a change goes back to
+this spec.
 ## Accessibility
 | Criterion | Rule |
 |---|---|
