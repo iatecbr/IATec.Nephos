@@ -1386,6 +1386,10 @@ tokens_typography:
     css: '--nph-text-label-md'
     valores: { size: 14, line-height: 20, weight: 500, tracking: 0, family: sans }
     use: "Button, field label and menu item. It is the default role of every control."
+  text/label-md-strong:
+    css: '--nph-text-label-md-strong'
+    valores: { size: 14, line-height: 20, weight: 600, tracking: 0, family: sans }
+    use: "Group label inside a composition, such as Status, `Signatário` and `Prazo` in the filters of the Filter bar block (DSA-162, B-PD26), and the page text of nph-pagination. Same size as label-md, with a heavier weight. DO NOT USE as a field label: a field label is label-md."
   text/label-sm:
     css: '--nph-text-label-sm'
     valores: { size: 12, line-height: 16, weight: 500, tracking: 0.4, family: sans }

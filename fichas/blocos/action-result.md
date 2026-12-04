@@ -210,7 +210,7 @@ anti_patterns:
   - "nph-link for an action that navigates: use nph-button."
 sources:
   design_md: "design.md, section 9, space/stack-tight, space/stack-snug, space/section, layout/max-reading, status/success, status/warning, status/error and their surfaces"
-  decision: "Acceptance of the Figma documentation by the design owner, 2026-12-02, task DSA-167; pending decisions R-PD11, R-PD13, R-PD19, R-PD20, R-PD22, R-PD23, R-PD24, R-PD27 and R-PD28"
+  decision: "Acceptance of the Figma documentation by the design owner, 2026-12-02, task DSA-167; decisions R-PD11, R-PD13, R-PD19, R-PD20, R-PD22, R-PD23, R-PD24, R-PD27 and R-PD28, closed on 2026-12-04"
   tests: "packages/web-components/src/blocs/nph-action-result/nph-action-result.test.ts"
   usage_evidence: "Origin screens E5a, E5b, G7a and C3a cited by the Figma page were not seen; the approved mock is the root 1735:1477 accepted on 2026-12-02"
   storybook: "packages/web-components/src/blocs/nph-action-result/nph-action-result.stories.ts"
@@ -265,10 +265,10 @@ the focus on the region.
 
 **Domain error states:** none; the block is the answer to an action, not a field.
 
-**Provisional decisions:** R-PD11, R-PD13, R-PD19, R-PD20, R-PD22, R-PD23, R-PD24, R-PD27 and
-R-PD28 of DSA-167 follow the recommended behavior until the code owner decides. The focus on the
-result title (R-PD27) is implemented as the focus on the region the title names, because the title
-lives in the shadow root of `nph-card`; a focusable heading in the card is a later change.
+**Decisions:** R-PD11, R-PD13, R-PD19, R-PD20, R-PD22, R-PD23, R-PD24, R-PD27 and R-PD28 of
+DSA-167 were decided by the code owner on 2026-12-04, as built. The focus on the result title (R-PD27)
+is the focus on the region the title names, because the title lives in the shadow root of `nph-card`; a
+focusable heading in the card is a later change. No decision is open.
 
 ## Accessibility
 
@@ -341,7 +341,7 @@ action tries again.
 
 - **The repository `design.md`:** section 9, `space/stack-snug` (widened by DSA-167) and the tokens above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner on
-  2026-12-02 (task DSA-167); R-PD11 to R-PD28 provisional.
+  2026-12-02 (task DSA-167); R-PD11 to R-PD28 closed on 2026-12-04.
 - **Tests:** `packages/web-components/src/blocs/nph-action-result/nph-action-result.test.ts`.
 - **Storybook:** `packages/web-components/src/blocs/nph-action-result/nph-action-result.stories.ts`.
 - **Figma:** blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page `7:20`, documentation `1848:2731`, annex

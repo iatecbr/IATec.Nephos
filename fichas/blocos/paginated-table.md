@@ -454,10 +454,12 @@ and to the pieces it carries; the block adds nothing and never moves the focus.
 **Decisions:** T-PD3 (the Edit button is named by its visible text), T-PD4 (the texts of the status
 region), T-PD11 (the load error under the header, outside the instance), T-PD13 (the total in the caption
 without pagination) and T-PD14 (the development message of the empty body is accepted) were closed by the
-code owner on 2026-12-04 (task DSA-164, `decision_refs`). The other items marked T-PD (status as text or
-badge, the row action, the button of the fully empty state, the short list inside a card, the narrow table
-area, the fixed width columns, the colors of the Composition frame, the count of the signers and the error
-configuration) follow the provisional behavior until the deciders answer; a change goes back to this spec.
+code owner on 2026-12-04 (task DSA-164, `decision_refs`), and so were T-PD5 (the block draws no button in
+the fully empty state; when `nph-data-table` draws the sibling one, the block takes it as it is), T-PD7 (every
+column stays on a narrow table area, with the horizontal scroll of `nph-table` and its focus ring, and no card
+view) and T-PD8 (the width of each column is set in use; a long text goes in the truncated cell, with tooltip
+and focus). The other items marked T-PD (status as text or badge, the row action, the short list inside a
+card, the colors of the Composition frame, the count of the signers and the error configuration) follow the provisional behavior until the deciders answer; a change goes back to this spec.
 ## Accessibility
 | Criterion | Rule |
 |---|---|

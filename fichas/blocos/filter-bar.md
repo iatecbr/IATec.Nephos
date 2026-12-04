@@ -293,7 +293,7 @@ anti_patterns:
   - "A new drawer or megamenu component for this bar."
 sources:
   design_md: "design.md, section 9, layout/dialog-sm, breakpoint/md, color/dialog, color/popover, overlay/scrim, elevation/drawer and radius/overlay-anchored"
-  decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-162; the narrow screen V1 of 2026-12-01; pending decisions B-PD1 to B-PD26"
+  decision: "Acceptance of the Figma documentation by the design owner, 2026-11-30, task DSA-162; the narrow screen V1 of 2026-12-01; decisions B-PD1 to B-PD26 (the code owner's closed on 2026-12-04 except B-PD10)"
   tests: "packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.test.ts"
   usage_evidence: "The Signature `Gerenciar` screen proves the bar with the search and Filter; the panel, the strip and the states come from the approved mock"
   storybook: "packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.stories.ts"
@@ -338,8 +338,16 @@ below it, never by choice; the strip shows with an applied filter.
 - The block never removes a chip.
 - The footer always has Clear filters, Cancel and Apply, with one primary button.
 **Domain error states:** none of its own; the loading, empty and error states belong to the list.
-**Provisional decisions:** B-PD1 to B-PD26 of the task DSA-162 follow the provisional behavior
-until the deciders answer; a change goes back to this spec. B-PD18 is solved with one toolbar for
+**Decisions:** B-PD3, B-PD4, B-PD5, B-PD7, B-PD8, B-PD9, B-PD12, B-PD14, B-PD15, B-PD16, B-PD18, B-PD19,
+B-PD20, B-PD21, B-PD24 and B-PD26 of the task DSA-162 were decided by the code owner on 2026-12-04, as
+built or as written here. The ones about the composition around the bar: the bar requires the two bars, the
+search, the Filter button and the chip strip (B-PD5); the level is WCAG 2.2 AA (B-PD7); while the list loads,
+it is marked `aria-busy` and shows the loading of the Empty and loading states block, the search and Filter
+stay enabled, with no indicator under 1 second (B-PD9); a load error belongs to the list, through that block,
+and trying again keeps the filters (B-PD12); Apply closes the panel and the bar has no state with the panel
+open (B-PD14); the page address is the consumer's: search, filters and page, and the block does not read it
+(B-PD21). Still open: B-PD10 (the contrast in every brand, to be measured in the block tests) and the
+decisions of the design owner; a change goes back to this spec. B-PD18 is solved with one toolbar for
 the search and one for Filter, so the line wraps and `nph-toolbar` stays unchanged. B-PD19 keeps
 `layout/dialog-sm` for the side panel, as the design owner accepted, which `design.md` reserves
 for a short choice: the use is recorded here. B-PD26 uses `text/label-md-strong` for the group
@@ -405,7 +413,7 @@ with Status, Signer and Deadline.
 ## Sources and decisions
 - **The repository `design.md`:** section 9 and the tokens in the table above.
 - **The decision that originated it:** acceptance of the Figma documentation by the design owner
-  on 2026-11-30 and the narrow screen V1 of 2026-12-01 (task DSA-162); B-PD1 to B-PD26 pending.
+  on 2026-11-30 and the narrow screen V1 of 2026-12-01 (task DSA-162); B-PD1 to B-PD26 (the code owner's closed on 2026-12-04 except B-PD10).
 - **Tests:** `packages/web-components/src/blocs/nph-filter-bar/nph-filter-bar.test.ts`.
 - **Usage evidence:** the Signature `Gerenciar` screen proves the bar with search and Filter; the
   panel, the strip and the states come from the approved mock.

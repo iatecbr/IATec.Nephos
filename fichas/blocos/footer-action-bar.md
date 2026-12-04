@@ -193,7 +193,7 @@ anti_patterns:
   - "Confirmation on every action, or an error by color only."
 sources:
   design_md: "design.md, section 9, color/background, color/card, color/border-subtle, elevation/raised, space/inline, space/stack, space/surface-padding, layout/margin-*"
-  decision: "Acceptance of the Figma documentation by the design owner, 2026-12-01, task DSA-165; pending decisions F-PD1 to F-PD5 and F-PD8 to F-PD10"
+  decision: "Acceptance of the Figma documentation by the design owner, 2026-12-01, task DSA-165; decisions F-PD1 to F-PD5 and F-PD8 to F-PD10, closed on 2026-12-04"
   tests: "packages/web-components/src/blocs/nph-footer-action-bar/nph-footer-action-bar.test.ts"
   usage_evidence: "`Envio` flow steps, `Modelos` and `Configurações` forms (origin evidence 336:5152)"
   storybook: "packages/web-components/src/blocs/nph-footer-action-bar/nph-footer-action-bar.stories.ts"
@@ -250,9 +250,9 @@ only the status region.
 
 **Domain error states:** none; the error message is `nph-notification` above the bar.
 
-**Provisional decisions:** F-PD1 to F-PD5 and F-PD8 to F-PD10 of DSA-165 follow the recommended
-behavior until the code owner decides; a change goes back to this spec. F-PD6, F-PD7 and F-PD11 were
-decided by the design owner on 2026-12-01.
+**Decisions:** F-PD1 to F-PD5 and F-PD8 to F-PD10 of DSA-165 were decided by the code owner on
+2026-12-04, as built; a change goes back to this spec. F-PD6, F-PD7 and F-PD11 were decided by the
+design owner on 2026-12-01. No decision is open.
 
 ## Accessibility
 
