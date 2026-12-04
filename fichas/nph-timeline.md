@@ -337,7 +337,7 @@ relations:
   combines_with: [nph-separator, nph-icon, nph-avatar, nph-button, nph-skeleton, nph-empty, nph-card]
   parents: ["a page, a panel or a card: the container gives the width", "a section with a visible title, which names the list through labelledBy"]
   children: ["nph-separator, nph-icon, nph-avatar, nph-button, nph-skeleton and nph-empty, drawn by the timeline", "nph-card, base or section, slotted by the consumer below the text of an item"]
-  complements_block: []
+  complements_block: [action-result]
   appears_in: ["the progress of a request and its approval", "the activity history of a record", "the history of a record by person or by type of event"]
 anti_patterns:
   - "Using the timeline to lead the person through steps they click: use nph-stepper."
@@ -524,7 +524,7 @@ section with a visible title names the list through `labelledBy`.
 `nph-empty`, drawn by the timeline; and `nph-card`, base or section, slotted by the consumer below the text
 of an item.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `action-result`, for the order of the queue the action created, of the process type.
 
 **Appears in the layouts:** the progress of a request and its approval, and the history of a record by
 person or by type of event. None in a layout yet.

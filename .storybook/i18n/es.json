@@ -713,7 +713,12 @@
     "blocs-nph-paginated-table-validation--structures": "Estructuras",
     "blocs-nph-paginated-table-validation--states": "Estados",
     "blocs-nph-paginated-table-validation--footer-by-width": "Pie por ancho",
-    "blocs-nph-paginated-table-validation--required-examples": "Ejemplos obligatorios"
+    "blocs-nph-paginated-table-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-action-result-validation": "Validación",
+    "blocs-nph-action-result-validation--variants": "Variantes",
+    "blocs-nph-action-result-validation--narrow": "Estrecha",
+    "blocs-nph-action-result-validation--containers": "Contenedores",
+    "blocs-nph-action-result-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9113,7 +9118,11 @@
       "blocs-nph-paginated-table-validation--structures": "Las cuatro estructuras del conjunto: completa, sin barra, sin paginación y con selección masiva. La estructura es lo que entrega el consumidor: el slot de la barra de la página, los datos del pie y la selección. Modo claro y oscuro.",
       "blocs-nph-paginated-table-validation--states": "Predeterminado, cargando con el encabezado mantenido, vacío total, sin resultados con Limpiar filtro, y el error de carga como notificación en línea con Intentar de nuevo bajo el encabezado: una línea en contenedor ancho, apilado en contenedor de 320 px.",
       "blocs-nph-paginated-table-validation--footer-by-width": "El pie se elige por el ancho del área de la tabla, no de la ventana: el tipo tabla con el tamaño de página desde 850 px, la etiqueta y el selector del tamaño de página más el tipo rango desde 420 px, y solo el tipo rango por debajo.",
-      "blocs-nph-paginated-table-validation--required-examples": "Los tres ejemplos obligatorios: la lista completa con búsqueda, filtro, columnas ordenables, acción de la fila y pie; la lista corta sin paginación; y sin resultados con Limpiar filtro junto a la pieza vacía."
+      "blocs-nph-paginated-table-validation--required-examples": "Los tres ejemplos obligatorios: la lista completa con búsqueda, filtro, columnas ordenables, acción de la fila y pie; la lista corta sin paginación; y sin resultados con Limpiar filtro junto a la pieza vacía.",
+      "blocs-nph-action-result-validation--variants": "Las cinco variantes del conjunto: éxito, aviso y error, con o sin el orden de la cola, nunca en un error, con el ícono del tipo en el color de su estado. Modo claro y oscuro.",
+      "blocs-nph-action-result-validation--narrow": "En un contenedor de 320 px el título del resultado se divide en varias líneas sin corte, y las dos acciones se apilan al ancho completo con la principal arriba.",
+      "blocs-nph-action-result-validation--containers": "Los tres contenedores: una región de la página justo después de la acción, la página completa y el modal, solo para un error o un aviso que pide una respuesta.",
+      "blocs-nph-action-result-validation--required-examples": "Los tres ejemplos obligatorios: documento enviado con el orden, enviado con una pendencia con el orden y documento no enviado. Modo claro y oscuro."
     }
   },
   "multiComboboxDocs": {
@@ -18717,5 +18726,40 @@
     "exampleList": "La lista completa con búsqueda, filtro, columnas ordenables, acción de la fila y pie.",
     "exampleShort": "Una lista corta sin paginación.",
     "exampleNoResults": "Una búsqueda que no encuentra nada, con Limpiar filtro junto a la pieza vacía."
+  },
+  "actionResultValidation": {
+    "description": "Contrato de prestación de servicios 2026-114",
+    "successHeading": "Documento enviado para firma",
+    "successText": "Las tres personas de la lista recibieron la invitación por correo. Puede seguir cada firma.",
+    "successMain": "Seguir el documento",
+    "warningHeading": "Enviado con una pendencia",
+    "warningText": "La invitación de una persona tiene un correo que no existe. Corríjalo para que pueda firmar.",
+    "warningMain": "Corregir invitación",
+    "errorHeading": "Documento no enviado",
+    "errorText": "Se cayó la conexión antes de terminar el envío. Sus datos se guardaron como borrador.",
+    "errorMain": "Reintentar",
+    "errorSecondary": "Volver al borrador",
+    "backToList": "Volver a la lista",
+    "orderLabel": "Orden de firma",
+    "closeLabel": "Cerrar",
+    "personOne": "Ana Lima",
+    "personTwo": "Bruno Costa",
+    "personThree": "Carla Souza",
+    "currentLabel": "Actual",
+    "completedLabel": "Completado",
+    "pendingLabel": "En espera",
+    "attentionLabel": "Necesita atención",
+    "timelineLabel": "Firmas del documento",
+    "longHeading": "El documento fue enviado para firma a todas las personas de la lista y se creó el orden de las firmas",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "regionCaption": "Una región de la página, justo después de la acción: un aviso con el orden.",
+    "pageCaption": "La página completa: un error, sin rol en vivo, porque cargar la página ya es el anuncio.",
+    "modalCaption": "El modal, solo para un error o un aviso que pide una respuesta: abra cada uno.",
+    "openError": "Abrir el modal de error",
+    "openWarning": "Abrir el modal de aviso",
+    "sentCaption": "Documento enviado: éxito con el orden, la acción principal sigue el documento.",
+    "pendingCaption": "Enviado con una pendencia: aviso con el orden, la acción principal corrige la invitación.",
+    "notSentCaption": "Documento no enviado: error, el texto dice que los datos se guardaron y la acción principal reintenta."
   }
 }

@@ -6,6 +6,7 @@ import { Component, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NphAccordionDirective } from '../nph-accordion/nph-accordion.directive';
 import { NphAccordionItemDirective } from '../nph-accordion-item/nph-accordion-item.directive';
+import { NphActionResultDirective } from '../blocs/nph-action-result/nph-action-result.directive';
 import { NphAppLauncherDirective } from '../blocs/nph-app-launcher/nph-app-launcher.directive';
 import { NphAvatarDirective } from '../nph-avatar/nph-avatar.directive';
 import { NphAvatarStackDirective } from '../nph-avatar-stack/nph-avatar-stack.directive';
@@ -98,6 +99,14 @@ class NphAccordionItemHost {
 }
 
 @Component({
+  imports: [NphActionResultDirective],
+  template: `<nph-action-result [type]="undefined" [container]="undefined" [heading]="undefined" [description]="undefined" [headingLevel]="undefined" [orderLabel]="undefined" [replacesContent]="undefined" [open]="undefined" [closeLabel]="undefined" />`,
+})
+class NphActionResultHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphAppLauncherDirective],
   template: `<nph-app-launcher [for]="undefined" [open]="undefined" [heading]="undefined" [areas]="undefined" [state]="undefined" [footerLabel]="undefined" [footerHref]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [errorText]="undefined" [retryLabel]="undefined" [loadingLabel]="undefined" />`,
 })
@@ -155,7 +164,7 @@ class NphCalendarHost {
 
 @Component({
   imports: [NphCardDirective],
-  template: `<nph-card [type]="undefined" [surface]="undefined" [media]="undefined" [density]="undefined" [disabled]="undefined" [loading]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [icon]="undefined" [href]="undefined" [loadingLabel]="undefined" [hideDivider]="undefined" [items]="undefined" />`,
+  template: `<nph-card [type]="undefined" [surface]="undefined" [media]="undefined" [density]="undefined" [disabled]="undefined" [loading]="undefined" [wrapHeading]="undefined" [iconTone]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [icon]="undefined" [href]="undefined" [loadingLabel]="undefined" [hideDivider]="undefined" [items]="undefined" />`,
 })
 class NphCardHost {
   record(_event: CustomEvent<unknown>): void {}
@@ -684,6 +693,7 @@ class NphTreeTableHost {
 const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> = [
   ['nph-accordion', NphAccordionHost, NphAccordionDirective],
   ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemDirective],
+  ['nph-action-result', NphActionResultHost, NphActionResultDirective],
   ['nph-app-launcher', NphAppLauncherHost, NphAppLauncherDirective],
   ['nph-avatar', NphAvatarHost, NphAvatarDirective],
   ['nph-avatar-stack', NphAvatarStackHost, NphAvatarStackDirective],

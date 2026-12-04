@@ -124,7 +124,8 @@
     ],
     "children": [],
     "complements_block": [
-      "app-launcher"
+      "app-launcher",
+      "action-result"
     ],
     "appears_in": [
       "pending"

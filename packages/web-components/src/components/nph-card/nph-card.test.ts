@@ -22,6 +22,7 @@ import componentSource from './nph-card.ts?raw';
 import {
   NPH_CARD_DENSITIES,
   NPH_CARD_HEADING_LEVELS,
+  NPH_CARD_ICON_TONES,
   NPH_CARD_MEDIA,
   NPH_CARD_SURFACES,
   NPH_CARD_TYPES,
@@ -136,6 +137,8 @@ describe('registration and API', () => {
         'density',
         'disabled',
         'loading',
+        'wrapHeading',
+        'iconTone',
         'heading',
         'headingLevel',
         'description',
@@ -155,6 +158,7 @@ describe('registration and API', () => {
     expect([...NPH_CARD_MEDIA]).toEqual(['none', 'top', 'inset-top', 'side']);
     expect([...NPH_CARD_DENSITIES]).toEqual(['default', 'compact']);
     expect([...NPH_CARD_HEADING_LEVELS]).toEqual([2, 3, 4, 5, 6]);
+    expect([...NPH_CARD_ICON_TONES]).toEqual(['default', 'success', 'warning', 'error']);
   });
 
   it('the defaults are base, elevated, no media and the default density, heading level 3', async () => {
@@ -1026,6 +1030,49 @@ describe('what the card does not have', () => {
 });
 
 /* ----- the token contract --------------------------------------------------------------------------------------------- */
+
+describe('the wrapping title and the start tone (DSA-167)', () => {
+  const LONG = 'The document was sent for signature to every person of the list and the order was created';
+  it('keeps the title on one line with an ellipsis by default', async () => {
+    const card = await mount({ props: { heading: LONG }, width: '15rem' });
+    const heading = part(card, '.heading');
+    expect(style(heading).whiteSpace).toBe('nowrap');
+    expect(style(heading).textOverflow).toBe('ellipsis');
+  });
+  it('wraps the title on several lines with `wrap-heading`, and nothing is cut', async () => {
+    const card = await mount({ props: { heading: LONG, wrapHeading: true }, width: '15rem' });
+    const heading = part(card, '.heading');
+    expect(card.hasAttribute('wrap-heading')).toBe(true);
+    expect(style(heading).whiteSpace).toBe('normal');
+    expect(rect(heading).height).toBeGreaterThan(px(style(heading).lineHeight) * 1.5);
+    expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth + 1);
+  });
+  it('draws the light icon in the default tone', async () => {
+    const card = await mount({ props: { icon: 'circle-check' } });
+    expect(part(card, '.icon-box nph-icon').getAttribute('variant')).toBe('light');
+  });
+  it.each(['success', 'warning', 'error'] as const)('draws a solid icon in status/%s on status/%s-surface, with no border', async (tone) => {
+    const card = await mount({ props: { icon: 'circle-check', iconTone: tone } });
+    const box = part(card, '.icon-box');
+    expect(card.getAttribute('icon-tone')).toBe(tone);
+    expect(part(card, '.icon-box nph-icon').getAttribute('variant')).toBe('solid');
+    expect(style(box).backgroundColor).toBe(resolved(card, 'background-color', `--nph-status-${tone}-surface`));
+    expect(style(box).color).toBe(resolved(card, 'color', `--nph-status-${tone}`));
+    expect(style(box).borderTopWidth).toBe('0px');
+  });
+  it('draws nothing and says why for a tone outside the four', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const card = await mount({ attrs: { 'icon-tone': 'info' }, props: { icon: 'folder' } });
+    expect(error).toHaveBeenCalledOnce();
+    expect(String(error.mock.calls[0]?.[0])).toContain('icon-tone');
+    expect(card.shadowRoot?.querySelector('.surface')).toBeNull();
+  });
+  it('warns once, in development, for a tone with no icon', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await mount({ props: { iconTone: 'error' } });
+    expect(warn.mock.calls.filter((call) => String(call[0]).includes('icon-tone')).length).toBe(1);
+  });
+});
 
 describe('the token contract', () => {
   const CARD_TOKENS = [

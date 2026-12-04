@@ -111,10 +111,20 @@ api:
     reflects: false
     constraint: >-
       The title of the card, already localized, one line with an ellipsis when it does not fit; it
-      truncates before the status, which never hides. It is the accessible name of the clickable
+      truncates before the status, which never hides. With wrap-heading it wraps on as many lines as
+      it needs and is never cut. It is the accessible name of the clickable
       card and of the section region. A card that is not loading and has no heading draws nothing and
       emits console.error in development; while it loads the heading is not required. In the
       clickable type write the destination, not a generic word.
+  wrap-heading:
+    type: boolean
+    required: false
+    default: false
+    reflects: true
+    constraint: >-
+      The title wraps on as many lines as it needs and is never cut (WCAG 1.4.10 Reflow). Off by
+      default: the title keeps one line with an ellipsis. The property is wrapHeading. Added by
+      DSA-167 for the Action result block, whose result title is never cut.
   heading-level:
     type: enum
     values: [2, 3, 4, 5, 6]
@@ -143,6 +153,18 @@ api:
       by the kind of subject. Empty draws none. The start takes one piece at a time: with content in
       the leading slot the icon is ignored and warned once in development. A name outside the core
       draws nothing and emits console.error in development.
+  icon-tone:
+    type: enum
+    values: [default, success, warning, error]
+    required: false
+    default: default
+    reflects: true
+    constraint: >-
+      The tone of the start icon, only the `icon` of the tonal box and never the piece of the leading
+      slot. With a status the icon is solid, in status/success, status/warning or status/error on
+      the box status/<tone>-surface, with no border (DSA-44 D3). The property is iconTone. A value
+      outside the four draws nothing and emits console.error in development; a tone with no icon
+      warns once in development. Added by DSA-167 for the Action result block.
   href:
     type: string
     required: false
@@ -378,7 +400,7 @@ relations:
     - "nph-icon, nph-separator and nph-skeleton, drawn by the card"
     - "nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included"
     - "free content in the default slot"
-  complements_block: []
+  complements_block: [action-result]
   appears_in:
     - "a summary of a record with actions, in the base type"
     - "a navigable collection, in the clickable type with media at the top"
@@ -448,7 +470,8 @@ card pattern in the APG.
 
 - Minimum: the compact density with the title only.
 - Maximum: every zone on.
-- Long text: the title truncates with an ellipsis before the status, which never hides; the
+- Long text: the title truncates with an ellipsis before the status, which never hides, unless
+  `wrap-heading` is on and it wraps with no cut; the
   description, the content and the key-value list wrap.
 - Empty: with the title, which is the only required zone.
 - Many items: the card has no list of its own; a long list goes in the free content, with the list
@@ -572,7 +595,7 @@ collection the parent is a `ul` with one `li` per card, the consumer's.
 `nph-avatar`, `nph-badge` and `nph-button`, the icon-only one included, slotted by the consumer; and free
 content in the default slot, never a card.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps.
 
 **Appears in the layouts:** a summary of a record with actions, a navigable collection, a detail
 block in a panel, a profile and a file. None in a layout yet.

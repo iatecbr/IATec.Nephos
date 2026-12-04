@@ -713,7 +713,12 @@
     "blocs-nph-paginated-table-validation--structures": "Estruturas",
     "blocs-nph-paginated-table-validation--states": "Estados",
     "blocs-nph-paginated-table-validation--footer-by-width": "Rodapé por largura",
-    "blocs-nph-paginated-table-validation--required-examples": "Exemplos obrigatórios"
+    "blocs-nph-paginated-table-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-action-result-validation": "Validação",
+    "blocs-nph-action-result-validation--variants": "Variantes",
+    "blocs-nph-action-result-validation--narrow": "Estreita",
+    "blocs-nph-action-result-validation--containers": "Contêineres",
+    "blocs-nph-action-result-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9113,7 +9118,11 @@
       "blocs-nph-paginated-table-validation--structures": "As quatro estruturas do conjunto: completa, sem barra, sem paginação e com seleção em massa. A estrutura é o que o consumidor entrega: o slot da barra da página, os dados do rodapé e a seleção. Modo claro e escuro.",
       "blocs-nph-paginated-table-validation--states": "Padrão, carregando com o cabeçalho mantido, vazio total, sem resultados com Limpar filtro, e o erro de carregamento como notificação inline com Tentar de novo sob o cabeçalho: uma linha em contêiner largo, empilhado em contêiner de 320 px.",
       "blocs-nph-paginated-table-validation--footer-by-width": "O rodapé é escolhido pela largura da área da tabela, não da janela: o tipo tabela com o tamanho da página a partir de 850 px, o rótulo e o seletor do tamanho da página mais o tipo intervalo a partir de 420 px, e só o tipo intervalo abaixo disso.",
-      "blocs-nph-paginated-table-validation--required-examples": "Os três exemplos obrigatórios: a lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé; a lista curta sem paginação; e sem resultados com Limpar filtro ao lado da peça vazia."
+      "blocs-nph-paginated-table-validation--required-examples": "Os três exemplos obrigatórios: a lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé; a lista curta sem paginação; e sem resultados com Limpar filtro ao lado da peça vazia.",
+      "blocs-nph-action-result-validation--variants": "As cinco variantes do conjunto: sucesso, aviso e erro, com ou sem a ordem da fila, nunca em um erro, com o ícone do tipo na cor do seu status. Modo claro e escuro.",
+      "blocs-nph-action-result-validation--narrow": "Em um contêiner de 320 px o título do resultado quebra em várias linhas sem corte, e as duas ações se empilham na largura inteira com a principal no topo.",
+      "blocs-nph-action-result-validation--containers": "Os três contêineres: uma região da página logo depois da ação, a página inteira e o modal, só para um erro ou um aviso que pede uma resposta.",
+      "blocs-nph-action-result-validation--required-examples": "Os três exemplos obrigatórios: documento enviado com a ordem, enviado com uma pendência com a ordem e documento não enviado. Modo claro e escuro."
     }
   },
   "multiComboboxDocs": {
@@ -18717,5 +18726,40 @@
     "exampleList": "A lista completa com busca, filtro, colunas ordenáveis, ação da linha e rodapé.",
     "exampleShort": "Uma lista curta sem paginação.",
     "exampleNoResults": "Uma busca que não encontra nada, com Limpar filtro ao lado da peça vazia."
+  },
+  "actionResultValidation": {
+    "description": "Contrato de prestação de serviços 2026-114",
+    "successHeading": "Documento enviado para assinatura",
+    "successText": "As três pessoas da lista receberam o convite por e-mail. Você pode acompanhar cada assinatura.",
+    "successMain": "Acompanhar documento",
+    "warningHeading": "Enviado com pendência",
+    "warningText": "O convite de uma pessoa tem um e-mail que não existe. Corrija para que ela possa assinar.",
+    "warningMain": "Corrigir convite",
+    "errorHeading": "Documento não enviado",
+    "errorText": "A conexão caiu antes de o envio terminar. Seus dados foram salvos como rascunho.",
+    "errorMain": "Tentar de novo",
+    "errorSecondary": "Voltar ao rascunho",
+    "backToList": "Voltar para a lista",
+    "orderLabel": "Ordem de assinatura",
+    "closeLabel": "Fechar",
+    "personOne": "Ana Lima",
+    "personTwo": "Bruno Costa",
+    "personThree": "Carla Souza",
+    "currentLabel": "Atual",
+    "completedLabel": "Concluído",
+    "pendingLabel": "Aguardando",
+    "attentionLabel": "Precisa de atenção",
+    "timelineLabel": "Assinaturas do documento",
+    "longHeading": "O documento foi enviado para assinatura a todas as pessoas da lista e a ordem das assinaturas foi criada",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "regionCaption": "Uma região da página, logo depois da ação: um aviso com a ordem.",
+    "pageCaption": "A página inteira: um erro, sem papel ao vivo, porque carregar a página já é o anúncio.",
+    "modalCaption": "O modal, só para um erro ou um aviso que pede uma resposta: abra cada um.",
+    "openError": "Abrir o modal de erro",
+    "openWarning": "Abrir o modal de aviso",
+    "sentCaption": "Documento enviado: sucesso com a ordem, a ação principal acompanha o documento.",
+    "pendingCaption": "Enviado com pendência: aviso com a ordem, a ação principal corrige o convite.",
+    "notSentCaption": "Documento não enviado: erro, o texto diz que os dados foram salvos e a ação principal tenta de novo."
   }
 }
