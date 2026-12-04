@@ -22,10 +22,11 @@ On `b9dcc2d0`, after `npm ci`, each of these exits 0: `npm run typecheck`, `npm 
 `scripts/in-private-netns.mjs` and `npm run pack:dry -w @iatec/nephos-angular`), and the full `npx vitest run`: 283 files, 12023
 tests, all passed.
 ## The pipeline
-Build of the head `68802545`: the Build job and the Storybook pipeline passed; the Test job failed after 17m49s, in a step after the
-repository checks (they pass on the same commit). Its log is not readable from this machine, so the failing test is not named here.
-The short context of the task records one test of `nph-menubar` (typeahead timing) that failed under load in a full run and passed
-alone; the same suite passes in full on the merge commit, above.
+Build of the head `68802545`: the Build job and the Storybook pipeline passed; the Test job failed after 17m49s, in the step
+"Angular package (build, test, pack)", on one test of the proof app that this change does not touch:
+`apps/angular-poc/src/app/features/orders/orders-list.spec.ts:277`, `move to the trash > ... on confirm removes the orders and tells
+it`, `expected [] to deeply equal [ { severity: 'success', … } ]`. The toast controller loads its element on demand, and the test read
+the toasts right after the list changed. Pull request #282 makes the three readings of a success toast in that file wait for it.
 ## Left open
 T-PD1 to T-PD14 keep the provisional behavior of the task; T-PD14 (the development message of the empty table body while the error
 shows) stays open for Helielton. No pipeline run on `v/5.0.0` after the merge has a Test job yet.
