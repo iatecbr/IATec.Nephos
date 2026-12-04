@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Collapsible option group block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2355:5929, with the Annex frame 2355:5931, on page 7:12 of the blocks file, and the block is the COMPONENT_SET 2346:3069 \"Grupo de opções recolhível\", with one variant property, estado (fechado or aberto), two variants in all. This acceptance is the approved mock that the origin rule of fichas/blocos/README.md (section 4) asks for, until the origin is confirmed (G-PD1)."
+    "converted_decision": "The design owner accepted the Collapsible option group block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2355:5929, with the Annex frame 2355:5931, on page 7:12 of the blocks file, and the block is the COMPONENT_SET 2346:3069 `Grupo de opções recolhível`, with one variant property, `estado` (`fechado` or `aberto`), two variants in all. This acceptance is the approved mock that the origin rule of fichas/blocos/README.md (section 4) asks for, until the origin is confirmed (G-PD1)."
   }
 }
 ```
@@ -36,7 +36,7 @@ the final round approved it with no blocking item. The Figma checklist passed
 with 0 failures.
 
 The first work on the page, by the blocks designer, was kept: its eight sections moved to the section
-"Para apagar depois" (`2420:5929`); nothing was deleted. The badge master `2059:1109`, used by the new
+`Para apagar depois` (`2420:5929`); nothing was deleted. The badge master `2059:1109`, used by the new
 frames, moved to the Root (`2346:2910`), in the local pieces frame `2346:2972`.
 
 What the frame holds: purpose, description of the block, anatomy, accessibility, properties, variants
