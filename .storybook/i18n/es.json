@@ -724,7 +724,13 @@
     "blocs-nph-footer-action-bar-validation--stacked": "Apilada",
     "blocs-nph-footer-action-bar-validation--states": "Estados",
     "blocs-nph-footer-action-bar-validation--required-examples": "Ejemplos obligatorios",
-    "blocs-nph-footer-action-bar-validation--fixed-bar": "Barra fija"
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Barra fija",
+    "blocs-nph-collapsible-option-group-validation": "Validación",
+    "blocs-nph-collapsible-option-group-validation--variants": "Variantes",
+    "blocs-nph-collapsible-option-group-validation--trigger-states": "Estados del disparador",
+    "blocs-nph-collapsible-option-group-validation--loading": "Cargando",
+    "blocs-nph-collapsible-option-group-validation--limits": "Límites",
+    "blocs-nph-collapsible-option-group-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9133,7 +9139,12 @@
       "blocs-nph-footer-action-bar-validation--stacked": "Las mismas ocho variantes en una barra de 320 px, por debajo del ancho mínimo de la fila: cada botón al ancho completo de la barra, la acción principal arriba, sin espacio elástico.",
       "blocs-nph-footer-action-bar-validation--states": "Predeterminado, carga de la acción principal con el anuncio, siempre habilitada con el aviso de validación sobre la barra, error de envío con Reintentar, el techo de tres acciones con una etiqueta larga y Más acciones, y apilada por debajo del ancho mínimo.",
       "blocs-nph-footer-action-bar-validation--required-examples": "Los tres ejemplos obligatorios: un paso de un flujo con Volver, la acción secundaria y la acción principal; un formulario con Cancelar y la acción principal, agrupados; y un primer paso con Cancelar, Guardar borrador y la acción principal, agrupados.",
-      "blocs-nph-footer-action-bar-validation--fixed-bar": "La barra queda pegada al final del contenedor de desplazamiento de la columna de contenido mientras el contenido pasa por debajo, y el contenedor mantiene el relleno de desplazamiento inferior con la altura de la barra para que un campo con foco nunca quede oculto."
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "La barra queda pegada al final del contenedor de desplazamiento de la columna de contenido mientras el contenido pasa por debajo, y el contenedor mantiene el relleno de desplazamiento inferior con la altura de la barra para que un campo con foco nunca quede oculto.",
+      "blocs-nph-collapsible-option-group-validation--variants": "Las dos variantes del conjunto: cerrado, con el título, la insignia y la descripción, y abierto, con las filas debajo del disparador. Modo claro y oscuro.",
+      "blocs-nph-collapsible-option-group-validation--trigger-states": "El disparador en reposo, deshabilitado (cerrado y abierto, atenuado y fuera del orden del Tab) y grande. Hover y foco vienen de nph-collapsible: mueva el mouse y presione Tab.",
+      "blocs-nph-collapsible-option-group-validation--loading": "Tres filas de carga en lugar de las filas, cada una una caja con contorno y dos líneas de skeleton, el contenido marcado como ocupado y oculto a la tecnología de asistencia; cerrado, el grupo queda como en reposo.",
+      "blocs-nph-collapsible-option-group-validation--limits": "Un título y una descripción largos que se dividen sin corte, una sola fila, y el ancho de 320 px con el disparador grande.",
+      "blocs-nph-collapsible-option-group-validation--required-examples": "Los tres ejemplos obligatorios: cerrado al final del paso, abierto con dos filas abiertas para edición, y una fila con error que la página abrió."
     }
   },
   "multiComboboxDocs": {
@@ -18809,5 +18820,40 @@
     "sentCaption": "Documento enviado: éxito con el orden, la acción principal sigue el documento.",
     "pendingCaption": "Enviado con una pendencia: aviso con el orden, la acción principal corrige la invitación.",
     "notSentCaption": "Documento no enviado: error, el texto dice que los datos se guardaron y la acción principal reintenta."
+  },
+  "collapsibleOptionGroupValidation": {
+    "label": "Más opciones",
+    "description": "Programar envío · Plazo y recordatorios · Cuando todos firmen",
+    "optional": "Opcional",
+    "scheduleTitle": "Programar envío",
+    "scheduleSecond": "Enviar ahora · no urgente",
+    "change": "Cambiar",
+    "deadlineTitle": "Plazo y recordatorios",
+    "deadlineSecond": "Vacío por defecto · sin plazo y sin recordatorios; defínalos solo si lo necesita",
+    "set": "Definir",
+    "finishTitle": "Cuando todos firmen",
+    "finishSecond": "Siempre: guardar en la carpeta, copia para todos los firmantes y para usted, certificado de conclusión y código QR · solo lectura",
+    "view": "Ver",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saveDeadline": "Guardar plazo",
+    "scheduleField": "Programar para",
+    "scheduleDate": "05/12/2026",
+    "deadlineField": "Firmar hasta",
+    "deadlineDate": "12/12/2026",
+    "errorDate": "02/12/2026",
+    "errorMessage": "Elija una fecha posterior a hoy.",
+    "longLabel": "Más opciones para el envío del documento, el plazo y los recordatorios de cada persona de la lista",
+    "longDescription": "Programar envío · Plazo y recordatorios · Cuando todos firmen: qué se guarda y quién recibe una copia",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "restCaption": "En reposo: el título, la insignia, la descripción y el chevron.",
+    "longCaption": "Un título y una descripción largos se dividen y nada se corta.",
+    "singleCaption": "Una sola fila.",
+    "narrowCaption": "En 320 px, con el disparador grande.",
+    "closedCaption": "Cerrado al final del paso: la persona ve el título, la insignia y la descripción.",
+    "twoOpenCaption": "Abierto, con dos filas abiertas para edición.",
+    "errorCaption": "Una fila con error: la página abrió el grupo y la fila, y el error aparece en el campo."
   }
 }

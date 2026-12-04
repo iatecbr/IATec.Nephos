@@ -98,7 +98,8 @@
     "children": [],
     "complements_block": [
       "empty-and-loading-states",
-      "app-launcher"
+      "app-launcher",
+      "collapsible-option-group"
     ],
     "appears_in": []
   },

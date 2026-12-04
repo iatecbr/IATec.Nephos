@@ -19,6 +19,7 @@ import { NphChart } from '../elements/nph-chart/nph-chart.js';
 import { NphCheckbox } from '../elements/nph-checkbox/nph-checkbox.js';
 import { NphChip } from '../elements/nph-chip/nph-chip.js';
 import { NphCollapsible } from '../elements/nph-collapsible/nph-collapsible.js';
+import { NphCollapsibleOptionGroup } from '../blocs/nph-collapsible-option-group/nph-collapsible-option-group.js';
 import { NphCombobox } from '../elements/nph-combobox/nph-combobox.js';
 import { NphCommand } from '../elements/nph-command/nph-command.js';
 import { NphContextMenu } from '../elements/nph-context-menu/nph-context-menu.js';
@@ -204,6 +205,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['type' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'appearance' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'indicator' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'size' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'open' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'disabled' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'label' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'openLabel' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'description' as const satisfies keyof ComponentProps<typeof NphCollapsible>, 'icon' as const satisfies keyof ComponentProps<typeof NphCollapsible>],
     events: [{ prop: 'onNphToggle' as const satisfies keyof ComponentProps<typeof NphCollapsible>, name: 'nph-toggle' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphCollapsible>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphCollapsible>, name: 'input' }],
+  },
+  {
+    tag: 'nph-collapsible-option-group',
+    Component: NphCollapsibleOptionGroup,
+    inputs: ['open' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'size' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'disabled' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'loading' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'label' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'description' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, 'optionalLabel' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphCollapsibleOptionGroup>, name: 'input' }],
   },
   {
     tag: 'nph-combobox',

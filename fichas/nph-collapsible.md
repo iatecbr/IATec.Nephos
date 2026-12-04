@@ -254,7 +254,7 @@ relations:
   combines_with: [nph-button, nph-icon]
   parents: ["a form, a settings list, a card or a step-by-step"]
   children: [nph-button, nph-icon, "any piece in the content slot"]
-  complements_block: []
+  complements_block: [collapsible-option-group]
   appears_in: []
 anti_patterns:
   - "Hiding an error, a warning or a pending required field in closed content."
@@ -421,7 +421,7 @@ column and the width; the piece takes the width of where it lives.
 **What is the child:** `nph-button` and `nph-icon`, drawn by the piece, and whatever the page puts
 in the content slot.
 
-**Which block this piece complements:** none yet. The accordion item becomes an instance of the
+**Which block this piece complements:** `collapsible-option-group`, which sets it up in the line type, flush, with the badge in the tag slot. The accordion item becomes an instance of the
 collapsible later, after both are accepted, and the vertical stepper is built on it in its own task.
 
 **Appears in layouts:** none yet.

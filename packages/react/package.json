@@ -26,6 +26,10 @@
       "types": "./dist/blocs/nph-app-launcher/nph-app-launcher.d.ts",
       "import": "./dist/blocs/nph-app-launcher/nph-app-launcher.js"
     },
+    "./nph-collapsible-option-group": {
+      "types": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.d.ts",
+      "import": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.js"
+    },
     "./nph-empty-and-loading-states": {
       "types": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.d.ts",
       "import": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js"

@@ -174,7 +174,8 @@
       "nph-icon"
     ],
     "complements_block": [
-      "page-header"
+      "page-header",
+      "collapsible-option-group"
     ],
     "appears_in": []
   },

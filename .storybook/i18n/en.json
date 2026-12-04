@@ -724,7 +724,13 @@
     "blocs-nph-footer-action-bar-validation--stacked": "Stacked",
     "blocs-nph-footer-action-bar-validation--states": "States",
     "blocs-nph-footer-action-bar-validation--required-examples": "Required examples",
-    "blocs-nph-footer-action-bar-validation--fixed-bar": "Fixed bar"
+    "blocs-nph-footer-action-bar-validation--fixed-bar": "Fixed bar",
+    "blocs-nph-collapsible-option-group-validation": "Validation",
+    "blocs-nph-collapsible-option-group-validation--variants": "Variants",
+    "blocs-nph-collapsible-option-group-validation--trigger-states": "Trigger states",
+    "blocs-nph-collapsible-option-group-validation--loading": "Loading",
+    "blocs-nph-collapsible-option-group-validation--limits": "Limits",
+    "blocs-nph-collapsible-option-group-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9133,7 +9139,12 @@
       "blocs-nph-footer-action-bar-validation--stacked": "The same eight variants in a 320 px bar, below the minimum width of the row: every button at the full width of the bar, the main action on top, no elastic space.",
       "blocs-nph-footer-action-bar-validation--states": "Default, loading of the main action with the announcement, always enabled with the validation notice above the bar, send error with Try again, the three-action ceiling with a long label and More actions, and stacked below the minimum width.",
       "blocs-nph-footer-action-bar-validation--required-examples": "The three required examples: a step of a flow with Back, the secondary action and the main action; a form with Cancel and the main action, grouped; and a first step with Cancel, Save draft and the main action, grouped.",
-      "blocs-nph-footer-action-bar-validation--fixed-bar": "The bar sticks to the bottom of the scroll container of the content column while the content passes under it, and the container keeps the bottom scroll padding of the bar height so a focused field is never hidden."
+      "blocs-nph-footer-action-bar-validation--fixed-bar": "The bar sticks to the bottom of the scroll container of the content column while the content passes under it, and the container keeps the bottom scroll padding of the bar height so a focused field is never hidden.",
+      "blocs-nph-collapsible-option-group-validation--variants": "The two variants of the set: closed, with the title, the badge and the description, and open, with the rows below the trigger. Light and dark mode.",
+      "blocs-nph-collapsible-option-group-validation--trigger-states": "The trigger at rest, disabled (closed and open, faded and out of the Tab order) and large. Hover and focus come from nph-collapsible: move the mouse and press Tab.",
+      "blocs-nph-collapsible-option-group-validation--loading": "Three loading rows in place of the rows, each an outlined box with two skeleton lines, the content marked busy and hidden from assistive technology; closed, the group looks as at rest.",
+      "blocs-nph-collapsible-option-group-validation--limits": "A long title and description that wrap with no cut, a single row, and the 320 px width with the large trigger.",
+      "blocs-nph-collapsible-option-group-validation--required-examples": "The three required examples: closed at the end of the step, open with two rows open for editing, and a row with an error that the page opened."
     }
   },
   "multiComboboxDocs": {
@@ -18809,5 +18820,40 @@
     "sentCaption": "Document sent: success with the order, the main action follows the document.",
     "pendingCaption": "Sent with a pending item: warning with the order, the main action fixes the invite.",
     "notSentCaption": "Document not sent: error, the text says the data was saved and the main action tries again."
+  },
+  "collapsibleOptionGroupValidation": {
+    "label": "More options",
+    "description": "Schedule the sending · Deadline and reminders · When everyone signs",
+    "optional": "Optional",
+    "scheduleTitle": "Schedule the sending",
+    "scheduleSecond": "Send now · not urgent",
+    "change": "Change",
+    "deadlineTitle": "Deadline and reminders",
+    "deadlineSecond": "Empty by default · no deadline and no reminders; set them only if you need to",
+    "set": "Set",
+    "finishTitle": "When everyone signs",
+    "finishSecond": "Always: keep in the folder, copy to all signers and to you, completion certificate and QR Code · read only",
+    "view": "View",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saveDeadline": "Save deadline",
+    "scheduleField": "Schedule for",
+    "scheduleDate": "12/05/2026",
+    "deadlineField": "Sign by",
+    "deadlineDate": "12/12/2026",
+    "errorDate": "12/02/2026",
+    "errorMessage": "Choose a date after today.",
+    "longLabel": "More options for the sending of the document, the deadline and the reminders of every person on the list",
+    "longDescription": "Schedule the sending · Deadline and reminders · When everyone signs: what is kept and who receives a copy",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "restCaption": "At rest: the title, the badge, the description and the chevron.",
+    "longCaption": "A long title and description wrap and nothing is cut.",
+    "singleCaption": "A single row.",
+    "narrowCaption": "At 320 px, with the large trigger.",
+    "closedCaption": "Closed at the end of the step: the person sees the title, the badge and the description.",
+    "twoOpenCaption": "Open, with two rows open for editing.",
+    "errorCaption": "A row with an error: the page opened the group and the row, and the error shows in the field."
   }
 }
