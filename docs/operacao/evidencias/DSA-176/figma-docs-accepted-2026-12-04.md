@@ -44,7 +44,9 @@ The Figma QA and the textual audit ran with an independent reviewer: the first r
 contradicted the nph-field spec on aria-invalid and on the focus of the group title) and was corrected;
 the row icon now follows the state, and only the met row switches to the clock for a pending check. The
 final round, with two reviewers, approved it with no blocking item. The Figma checklist passed with 0
-failures.
+failures. After the review of this task, the Documentation (`2384:3220`) and the Annex, default
+behavior (`2622:3123`), were aligned with fichas/nph-field.md: nph-field writes aria-invalid on each box
+and also on the group.
 
 The earlier work on the page was kept: it moved to the section "Para apagar depois" (`2617:3085`);
 nothing was deleted.
