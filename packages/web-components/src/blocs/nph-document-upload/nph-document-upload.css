@@ -1,0 +1,56 @@
+/**
+ * Internal style of `nph-document-upload`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-178). It draws no card, no title and no outline: the
+ * Form section gives them (DP-DU8). The pieces in the slots bring their own tokens.
+ *
+ * `space/stack` and `space/inline` are the only tokens the block sets. The one written
+ * measure is the width at which `Nome` and `Tipo` sit side by side, 41.75rem (668 px), the width
+ * from which `nph-file-upload` uses the compact format. A container query takes no custom property,
+ * so the value is written, as `nph-file-upload.css` does; it is a width of the block, not a
+ * breakpoint of the window (DP-DU2, design.md).
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `100%`, `1fr`, `1`).
+ */
+
+/* The block takes the width of the form column and the height of its content; it is the container the width rule reads. */
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+/*
+ * One column: the file field, `Nome` and `Tipo`, in the order of the slots, which is the Tab order.
+ * The slots are `display: contents`, so each field is an item of this grid, and an empty slot adds no gap.
+ */
+.document {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nph-space-stack);
+  min-inline-size: 0;
+}
+
+/*
+ * Each field takes the width of its cell: `inline-size: auto` overrides the width a piece gives its own host, such as
+ * the `layout/field-width` of nph-field (fichas/nph-field.md, D6). A rule of the author on the item still wins over it.
+ */
+::slotted(*) {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* The file field always takes the whole row, also when `Nome` and `Tipo` sit side by side. */
+::slotted([slot='file']) {
+  grid-column: 1 / -1;
+}
+
+/* From 668 px of the block: `Nome` and `Tipo` side by side, the same width each, `space/inline` apart. */
+@container (min-width: 41.75rem) {
+  .document {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--nph-space-inline);
+  }
+}

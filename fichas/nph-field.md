@@ -172,7 +172,7 @@ relations:
   combines_with: [nph-label, nph-tooltip, nph-input, nph-checkbox, nph-radio, nph-switch]
   parents: ["form"]
   children: [nph-label]
-  complements_block: []
+  complements_block: [document-upload]
   appears_in: []
 anti_patterns:
   - "Leaving the field red without a text that explains."
@@ -315,7 +315,7 @@ the label. Its default control is `nph-input`; it also names groups of `nph-chec
 **What is the child:** `nph-label`, in its shadow root, and the control or the options, in
 the default slot.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `document-upload`, for the label of the file field, of the name and of the type.
 
 **Appears in layouts:** none yet.
 

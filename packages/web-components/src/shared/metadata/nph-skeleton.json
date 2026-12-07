@@ -99,7 +99,8 @@
     "complements_block": [
       "empty-and-loading-states",
       "app-launcher",
-      "collapsible-option-group"
+      "collapsible-option-group",
+      "summary-row-with-action"
     ],
     "appears_in": []
   },

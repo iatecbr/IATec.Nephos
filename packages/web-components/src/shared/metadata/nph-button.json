@@ -388,7 +388,9 @@
       "empty-and-loading-states",
       "filter-bar",
       "footer-action-bar",
-      "action-result"
+      "action-result",
+      "summary-row-with-action",
+      "document-upload"
     ],
     "appears_in": []
   },

@@ -347,3 +347,25 @@ describe('the router links (DSA-151)', () => {
     }
   });
 });
+describe('an element with no input and no event (DSA-178)', () => {
+  const bare = () => renderDirective({ tag: 'nph-document-upload', inputs: [], events: [], control: undefined });
+  it('imports and writes only what it uses, so the strict build has no unused name (TS6133)', () => {
+    const text = bare();
+    assert.match(text, /import \{ Directive, ElementRef, inject \} from '@angular\/core';/);
+    assert.doesNotMatch(text, /\beffect\b|\binput\(|\bconstructor\b|const element = this\.element/);
+    assert.match(text, /readonly element: NphDocumentUpload = inject<ElementRef<NphDocumentUpload>>\(ElementRef\)\.nativeElement;/);
+  });
+  it('keeps the effect, the input and the constructor for an element with an input or an event', () => {
+    const withInput = renderDirective({
+      tag: 'nph-sample',
+      inputs: [{ name: 'label', boolean: false, type: 'string' }],
+      events: [],
+      control: undefined,
+    });
+    assert.match(withInput, /import \{ Directive, effect, ElementRef, inject, input, type InputSignal \} from '@angular\/core';/);
+    assert.match(withInput, /constructor\(\) \{/);
+    const withEvent = renderDirective({ tag: 'nph-sample', inputs: [], events: [{ name: 'nph-sample-change', detail: null }], control: undefined });
+    assert.match(withEvent, /constructor\(\) \{/);
+    assert.match(withEvent, /addEventListener/);
+  });
+});

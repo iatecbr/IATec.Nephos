@@ -26,6 +26,7 @@ import { NphContextMenu } from '../elements/nph-context-menu/nph-context-menu.js
 import { NphDataTable } from '../elements/nph-data-table/nph-data-table.js';
 import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
+import { NphDocumentUpload } from '../blocs/nph-document-upload/nph-document-upload.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
 import { NphEmpty } from '../elements/nph-empty/nph-empty.js';
 import { NphEmptyAndLoadingStates } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js';
@@ -69,6 +70,7 @@ import { NphSlider } from '../elements/nph-slider/nph-slider.js';
 import { NphSpinner } from '../elements/nph-spinner/nph-spinner.js';
 import { NphSplitButton } from '../elements/nph-split-button/nph-split-button.js';
 import { NphStepper } from '../elements/nph-stepper/nph-stepper.js';
+import { NphSummaryRowWithAction } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.js';
 import { NphSwitch } from '../elements/nph-switch/nph-switch.js';
 import { NphTable } from '../elements/nph-table/nph-table.js';
 import { NphTabs } from '../elements/nph-tabs/nph-tabs.js';
@@ -255,6 +257,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['heading' as const satisfies keyof ComponentProps<typeof NphDialog>, 'description' as const satisfies keyof ComponentProps<typeof NphDialog>, 'size' as const satisfies keyof ComponentProps<typeof NphDialog>, 'status' as const satisfies keyof ComponentProps<typeof NphDialog>, 'actions' as const satisfies keyof ComponentProps<typeof NphDialog>, 'hideClose' as const satisfies keyof ComponentProps<typeof NphDialog>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphDialog>, 'headerSeparator' as const satisfies keyof ComponentProps<typeof NphDialog>, 'footerSeparator' as const satisfies keyof ComponentProps<typeof NphDialog>, 'hideHeading' as const satisfies keyof ComponentProps<typeof NphDialog>, 'noPadding' as const satisfies keyof ComponentProps<typeof NphDialog>, 'closeOnBackdrop' as const satisfies keyof ComponentProps<typeof NphDialog>, 'topOffset' as const satisfies keyof ComponentProps<typeof NphDialog>, 'open' as const satisfies keyof ComponentProps<typeof NphDialog>],
     events: [{ prop: 'onNphOpenChange' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'nph-open-change' }, { prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'nph-close' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDialog>, name: 'input' }],
+  },
+  {
+    tag: 'nph-document-upload',
+    Component: NphDocumentUpload,
+    inputs: [],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDocumentUpload>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDocumentUpload>, name: 'input' }],
   },
   {
     tag: 'nph-dropdown-menu',
@@ -556,6 +565,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['steps' as const satisfies keyof ComponentProps<typeof NphStepper>, 'current' as const satisfies keyof ComponentProps<typeof NphStepper>, 'nonLinear' as const satisfies keyof ComponentProps<typeof NphStepper>, 'label' as const satisfies keyof ComponentProps<typeof NphStepper>, 'completedLabel' as const satisfies keyof ComponentProps<typeof NphStepper>, 'pendingLabel' as const satisfies keyof ComponentProps<typeof NphStepper>, 'errorLabel' as const satisfies keyof ComponentProps<typeof NphStepper>, 'optionalLabel' as const satisfies keyof ComponentProps<typeof NphStepper>, 'stepText' as const satisfies keyof ComponentProps<typeof NphStepper>, 'hostName' as const satisfies keyof ComponentProps<typeof NphStepper>],
     events: [{ prop: 'onNphStepSelect' as const satisfies keyof ComponentProps<typeof NphStepper>, name: 'nph-step-select' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphStepper>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphStepper>, name: 'input' }],
+  },
+  {
+    tag: 'nph-summary-row-with-action',
+    Component: NphSummaryRowWithAction,
+    inputs: ['label' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'value' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'icon' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'actionText' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'collapseText' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'open' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'layout' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'size' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'actionLoading' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'valueLoading' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'valueError' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>],
+    events: [{ prop: 'onNphSummaryRowToggle' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'nph-summary-row-toggle' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'input' }],
   },
   {
     tag: 'nph-switch',

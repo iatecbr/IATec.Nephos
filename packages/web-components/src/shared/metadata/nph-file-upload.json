@@ -412,7 +412,9 @@
       "nph-spinner",
       "nph-image"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "document-upload"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

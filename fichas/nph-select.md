@@ -244,7 +244,7 @@ relations:
   combines_with: [nph-field, nph-option, nph-icon, nph-avatar, nph-button]
   parents: [nph-field, "form"]
   children: [nph-option, nph-icon, nph-avatar]
-  complements_block: []
+  complements_block: [document-upload]
   appears_in: []
 anti_patterns:
   - "Using it with 2 to 5 options."
@@ -373,7 +373,7 @@ its options; `nph-icon` and `nph-avatar`, in the start, the arrow and the check;
 
 **What is the child:** `nph-option`, in the list; `nph-icon` and `nph-avatar`, in the trigger.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `document-upload`, for the type of the document.
 
 **Appears in layouts:** none yet.
 

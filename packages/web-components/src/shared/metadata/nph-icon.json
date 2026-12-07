@@ -125,7 +125,9 @@
     "children": [],
     "complements_block": [
       "app-launcher",
-      "action-result"
+      "action-result",
+      "summary-row-with-action",
+      "document-upload"
     ],
     "appears_in": [
       "pending"

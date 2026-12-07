@@ -336,7 +336,14 @@ export function renderDirective({ tag, inputs, events, control }) {
     const module = event.module ?? tag;
     detailsByModule.set(module, new Set([...(detailsByModule.get(module) ?? []), event.detail]));
   }
-  const angular = new Set(['Directive', 'ElementRef', 'effect', 'inject', 'input']);
+  const angular = new Set(['Directive', 'ElementRef', 'inject']);
+  /* An element with no input and no event, such as a block that only places what the page gives it, has no effect to write and
+     no constructor: importing `effect` and `input`, or reading `element` without using it, fails the build (TS6133). */
+  const bound = inputs.length > 0 || events.length > 0;
+  if (inputs.length > 0 || control) {
+    angular.add('effect');
+    angular.add('input');
+  }
   /* Every input is typed by name (`InputSignal<NphX['y']>`), so the declaration file never has to spell the type out (TS2883). */
   if (inputs.some((field) => !field.boolean)) angular.add('InputSignal');
   if (inputs.some((field) => field.boolean)) angular.add('InputSignalWithTransform');
@@ -386,7 +393,8 @@ export function renderDirective({ tag, inputs, events, control }) {
       `  readonly ${outputName(event.name)}: OutputEmitterRef<CustomEvent<${event.detail ?? 'null'}>> = output<CustomEvent<${event.detail ?? 'null'}>>();`,
     );
   }
-  lines.push('', '  constructor() {', '    const element = this.element;');
+  if (bound) lines.push('', '  constructor() {', '    const element = this.element;');
+  else if (lines[lines.length - 1] === '') lines.pop();
   for (const field of inputs) {
     lines.push(
       '    effect(() => {',
@@ -417,7 +425,7 @@ export function renderDirective({ tag, inputs, events, control }) {
       '    });',
     );
   }
-  lines.push('  }', '}', '');
+  lines.push(...(bound ? ['  }'] : []), '}', '');
   if (control) {
     lines.push('');
     if (control.shape === 'group') lines.push(...renderRadioGroupClass({ tag }));

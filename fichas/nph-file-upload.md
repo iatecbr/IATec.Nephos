@@ -420,7 +420,7 @@ relations:
   combines_with: [nph-field, nph-button, nph-icon, nph-spinner, nph-image]
   parents: ["a form", "nph-field"]
   children: [nph-button, nph-icon, nph-spinner, nph-image]
-  complements_block: []
+  complements_block: [document-upload]
   appears_in: []
 anti_patterns:
   - "Showing the error only by the color of the zone."
@@ -560,7 +560,7 @@ entry.
 **What is the child:** `nph-button` (Choose files, Try again and the remove button, which is the
 icon-only `nph-button`), `nph-icon`, `nph-spinner` and `nph-image` (the thumbnail).
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `document-upload`, for the zone and its list in the section of a document, next to the name and the type.
 
 **Appears in layouts:** none yet.
 
