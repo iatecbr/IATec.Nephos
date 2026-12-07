@@ -1,0 +1,14 @@
+{
+  "name": "@iatec/nephos-vue-poc",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The proof application of @iatec/nephos-vue (P151). Private: it is never published and npm pack of the workspaces does not include it.",
+  "license": "Unlicense",
+  "scripts": {
+    "start": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vue-tsc --noEmit"
+  }
+}
