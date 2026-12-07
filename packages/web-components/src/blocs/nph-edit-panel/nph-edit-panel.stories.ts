@@ -4,7 +4,7 @@
  * They prove the contract accepted in Figma (documentation `2317:15120`, COMPONENT_SET `2306:9124`)
  * and the decisions EP-PD1 to EP-PD10 of DSA-170: the eight variants of the set (width default and
  * narrow, each at rest, loading, saving and save error); the header with Back, the badge and the
- * header divider on; required examples 1 and 3 (example 2, the discard confirmation, enters when
+ * header divider on; the danger tertiary action in focus; required examples 1 and 3 (example 2, the discard confirmation, enters when
  * EP-PD2 is answered); the limits of the Matrix (one field, a long body, a long title, the load
  * failure, an open list inside the panel, a short window and 320 px); and the success toast. Every
  * story shows light and dark mode, in the same story, through `data-nph-color-scheme` on the frame
@@ -37,8 +37,9 @@ const meta: Meta = {
     body: { control: 'select', options: ['form', 'one', 'long', 'list', 'failed'] },
     title: { control: 'radio', options: ['short', 'long'] },
     danger: { control: 'radio', options: ['on', 'off'] },
+    focus: { control: 'radio', options: ['tertiary', 'none'] },
   },
-  args: { scheme: 'light', state: 'rest', parts: 'off', body: 'form', title: 'short', danger: 'off' },
+  args: { scheme: 'light', state: 'rest', parts: 'off', body: 'form', title: 'short', danger: 'off', focus: 'none' },
 };
 export default meta;
 type Story = StoryObj;
@@ -51,7 +52,7 @@ const STATES = ['rest', 'loading', 'saving', 'save-error'] as const;
 const WIDE = 1024;
 const NARROW = 320;
 const TALL = 640;
-const SHORT = 360;
+const SHORT = 480;
 
 /** Shortcut: the dictionary of these stories in the chosen language. */
 function t(context: GlobalsContext | undefined) {
@@ -141,6 +142,21 @@ export const RequiredExamples: Story = {
       html`${label(v.example1Caption)} ${inBothSchemes('1', WIDE, TALL, {}, captions)} ${label(v.example3Caption)}
       ${inBothSchemes('3 default', WIDE, TALL, { state: 'save-error' }, captions)}
       ${inBothSchemes('3 narrow', NARROW, TALL, { state: 'save-error' }, captions)}`,
+    );
+  },
+};
+
+/** The danger tertiary action in focus: its border is `focus/border` and the halo stays the danger one (EP-PD6). */
+export const DangerFocus: Story = {
+  name: 'Danger focus',
+  render: (_args, context: GlobalsContext) => {
+    const v = t(context);
+    const captions = { light: v.lightCaption, dark: v.darkCaption };
+    return frame(
+      context,
+      'danger-focus',
+      html`${inBothSchemes('danger tertiary action, focus', WIDE, TALL, { danger: 'on', focus: 'tertiary' }, captions)}
+      ${label(v.dangerFocusCaption)}`,
     );
   },
 };

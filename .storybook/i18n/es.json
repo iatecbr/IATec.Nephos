@@ -713,6 +713,7 @@
     "blocs-nph-edit-panel-validation--variants": "Variantes",
     "blocs-nph-edit-panel-validation--header-parts": "Partes del encabezado",
     "blocs-nph-edit-panel-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-edit-panel-validation--danger-focus": "Foco de peligro",
     "blocs-nph-edit-panel-validation--limits": "Límites",
     "blocs-nph-edit-panel-validation--success-toast": "Aviso de éxito",
     "blocs-nph-edit-panel-validation--edit-panel-frame": "Marco del panel de edición",
@@ -9156,6 +9157,7 @@
       "blocs-nph-edit-panel-validation--variants": "Las ocho variantes del conjunto: ancho estándar y estrecho, cada uno en reposo, cargando, guardando y error al guardar. Modo claro y oscuro, una ventana por variante.",
       "blocs-nph-edit-panel-validation--header-parts": "El encabezado con Volver, la insignia de aviso junto al título y el divisor del encabezado activados, en el ancho estándar y en el estrecho. Modo claro y oscuro.",
       "blocs-nph-edit-panel-validation--required-examples": "Ejemplo obligatorio 1, los permisos de una carpeta sobre la lista con el velo, y ejemplo obligatorio 3, el error al guardar en el ancho estándar y en el estrecho. El ejemplo 2, la confirmación de descarte, entra cuando se responda su decisión.",
+      "blocs-nph-edit-panel-validation--danger-focus": "El pie con la acción terciaria de peligro en foco: el borde es focus/border y el halo es el de peligro, en modo claro y oscuro.",
       "blocs-nph-edit-panel-validation--limits": "Los límites de la Matriz: un solo campo, un cuerpo largo en el que solo el cuerpo se desplaza, un título largo, el fallo al cargar, una lista abierta dentro del panel, una ventana baja y una ventana de 320 px.",
       "blocs-nph-edit-panel-validation--success-toast": "Después de guardar, el panel se cierra y la región de avisos de la página dice que los cambios se guardaron.",
       "blocs-nph-edit-panel-validation--edit-panel-frame": "La lista con el panel abierto, a partir de los argumentos. Es lo que cargan los marcos de las otras historias.",
@@ -19134,6 +19136,7 @@
     "example3Caption": "Ejemplo obligatorio 3: el error al guardar. El aviso queda en la parte superior del cuerpo, el campo muestra el error y los datos se mantienen.",
     "limitsCaption": "Solo el cuerpo se desplaza, nunca de lado; el encabezado y el pie permanecen. En una ventana baja, si no caben, todo el panel se desplaza.",
     "successToastCaption": "La página pone el aviso Cambios guardados en su región de avisos después de que el panel se cierra.",
-    "toastRegionLabel": "Notificaciones"
+    "toastRegionLabel": "Notificaciones",
+    "dangerFocusCaption": "El borde de foco de la acción terciaria de peligro usa focus/border, que mantiene 3:1 sobre el panel en ambos modos; el halo sigue siendo el de peligro."
   }
 }

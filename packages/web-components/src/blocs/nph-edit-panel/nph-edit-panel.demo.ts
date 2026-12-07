@@ -10,6 +10,7 @@
  */
 import { html } from 'lit';
 import type { TemplateResult } from 'lit';
+import { ref } from 'lit/directives/ref.js';
 import '../../components/nph-field/nph-field';
 import '../../components/nph-input/nph-input';
 import '../../components/nph-notification/nph-notification';
@@ -66,6 +67,8 @@ export interface EditPanelOptions {
   longTitle?: boolean;
   body?: DemoBody;
   dirty?: boolean;
+  /** Moves the focus to the tertiary action once drawn, to show its focus ring (the Matrix). */
+  focusTertiary?: boolean;
 }
 
 /** The demo body: two fields and a warning notice, as the Root of the set draws; the name is in error in `save-error`. */
@@ -96,6 +99,17 @@ function bodyOf(texts: EditPanelTexts, kind: DemoBody, state: NphEditPanelState)
   }
 }
 
+/** Once the panel has drawn and taken its own initial focus, puts the focus on the tertiary action by keyboard. */
+function focusTertiaryOnce(element?: Element): void {
+  if (!(element instanceof HTMLElement) || element.hasAttribute('data-focus-done')) return;
+  element.setAttribute('data-focus-done', '');
+  window.setTimeout(() => {
+    const tertiary = element.shadowRoot?.querySelector<HTMLElement>('.tertiary');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    tertiary?.focus();
+  }, 800);
+}
+
 /** One panel, open by default, with the body of the demo. */
 export function editPanel({
   texts,
@@ -109,6 +123,7 @@ export function editPanel({
   longTitle = false,
   body = 'form',
   dirty = true,
+  focusTertiary = false,
 }: EditPanelOptions): TemplateResult {
   return html`<nph-edit-panel
     heading=${longTitle ? texts.longHeading : texts.heading}
@@ -127,6 +142,7 @@ export function editPanel({
     ?header-separator=${headerSeparator}
     ?tertiary-danger=${danger}
     ?dirty=${dirty}
+    ${ref(focusTertiary ? focusTertiaryOnce : undefined)}
   >
     ${bodyOf(texts, body, state)}
   </nph-edit-panel>`;
@@ -157,9 +173,10 @@ export interface FrameParameters {
   body: DemoBody;
   title: 'short' | 'long';
   danger: 'on' | 'off';
+  focus: 'tertiary' | 'none';
 }
 
-export const DEFAULT_FRAME: FrameParameters = { scheme: 'light', state: 'rest', parts: 'off', body: 'form', title: 'short', danger: 'off' };
+export const DEFAULT_FRAME: FrameParameters = { scheme: 'light', state: 'rest', parts: 'off', body: 'form', title: 'short', danger: 'off', focus: 'none' };
 
 /**
  * The panel is modal and covers the window, so it can only be shown at a window of its own: an
@@ -198,6 +215,7 @@ export function framePage(texts: EditPanelTexts, parameters: Partial<Record<keyo
   const body = pick('body', ['form', 'one', 'long', 'list', 'failed']);
   const title = pick('title', ['short', 'long']);
   const danger = pick('danger', ['on', 'off']);
+  const focus = pick('focus', ['tertiary', 'none']);
   return html`<div data-nph-color-scheme=${scheme} style="background: var(--nph-color-background); min-block-size: 100vh; box-sizing: border-box;">
     ${listBehind(texts)}
     ${editPanel({
@@ -209,6 +227,7 @@ export function framePage(texts: EditPanelTexts, parameters: Partial<Record<keyo
       headerSeparator: parts === 'on',
       longTitle: title === 'long',
       danger: danger === 'on',
+      focusTertiary: focus === 'tertiary',
     })}
   </div>`;
 }

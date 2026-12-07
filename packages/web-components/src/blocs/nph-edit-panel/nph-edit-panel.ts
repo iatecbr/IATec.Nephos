@@ -261,6 +261,10 @@ export class NphEditPanel extends LitElement {
   private returnFocus: Element | null = null;
   private closeTimer: number | undefined;
   private lastState: NphEditPanelState = 'rest';
+  /* The control of the body that had the focus last, the one that opens a second level, and whether Back was just pressed (EP-PD10). */
+  private lastBodyFocus: HTMLElement | null = null;
+  private opener: HTMLElement | null = null;
+  private backPending = false;
 
   constructor() {
     super();
@@ -287,11 +291,13 @@ export class NphEditPanel extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.wideQuery?.addEventListener('change', this.onWideChange);
+    this.addEventListener('focusin', this.onFocusin);
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.wideQuery?.removeEventListener('change', this.onWideChange);
+    this.removeEventListener('focusin', this.onFocusin);
     if (this.closeTimer !== undefined) {
       clearTimeout(this.closeTimer);
       this.closeTimer = undefined;
@@ -396,6 +402,9 @@ export class NphEditPanel extends LitElement {
   private leaveNow(giveFocusBack = true): void {
     if (!this.shown) return;
     this.shown = false;
+    this.lastBodyFocus = null;
+    this.opener = null;
+    this.backPending = false;
     unlockScroll();
     const panel = this.panel;
     if (panel !== null) {
@@ -468,15 +477,32 @@ export class NphEditPanel extends LitElement {
     }
   }
 
-  /** The body was swapped (a second level, or back) and the focus fell out of the panel: the chain runs again. */
+  /** Remembers the control of the body that has the focus: it is the one that opens a second level. */
+  private readonly onFocusin = (event: FocusEvent): void => {
+    const target = event.target;
+    if (target instanceof HTMLElement && target.parentElement === this) this.lastBodyFocus = target;
+  };
+
+  /**
+   * The body was swapped (a second level, or back) and the focus fell out of the panel. Going in,
+   * the control that had it is kept as the opener. On Back, the focus returns to the opener if the
+   * page put it back; otherwise, or going in, the chain runs again (EP-PD10).
+   */
   private readonly onSlotChange = (): void => {
     const panel = this.panel;
     if (panel === null || !this.shown) return;
     const active = deepActiveElement();
-    if (active === null || !within(active, this)) {
-      this.moveFocusIn(panel);
-      void this.refocusWhenDrawn(panel);
+    if (active !== null && within(active, this)) return;
+    const wasBack = this.backPending;
+    this.backPending = false;
+    if (!wasBack) this.opener = this.lastBodyFocus;
+    const opener = this.opener;
+    if (wasBack && opener !== null && opener.isConnected && this.contains(opener) && takesFocus(opener) && tryFocus(opener)) {
+      this.opener = null;
+      return;
     }
+    this.moveFocusIn(panel);
+    void this.refocusWhenDrawn(panel);
   };
 
   /* ----- requests ----------------------------------------------------------------- */
@@ -507,6 +533,7 @@ export class NphEditPanel extends LitElement {
   };
 
   private readonly onBack = (): void => {
+    this.backPending = true;
     this.dispatchEvent(new CustomEvent('nph-back', { bubbles: true, composed: true }));
   };
 
@@ -547,6 +574,7 @@ export class NphEditPanel extends LitElement {
       <dialog
         class="panel"
         data-width=${narrow ? 'narrow' : 'default'}
+        aria-modal="true"
         aria-labelledby="title"
         aria-describedby=${description !== '' ? 'description' : nothing}
         @cancel=${this.onPanelCancel}

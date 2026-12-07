@@ -713,6 +713,7 @@
     "blocs-nph-edit-panel-validation--variants": "Variants",
     "blocs-nph-edit-panel-validation--header-parts": "Header parts",
     "blocs-nph-edit-panel-validation--required-examples": "Required examples",
+    "blocs-nph-edit-panel-validation--danger-focus": "Danger focus",
     "blocs-nph-edit-panel-validation--limits": "Limits",
     "blocs-nph-edit-panel-validation--success-toast": "Success toast",
     "blocs-nph-edit-panel-validation--edit-panel-frame": "Edit panel frame",
@@ -9156,6 +9157,7 @@
       "blocs-nph-edit-panel-validation--variants": "The eight variants of the set: the default and the narrow width, each at rest, loading, saving and save error. Light and dark mode, one window per variant.",
       "blocs-nph-edit-panel-validation--header-parts": "The header with Back, the warning badge beside the title and the header divider on, in the default and the narrow width. Light and dark mode.",
       "blocs-nph-edit-panel-validation--required-examples": "Required example 1, the permissions of a folder over the list with the scrim, and required example 3, the save error in the default and the narrow width. Example 2, the discard confirmation, enters once its decision is answered.",
+      "blocs-nph-edit-panel-validation--danger-focus": "The footer with the danger tertiary action in focus: the border is focus/border and the halo is the danger one, in light and dark mode.",
       "blocs-nph-edit-panel-validation--limits": "The limits of the Matrix: one field, a long body where only the body scrolls, a long title, the load failure, a list open inside the panel, a short window and a 320 px window.",
       "blocs-nph-edit-panel-validation--success-toast": "After the save the panel closes and the toast region of the page says the changes were saved.",
       "blocs-nph-edit-panel-validation--edit-panel-frame": "The list with the panel open, from the arguments. It is what the frames of the other stories load.",
@@ -19134,6 +19136,7 @@
     "example3Caption": "Required example 3: the save error. The notice stays at the top of the body, the field shows the error and the data stay.",
     "limitsCaption": "Only the body scrolls, never sideways; the header and the footer stay. In a short window, if they do not fit, the whole panel scrolls.",
     "successToastCaption": "The page puts the toast Changes saved in its toast region after the panel closes.",
-    "toastRegionLabel": "Notifications"
+    "toastRegionLabel": "Notifications",
+    "dangerFocusCaption": "The focus border of the danger tertiary action uses focus/border, which holds 3:1 over the panel in both modes; the halo stays the danger one."
   }
 }

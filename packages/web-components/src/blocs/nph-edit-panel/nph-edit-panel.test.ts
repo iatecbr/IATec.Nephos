@@ -11,7 +11,7 @@
  * width, only the body scrolling, the danger focus hook and the token contract of the CSS.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, userEvent } from 'vitest/browser';
 import '@fontsource/noto-sans/latin-400.css';
 import '@fontsource/noto-sans/latin-500.css';
 import '@fontsource/noto-sans/latin-600.css';
@@ -193,6 +193,8 @@ describe('nph-edit-panel: the modal dialog', () => {
     const shell = dialog(panel);
     expect(shell.open).toBe(true);
     expect(shell.matches(':modal')).toBe(true);
+    expect(shell.getAttribute('aria-modal')).toBe('true');
+    expect(shell.matches('dialog')).toBe(true);
     const title = part(panel, '#title');
     expect(title.localName).toBe('h2');
     expect(shell.getAttribute('aria-labelledby')).toBe('title');
@@ -547,6 +549,70 @@ describe('nph-edit-panel: the initial focus chain', () => {
   });
 });
 
+describe('nph-edit-panel: a second level and Back (EP-PD10)', () => {
+  it('returns the focus to the control that opened the second level when the page puts the body back', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const panel = await mount({
+      back: false,
+      body: '<button id="open-rule" type="button">Open rule</button>',
+    });
+    const first = panel.querySelector('#open-rule') as HTMLButtonElement;
+    first.focus();
+    expect(document.activeElement).toBe(first);
+    panel.back = true;
+    first.remove();
+    panel.insertAdjacentHTML('beforeend', '<nph-field label="Rule"><nph-input></nph-input></nph-field>');
+    await settle(panel);
+    expect(hostOfFocus()).toBe(panel.querySelector('nph-field'));
+    part(panel, '.back').click();
+    panel.replaceChildren(first);
+    await settle(panel);
+    expect(document.activeElement).toBe(first);
+  });
+
+  it('runs the focus chain instead when the opener is gone', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const panel = await mount({ body: '<button id="open-rule" type="button">Open rule</button>' });
+    (panel.querySelector('#open-rule') as HTMLButtonElement).focus();
+    panel.back = true;
+    panel.replaceChildren();
+    panel.insertAdjacentHTML('beforeend', '<nph-field label="Rule"><nph-input></nph-input></nph-field>');
+    await settle(panel);
+    part(panel, '.back').click();
+    panel.replaceChildren();
+    panel.insertAdjacentHTML('beforeend', '<nph-field label="Name"><nph-input></nph-input></nph-field>');
+    await settle(panel);
+    expect(hostOfFocus()).toBe(panel.querySelector('nph-field'));
+  });
+});
+
+describe('nph-edit-panel: the tooltip of close', () => {
+  it('closes the tooltip on the first Esc and the panel on the next', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const panel = await mount({ state: 'loading' });
+    const close = part(panel, '.close');
+    const tooltip = (close.shadowRoot as ShadowRoot).querySelector('nph-tooltip') as HTMLElement;
+    const shown = (): boolean => tooltip.shadowRoot?.querySelector('.bubble')?.matches(':popover-open') ?? false;
+    const focusFromKeyboard = async (): Promise<void> => {
+      (document.getElementById('trigger') as HTMLElement).focus();
+      close.focus();
+    };
+    await focusFromKeyboard();
+    await userEvent.tab({ shift: true });
+    await userEvent.tab();
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    expect(shown()).toBe(true);
+    const seen = listen(panel, 'nph-close');
+    await userEvent.keyboard('{Escape}');
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(shown()).toBe(false);
+    expect(seen).toHaveLength(0);
+    expect(panel.open).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    expect(seen.map((event) => event.detail)).toEqual([{ source: 'escape' }]);
+  });
+});
+
 describe('nph-edit-panel: saving', () => {
   it('shows Save loading with its text, busy, and ignores a second click', async () => {
     await page.viewport(WIDE_VIEWPORT, 800);
@@ -691,6 +757,61 @@ describe('nph-edit-panel: motion', () => {
     panel.open = false;
     await panel.updateComplete;
     expect(dialog(panel).hasAttribute('data-open')).toBe(false);
+  });
+});
+
+describe('nph-edit-panel: reduced motion and the danger focus in dark', () => {
+  it('with reduced motion, the panel and the scrim use motion/reduced-duration and do not slide', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const session = cdp();
+    try {
+      await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      const panel = await mount();
+      const probe = document.createElement('div');
+      probe.style.setProperty('transition-duration', 'var(--nph-motion-reduced-duration)');
+      document.body.append(probe);
+      const reduced = getComputedStyle(probe).transitionDuration;
+      probe.remove();
+      expect(getComputedStyle(dialog(panel)).transitionDuration).toBe(reduced);
+      expect(getComputedStyle(dialog(panel), '::backdrop').transitionDuration).toBe(reduced);
+      panel.open = false;
+      await panel.updateComplete;
+      expect(getComputedStyle(dialog(panel)).transform).toBe('none');
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    }
+  });
+
+  it('keeps the danger focus border at 3:1 or more over the panel in dark, and in light', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const rgb = (token: string, scope: Element): [number, number, number] => {
+      const probe = document.createElement('div');
+      probe.style.setProperty('color', `var(${token})`);
+      scope.append(probe);
+      const match = getComputedStyle(probe).color.match(/[\d.]+/g) ?? ['0', '0', '0'];
+      probe.remove();
+      return [Number(match[0]), Number(match[1]), Number(match[2])];
+    };
+    const luminance = ([r, g, b]: [number, number, number]): number => {
+      const channel = (value: number): number => {
+        const v = value / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const contrast = (a: [number, number, number], b: [number, number, number]): number => {
+      const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+      return (high + 0.05) / (low + 0.05);
+    };
+    for (const scheme of ['light', 'dark']) {
+      document.documentElement.setAttribute('data-nph-color-scheme', scheme);
+      const panel = await mount({ danger: true });
+      const hook = getComputedStyle(part(panel, '.tertiary')).getPropertyValue('--nph-button-focus-border').trim();
+      expect(hook, scheme).not.toBe('');
+      const ratio = contrast(rgb('--nph-focus-border', panel), rgb('--nph-color-dialog', panel));
+      expect(ratio, scheme).toBeGreaterThanOrEqual(3);
+      document.body.replaceChildren();
+    }
   });
 });
 

@@ -713,6 +713,7 @@
     "blocs-nph-edit-panel-validation--variants": "Variantes",
     "blocs-nph-edit-panel-validation--header-parts": "Partes do cabeçalho",
     "blocs-nph-edit-panel-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-edit-panel-validation--danger-focus": "Foco perigoso",
     "blocs-nph-edit-panel-validation--limits": "Limites",
     "blocs-nph-edit-panel-validation--success-toast": "Aviso de sucesso",
     "blocs-nph-edit-panel-validation--edit-panel-frame": "Moldura do painel de edição",
@@ -9156,6 +9157,7 @@
       "blocs-nph-edit-panel-validation--variants": "As oito variantes do conjunto: largura padrão e estreita, cada uma em repouso, carregando, salvando e erro ao salvar. Modo claro e escuro, uma janela por variante.",
       "blocs-nph-edit-panel-validation--header-parts": "O cabeçalho com Voltar, o selo de aviso ao lado do título e o divisor do cabeçalho ligados, na largura padrão e na estreita. Modo claro e escuro.",
       "blocs-nph-edit-panel-validation--required-examples": "Exemplo obrigatório 1, as permissões de uma pasta sobre a lista com o véu, e exemplo obrigatório 3, o erro ao salvar na largura padrão e na estreita. O exemplo 2, a confirmação de descarte, entra quando sua decisão for respondida.",
+      "blocs-nph-edit-panel-validation--danger-focus": "O rodapé com a ação terciária de perigo em foco: a borda é focus/border e o halo é o de perigo, em modo claro e escuro.",
       "blocs-nph-edit-panel-validation--limits": "Os limites da Matriz: um só campo, um corpo longo em que só o corpo rola, um título longo, a falha ao carregar, uma lista aberta dentro do painel, uma janela baixa e uma janela de 320 px.",
       "blocs-nph-edit-panel-validation--success-toast": "Depois de salvar, o painel fecha e a região de avisos da página diz que as alterações foram salvas.",
       "blocs-nph-edit-panel-validation--edit-panel-frame": "A lista com o painel aberto, a partir dos argumentos. É o que as molduras das outras histórias carregam.",
@@ -19134,6 +19136,7 @@
     "example3Caption": "Exemplo obrigatório 3: o erro ao salvar. O aviso fica no topo do corpo, o campo mostra o erro e os dados ficam.",
     "limitsCaption": "Só o corpo rola, nunca para os lados; o cabeçalho e o rodapé ficam. Em uma janela baixa, se não couberem, o painel inteiro rola.",
     "successToastCaption": "A página coloca o aviso Alterações salvas na sua região de avisos depois que o painel fecha.",
-    "toastRegionLabel": "Notificações"
+    "toastRegionLabel": "Notificações",
+    "dangerFocusCaption": "A borda de foco da ação terciária de perigo usa focus/border, que mantém 3:1 sobre o painel nos dois modos; o halo continua o de perigo."
   }
 }

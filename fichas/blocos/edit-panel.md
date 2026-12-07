@@ -230,7 +230,7 @@ accessibility:
     - "Tab and Shift+Tab move only inside the panel; the page behind is inert."
     - "Esc asks to close, as close does. With a list open inside the panel, Esc closes the list first; with the tooltip of close open, the first Esc closes the tooltip."
     - "Enter or Space presses a button."
-  focus: "On open the focus goes to the control with autofocus, else to the first focusable of the body, then of the footer, then to close; static text is never a candidate and the tertiary action never is (EP-PD4). While loading it goes to close; when loading ends the block moves no focus (EP-PD10). In save error it goes to the first control of the body marked invalid. When the page swaps the body and the focus is lost, the same chain runs again. On close it returns to the button that opened the panel."
+  focus: "On open the focus goes to the control with autofocus, else to the first focusable of the body, then of the footer, then to close; static text is never a candidate and the tertiary action never is (EP-PD4). While loading it goes to close; when loading ends the block moves no focus (EP-PD10). In save error it goes to the first control of the body marked invalid. When the page swaps the body and the focus is lost, the same chain runs again, except on Back, where the focus returns to the control that opened the second level if it is back in the body. On close it returns to the button that opened the panel."
   contrast: "Each piece holds its own. Over the panel the title and text measure 19.23:1 in light and 6.68:1 in dark and the subtitle 8.07:1 and 4.69:1; the dividers are decorative."
   color_alternative: "The save error has an icon, a text and the message in the field; saving has a spinner in the button; the badge says the situation in text."
 invalid_combinations:
@@ -318,10 +318,10 @@ Esc close the panel with no confirmation, and the discard confirmation of the de
 the code (EP-PD2). The page tells the block there are changes with `dirty` (EP-PD7). The block has
 no default text, so the waiting text, the error text and every label come from the consumer, in
 its language: the texts of the Figma frame, such as `Carregando dados`, are the examples of the
-stories (EP-PD8). The narrow width follows the window, with no property (EP-PD5). On Back, the
-focus runs the chain of the initial focus again when the body is swapped and the focus is lost;
-returning it to the control that opened the second level is the page's, with `autofocus`
-(EP-PD10).
+stories (EP-PD8). The narrow width follows the window, with no property (EP-PD5). When the page swaps the body and
+the focus is lost, the block keeps the control of the body that had the focus as the opener of the
+second level; on Back, if the page puts that control back, the focus returns to it, otherwise the
+chain of the initial focus runs again (EP-PD10).
 ## Accessibility
 | Criterion | Rule |
 |---|---|
