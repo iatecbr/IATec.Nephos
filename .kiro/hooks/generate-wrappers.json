@@ -2,9 +2,9 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "Generate the Angular and React wrappers",
+      "name": "Generate the Angular, React and Vue wrappers",
       "trigger": "Stop",
-      "description": "When a file of packages/web-components/src/components or src/blocs changed, build the library and run both wrapper generators, so the directives and the React components are never left behind.",
+      "description": "When a file of packages/web-components/src/components or src/blocs changed, build the library and run the three wrapper generators, so the directives, the React components and the Vue components are never left behind.",
       "action": {
         "type": "command",
         "command": "if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs | grep -qE '\\.ts$'; then npm run generate:wrappers; fi",

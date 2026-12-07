@@ -21,6 +21,9 @@
  *   - selector argument: querySelector(All), closest, matches (and .call), the
  *     decorators @query/@queryAll/@queryAsync, `selector:` and a *Selector constant;
  *   - the <script> and the on* attributes of .html, through the AST;
+ *   - a .vue file (P151): its <script> through the AST as TypeScript, each directive expression (@x, :x, v-x) and each {{ }} as code,
+ *     and its template and <style> as markup and CSS, with a PascalCase component read as its kebab-case tag. Known limit: the name a
+ *     template alone declares (the alias of a v-for, the parameter of a v-slot) is read in the expression that declares it, not where it is used;
  *   - the name of every folder and file; the script names of package.json;
  *   - running text: every comment, every message (direct argument of console, throw,
  *     Error, process output, fail/warn with text), every test description and the prose
@@ -101,7 +104,7 @@ const SKIPPED_DIRS = new Set([
 /** File types this rule can read. Any other type fails until the rule learns it. */
 const CODE_EXTENSIONS = new Set(['ts', 'tsx', 'js', 'mjs', 'cjs']);
 /** `png` is an asset of the package (the `nph-empty` illustrations): only its name is read. */
-const KNOWN_EXTENSIONS = new Set([...CODE_EXTENSIONS, 'css', 'html', 'json', 'md', 'png']);
+const KNOWN_EXTENSIONS = new Set([...CODE_EXTENSIONS, 'css', 'html', 'json', 'md', 'png', 'vue']);
 /** Directories of the checker contract (V28, V30, V31): exempt only in scripts/fixtures/operations/. */
 const CONTRACT_DIRS = new Set(['tarefas', 'evidencias', 'contextos', 'fichas', 'blocos']);
 const OPERATIONS_FIXTURES = 'scripts/fixtures/operations/';
@@ -615,7 +618,7 @@ function scan(root = '.') {
 
     /* Code: a .ts/.js file, or a piece of code inside .html (<script> and on*). */
     const scanCode = (file, src, lineOffset = 0) => {
-      const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : file.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
+      const kind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : file.endsWith('.ts') || file.endsWith('.vue') ? ts.ScriptKind.TS : ts.ScriptKind.JS;
       const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kind);
       const line = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 + lineOffset;
       const isDictionary = DICTIONARIES.has(file);
@@ -711,7 +714,7 @@ function scan(root = '.') {
 
     /* Style and markup: the whole file, without comments, to catch a multi-line
      * construct. The line comes from the token index. */
-    for (const file of files.filter((f) => /\.(css|html)$/.test(f))) {
+    for (const file of files.filter((f) => /\.(css|html|vue)$/.test(f))) {
       addEmbeddedComments(file, 1, fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
       let src = stripComments(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
       if (file.endsWith('.html')) {
@@ -723,6 +726,20 @@ function scan(root = '.') {
         for (const m of src.matchAll(/\son[a-z]+\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
           scanCode(file, m[1] ?? m[2] ?? m[3], lineAt(src, m.index) - 1);
         }
+      }
+      if (file.endsWith('.vue')) {
+        /* <script>: TypeScript, through the AST. The body leaves the markup. */
+        src = src.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (whole, open, body, close, index) => {
+          scanCode(file, body, lineAt(src, index + open.length) - 1);
+          return open + blank(body) + close;
+        });
+        /* A directive (@event, :prop, v-model) and a {{ }} hold an expression: code, through the AST. */
+        for (const m of src.matchAll(/\s(?:@[\w:.-]+|:[\w:.-]+|v-[\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+          scanCode(file, m[1] ?? m[2], lineAt(src, m.index) - 1);
+        }
+        for (const m of src.matchAll(/\{\{([\s\S]*?)\}\}/g)) scanCode(file, m[1], lineAt(src, m.index) - 1);
+        /* A component is written in PascalCase: read it as the tag it renders. The line does not change. */
+        src = src.replace(/<(\/?)([A-Z][A-Za-z0-9]*)/g, (whole, slash, name) => `<${slash}${name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase()}`);
       }
       for (const t of technicalTokensAt(src, { css: file.endsWith('.css') })) add(file, lineAt(src, t.index), t.value, 'css-html');
     }
