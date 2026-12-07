@@ -62,6 +62,10 @@
       "types": "./dist/blocs/nph-page-header/nph-page-header.d.ts",
       "import": "./dist/blocs/nph-page-header/nph-page-header.js"
     },
+    "./nph-page-thumbnails": {
+      "types": "./dist/blocs/nph-page-thumbnails/nph-page-thumbnails.d.ts",
+      "import": "./dist/blocs/nph-page-thumbnails/nph-page-thumbnails.js"
+    },
     "./nph-paginated-table": {
       "types": "./dist/blocs/nph-paginated-table/nph-paginated-table.d.ts",
       "import": "./dist/blocs/nph-paginated-table/nph-paginated-table.js"

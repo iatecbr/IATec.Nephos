@@ -51,6 +51,7 @@ import { NphNavigationMenu } from '../elements/nph-navigation-menu/nph-navigatio
 import { NphNotification } from '../elements/nph-notification/nph-notification.js';
 import { NphOption } from '../elements/nph-option/nph-option.js';
 import { NphPageHeader } from '../blocs/nph-page-header/nph-page-header.js';
+import { NphPageThumbnails } from '../blocs/nph-page-thumbnails/nph-page-thumbnails.js';
 import { NphPaginatedTable } from '../blocs/nph-paginated-table/nph-paginated-table.js';
 import { NphPagination } from '../elements/nph-pagination/nph-pagination.js';
 import { NphPopconfirm } from '../elements/nph-popconfirm/nph-popconfirm.js';
@@ -435,6 +436,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['size' as const satisfies keyof ComponentProps<typeof NphPageHeader>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphPageHeader>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphPageHeader>, name: 'input' }],
+  },
+  {
+    tag: 'nph-page-thumbnails',
+    Component: NphPageThumbnails,
+    inputs: ['orientation' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'total' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'current' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'images' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'disabled' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'heading' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'label' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'itemLabel' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'focusPage' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, 'near' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>],
+    events: [{ prop: 'onNphThumbnailChange' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, name: 'nph-thumbnail-change' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphPageThumbnails>, name: 'input' }],
   },
   {
     tag: 'nph-paginated-table',

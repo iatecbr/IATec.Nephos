@@ -108,7 +108,7 @@ relations:
   combines_with: [nph-button, nph-spinner, nph-input]
   parents: [nph-button, "the controls that contain it"]
   children: []
-  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload]
+  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails]
   appears_in: [pending]
 
 anti_patterns:
@@ -225,7 +225,7 @@ draw an icon of this core.
 
 **Which block it complements:** `app-launcher`, for the symbol of each app, the check of the current app and
 the arrow of the footer link, `action-result`, for the solid status icon of the start of the result, through `nph-card`,
-`summary-row-with-action`, for the decorative start icon of the row, and `document-upload`, for the icons of the zone and the item.
+`summary-row-with-action`, for the decorative start icon of the row, `document-upload`, for the icons of the zone and the item, and `page-thumbnails`, for the icon of the empty and error photo, through `nph-image`.
 
 **Appears in layouts:** `pending`: no layout has been extracted yet.
 
