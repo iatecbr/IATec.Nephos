@@ -105,6 +105,7 @@ P62.4 subsection for the detail).
 | **P147** | The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146) | 03/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-168`. Reviewed in the pull request that brings it |
 | **P148** | `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87) | 03/12/2026 | Low. It only adds API: no look, token, variant or state changes. Renaming the event or changing its detail after a consumer listens to it requires changing the consumer | Brought by `DSA-142`. Reviewed in the pull request that brings it |
 | **P149** | `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68) | 03/12/2026 | Medium. Every consumer of the button writes its text; the property stays for one release candidate so a consumer moves at its own pace, and removing it later breaks the consumer that did not move | Brought by `DSA-166`. Reviewed in the pull request that brings it |
+| **P151** | The Vue package `@iatec/nephos-vue`: wrappers made by a runtime of the package, `v-model` from a table of its own, the plugin and the composables of the platform (extends P144, P146, P147 and P150) | 07/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the table of `v-model` or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-179`. Reviewed in the pull request that brings it |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -11326,6 +11327,8 @@ and the source keeps one source of truth per element, as P146 does, and a new el
 Server-side rendering and hydration. React 18 and earlier. An integration with a form library. A Vue package. The command palette,
 the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-168` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Annotation of 07/12/2026 (DSA-179).** "A Vue package" in the out-of-scope list above is superseded by P151, which adds `@iatec/nephos-vue`. The text above stays as it was
+written.
 ## P148 — `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87)
 **Technical conflict.** `nph-dialog` has only `nph-close`, which fires before the dialog closes and can be canceled. Nothing says that the entry or the exit
 has finished, so whoever opens the dialog from code and has to remove the element, return a promise or restore the focus after the exit must guess the
@@ -11411,6 +11414,113 @@ sidebar and claim keys of the three dictionaries follow.
 `nph-popover` that accepts a trigger of another root; the same exception for another block, which needs its own decision.
 **Status.** Brought by `DSA-163` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval. M-PD18 stays open for Helielton
 to confirm the light DOM or ask for a change in `nph-popover`.
+## P151 — The Vue package `@iatec/nephos-vue`: wrappers made by a runtime of the package, `v-model` from a table of its own, the plugin and the composables of the platform (extends P144, P146, P147 and P150)
+
+**Technical conflict.** `docs/consuming.md` teaches Vue 3 to use the tag directly, with `compilerOptions.isCustomElement` in the build, and that leaves
+four gaps a template alone cannot close: the compiler has to be told that `nph-*` is a custom element, TypeScript does not know the tag, its
+properties or its events, `v-model` on a custom element is the one of a text field (`value`, read on `input`) and does not fit `checked`, a radio
+group, a date range or a list, and the viewport, the toasts, the dialogs and the router links have to be written again by each application.
+P146 gave Angular a package for the same gaps and P147 gave one to React; both left "A Vue package" out of scope, and `AGENTS.md` lists no
+directory for one, so the next task would be invention.
+**Decision.** Brought by task `DSA-179` on 07/12/2026, at the request of the code owners. Decided in a conversation of 07/12/2026 with Helielton,
+the code owner: one pull request, a `v-model` table of the package's own, the overlay code copied from React, and a host with `Teleport`.
+1. **What the package is.** `@iatec/nephos-vue`, in `packages/vue`, adapts the custom elements of `@iatec/nephos` to Vue 3: typed components,
+   typed events, `v-model`, a plugin and composables. It has no markup, CSS or visual of its own. Keyboard, focus and ARIA stay in the components
+   and in `packages/behaviors` (P145). A component is still written only in Lit. The wording of P146 item 1 holds.
+2. **Vue 3.5 and above.** `vue` is a peer, `^3.5.0`; the `devDependencies` of Vue stay in the root `package.json` (P144 item 6). Vue 2 and Vue 3
+   before 3.5 are not supported. The wrappers render the element with a string tag, so the compiler never meets an unknown tag: an application
+   that uses them needs no `isCustomElement`. One that keeps `isCustomElement: tag => tag.startsWith('nph-')` renders the element itself and
+   gets none of the wrapper (no types, no `v-model`), and the guide says so.
+3. **A runtime of the package, generated wrappers.** There is no `@lit/react` for Vue, and `@lit-labs/gen-wrapper-vue` (0.4.2) is not the source for
+   the reasons P147 gives for the React one: the analyzer reads neither `TAG` constants nor `dispatchEvent`. The package has one runtime,
+   `defineNphElement` in `src/internal/define.ts`, and the generator in `packages/vue/scripts/generate.mjs` writes
+   `packages/vue/src/elements/<tag>/<tag>.ts` (`src/blocs/<tag>/<tag>.ts` for a block, P150) from the manifest, the source of the component and
+   `scripts/v-model.json`, with the notice of generated code, committed and never edited by hand. It has readers of its own
+   (`scripts/lib/read.mjs`) and shares no code with the Angular or the React generator, as P147 item 3 says for those two.
+   `npm run generate:vue` runs after `build:lib`, and `npm run generate:check -w @iatec/nephos-vue` fails when the committed files differ from the
+   output, when an element, an event or a detail type cannot be resolved, and when the `v-model` table names an element, a property or an event
+   that does not exist.
+4. **Properties.** Each writable property of the manifest is a prop of the component and is set as a **property** of the element, never written as an
+   attribute, when the vnode is created and after each update. A prop that is not given writes nothing, so the element keeps its default; a prop that
+   goes back to `undefined` gets the default the element had on creation, which Vue does not do for a DOM property. A bare attribute of a template,
+   `<nph-button disabled>`, reaches the wrapper as an empty string, which is false as a property: for the properties of type `boolean` the wrapper
+   turns it into `true`, as Vue does for a native element. `icon-start` and `iconStart` are the same prop. `class`, `style`, `id`, `aria-*`, `slot` and
+   the native listeners of Vue (`@click`) go to the element as Vue passes them.
+5. **Names and entry points.** The component of `<nph-button>` is `NphButton`, exported from `@iatec/nephos-vue/nph-button`, one entry point per
+   element and one explicit entry per block, as the other two packages have them. The class of the element is exported beside it as the type
+   `NphButtonElement`, for a `ref`: `ref.$el` is the element. The type of the component is a constructor with `$props`, so `vue-tsc` checks a
+   template and `h()` checks a call, and the interface of its events, `NphButtonEvents`, is exported by name. The primary entry point registers no
+   element: importing the wrapper imports the element.
+6. **Events.** Each `nph-` event is a listener, `@nph-tab-change` (`onNphTabChange`), typed `CustomEvent<Detail>`, and each native event the element
+   fires is one too, typed `Event`: `input` and `change` on every element and the others the source fires. A listener runs only for the event of the
+   element itself, never for the same event of an element inside it (`event.target === event.currentTarget`, the rule of P147 item 5).
+7. **`v-model`, from a table of the package's own.** `packages/vue/scripts/v-model.json` lists, for each element that takes `v-model`, its models:
+   the `name` (`modelValue` is `v-model="x"`, any other is `v-model:name="x"`), the `prop` of the element that holds the value, the `event` that says the
+   person changed it, and the `kind`. The wrapper writes the model as the property, compares it with the element and not with the last write, and
+   emits `update:<name>` with what it reads from the element when the event fires, before the listener of the application. The events follow Ionic
+   Vue: a control that changes with each keystroke or while a handle is dragged updates on `input` (`nph-input`, `nph-textarea`, `nph-input-otp`,
+   `nph-combobox`, `nph-slider`); a control that changes by a choice updates on `change` (`nph-select`, `nph-checkbox`, `nph-switch`, `nph-date-picker`,
+   `nph-tree-select`, `nph-multi-combobox`, `nph-rich-text-editor`, so the editor is not written back while the person types) or on its own event
+   (`nph-toggle-group`, `nph-togglebutton`). `nph-checkbox`, `nph-switch` and `nph-rich-option` hold a boolean in `checked`. `kind: radio` makes the model the
+   value of the radio that is checked, as a native radio input does, and `by-control` is a radio when the `control` of `nph-rich-option` is `radio`. A
+   list is compared by content, since some elements return a copy on every read. `nph-date-picker` in range mode and `nph-slider` in range mode take
+   `v-model:start` and `v-model:end`, and `nph-tree-select` in multiple mode takes `v-model:values`. The table shares nothing with
+   `packages/angular/scripts/form-controls.json`; `npm run test:vue` reads the Angular table only to fail when a form control has no `v-model` here,
+   or a model holds a property or listens to an event the Angular control does not.
+8. **The plugin.** `createNephos(options)` returns a Vue plugin that is also the object of the services, as `createRouter` does: `labels` (the texts the
+   services write on the elements, already localized), `toasts` (mounts the one `nph-toast-region` with the application, with the defaults of the
+   toasts), `dialogs` (the surface every dialog starts with), `navigate` and `basePath` (the router) and `onError`. Every option that is a value may be
+   a ref or a getter, so the labels follow the language of the application. `nephos.toasts` and `nephos.dialogs` work outside a component. The code of
+   `nph-dialog`, `nph-notification` and `nph-toast-region` loads on demand, and `preload()` on each controller loads it ahead. A composable called
+   outside an application that uses the plugin throws and names itself.
+9. **The overlay host.** The controllers are the ones of P147 item 8, in the format of the controllers of Ionic (`create`, `present`, `dismiss`,
+   `update`, `onDidDismiss`), copied from `packages/react` and not shared with it: the two packages have one reason to change each, and a shared
+   package would move the Angular and the React code as well. The content of a dialog is rendered by `<NphOverlayHost />`, which the application
+   places once near the root, as `<ion-app>` is placed. The host teleports the content of each open dialog into its `nph-dialog` from inside the
+   application, so the content keeps what the application provides: `provide`, the router, the i18n. `create({ heading, component, props, data })`
+   takes a component, the format of the modal controller of Ionic Vue, or `render(overlay)` that returns vnodes; it throws when it has neither.
+   `useNphDialogOverlay()` gives the overlay (`data`, `dismiss`), `useNphDialogState()` its state as a ref, and `<NphDialogFooter>` teleports its content
+   into the `footer` slot, in a box with `display: contents`, because the slot takes only direct children of the dialog. The dialog opens only after
+   the content is mounted, so the focus rule of the component finds the fields. `present()` rejects with an error that names `<NphOverlayHost />` when
+   none is mounted. Unmounting the application closes every open dialog.
+10. **The router.** The package knows no router and does not look for `$router`. `navigate(to)` of the plugin receives the address inside `basePath`,
+    with the search and the hash, for the click on a link that an element draws from data, and follows the rules of P147 item 10 (the same
+    `link-navigation.ts`, with the same list of elements, which `npm run test:vue` compares with the other two packages). With Vue Router it is
+    `navigate: (to) => router.push(to)`; with Nuxt, `navigateTo`.
+11. **The composables of the platform.** `useNphMediaQuery(query)`, `useNphCompact()` and `useNphAtLeast(breakpoint)` return a readonly ref, with one
+    `MediaQueryList` per query and one listener for any number of readers; the query and the breakpoint may be refs or getters. The breakpoints are
+    written by the generator from `tokens_breakpoint` in `design.md`, in rem. Where there is no `window` they are `false`.
+12. **Tests.** The wrappers, the composables and the services are tested in Chromium, through the `vitest.config.ts` of the package, run by
+    `npm run test:vue`, with the build of Vue that has the template compiler, so a template written as an application writes it is compiled in the test.
+    The root `npm test` does not run them, because they import the built `@iatec/nephos`. The generator and the parity test have their own tests with
+    `node --test`. The types are tested by the compiler, and the templates of the proof app by `vue-tsc`.
+13. **The proof app.** `apps/vue-poc`, private and never published, is a Vite application with Vue Router: the shell with the sidebar (the mobile mode
+    on `useNphCompact()`), and the dashboard, orders and settings pages of the other proof apps, in single-file components, with `v-model` on the filters,
+    the dialog form and the settings form. It imports the packages from their built output. Its interface texts are in Portuguese, in one dictionary,
+    `messages.pt-BR.ts`, as P146 item 14 says. `npm run test:naming` reads a `.vue` file: its `<script>` through the AST as TypeScript, each directive
+    expression and `{{ }}` as code, and its template and `<style>` as markup and CSS, with a component in PascalCase read as the tag it renders. Known
+    limit: the name that only a template declares (the alias of a `v-for`) is read where it is declared, not where it is used.
+14. **Private for now.** The package is `private: true`. It is not packed or published, and it is not in the lockstep of `scripts/version-lockstep.mjs`;
+    the version of `package.json` is that of `@iatec/nephos`. The pipeline checks the generated files, builds and tests it.
+15. **A new component and a new block bring their Vue component.** Every new component and every new block is delivered in the same pull request with its
+    Angular directive, its React component and its Vue component, written by the three generators and committed (`npm run generate:wrappers`). The pipeline
+    fails when any of them differs from the output (`generate:check`), and `npm run test:vue` fails when the Vue and the Angular packages cover different
+    elements, when the elements that draw links from data differ, and when a form control of the Angular table has no `v-model`.
+16. **The rules of the repository.** `AGENTS.md` lists `packages/vue/`, `packages/vue/scripts/` and `apps/vue-poc/` among the places the agent may write, and
+    `packages/vue/src/elements/`, `packages/vue/src/blocs/` and `packages/vue/src/platform/breakpoints.ts` among those it never writes. The language and
+    the naming proofs read `packages/vue` and `apps/vue-poc`.
+**The influence of Ionic Vue.** The package follows Ionic Vue where Vue has no rule of its own: a wrapper per element that declares one `modelProp` and one
+update event (item 7), a plugin installed with `app.use` that holds the configuration (item 8), and imperative controllers with `create`, `present`,
+`dismiss` and `onDidDismiss` that take a component and its props (item 9). It does not follow it in the lazy loader, which this package does not have:
+each wrapper imports its element.
+**Reason.** Vue already sets a property of a custom element and listens to its events, so what the package writes is only what is Nephos: which
+elements, which events and which details, the models of the controls, and the services. Generating it from the manifest and the source keeps one source of
+truth per element, as P146 and P147 do, and a new element reaches the three packages from the same change.
+**Out of scope.** Publishing the package, the version script and the pipeline of publication. `nph-alert-dialog` (P146 item 13 holds). Server-side
+rendering and Nuxt (the composables answer `false` on the server). Vue 2 and Vue 3 before 3.5. An integration with a form library (VeeValidate,
+FormKit). A named slot written with `v-slot`: an element takes `slot="..."` on the child, as in Angular and React. A package shared by the overlays of
+the three packages. The command palette, the breadcrumb and the rich text editor in the proof app.
+**Status.** Brought by `DSA-179` on 07/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 

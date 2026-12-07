@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=a649d85009e7b63dcdc5800ab088060a5ef2921884e4998c2cc5da89506ebb2e | status=rascunho -->
+<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=a5a19c2b04729f054c50691a163ece608539578fc91a23b234e0345821eefd3c | status=rascunho -->
 
 # Consumir Nephos
 
@@ -316,6 +316,33 @@ Defina una propiedad desde la plantilla con `[prop]`: `<nph-togglebutton [text]=
 define la propiedad, `text="..."` define el atributo. Ambos funcionan.
 
 ## Vue 3
+
+**Wrappers tipados (`@iatec/nephos-vue`).** El repositorio tiene un paquete Vue, `packages/vue` (P151), para Vue 3.5 o superior. Cada elemento tiene su propio
+entry point y su propio componente: las props se tipan a partir del elemento, un evento `nph-` es un listener (`@nph-tab-change`), y todo control de
+formulario acepta `v-model` (`nph-input` y `nph-select` enlazan `value`, `nph-checkbox` y `nph-switch` enlazan `checked`, los radios de un mismo `name`
+comparten un modelo). El plugin `createNephos` y los composables `useNphCompact()`, `useNphToast()` y `useNphDialog()` vienen del entry point principal, y
+`<NphOverlayHost />` renderiza el contenido de los diálogos. Los wrappers renderizan el elemento por usted, así que no configure `isCustomElement`: una
+etiqueta que el compilador deja pasar no recibe tipos ni `v-model`. El paquete es privado y todavía no se publica; hasta entonces, use la etiqueta como abajo.
+
+```vue
+<script setup lang="ts">
+import { NphInput } from '@iatec/nephos-vue/nph-input';
+import { NphTabs } from '@iatec/nephos-vue/nph-tabs';
+import { useNphCompact } from '@iatec/nephos-vue';
+import { ref } from 'vue';
+
+const name = ref('Ada');
+const compact = useNphCompact();
+</script>
+
+<template>
+  <NphInput v-model="name" label="Nombre" />
+  <NphTabs @nph-tab-change="console.log($event.detail)" />
+  <small v-if="compact">compacto</small>
+</template>
+```
+
+El resto de esta sección es el camino sin el paquete.
 
 Avise al compilador de plantillas que `nph-*` son custom elements, en `vite.config.ts`:
 
