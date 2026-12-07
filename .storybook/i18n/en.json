@@ -717,6 +717,14 @@
     "blocs-nph-edit-panel-validation--limits": "Limits",
     "blocs-nph-edit-panel-validation--success-toast": "Success toast",
     "blocs-nph-edit-panel-validation--edit-panel-frame": "Edit panel frame",
+    "blocs-nph-ai-panel-validation": "Validation",
+    "blocs-nph-ai-panel-validation--variants": "Variants",
+    "blocs-nph-ai-panel-validation--detection-line": "Detection line",
+    "blocs-nph-ai-panel-validation--no-text": "No text",
+    "blocs-nph-ai-panel-validation--required-examples": "Required examples",
+    "blocs-nph-ai-panel-validation--limits": "Limits",
+    "blocs-nph-ai-panel-validation--copy-toast": "Copy toast",
+    "blocs-nph-ai-panel-validation--ai-panel-frame": "AI panel frame",
     "blocs-nph-paginated-table-validation": "Validation",
     "blocs-nph-paginated-table-validation--structures": "Structures",
     "blocs-nph-paginated-table-validation--states": "States",
@@ -9161,6 +9169,13 @@
       "blocs-nph-edit-panel-validation--limits": "The limits of the Matrix: one field, a long body where only the body scrolls, a long title, the load failure, a list open inside the panel, a short window and a 320 px window.",
       "blocs-nph-edit-panel-validation--success-toast": "After the save the panel closes and the toast region of the page says the changes were saved.",
       "blocs-nph-edit-panel-validation--edit-panel-frame": "The list with the panel open, from the arguments. It is what the frames of the other stories load.",
+      "blocs-nph-ai-panel-validation--variants": "The six variants of the set: the inline and the modal form, each in result, generating and error. Light and dark mode; the modal in a window of its own.",
+      "blocs-nph-ai-panel-validation--detection-line": "The detection line on and off in the inline result: on, it sits above the pairs; off, the card shows only the pairs. Light and dark mode.",
+      "blocs-nph-ai-panel-validation--no-text": "The error of a document with no text has no action; the passing failure has Try again. Inline and modal, light and dark mode.",
+      "blocs-nph-ai-panel-validation--required-examples": "Required example 1, check before sending, and the same screen without AI; example 2, the summary from the list, opened by the item of the More actions menu; and example 3, the error to generate with and without Try again.",
+      "blocs-nph-ai-panel-validation--limits": "The limits of the Matrix: a long value in a pair, a long list in the modal, a short window, a screen below 768 px and a send with several files.",
+      "blocs-nph-ai-panel-validation--copy-toast": "After Copy summary the page writes the clipboard and its toast region says the summary was copied.",
+      "blocs-nph-ai-panel-validation--ai-panel-frame": "The page with the block, from the arguments. It is what the frames of the other stories load.",
       "blocs-nph-paginated-table-validation--structures": "The four structures of the set: complete, without bar, without pagination and with bulk selection. The structure is what the consumer gives: the page bar slot, the footer data and the selection. Light and dark mode.",
       "blocs-nph-paginated-table-validation--states": "Default, loading with the header kept, fully empty, no results with Clear filter, and the load error as an inline notification with Try again under the header: one line in a wide container, stacked in a 320 px container.",
       "blocs-nph-paginated-table-validation--footer-by-width": "The footer is chosen by the width of the table area, not of the window: the table type with the page size from 850 px, the page size label and select plus the range type from 420 px, and the range type only below that.",
@@ -19138,5 +19153,134 @@
     "successToastCaption": "The page puts the toast Changes saved in its toast region after the panel closes.",
     "toastRegionLabel": "Notifications",
     "dangerFocusCaption": "The focus border of the danger tertiary action uses focus/border, which holds 3:1 over the panel in both modes; the halo stays the danger one."
+  },
+  "aiPanelValidation": {
+    "heading": "AI summary",
+    "documentLine": "Employment contract — John Lima · 4 pages",
+    "badgeText": "AI",
+    "notice": "The summary is made from the text of the document and does not replace reading it. Check the document.",
+    "detectionText": "I found 3 places for a signature and 2 dates. I will place the fields on the next screen.",
+    "generatingText": "Generating summary",
+    "readyText": "Summary ready",
+    "errorHeading": "Could not generate the summary",
+    "retryableText": "Try again later.",
+    "noTextText": "This document has no text to summarize.",
+    "retryLabel": "Try again",
+    "regenerateLabel": "Generate again",
+    "copyLabel": "Copy summary",
+    "closeLabel": "Close",
+    "pairs": [
+      {
+        "key": "Parties",
+        "value": "John Lima and Acme Ltd."
+      },
+      {
+        "key": "Subject",
+        "value": "Provision of services"
+      },
+      {
+        "key": "Amount",
+        "value": "USD 12,000.00"
+      },
+      {
+        "key": "Term",
+        "value": "12 months"
+      }
+    ],
+    "longValue": "Provision of consulting, maintenance and support services for the document management system of the contracting party, in every unit of the southern region, including the training of the teams and the monthly reports",
+    "blocks": [
+      {
+        "heading": "What it is about",
+        "text": "A contract of provision of services between John Lima and Acme Ltd."
+      },
+      {
+        "heading": "Main points",
+        "text": "",
+        "items": [
+          "Twelve months of term",
+          "Monthly payment of USD 1,000.00",
+          "Ninety days notice to end it"
+        ]
+      },
+      {
+        "heading": "Dates",
+        "text": "It starts on 2027-01-01 and ends on 2027-12-31."
+      },
+      {
+        "heading": "To check",
+        "text": "The clause of termination and the readjustment of the amount."
+      }
+    ],
+    "longPoints": [
+      "Twelve months of term",
+      "Monthly payment of USD 1,000.00",
+      "Ninety days notice to end it",
+      "Readjustment of the amount by the annual index",
+      "Fine of ten percent for late payment",
+      "Confidentiality of the information of both parties",
+      "Exclusivity in the southern region",
+      "Reports sent every month",
+      "Training of the teams of the contracting party",
+      "Support in business hours",
+      "Support outside business hours with an extra fee",
+      "Transfer of the rights over the material",
+      "Prohibition to subcontract without consent",
+      "Insurance of the activity",
+      "Audit of the records once a year",
+      "Delivery of the documents in digital form",
+      "Signature by both parties and two witnesses",
+      "Registry of the contract in the notary office",
+      "Jurisdiction of the district of the contracting party",
+      "Renewal by written agreement",
+      "Termination for serious breach",
+      "Return of the material at the end",
+      "Payment of taxes by each party",
+      "Communication by the registered email",
+      "Annex with the list of units",
+      "Annex with the price table",
+      "Annex with the service levels",
+      "Annex with the plan of work",
+      "Annex with the team",
+      "Annex with the report model"
+    ],
+    "openLabel": "AI summary",
+    "openLabelMore": "AI summary",
+    "moreActions": "More actions",
+    "menuLabel": "Actions of the document",
+    "menuItem": "AI summary",
+    "menuItemOther": "Download",
+    "listTitle": "Documents",
+    "documents": [
+      "Employment contract — John Lima",
+      "Lease agreement — Acme Ltd.",
+      "Service order — Beta S.A.",
+      "Privacy policy"
+    ],
+    "sendTitle": "Send document",
+    "sendField": "Employment contract — John Lima.pdf",
+    "toolOne": "Place fields",
+    "toolTwo": "Add signers",
+    "sendLabel": "Send",
+    "copiedText": "Summary copied",
+    "copyFailedText": "Could not copy the summary.",
+    "toastRegionLabel": "Notifications",
+    "files": [
+      "Employment contract — John Lima.pdf",
+      "Annex of the contract.pdf",
+      "Identity document.pdf"
+    ],
+    "selectedFile": "Employment contract — John Lima.pdf",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "variantsCaption": "The badge AI and the notice are in every result. Generation starts when the block opens, so there is no empty state. In the inline generating state the card shows after one second.",
+    "detectionCaption": "The detection line acts only in the inline result. In the modal it has no effect.",
+    "noTextCaption": "The document with no text has no Try again, because trying again would not change the result.",
+    "example1Caption": "Required example 1: the button AI summary shows the card below the tool row; press it to open and close the card.",
+    "withoutAiCaption": "The same screen without AI: nothing stays empty and the screen moves up.",
+    "example2Caption": "Required example 2: the item of the More actions menu opens the modal with the main points in a list.",
+    "example3Caption": "Required example 3: the error to generate, with Try again and, for a document with no text, without it.",
+    "severalFilesCaption": "Send with several files: one summary at a time, of the selected document. The selection is the page's.",
+    "limitsCaption": "A long value wraps inside its row and nothing is cut. In a short window the whole window scrolls; below 768 px the footer stacks with Copy summary on top.",
+    "copyToastCaption": "After Copy summary the page shows the toast Summary copied in its region."
   }
 }

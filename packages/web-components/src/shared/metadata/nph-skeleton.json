@@ -100,7 +100,8 @@
       "empty-and-loading-states",
       "app-launcher",
       "collapsible-option-group",
-      "summary-row-with-action"
+      "summary-row-with-action",
+      "ai-panel"
     ],
     "appears_in": []
   },

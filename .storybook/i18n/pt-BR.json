@@ -717,6 +717,14 @@
     "blocs-nph-edit-panel-validation--limits": "Limites",
     "blocs-nph-edit-panel-validation--success-toast": "Aviso de sucesso",
     "blocs-nph-edit-panel-validation--edit-panel-frame": "Moldura do painel de edição",
+    "blocs-nph-ai-panel-validation": "Validação",
+    "blocs-nph-ai-panel-validation--variants": "Variantes",
+    "blocs-nph-ai-panel-validation--detection-line": "Linha de detecção",
+    "blocs-nph-ai-panel-validation--no-text": "Sem texto",
+    "blocs-nph-ai-panel-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-ai-panel-validation--limits": "Limites",
+    "blocs-nph-ai-panel-validation--copy-toast": "Aviso de cópia",
+    "blocs-nph-ai-panel-validation--ai-panel-frame": "Moldura do painel de IA",
     "blocs-nph-paginated-table-validation": "Validação",
     "blocs-nph-paginated-table-validation--structures": "Estruturas",
     "blocs-nph-paginated-table-validation--states": "Estados",
@@ -9161,6 +9169,13 @@
       "blocs-nph-edit-panel-validation--limits": "Os limites da Matriz: um só campo, um corpo longo em que só o corpo rola, um título longo, a falha ao carregar, uma lista aberta dentro do painel, uma janela baixa e uma janela de 320 px.",
       "blocs-nph-edit-panel-validation--success-toast": "Depois de salvar, o painel fecha e a região de avisos da página diz que as alterações foram salvas.",
       "blocs-nph-edit-panel-validation--edit-panel-frame": "A lista com o painel aberto, a partir dos argumentos. É o que as molduras das outras histórias carregam.",
+      "blocs-nph-ai-panel-validation--variants": "As seis variantes do conjunto: a forma inline e a modal, cada uma em resultado, gerando e erro. Modo claro e escuro; o modal em uma janela própria.",
+      "blocs-nph-ai-panel-validation--detection-line": "A linha de detecção ligada e desligada no resultado inline: ligada, fica acima dos pares; desligada, o cartão mostra só os pares. Modo claro e escuro.",
+      "blocs-nph-ai-panel-validation--no-text": "O erro de um documento sem texto não tem ação; a falha passageira tem Tentar de novo. Inline e modal, modo claro e escuro.",
+      "blocs-nph-ai-panel-validation--required-examples": "Exemplo obrigatório 1, conferir antes de enviar, e a mesma tela sem IA; exemplo 2, o resumo a partir da lista, aberto pelo item do menu Mais ações; e exemplo 3, o erro ao gerar com e sem Tentar de novo.",
+      "blocs-nph-ai-panel-validation--limits": "Os limites da Matriz: um valor longo em um par, uma lista longa no modal, uma janela baixa, uma tela abaixo de 768 px e um envio com vários arquivos.",
+      "blocs-nph-ai-panel-validation--copy-toast": "Depois de Copiar resumo, a página escreve na área de transferência e a região de avisos dela diz que o resumo foi copiado.",
+      "blocs-nph-ai-panel-validation--ai-panel-frame": "A página com o bloco, a partir dos argumentos. É o que as molduras das outras histórias carregam.",
       "blocs-nph-paginated-table-validation--structures": "As quatro estruturas do conjunto: completa, sem barra, sem paginação e com seleção em massa. A estrutura é o que o consumidor entrega: o slot da barra da página, os dados do rodapé e a seleção. Modo claro e escuro.",
       "blocs-nph-paginated-table-validation--states": "Padrão, carregando com o cabeçalho mantido, vazio total, sem resultados com Limpar filtro, e o erro de carregamento como notificação inline com Tentar de novo sob o cabeçalho: uma linha em contêiner largo, empilhado em contêiner de 320 px.",
       "blocs-nph-paginated-table-validation--footer-by-width": "O rodapé é escolhido pela largura da área da tabela, não da janela: o tipo tabela com o tamanho da página a partir de 850 px, o rótulo e o seletor do tamanho da página mais o tipo intervalo a partir de 420 px, e só o tipo intervalo abaixo disso.",
@@ -19138,5 +19153,134 @@
     "successToastCaption": "A página coloca o aviso Alterações salvas na sua região de avisos depois que o painel fecha.",
     "toastRegionLabel": "Notificações",
     "dangerFocusCaption": "A borda de foco da ação terciária de perigo usa focus/border, que mantém 3:1 sobre o painel nos dois modos; o halo continua o de perigo."
+  },
+  "aiPanelValidation": {
+    "heading": "Resumo com IA",
+    "documentLine": "Contrato de trabalho — João Lima · 4 páginas",
+    "badgeText": "IA",
+    "notice": "O resumo é feito a partir do texto do documento e não substitui a leitura. Confira no documento.",
+    "detectionText": "Encontrei 3 lugares para assinatura e 2 datas. Vou posicionar os campos na próxima tela.",
+    "generatingText": "Gerando resumo",
+    "readyText": "Resumo pronto",
+    "errorHeading": "Não foi possível gerar o resumo",
+    "retryableText": "Tente de novo mais tarde.",
+    "noTextText": "Este documento não tem texto para resumir.",
+    "retryLabel": "Tentar de novo",
+    "regenerateLabel": "Gerar de novo",
+    "copyLabel": "Copiar resumo",
+    "closeLabel": "Fechar",
+    "pairs": [
+      {
+        "key": "Partes",
+        "value": "João Lima e Acme Ltda."
+      },
+      {
+        "key": "Objeto",
+        "value": "Prestação de serviços"
+      },
+      {
+        "key": "Valor",
+        "value": "R$ 12.000,00"
+      },
+      {
+        "key": "Vigência",
+        "value": "12 meses"
+      }
+    ],
+    "longValue": "Prestação de serviços de consultoria, manutenção e suporte do sistema de gestão de documentos da contratante, em todas as unidades da região sul, incluindo o treinamento das equipes e os relatórios mensais",
+    "blocks": [
+      {
+        "heading": "Do que se trata",
+        "text": "Um contrato de prestação de serviços entre João Lima e Acme Ltda."
+      },
+      {
+        "heading": "Pontos principais",
+        "text": "",
+        "items": [
+          "Doze meses de vigência",
+          "Pagamento mensal de R$ 1.000,00",
+          "Aviso prévio de noventa dias para encerrar"
+        ]
+      },
+      {
+        "heading": "Datas",
+        "text": "Começa em 01/01/2027 e termina em 31/12/2027."
+      },
+      {
+        "heading": "Para conferir",
+        "text": "A cláusula de rescisão e o reajuste do valor."
+      }
+    ],
+    "longPoints": [
+      "Doze meses de vigência",
+      "Pagamento mensal de R$ 1.000,00",
+      "Aviso prévio de noventa dias para encerrar",
+      "Reajuste do valor pelo índice anual",
+      "Multa de dez por cento por atraso no pagamento",
+      "Sigilo das informações de ambas as partes",
+      "Exclusividade na região sul",
+      "Relatórios enviados todo mês",
+      "Treinamento das equipes da contratante",
+      "Suporte em horário comercial",
+      "Suporte fora do horário comercial com taxa extra",
+      "Cessão dos direitos sobre o material",
+      "Proibição de subcontratar sem consentimento",
+      "Seguro da atividade",
+      "Auditoria dos registros uma vez por ano",
+      "Entrega dos documentos em forma digital",
+      "Assinatura de ambas as partes e de duas testemunhas",
+      "Registro do contrato em cartório",
+      "Foro da comarca da contratante",
+      "Renovação por acordo escrito",
+      "Rescisão por descumprimento grave",
+      "Devolução do material ao final",
+      "Pagamento dos tributos por cada parte",
+      "Comunicação pelo e-mail cadastrado",
+      "Anexo com a lista de unidades",
+      "Anexo com a tabela de preços",
+      "Anexo com os níveis de serviço",
+      "Anexo com o plano de trabalho",
+      "Anexo com a equipe",
+      "Anexo com o modelo de relatório"
+    ],
+    "openLabel": "Resumo com IA",
+    "openLabelMore": "Resumo com IA",
+    "moreActions": "Mais ações",
+    "menuLabel": "Ações do documento",
+    "menuItem": "Resumo com IA",
+    "menuItemOther": "Baixar",
+    "listTitle": "Documentos",
+    "documents": [
+      "Contrato de trabalho — João Lima",
+      "Contrato de locação — Acme Ltda.",
+      "Ordem de serviço — Beta S.A.",
+      "Política de privacidade"
+    ],
+    "sendTitle": "Enviar documento",
+    "sendField": "Contrato de trabalho — João Lima.pdf",
+    "toolOne": "Posicionar campos",
+    "toolTwo": "Adicionar signatários",
+    "sendLabel": "Enviar",
+    "copiedText": "Resumo copiado",
+    "copyFailedText": "Não foi possível copiar o resumo.",
+    "toastRegionLabel": "Notificações",
+    "files": [
+      "Contrato de trabalho — João Lima.pdf",
+      "Anexo do contrato.pdf",
+      "Documento de identidade.pdf"
+    ],
+    "selectedFile": "Contrato de trabalho — João Lima.pdf",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "variantsCaption": "O selo IA e o aviso estão em todo resultado. A geração começa quando o bloco abre, por isso não há estado vazio. No estado gerando inline, o cartão aparece depois de um segundo.",
+    "detectionCaption": "A linha de detecção age só no resultado inline. No modal não tem efeito.",
+    "noTextCaption": "O documento sem texto não tem Tentar de novo, porque tentar de novo não mudaria o resultado.",
+    "example1Caption": "Exemplo obrigatório 1: o botão Resumo com IA mostra o cartão abaixo da linha de ferramentas; aperte-o para abrir e fechar o cartão.",
+    "withoutAiCaption": "A mesma tela sem IA: nada fica vazio e a tela sobe.",
+    "example2Caption": "Exemplo obrigatório 2: o item do menu Mais ações abre o modal com os pontos principais em uma lista.",
+    "example3Caption": "Exemplo obrigatório 3: o erro ao gerar, com Tentar de novo e, para um documento sem texto, sem ele.",
+    "severalFilesCaption": "Envio com vários arquivos: um resumo por vez, do documento selecionado. A seleção é da página.",
+    "limitsCaption": "Um valor longo quebra dentro da sua linha e nada é cortado. Em uma janela baixa a janela inteira rola; abaixo de 768 px o rodapé empilha com Copiar resumo em cima.",
+    "copyToastCaption": "Depois de Copiar resumo, a página mostra o aviso Resumo copiado na sua região."
   }
 }

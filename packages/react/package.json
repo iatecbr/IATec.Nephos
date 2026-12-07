@@ -22,6 +22,10 @@
       "types": "./dist/blocs/nph-action-result/nph-action-result.d.ts",
       "import": "./dist/blocs/nph-action-result/nph-action-result.js"
     },
+    "./nph-ai-panel": {
+      "types": "./dist/blocs/nph-ai-panel/nph-ai-panel.d.ts",
+      "import": "./dist/blocs/nph-ai-panel/nph-ai-panel.js"
+    },
     "./nph-app-launcher": {
       "types": "./dist/blocs/nph-app-launcher/nph-app-launcher.d.ts",
       "import": "./dist/blocs/nph-app-launcher/nph-app-launcher.js"

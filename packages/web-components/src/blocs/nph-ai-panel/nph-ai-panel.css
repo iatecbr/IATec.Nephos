@@ -1,0 +1,315 @@
+/**
+ * Internal style of `nph-ai-panel`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-171). The `--_*` variables are internal to the shadow
+ * root and are not API.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1fr`,
+ * `auto`, `100%`, `none`) and the 768 px breakpoint of `design.md`, which a media query cannot
+ * take from a custom property (P87).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/* The inline card takes the width of its container. The modal is a layer: its host has no box. */
+:host([data-nph-rendered]:not([hidden], [data-nph-quiet])) {
+  display: block;
+}
+:host([data-nph-rendered][form='modal']:not([hidden])) {
+  display: contents;
+}
+
+/* The status region is in the accessibility tree and never visible. */
+.live {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* A target for the focus by script, never a Tab stop: no ring, as the region of nph-action-result (AI-PD8). */
+.region {
+  outline: none;
+}
+
+nph-card {
+  display: block;
+}
+
+/* ----- text of the card and of the modal ---------------------------------------------------- */
+
+.detection,
+.wait,
+.block-text,
+.block-item {
+  margin: 0;
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+/* The inline card: the detection line and the wait are in the card text color. */
+.detection,
+.wait {
+  color: var(--nph-card-foreground);
+}
+
+/* The pairs the card draws after the default slot start one step below the detection line. */
+.detection {
+  margin-block-end: var(--nph-space-stack-snug);
+}
+
+/* Between the detection line and the pairs the card draws, and between the wait and its lines. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+  min-inline-size: 0;
+}
+
+/* The four lines of the wait, one below the other. */
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+}
+
+/* The footer of the card: the actions at the end; they wrap rather than leave the card. */
+.actions {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--nph-card-footer-gap);
+}
+
+/* ----- the modal: a native dialog, a local shell (AI-PD1, AI-PD2) --------------------------- */
+
+.panel {
+  --_ceiling: var(--nph-layout-dialog-md);
+  --_edge: var(--nph-layout-margin-compact);
+  box-sizing: border-box;
+  /* The window hugs its content up to the ceiling, with the edge of a small window kept (DSA-44 D2). */
+  inline-size: fit-content;
+  min-inline-size: min(var(--nph-layout-dialog-min-width), 100% - 2 * var(--_edge));
+  max-inline-size: min(var(--_ceiling), 100% - 2 * var(--_edge));
+  max-block-size: min(var(--nph-layout-dialog-max-height), 100% - 2 * var(--_edge));
+  padding: var(--nph-space-overlay-padding);
+  border: 0;
+  border-radius: var(--nph-radius-overlay);
+  /* The content scrolls above the maximum height; the whole window scrolls only when it does not fit (DSA-44 D6). */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--nph-color-dialog);
+  box-shadow: var(--nph-elevation-modal);
+  color: var(--nph-color-dialog-foreground);
+  outline: none;
+  /* Leaving: the exit role. Only opacity moves (AI-PD10). */
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--nph-motion-exit-duration);
+  transition-timing-function: var(--nph-motion-exit-easing);
+}
+/* Only an open dialog is drawn: the browser hides it closed, and `display` here must not undo that. */
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The scrim is the backdrop of the modal dialog: outside the piece, `overlay/scrim`. */
+.panel::backdrop {
+  background-color: var(--nph-overlay-scrim);
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--nph-motion-exit-duration);
+  transition-timing-function: var(--nph-motion-exit-easing);
+}
+
+/* Entering: the enter role. */
+.panel[data-open],
+.panel[data-open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--nph-motion-enter-duration);
+  transition-timing-function: var(--nph-motion-enter-easing);
+}
+
+/* Reduced motion: the semantic alias `motion/reduced-duration`; the window still appears and leaves. */
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel::backdrop,
+  .panel[data-open],
+  .panel[data-open]::backdrop {
+    transition-duration: var(--nph-motion-reduced-duration);
+  }
+}
+
+/* The title line and the close button share the first line; the button never shrinks. */
+.header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--nph-space-inline);
+}
+.header > nph-button {
+  flex: none;
+}
+.titles {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+  min-inline-size: 0;
+  /* A long string with no space breaks instead of being cut. */
+  overflow-wrap: anywhere;
+}
+
+/* The title, the icon place and the badge: space/inline apart, aligned in the middle of the title height. */
+.title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nph-space-inline);
+}
+.title {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--nph-color-dialog-foreground);
+  font-family: var(--nph-text-heading-md-font-family);
+  font-size: var(--nph-text-heading-md-font-size);
+  font-weight: var(--nph-text-heading-md-font-weight);
+  line-height: var(--nph-text-heading-md-line-height);
+  letter-spacing: var(--nph-text-heading-md-letter-spacing);
+}
+
+/* The icon place (AI-PD4) and the badge: 4 px apart, the badge never shrinks. */
+.marks {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+}
+.icon-place {
+  display: block;
+  inline-size: var(--nph-icon-size-sm);
+  block-size: var(--nph-icon-size-sm);
+}
+
+.description {
+  margin: 0;
+  color: var(--nph-color-muted-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+}
+
+/*
+ * The only part that scrolls, above `layout/dialog-max-height`. A scroll area clips what is drawn
+ * outside its box, and the controls draw their focus border and halo outside theirs: the area gets
+ * that room on every side and gives it back in negative margins, so the measures do not change.
+ * In a window too short for everything, it keeps one control row and the window scrolls as a whole.
+ */
+.modal-content {
+  --_focus-room: calc(var(--nph-border-width) + var(--nph-focus-ring-width));
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+  min-block-size: var(--nph-control-height-large);
+  margin-block: calc(var(--nph-space-stack) - var(--_focus-room)) calc(-1 * var(--_focus-room));
+  margin-inline: calc(-1 * var(--_focus-room));
+  padding: var(--_focus-room);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.modal-content:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--nph-focus-ring-width) var(--nph-focus-ring);
+}
+
+/* The blocks of the summary: the title of a block 8 px above its text, the blocks 16 px apart. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+}
+.block-title {
+  margin: 0;
+  color: var(--nph-color-dialog-foreground);
+  font-family: var(--nph-text-heading-sm-font-family);
+  font-size: var(--nph-text-heading-sm-font-size);
+  font-weight: var(--nph-text-heading-sm-font-weight);
+  line-height: var(--nph-text-heading-sm-line-height);
+  letter-spacing: var(--nph-text-heading-sm-letter-spacing);
+}
+.block-text,
+.block-item {
+  color: var(--nph-color-dialog-foreground);
+}
+.block-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+  margin: 0;
+  padding-inline-start: var(--nph-space-stack);
+}
+
+/* The notice at the end of the body of the modal, next to the text it qualifies. */
+.notice {
+  margin: 0;
+  color: var(--nph-color-muted-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.modal-content .wait {
+  color: var(--nph-color-dialog-foreground);
+}
+
+/* In the window the wait and its lines sit in the content, not in the card. */
+.modal-content .lines {
+  gap: var(--nph-space-stack-snug);
+}
+
+/* Inline in a row, the buttons at the end; the main one last, its place in the DOM. */
+.footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nph-space-inline-loose);
+  margin-block-start: calc(var(--nph-space-stack) + var(--nph-space-stack-snug));
+}
+
+/*
+ * Stacked below the `md` breakpoint (768, `design.md`): one button per line at full width, the main
+ * one on top (DSA-44 D1). A media query does not accept a custom property, so the breakpoint is
+ * written here, as `nph-dialog` does (P87).
+ */
+@media (width < 48rem) {
+  .footer {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .footer > nph-button {
+    inline-size: 100%;
+  }
+}

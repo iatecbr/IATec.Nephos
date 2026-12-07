@@ -6,6 +6,7 @@ import type { ComponentProps } from 'react';
 import { NphAccordion } from '../elements/nph-accordion/nph-accordion.js';
 import { NphAccordionItem } from '../elements/nph-accordion-item/nph-accordion-item.js';
 import { NphActionResult } from '../blocs/nph-action-result/nph-action-result.js';
+import { NphAiPanel } from '../blocs/nph-ai-panel/nph-ai-panel.js';
 import { NphAppLauncher } from '../blocs/nph-app-launcher/nph-app-launcher.js';
 import { NphAvatar } from '../elements/nph-avatar/nph-avatar.js';
 import { NphAvatarStack } from '../elements/nph-avatar-stack/nph-avatar-stack.js';
@@ -119,6 +120,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['type' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'container' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'heading' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'description' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'headingLevel' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'orderLabel' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'replacesContent' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'open' as const satisfies keyof ComponentProps<typeof NphActionResult>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphActionResult>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphActionResult>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphActionResult>, name: 'input' }],
+  },
+  {
+    tag: 'nph-ai-panel',
+    Component: NphAiPanel,
+    inputs: ['form' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'state' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'open' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'heading' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'headingLevel' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'description' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'badgeText' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'notice' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'detectionText' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'items' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'blocks' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'generatingText' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'readyText' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'errorHeading' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'errorText' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'retryLabel' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'regenerateLabel' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'copyLabel' as const satisfies keyof ComponentProps<typeof NphAiPanel>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphAiPanel>],
+    events: [{ prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'nph-close' }, { prop: 'onNphRetry' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'nph-retry' }, { prop: 'onNphRegenerate' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'nph-regenerate' }, { prop: 'onNphCopy' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'nph-copy' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphAiPanel>, name: 'input' }],
   },
   {
     tag: 'nph-app-launcher',
