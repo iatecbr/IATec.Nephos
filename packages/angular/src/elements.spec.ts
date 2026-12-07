@@ -27,6 +27,7 @@ import { NphContextMenuDirective } from '../nph-context-menu/nph-context-menu.di
 import { NphDataTableDirective } from '../nph-data-table/nph-data-table.directive';
 import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.directive';
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
+import { NphDocumentUploadDirective } from '../blocs/nph-document-upload/nph-document-upload.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
 import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
 import { NphEmptyAndLoadingStatesDirective } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
@@ -70,8 +71,8 @@ import { NphSliderDirective } from '../nph-slider/nph-slider.directive';
 import { NphSpinnerDirective } from '../nph-spinner/nph-spinner.directive';
 import { NphSplitButtonDirective } from '../nph-split-button/nph-split-button.directive';
 import { NphStepperDirective } from '../nph-stepper/nph-stepper.directive';
-import { NphSwitchDirective } from '../nph-switch/nph-switch.directive';
 import { NphSummaryRowWithActionDirective } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.directive';
+import { NphSwitchDirective } from '../nph-switch/nph-switch.directive';
 import { NphTableDirective } from '../nph-table/nph-table.directive';
 import { NphTabsDirective } from '../nph-tabs/nph-tabs.directive';
 import { NphTextareaDirective } from '../nph-textarea/nph-textarea.directive';
@@ -267,6 +268,14 @@ class NphDatePickerHost {
   template: `<nph-dialog [heading]="undefined" [description]="undefined" [size]="undefined" [status]="undefined" [actions]="undefined" [hideClose]="undefined" [closeLabel]="undefined" [headerSeparator]="undefined" [footerSeparator]="undefined" [hideHeading]="undefined" [noPadding]="undefined" [closeOnBackdrop]="undefined" [topOffset]="undefined" [open]="undefined" (nphOpenChange)="record($event)" (nphClose)="record($event)" />`,
 })
 class NphDialogHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphDocumentUploadDirective],
+  template: `<nph-document-upload />`,
+})
+class NphDocumentUploadHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -615,6 +624,14 @@ class NphStepperHost {
 }
 
 @Component({
+  imports: [NphSummaryRowWithActionDirective],
+  template: `<nph-summary-row-with-action [label]="undefined" [value]="undefined" [icon]="undefined" [actionText]="undefined" [collapseText]="undefined" [open]="undefined" [layout]="undefined" [size]="undefined" [actionLoading]="undefined" [valueLoading]="undefined" [valueError]="undefined" (nphSummaryRowToggle)="record($event)" />`,
+})
+class NphSummaryRowWithActionHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphSwitchDirective],
   template: `<nph-switch [checked]="undefined" [invalid]="undefined" [hover]="undefined" [disabled]="undefined" [size]="undefined" [text]="undefined" [label]="undefined" />`,
 })
@@ -623,14 +640,6 @@ class NphSwitchHost {
 }
 
 @Component({
-@Component({
-  imports: [NphSummaryRowWithActionDirective],
-  template: `<nph-summary-row-with-action [label]="undefined" [value]="undefined" [icon]="undefined" [actionText]="undefined" [collapseText]="undefined" [open]="undefined" [layout]="undefined" [size]="undefined" [actionLoading]="undefined" [valueLoading]="undefined" [valueError]="undefined" (nphSummaryRowToggle)="record($event)" />`,
-})
-class NphSummaryRowWithActionHost {
-  record(_event: CustomEvent<unknown>): void {}
-}
-
   imports: [NphTableDirective],
   template: `<nph-table [size]="undefined" [framed]="undefined" [stickyHeader]="undefined" [striped]="undefined" [grid]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [columns]="undefined" [rows]="undefined" [footer]="undefined" (nphRowToggle)="record($event)" (nphRowAction)="record($event)" />`,
 })
@@ -750,6 +759,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-data-table', NphDataTableHost, NphDataTableDirective],
   ['nph-date-picker', NphDatePickerHost, NphDatePickerDirective],
   ['nph-dialog', NphDialogHost, NphDialogDirective],
+  ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadDirective],
   ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
   ['nph-empty', NphEmptyHost, NphEmptyDirective],
   ['nph-empty-and-loading-states', NphEmptyAndLoadingStatesHost, NphEmptyAndLoadingStatesDirective],
@@ -793,6 +803,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-spinner', NphSpinnerHost, NphSpinnerDirective],
   ['nph-split-button', NphSplitButtonHost, NphSplitButtonDirective],
   ['nph-stepper', NphStepperHost, NphStepperDirective],
+  ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionDirective],
   ['nph-switch', NphSwitchHost, NphSwitchDirective],
   ['nph-table', NphTableHost, NphTableDirective],
   ['nph-tabs', NphTabsHost, NphTabsDirective],
@@ -803,7 +814,6 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-togglebutton', NphTogglebuttonHost, NphTogglebuttonDirective],
   ['nph-toolbar', NphToolbarHost, NphToolbarDirective],
   ['nph-tooltip', NphTooltipHost, NphTooltipDirective],
-  ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionDirective],
   ['nph-tree', NphTreeHost, NphTreeDirective],
   ['nph-tree-select', NphTreeSelectHost, NphTreeSelectDirective],
   ['nph-tree-table', NphTreeTableHost, NphTreeTableDirective],

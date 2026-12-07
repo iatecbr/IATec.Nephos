@@ -30,6 +30,10 @@
       "types": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.d.ts",
       "import": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.js"
     },
+    "./nph-document-upload": {
+      "types": "./dist/blocs/nph-document-upload/nph-document-upload.d.ts",
+      "import": "./dist/blocs/nph-document-upload/nph-document-upload.js"
+    },
     "./nph-empty-and-loading-states": {
       "types": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.d.ts",
       "import": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js"
@@ -54,14 +58,14 @@
       "types": "./dist/blocs/nph-paginated-table/nph-paginated-table.d.ts",
       "import": "./dist/blocs/nph-paginated-table/nph-paginated-table.js"
     },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "dist",
     "./nph-summary-row-with-action": {
       "types": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.d.ts",
       "import": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.js"
     },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
     "README.md",
     "LICENSE"
   ],

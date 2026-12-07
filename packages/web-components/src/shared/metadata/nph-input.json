@@ -291,7 +291,8 @@
       "nph-icon"
     ],
     "complements_block": [
-      "filter-bar"
+      "filter-bar",
+      "document-upload"
     ],
     "appears_in": []
   },

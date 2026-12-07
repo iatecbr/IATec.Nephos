@@ -286,7 +286,7 @@ relations:
   combines_with: [nph-field, nph-label, nph-icon, nph-button]
   parents: [nph-field, "form"]
   children: [nph-icon]
-  complements_block: [filter-bar]
+  complements_block: [filter-bar, document-upload]
   appears_in: []
 anti_patterns:
   - "Painting the regular field with input/background-disabled: it is the disabled background."
@@ -417,7 +417,7 @@ which names it on its own with `for`; `nph-icon`, through the start and end icon
 
 **What is the child:** `nph-icon`, in the start icon and in the clear button.
 
-**Which block this piece complements:** `filter-bar`, for the search of the list.
+**Which block this piece complements:** `filter-bar`, for the search of the list, and `document-upload`, for the name of the document.
 
 **Appears in layouts:** none yet.
 

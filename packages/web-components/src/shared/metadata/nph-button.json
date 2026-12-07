@@ -389,7 +389,8 @@
       "filter-bar",
       "footer-action-bar",
       "action-result",
-      "summary-row-with-action"
+      "summary-row-with-action",
+      "document-upload"
     ],
     "appears_in": []
   },
