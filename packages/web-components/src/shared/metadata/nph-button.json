@@ -388,7 +388,8 @@
       "empty-and-loading-states",
       "filter-bar",
       "footer-action-bar",
-      "action-result"
+      "action-result",
+      "summary-row-with-action"
     ],
     "appears_in": []
   },

@@ -734,7 +734,12 @@
     "blocs-nph-form-section-validation": "Validación",
     "blocs-nph-form-section-validation--default": "Predeterminado",
     "blocs-nph-form-section-validation--required-examples": "Ejemplos obligatorios",
-    "blocs-nph-form-section-validation--limits": "Límites"
+    "blocs-nph-form-section-validation--limits": "Límites",
+    "blocs-nph-summary-row-with-action-validation": "Validación",
+    "blocs-nph-summary-row-with-action-validation--variants": "Variantes",
+    "blocs-nph-summary-row-with-action-validation--states": "Estados",
+    "blocs-nph-summary-row-with-action-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-summary-row-with-action-validation--limits": "Límites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9151,7 +9156,11 @@
       "blocs-nph-collapsible-option-group-validation--required-examples": "Los tres ejemplos obligatorios: cerrado al final del paso, abierto con dos filas abiertas para edición, y una fila con error que la página abrió.",
       "blocs-nph-form-section-validation--default": "La sección con el encabezado activo, en reposo y con un título largo que pasa a dos líneas y baja el slot, sin cortar nada. El contenedor es el fondo de tarjeta, el contorno suave y la sombra elevada, en modo claro y oscuro.",
       "blocs-nph-form-section-validation--required-examples": "Los dos ejemplos obligatorios: el contenido predeterminado (un campo de texto, un select, un área de texto, un divisor y tres switches, los dos primeros activos) y dos secciones de un formulario apiladas por su contenedor con space/section.",
-      "blocs-nph-form-section-validation--limits": "Un slot vacío, solo con el título; muchos elementos, con el mismo espacio entre ellos y sin desplazamiento propio; y una columna estrecha de 256 px con un título largo."
+      "blocs-nph-form-section-validation--limits": "Un slot vacío, solo con el título; muchos elementos, con el mismo espacio entre ellos y sin desplazamiento propio; y una columna estrecha de 256 px con un título largo.",
+      "blocs-nph-summary-row-with-action-validation--variants": "El conjunto: la fila cerrada y abierta, con y sin icono, con y sin acción, apilada y lado a lado. El contenedor es el fondo y el contorno de tarjeta con la esquina interna, en modo claro y oscuro.",
+      "blocs-nph-summary-row-with-action-validation--states": "Hover y foco de la acción (pase el mouse y pulse Tab), carga de la acción, carga al guardar, carga del valor con skeleton, sin permiso, una pendiente en el valor, un valor vacío y un valor largo que se parte en líneas.",
+      "blocs-nph-summary-row-with-action-validation--required-examples": "Los tres ejemplos obligatorios: cerrada con icono y acción, abierta con el editor y la fila sin acción.",
+      "blocs-nph-summary-row-with-action-validation--limits": "Una etiqueta y un valor largos por debajo de 600 px, una palabra larga que se parte dentro de la tarjeta, el ancho de 320 px con los botones grandes y varias filas apiladas sin divisor."
     }
   },
   "multiComboboxDocs": {
@@ -18901,5 +18910,48 @@
     "emptyCaption": "Un slot vacío: solo el título.",
     "manyCaption": "Muchos elementos: la sección crece con el slot, sin desplazamiento propio.",
     "narrowCaption": "Una columna estrecha de 256 px, con un título largo."
+  },
+  "summaryRowValidation": {
+    "label": "Mensaje de la invitación",
+    "value": "Mensaje predeterminado, enviado en nombre de la Unión Central Brasileña",
+    "action": "Cambiar",
+    "collapse": "Contraer",
+    "cancel": "Cancelar",
+    "save": "Guardar mensaje",
+    "fieldLabel": "Mensaje",
+    "fieldValue": "Mensaje predeterminado, enviado en nombre de la Unión Central Brasileña",
+    "emptyValue": "No informado",
+    "pendingValue": "Pendiente: indique el remitente que aparece en la invitación.",
+    "longLabel": "Mensaje que acompaña la invitación enviada a cada persona que firma el documento",
+    "longValue": "Mensaje predeterminado, enviado en nombre de la Unión Central Brasileña a cada persona que firma el documento, con el plazo, los recordatorios y el contacto de quien lo envió",
+    "longWord": "ana.lima.con.una.direccion.muy.larga@un-nombre-de-dominio-muy-largo-para-el-ejemplo.example.com",
+    "secondLabel": "Plazo y recordatorios",
+    "secondValue": "7 días, con un recordatorio cada 2 días",
+    "thirdLabel": "Idioma de la invitación",
+    "thirdValue": "Portugués (Brasil)",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "closedCaption": "Cerrada, con icono y acción: la etiqueta, el valor y la acción con la flecha a la derecha.",
+    "noIconCaption": "Cerrada, sin icono: el texto ocupa el espacio.",
+    "noActionCaption": "Cerrada, sin acción: una fila que la persona no puede cambiar, sin botón deshabilitado.",
+    "sideBySideCaption": "Cerrada, lado a lado: la etiqueta, el valor y la acción en columnas.",
+    "openCaption": "Abierta, apilada: la acción dice Contraer con la flecha hacia arriba, luego el divisor y el editor.",
+    "openSideBySideCaption": "Abierta, lado a lado.",
+    "interactionCaption": "Hover y foco: pase el mouse sobre la acción y pulse Tab; solo cambia el botón.",
+    "actionLoadingCaption": "Carga de la acción: el spinner, sin flecha, y el botón sigue enfocable.",
+    "saveLoadingCaption": "Carga al guardar: la acción de guardar muestra el spinner y sigue enfocable.",
+    "valueLoadingCaption": "Carga del valor: un skeleton ocupa su lugar, la etiqueta sigue real.",
+    "noPermissionCaption": "Sin permiso: la fila sin acción, solo con el valor.",
+    "pendingCaption": "Una pendiente: el valor lo dice en texto, en el color de error, y la acción sigue.",
+    "emptyCaption": "Un valor vacío: un texto visible ocupa su lugar y la acción sigue.",
+    "longValueCaption": "Un valor largo por debajo de 600 px: se parte en líneas, la fila crece y la acción pasa debajo del valor.",
+    "exampleOneCaption": "Ejemplo 1: cerrada, con icono y acción.",
+    "exampleTwoCaption": "Ejemplo 2: abierta, con el editor, Cancelar y la acción de guardar.",
+    "exampleThreeCaption": "Ejemplo 3: la fila sin acción.",
+    "longCaption": "Una etiqueta y un valor largos por debajo de 600 px: ambos se parten en líneas y nada se corta.",
+    "longWordCaption": "Una palabra larga sin espacio: se parte dentro de la tarjeta.",
+    "narrowCaption": "A 320 px, con la acción grande: la columna de texto queda estrecha y nada sale de la tarjeta.",
+    "narrowOpenCaption": "A 320 px, abierta: el editor, Cancelar y la acción de guardar se parten en líneas dentro de la tarjeta.",
+    "stackedCaption": "Varias filas en una columna, con el mismo espacio entre ellas y sin divisor."
   }
 }

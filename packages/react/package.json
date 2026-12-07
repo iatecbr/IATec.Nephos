@@ -58,6 +58,10 @@
   },
   "files": [
     "dist",
+    "./nph-summary-row-with-action": {
+      "types": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.d.ts",
+      "import": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.js"
+    },
     "README.md",
     "LICENSE"
   ],

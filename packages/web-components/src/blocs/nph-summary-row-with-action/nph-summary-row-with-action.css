@@ -1,0 +1,194 @@
+/**
+ * Internal style of `nph-summary-row-with-action`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-177). The pieces it carries (nph-icon, nph-button,
+ * nph-separator and nph-skeleton) and the editor in the slots bring their own tokens.
+ *
+ * The one written measure is the width at which the action moves below the value and the side
+ * by side layout applies, 37.5rem (600 px). A container query takes no custom property, so the
+ * value is written, as `nph-stepper` and `nph-file-upload` do; it is a width of the row, not a
+ * breakpoint of the window (DP-SR3, design.md).
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `100%`,
+ * `1fr`, `2fr`).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/* The row takes the width of its column and the height of its content; it is the container the width rule reads. */
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+  container-type: inline-size;
+}
+
+/*
+ * The container, a local piece of the block: the card background and outline, the card padding and
+ * the inset corner. The closed row holds only the line, so the gap draws no space; open, it is
+ * the space between the line, the divider, the editor and the actions.
+ */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-card-padding);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--nph-card-padding);
+  border: var(--nph-border-width) solid var(--nph-card-border);
+  border-radius: var(--nph-radius-inset);
+  background: var(--nph-card-background);
+  color: var(--nph-color-foreground);
+}
+
+/*
+ * The line of the row. Below 600 px: the icon, the text column with the label over the value, and the action
+ * below the value. From 600 px: the action at the end, beside the text.
+ */
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--nph-space-inline-loose);
+  row-gap: var(--nph-space-stack-snug);
+  min-inline-size: 0;
+}
+
+.line[data-icon] {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.icon {
+  align-self: center;
+  color: var(--nph-color-foreground);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+  min-inline-size: 0;
+}
+
+/* The label: `text/heading-xs` in `color/foreground` (DP-SR2). It wraps, never cut. */
+.label {
+  margin: 0;
+  font-family: var(--nph-text-heading-xs-font-family);
+  font-size: var(--nph-text-heading-xs-font-size);
+  font-weight: var(--nph-text-heading-xs-font-weight);
+  line-height: var(--nph-text-heading-xs-line-height);
+  letter-spacing: var(--nph-text-heading-xs-letter-spacing);
+  color: var(--nph-color-foreground);
+  overflow-wrap: anywhere;
+}
+
+/* The value: `text/body-md` in `color/foreground` (DP-SR2). It wraps, a long word breaks inside the card (DP-SR1). */
+.value {
+  margin: 0;
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  color: var(--nph-color-foreground);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+/* A pending item or an error, in text and in the error color. */
+.value[data-error] {
+  color: var(--nph-status-error-text);
+}
+
+/* The action: below the value, under the text column. */
+.action-cell {
+  justify-self: start;
+  min-inline-size: 0;
+}
+
+.line[data-icon] .action-cell {
+  grid-column: 2;
+}
+
+/* The open area: the divider, the editor and the actions, only while open. */
+.open-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-card-padding);
+  min-inline-size: 0;
+}
+
+.open-area[hidden] {
+  display: none;
+}
+
+/* A part with nothing in its slot draws no space. */
+.editor,
+.actions {
+  display: none;
+  min-inline-size: 0;
+}
+
+.editor[data-has] {
+  display: block;
+}
+
+/* `Cancel` before the save action, at the end of the editor, with `space/inline` between them. */
+.actions[data-has] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nph-space-inline);
+}
+
+/*
+ * Each item of the editor takes the width of the editor: `inline-size: auto` overrides the width a piece
+ * gives its own host, such as the `layout/field-width` of nph-field (fichas/nph-field.md, D6). A rule of
+ * the author on the item still wins over it.
+ */
+slot:not([name])::slotted(*) {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* From 600 px of the row: the action at the end, beside the text. */
+@container (min-width: 37.5rem) {
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .line[data-icon] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .action-cell,
+  .line[data-icon] .action-cell {
+    grid-column: auto;
+    justify-self: end;
+  }
+
+  /* Side by side: the label, the value and the action in columns; the text column dissolves into the line. */
+  .line[data-layout='side-by-side'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    align-items: start;
+    column-gap: var(--nph-space-inline-loose);
+  }
+
+  .line[data-layout='side-by-side'][data-icon] {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr) auto;
+  }
+
+  .line[data-layout='side-by-side'] .text {
+    display: contents;
+  }
+
+  .line[data-layout='side-by-side'] .icon,
+  .line[data-layout='side-by-side'] .action-cell {
+    align-self: center;
+  }
+}

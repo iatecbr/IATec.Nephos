@@ -70,6 +70,7 @@ import { NphSpinner } from '../elements/nph-spinner/nph-spinner.js';
 import { NphSplitButton } from '../elements/nph-split-button/nph-split-button.js';
 import { NphStepper } from '../elements/nph-stepper/nph-stepper.js';
 import { NphSwitch } from '../elements/nph-switch/nph-switch.js';
+import { NphSummaryRowWithAction } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.js';
 import { NphTable } from '../elements/nph-table/nph-table.js';
 import { NphTabs } from '../elements/nph-tabs/nph-tabs.js';
 import { NphTextarea } from '../elements/nph-textarea/nph-textarea.js';
@@ -565,6 +566,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphSwitch>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphSwitch>, name: 'input' }],
   },
   {
+  {
+    tag: 'nph-summary-row-with-action',
+    Component: NphSummaryRowWithAction,
+    inputs: ['label' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'value' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'icon' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'actionText' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'collapseText' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'open' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'layout' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'size' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'actionLoading' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'valueLoading' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, 'valueError' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>],
+    events: [{ prop: 'onNphSummaryRowToggle' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'nph-summary-row-toggle' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphSummaryRowWithAction>, name: 'input' }],
+  },
     tag: 'nph-table',
     Component: NphTable,
     inputs: ['size' as const satisfies keyof ComponentProps<typeof NphTable>, 'framed' as const satisfies keyof ComponentProps<typeof NphTable>, 'stickyHeader' as const satisfies keyof ComponentProps<typeof NphTable>, 'striped' as const satisfies keyof ComponentProps<typeof NphTable>, 'grid' as const satisfies keyof ComponentProps<typeof NphTable>, 'caption' as const satisfies keyof ComponentProps<typeof NphTable>, 'description' as const satisfies keyof ComponentProps<typeof NphTable>, 'total' as const satisfies keyof ComponentProps<typeof NphTable>, 'label' as const satisfies keyof ComponentProps<typeof NphTable>, 'noValueLabel' as const satisfies keyof ComponentProps<typeof NphTable>, 'emptyHeading' as const satisfies keyof ComponentProps<typeof NphTable>, 'emptyDescription' as const satisfies keyof ComponentProps<typeof NphTable>, 'columns' as const satisfies keyof ComponentProps<typeof NphTable>, 'rows' as const satisfies keyof ComponentProps<typeof NphTable>, 'footer' as const satisfies keyof ComponentProps<typeof NphTable>],

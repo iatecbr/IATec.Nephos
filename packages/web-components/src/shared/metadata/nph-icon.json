@@ -125,7 +125,8 @@
     "children": [],
     "complements_block": [
       "app-launcher",
-      "action-result"
+      "action-result",
+      "summary-row-with-action"
     ],
     "appears_in": [
       "pending"

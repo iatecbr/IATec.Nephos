@@ -71,6 +71,7 @@ import { NphSpinnerDirective } from '../nph-spinner/nph-spinner.directive';
 import { NphSplitButtonDirective } from '../nph-split-button/nph-split-button.directive';
 import { NphStepperDirective } from '../nph-stepper/nph-stepper.directive';
 import { NphSwitchDirective } from '../nph-switch/nph-switch.directive';
+import { NphSummaryRowWithActionDirective } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.directive';
 import { NphTableDirective } from '../nph-table/nph-table.directive';
 import { NphTabsDirective } from '../nph-tabs/nph-tabs.directive';
 import { NphTextareaDirective } from '../nph-textarea/nph-textarea.directive';
@@ -622,6 +623,14 @@ class NphSwitchHost {
 }
 
 @Component({
+@Component({
+  imports: [NphSummaryRowWithActionDirective],
+  template: `<nph-summary-row-with-action [label]="undefined" [value]="undefined" [icon]="undefined" [actionText]="undefined" [collapseText]="undefined" [open]="undefined" [layout]="undefined" [size]="undefined" [actionLoading]="undefined" [valueLoading]="undefined" [valueError]="undefined" (nphSummaryRowToggle)="record($event)" />`,
+})
+class NphSummaryRowWithActionHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
   imports: [NphTableDirective],
   template: `<nph-table [size]="undefined" [framed]="undefined" [stickyHeader]="undefined" [striped]="undefined" [grid]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [columns]="undefined" [rows]="undefined" [footer]="undefined" (nphRowToggle)="record($event)" (nphRowAction)="record($event)" />`,
 })
@@ -794,6 +803,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-togglebutton', NphTogglebuttonHost, NphTogglebuttonDirective],
   ['nph-toolbar', NphToolbarHost, NphToolbarDirective],
   ['nph-tooltip', NphTooltipHost, NphTooltipDirective],
+  ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionDirective],
   ['nph-tree', NphTreeHost, NphTreeDirective],
   ['nph-tree-select', NphTreeSelectHost, NphTreeSelectDirective],
   ['nph-tree-table', NphTreeTableHost, NphTreeTableDirective],

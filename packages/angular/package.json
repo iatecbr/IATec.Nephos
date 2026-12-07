@@ -78,6 +78,7 @@
     "./nph-split-button": "./nph-split-button/nph-split-button.directive.ts",
     "./nph-stepper": "./nph-stepper/nph-stepper.directive.ts",
     "./nph-switch": "./nph-switch/nph-switch.directive.ts",
+    "./nph-summary-row-with-action": "./blocs/nph-summary-row-with-action/nph-summary-row-with-action.directive.ts",
     "./nph-table": "./nph-table/nph-table.directive.ts",
     "./nph-tabs": "./nph-tabs/nph-tabs.directive.ts",
     "./nph-textarea": "./nph-textarea/nph-textarea.directive.ts",

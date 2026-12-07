@@ -734,7 +734,12 @@
     "blocs-nph-form-section-validation": "Validação",
     "blocs-nph-form-section-validation--default": "Padrão",
     "blocs-nph-form-section-validation--required-examples": "Exemplos obrigatórios",
-    "blocs-nph-form-section-validation--limits": "Limites"
+    "blocs-nph-form-section-validation--limits": "Limites",
+    "blocs-nph-summary-row-with-action-validation": "Validação",
+    "blocs-nph-summary-row-with-action-validation--variants": "Variantes",
+    "blocs-nph-summary-row-with-action-validation--states": "Estados",
+    "blocs-nph-summary-row-with-action-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-summary-row-with-action-validation--limits": "Limites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9151,7 +9156,11 @@
       "blocs-nph-collapsible-option-group-validation--required-examples": "Os três exemplos obrigatórios: fechado no fim do passo, aberto com duas linhas abertas para edição, e uma linha com erro que a página abriu.",
       "blocs-nph-form-section-validation--default": "A seção com o cabeçalho ligado, em repouso e com um título longo que quebra em duas linhas e desce o slot, sem cortar nada. O contêiner é o fundo de cartão, o contorno suave e a sombra elevada, no modo claro e no escuro.",
       "blocs-nph-form-section-validation--required-examples": "Os dois exemplos obrigatórios: o conteúdo padrão (um campo de texto, um select, uma área de texto, um divisor e três switches, os dois primeiros ligados) e duas seções de um formulário empilhadas pelo contêiner pai com space/section.",
-      "blocs-nph-form-section-validation--limits": "Um slot vazio, só com o título; muitos itens, com o mesmo espaço entre eles e sem rolagem própria; e uma coluna estreita de 256 px com um título longo."
+      "blocs-nph-form-section-validation--limits": "Um slot vazio, só com o título; muitos itens, com o mesmo espaço entre eles e sem rolagem própria; e uma coluna estreita de 256 px com um título longo.",
+      "blocs-nph-summary-row-with-action-validation--variants": "O conjunto: a linha fechada e aberta, com e sem ícone, com e sem ação, empilhada e lado a lado. O contêiner é o fundo e o contorno de cartão com o canto interno, nos modos claro e escuro.",
+      "blocs-nph-summary-row-with-action-validation--states": "Hover e foco da ação (passe o mouse e pressione Tab), carregamento da ação, carregamento ao salvar, carregamento do valor com skeleton, sem permissão, uma pendência no valor, um valor vazio e um valor longo que quebra linha.",
+      "blocs-nph-summary-row-with-action-validation--required-examples": "Os três exemplos obrigatórios: fechada com ícone e ação, aberta com o editor e a linha sem ação.",
+      "blocs-nph-summary-row-with-action-validation--limits": "Um rótulo e um valor longos abaixo de 600 px, uma palavra longa que quebra dentro do cartão, a largura de 320 px com os botões grandes e várias linhas empilhadas sem divisor."
     }
   },
   "multiComboboxDocs": {
@@ -18901,5 +18910,48 @@
     "emptyCaption": "Um slot vazio: só o título.",
     "manyCaption": "Muitos itens: a seção cresce com o slot, sem rolagem própria.",
     "narrowCaption": "Uma coluna estreita de 256 px, com um título longo."
+  },
+  "summaryRowValidation": {
+    "label": "Mensagem do convite",
+    "value": "Mensagem padrão, enviada em nome da União Central Brasileira",
+    "action": "Alterar",
+    "collapse": "Recolher",
+    "cancel": "Cancelar",
+    "save": "Salvar mensagem",
+    "fieldLabel": "Mensagem",
+    "fieldValue": "Mensagem padrão, enviada em nome da União Central Brasileira",
+    "emptyValue": "Não informado",
+    "pendingValue": "Pendente: informe o remetente que aparece no convite.",
+    "longLabel": "Mensagem que acompanha o convite enviado a cada pessoa que assina o documento",
+    "longValue": "Mensagem padrão, enviada em nome da União Central Brasileira a cada pessoa que assina o documento, com o prazo, os lembretes e o contato de quem enviou",
+    "longWord": "ana.lima.com.um.endereco.muito.longo@um-nome-de-dominio-muito-longo-para-o-exemplo.example.com",
+    "secondLabel": "Prazo e lembretes",
+    "secondValue": "7 dias, com um lembrete a cada 2 dias",
+    "thirdLabel": "Idioma do convite",
+    "thirdValue": "Português (Brasil)",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "closedCaption": "Fechada, com ícone e ação: o rótulo, o valor e a ação com a seta para a direita.",
+    "noIconCaption": "Fechada, sem ícone: o texto ocupa o espaço.",
+    "noActionCaption": "Fechada, sem ação: uma linha que a pessoa não pode alterar, sem botão desabilitado.",
+    "sideBySideCaption": "Fechada, lado a lado: o rótulo, o valor e a ação em colunas.",
+    "openCaption": "Aberta, empilhada: a ação diz Recolher com a seta para cima, depois o divisor e o editor.",
+    "openSideBySideCaption": "Aberta, lado a lado.",
+    "interactionCaption": "Hover e foco: passe o mouse sobre a ação e pressione Tab; só o botão muda.",
+    "actionLoadingCaption": "Carregamento da ação: o spinner, sem seta, e o botão continua focável.",
+    "saveLoadingCaption": "Carregamento ao salvar: a ação de salvar mostra o spinner e continua focável.",
+    "valueLoadingCaption": "Carregamento do valor: um skeleton ocupa o lugar dele, o rótulo continua real.",
+    "noPermissionCaption": "Sem permissão: a linha sem ação, só com o valor.",
+    "pendingCaption": "Uma pendência: o valor diz isso em texto, na cor de erro, e a ação continua.",
+    "emptyCaption": "Um valor vazio: um texto visível ocupa o lugar e a ação continua.",
+    "longValueCaption": "Um valor longo abaixo de 600 px: ele quebra linha, a linha cresce e a ação vai para baixo do valor.",
+    "exampleOneCaption": "Exemplo 1: fechada, com ícone e ação.",
+    "exampleTwoCaption": "Exemplo 2: aberta, com o editor, Cancelar e a ação de salvar.",
+    "exampleThreeCaption": "Exemplo 3: a linha sem ação.",
+    "longCaption": "Um rótulo e um valor longos abaixo de 600 px: os dois quebram linha e nada é cortado.",
+    "longWordCaption": "Uma palavra longa sem espaço: ela quebra dentro do cartão.",
+    "narrowCaption": "Em 320 px, com a ação grande: a coluna de texto fica estreita e nada sai do cartão.",
+    "narrowOpenCaption": "Em 320 px, aberta: o editor, Cancelar e a ação de salvar quebram linha dentro do cartão.",
+    "stackedCaption": "Várias linhas em uma coluna, com o mesmo espaço entre elas e sem divisor."
   }
 }

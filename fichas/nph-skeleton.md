@@ -71,7 +71,7 @@ relations:
   combines_with: [nph-avatar, nph-spinner]
   parents: [list, card, paragraph]
   children: []
-  complements_block: [empty-and-loading-states, app-launcher, collapsible-option-group]
+  complements_block: [empty-and-loading-states, app-launcher, collapsible-option-group, summary-row-with-action]
   appears_in: []
 anti_patterns:
   - "Using the skeleton as an empty state."
@@ -171,7 +171,7 @@ container carries `aria-busy`.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with a known shape, `app-launcher`, for its loading body, and `collapsible-option-group`, for its loading rows.
+**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with a known shape, `app-launcher`, for its loading body, `collapsible-option-group`, for its loading rows, and `summary-row-with-action`, for the loading of its value.
 
 **Appears in layouts:** none.
 
