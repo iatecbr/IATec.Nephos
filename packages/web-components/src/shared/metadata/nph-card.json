@@ -374,7 +374,8 @@
       "free content in the default slot"
     ],
     "complements_block": [
-      "action-result"
+      "action-result",
+      "ai-panel"
     ],
     "appears_in": [
       "a summary of a record with actions, in the base type",

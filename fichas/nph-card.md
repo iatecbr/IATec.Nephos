@@ -400,7 +400,7 @@ relations:
     - "nph-icon, nph-separator and nph-skeleton, drawn by the card"
     - "nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included"
     - "free content in the default slot"
-  complements_block: [action-result]
+  complements_block: [action-result, ai-panel]
   appears_in:
     - "a summary of a record with actions, in the base type"
     - "a navigable collection, in the clickable type with media at the top"
@@ -595,7 +595,7 @@ collection the parent is a `ul` with one `li` per card, the consumer's.
 `nph-avatar`, `nph-badge` and `nph-button`, the icon-only one included, slotted by the consumer; and free
 content in the default slot, never a card.
 
-**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps.
+**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps, and `ai-panel`, which uses the elevated section card with the badge in the status slot, the notice as the description, the detection line in the default slot, the pairs in `items` and its actions in the footer.
 
 **Appears in the layouts:** a summary of a record with actions, a navigable collection, a detail
 block in a panel, a profile and a file. None in a layout yet.

@@ -7,6 +7,7 @@ import { TestBed } from '@angular/core/testing';
 import { NphAccordionDirective } from '../nph-accordion/nph-accordion.directive';
 import { NphAccordionItemDirective } from '../nph-accordion-item/nph-accordion-item.directive';
 import { NphActionResultDirective } from '../blocs/nph-action-result/nph-action-result.directive';
+import { NphAiPanelDirective } from '../blocs/nph-ai-panel/nph-ai-panel.directive';
 import { NphAppLauncherDirective } from '../blocs/nph-app-launcher/nph-app-launcher.directive';
 import { NphAvatarDirective } from '../nph-avatar/nph-avatar.directive';
 import { NphAvatarStackDirective } from '../nph-avatar-stack/nph-avatar-stack.directive';
@@ -110,6 +111,14 @@ class NphAccordionItemHost {
   template: `<nph-action-result [type]="undefined" [container]="undefined" [heading]="undefined" [description]="undefined" [headingLevel]="undefined" [orderLabel]="undefined" [replacesContent]="undefined" [open]="undefined" [closeLabel]="undefined" />`,
 })
 class NphActionResultHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphAiPanelDirective],
+  template: `<nph-ai-panel [form]="undefined" [state]="undefined" [open]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [badgeText]="undefined" [notice]="undefined" [detectionText]="undefined" [items]="undefined" [blocks]="undefined" [generatingText]="undefined" [readyText]="undefined" [errorHeading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [regenerateLabel]="undefined" [copyLabel]="undefined" [closeLabel]="undefined" [copiedText]="undefined" (nphClose)="record($event)" (nphRetry)="record($event)" (nphRegenerate)="record($event)" (nphCopy)="record($event)" />`,
+})
+class NphAiPanelHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -757,6 +766,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-accordion', NphAccordionHost, NphAccordionDirective],
   ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemDirective],
   ['nph-action-result', NphActionResultHost, NphActionResultDirective],
+  ['nph-ai-panel', NphAiPanelHost, NphAiPanelDirective],
   ['nph-app-launcher', NphAppLauncherHost, NphAppLauncherDirective],
   ['nph-avatar', NphAvatarHost, NphAvatarDirective],
   ['nph-avatar-stack', NphAvatarStackHost, NphAvatarStackDirective],

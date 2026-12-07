@@ -14,6 +14,7 @@
     "./nph-accordion": "./nph-accordion/nph-accordion.directive.ts",
     "./nph-accordion-item": "./nph-accordion-item/nph-accordion-item.directive.ts",
     "./nph-action-result": "./blocs/nph-action-result/nph-action-result.directive.ts",
+    "./nph-ai-panel": "./blocs/nph-ai-panel/nph-ai-panel.directive.ts",
     "./nph-app-launcher": "./blocs/nph-app-launcher/nph-app-launcher.directive.ts",
     "./nph-avatar": "./nph-avatar/nph-avatar.directive.ts",
     "./nph-avatar-stack": "./nph-avatar-stack/nph-avatar-stack.directive.ts",

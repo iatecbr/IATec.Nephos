@@ -335,7 +335,8 @@
       "empty-and-loading-states",
       "app-launcher",
       "footer-action-bar",
-      "edit-panel"
+      "edit-panel",
+      "ai-panel"
     ],
     "appears_in": []
   },

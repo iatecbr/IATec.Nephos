@@ -391,7 +391,8 @@
       "action-result",
       "summary-row-with-action",
       "document-upload",
-      "edit-panel"
+      "edit-panel",
+      "ai-panel"
     ],
     "appears_in": []
   },

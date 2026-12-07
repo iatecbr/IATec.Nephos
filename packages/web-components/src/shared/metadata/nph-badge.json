@@ -176,7 +176,8 @@
     "complements_block": [
       "page-header",
       "collapsible-option-group",
-      "edit-panel"
+      "edit-panel",
+      "ai-panel"
     ],
     "appears_in": []
   },
