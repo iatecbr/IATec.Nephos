@@ -931,6 +931,26 @@ describe('nph-ai-panel: closing the modal', () => {
   });
 });
 
+describe('nph-ai-panel: the copy said in the modal (AI-PD11)', () => {
+  it('says copied-text in the status region inside the dialog, once per copy', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const panel = await mount({ form: 'modal' });
+    expect(status(panel)).toBe('');
+    panel.copiedText = 'Summary copied';
+    await panel.updateComplete;
+    expect(status(panel)).toBe('Summary copied');
+    expect(dialog(panel).contains(part(panel, '.live'))).toBe(true);
+  });
+
+  it('is ignored in the inline form, where the toast region of the page announces', async () => {
+    await page.viewport(WIDE_VIEWPORT, 800);
+    const panel = await mount();
+    panel.copiedText = 'Summary copied';
+    await panel.updateComplete;
+    expect(status(panel)).toBe('');
+  });
+});
+
 describe('nph-ai-panel: motion (AI-PD10)', () => {
   it('changes only the opacity of the window and the scrim, with the enter and exit roles', () => {
     const css = componentCss.replace(/\/\*[\s\S]*?\*\//g, '');

@@ -34,6 +34,7 @@ export class NphAiPanelDirective {
   readonly regenerateLabel: InputSignal<NphAiPanel['regenerateLabel'] | undefined> = input<NphAiPanel['regenerateLabel']>();
   readonly copyLabel: InputSignal<NphAiPanel['copyLabel'] | undefined> = input<NphAiPanel['copyLabel']>();
   readonly closeLabel: InputSignal<NphAiPanel['closeLabel'] | undefined> = input<NphAiPanel['closeLabel']>();
+  readonly copiedText: InputSignal<NphAiPanel['copiedText'] | undefined> = input<NphAiPanel['copiedText']>();
   readonly nphClose: OutputEmitterRef<CustomEvent<NphAiPanelCloseDetail>> = output<CustomEvent<NphAiPanelCloseDetail>>();
   readonly nphRetry: OutputEmitterRef<CustomEvent<null>> = output<CustomEvent<null>>();
   readonly nphRegenerate: OutputEmitterRef<CustomEvent<null>> = output<CustomEvent<null>>();
@@ -153,6 +154,12 @@ export class NphAiPanelDirective {
       const value = this.closeLabel();
       if (value !== undefined) {
         element.closeLabel = value;
+      }
+    });
+    effect(() => {
+      const value = this.copiedText();
+      if (value !== undefined) {
+        element.copiedText = value;
       }
     });
     /* Only the events of this element: the same event bubbling from an element inside it is not its own. */

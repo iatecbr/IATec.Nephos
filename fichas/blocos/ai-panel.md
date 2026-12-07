@@ -130,6 +130,12 @@ api:
     default: ""
     reflects: false
     constraint: "The accessible name of the close button of the modal and the text of its `Fechar` button. Required in the modal: without it the modal draws nothing and emits console.error in development."
+  copied-text:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: "What the status region of the modal says after a copy, such as `Resumo copiado`. The page sets it once it has written the clipboard and clears it afterwards. The inline form ignores it: the toast region of the page announces there (AI-PD11)."
   event-nph-regenerate:
     type: "event"
     required: false
@@ -332,9 +338,13 @@ behavior written there, and this spec records what the code does.
   second; a regeneration shows the title at once.
 - **AI-PD10.** The card has no transition in any mode; the window and the scrim change only the opacity.
 
-**Open finding.** While the modal is open, a toast of the page is under the scrim, and the toast
-region cannot announce it, because the dialog lives in the shadow root of this block (`fichas/nph-toast-region.md`).
-It is recorded as AI-PD11 in the task.
+- **AI-PD11.** While the modal is open, a toast of the page is under the scrim, and the toast region
+  cannot announce it, because the dialog lives in the shadow root of this block
+  (`fichas/nph-toast-region.md`). The modal says `copied-text` in its own status region, inside the
+  dialog; the toast stays the page's, for the inline form.
+
+**Accepted on 2026-12-07 by the code owner** (task DSA-171): AI-PD1, AI-PD2, AI-PD4, AI-PD5, AI-PD6
+and AI-PD11 as written above. AI-PD3 and AI-PD7 to AI-PD10 stay provisional.
 
 ## Accessibility
 
@@ -346,7 +356,7 @@ It is recorded as AI-PD11 in the task.
 | Contrast | Each piece holds its own; 19.23:1 on the title and text in light |
 | Alternative to color | The badge says "IA" in text; the wait has text; the error has an icon, a title and a text |
 | Touch target | The footer buttons are default size; the close button is compact and meets 24 by 24 px |
-| Announcement | A status region says `Gerando resumo` and `Resumo pronto` once each; the error notification is the only announcement of a failure |
+| Announcement | A status region says `Gerando resumo` and `Resumo pronto` once each, and in the modal the copied text; the error notification is the only announcement of a failure |
 
 ## Relations
 

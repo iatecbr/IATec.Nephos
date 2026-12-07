@@ -116,7 +116,7 @@ class NphActionResultHost {
 
 @Component({
   imports: [NphAiPanelDirective],
-  template: `<nph-ai-panel [form]="undefined" [state]="undefined" [open]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [badgeText]="undefined" [notice]="undefined" [detectionText]="undefined" [items]="undefined" [blocks]="undefined" [generatingText]="undefined" [readyText]="undefined" [errorHeading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [regenerateLabel]="undefined" [copyLabel]="undefined" [closeLabel]="undefined" (nphClose)="record($event)" (nphRetry)="record($event)" (nphRegenerate)="record($event)" (nphCopy)="record($event)" />`,
+  template: `<nph-ai-panel [form]="undefined" [state]="undefined" [open]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [badgeText]="undefined" [notice]="undefined" [detectionText]="undefined" [items]="undefined" [blocks]="undefined" [generatingText]="undefined" [readyText]="undefined" [errorHeading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [regenerateLabel]="undefined" [copyLabel]="undefined" [closeLabel]="undefined" [copiedText]="undefined" (nphClose)="record($event)" (nphRetry)="record($event)" (nphRegenerate)="record($event)" (nphCopy)="record($event)" />`,
 })
 class NphAiPanelHost {
   record(_event: CustomEvent<unknown>): void {}

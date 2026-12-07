@@ -240,6 +240,13 @@ class Page {
     } catch {
       copied = false;
     }
+    /* Over the modal the toast is under the scrim and not announced: the block says it (AI-PD11). */
+    const panel = this.panel.value;
+    if (panel !== undefined && panel.form === 'modal') {
+      panel.copiedText = '';
+      await panel.updateComplete;
+      panel.copiedText = copied ? this.texts.copiedText : this.texts.copyFailedText;
+    }
     const toast = document.createElement('nph-notification');
     toast.setAttribute('placement', 'toast');
     toast.setAttribute('severity', copied ? 'success' : 'error');

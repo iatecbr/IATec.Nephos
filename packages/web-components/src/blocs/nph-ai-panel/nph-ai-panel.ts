@@ -43,6 +43,8 @@
  *   nothing, and the role alert of the error `nph-notification` is the only announcement. `aria-busy`
  *   is on at once; the waiting look and its announcement wait for 1 second, and never show if the result
  *   or the error comes first. On the first opening the inline form stays hidden until then;
+ * - AI-PD11: the toast of the page is under the scrim and not announced while the modal is open, so
+ *   the modal says `copied-text` in its own status region, inside the dialog;
  * - AI-PD10: the card appears and leaves with no transition in every mode; the modal changes only
  *   the opacity, with `motion/enter-*`, `motion/exit-*` and `motion/reduced-duration`.
  *
@@ -58,6 +60,8 @@
  * - `generating-text`, `ready-text`, `error-heading`, `error-text`, `retry-label` (empty: no action, the
  *   error of a document with no text), `regenerate-label`, `copy-label` and `close-label` (required in
  *   the modal): the texts, already localized. An empty label leaves its control out;
+ * - `copied-text`: what the status region of the modal says after a copy (AI-PD11); the page sets it
+ *   when it has written the clipboard. The toast stays the page's, for the inline form;
  * - `open` (the modal): the state. The block sets it to `false` when it closes;
  * - no slot, no `::part` and no color property. Hover, focus and disabled belong to the pieces.
  *
@@ -281,6 +285,7 @@ export class NphAiPanel extends LitElement {
     regenerateLabel: { type: String, attribute: 'regenerate-label' },
     copyLabel: { type: String, attribute: 'copy-label' },
     closeLabel: { type: String, attribute: 'close-label' },
+    copiedText: { type: String, attribute: 'copied-text' },
     waitShown: { state: true },
     announcement: { state: true },
   };
@@ -319,6 +324,12 @@ export class NphAiPanel extends LitElement {
   declare copyLabel: string;
   /** The accessible name of the close button and the text of `Fechar`. Required in the modal. */
   declare closeLabel: string;
+  /**
+   * What the status region of the modal says after a copy, such as `Resumo copiado`. The page sets it
+   * once it has written the clipboard and clears it afterwards; the toast of the page cannot be heard
+   * over a modal (AI-PD11). The inline form ignores it: the toast region of the page announces there.
+   */
+  declare copiedText: string;
 
   private declare waitShown: boolean;
   private declare announcement: string;
@@ -357,6 +368,7 @@ export class NphAiPanel extends LitElement {
     this.regenerateLabel = '';
     this.copyLabel = '';
     this.closeLabel = '';
+    this.copiedText = '';
     this.waitShown = false;
     this.announcement = '';
   }
@@ -396,6 +408,9 @@ export class NphAiPanel extends LitElement {
     if (!this.hasUpdated || changed.has('state')) {
       if (this.hasUpdated) this.hadFocus = within(deepActiveElement(), this);
       this.trackState();
+    }
+    if (changed.has('copiedText') && this.form === 'modal' && trimmed(this.copiedText) !== '') {
+      this.announcement = trimmed(this.copiedText);
     }
     this.warnIgnored();
     this.toggleAttribute(QUIET_ATTRIBUTE, this.form === 'inline' && this.state === 'generating' && !this.waitShown && !this.seenOutcome);
