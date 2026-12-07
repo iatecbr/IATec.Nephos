@@ -37,11 +37,11 @@ const meta: Meta = {
     form: { control: 'radio', options: ['inline', 'modal'] },
     state: { control: 'radio', options: ['result', 'generating', 'error'] },
     detection: { control: 'radio', options: ['on', 'off'] },
-    notext: { control: 'radio', options: ['on', 'off'] },
+    noText: { control: 'radio', options: ['on', 'off'] },
     data: { control: 'select', options: ['default', 'long-value', 'long-list'] },
     scenario: { control: 'select', options: ['none', 'send', 'menu'] },
   },
-  args: { scheme: 'light', form: 'inline', state: 'result', detection: 'on', notext: 'off', data: 'default', scenario: 'none' },
+  args: { scheme: 'light', form: 'inline', state: 'result', detection: 'on', noText: 'off', data: 'default', scenario: 'none' },
 };
 export default meta;
 type Story = StoryObj;
@@ -148,7 +148,7 @@ export const NoText: Story = {
       'no-text',
       html`${label('inline, passing failure')} ${bothModes(captions, () => aiPanel({ texts, state: 'error' }), CARD_WIDTH)}
       ${label('inline, document with no text')} ${bothModes(captions, () => aiPanel({ texts, state: 'error', noText: true }), CARD_WIDTH)}
-      ${inBothSchemes('modal, document with no text', WIDE, TALL, { form: 'modal', state: 'error', notext: 'on' }, captions)} ${label(v.noTextCaption)}`,
+      ${inBothSchemes('modal, document with no text', WIDE, TALL, { form: 'modal', state: 'error', noText: 'on' }, captions)} ${label(v.noTextCaption)}`,
     );
   },
 };
