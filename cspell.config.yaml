@@ -271,10 +271,13 @@ dictionaryDefinitions:
       - Vitória
       - WCAG
       # Design systems, products and a resampling filter cited by name (design.md, DSA-58, DSA-115,
-      # DSA-129, DSA-162, DSA-163).
+      # DSA-129, DSA-162, DSA-163, DSA-172 to DSA-174).
       - Baymard
+      - Canva
       - Contentful
+      - Documenso
       - Fiori
+      - Jotform
       - Lanczos
       - SLDS
       - USWDS
