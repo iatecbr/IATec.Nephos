@@ -390,7 +390,8 @@
       "footer-action-bar",
       "action-result",
       "summary-row-with-action",
-      "document-upload"
+      "document-upload",
+      "edit-panel"
     ],
     "appears_in": []
   },

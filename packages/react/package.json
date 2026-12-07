@@ -34,6 +34,10 @@
       "types": "./dist/blocs/nph-document-upload/nph-document-upload.d.ts",
       "import": "./dist/blocs/nph-document-upload/nph-document-upload.js"
     },
+    "./nph-edit-panel": {
+      "types": "./dist/blocs/nph-edit-panel/nph-edit-panel.d.ts",
+      "import": "./dist/blocs/nph-edit-panel/nph-edit-panel.js"
+    },
     "./nph-empty-and-loading-states": {
       "types": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.d.ts",
       "import": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js"
