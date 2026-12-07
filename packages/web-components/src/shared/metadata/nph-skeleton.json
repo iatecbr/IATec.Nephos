@@ -101,7 +101,8 @@
       "app-launcher",
       "collapsible-option-group",
       "summary-row-with-action",
-      "ai-panel"
+      "ai-panel",
+      "document-viewer"
     ],
     "appears_in": []
   },

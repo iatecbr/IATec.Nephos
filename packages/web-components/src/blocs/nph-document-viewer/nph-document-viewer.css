@@ -1,0 +1,350 @@
+/**
+ * Internal style of `nph-document-viewer`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-174). The `--_*` variables are internal to the shadow
+ * root and are not API.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1`, `auto`, `100%`, `50%`,
+ * `none`, `inset(50%)`) and `48rem`, the width of the frame under which the bar goes narrow: a length in a container
+ * query, which a custom property cannot hold, as in the other blocks (P87). The 4-4 dash of the boxes to sign and
+ * missing is written in the SVG of the box, because no token carries it (DP-DV2). The block animates nothing.
+ */
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+:host([data-nph-rendered]) {
+  display: block;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+/* The frame is the container of its own width: the bar goes narrow by it. */
+.frame {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--nph-color-card);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-surface);
+  color: var(--nph-color-card-foreground);
+}
+/* ----- the bar -------------------------------------------------------------------------------- */
+.bar {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+  padding: var(--nph-space-container-padding);
+  min-inline-size: 0;
+  /* The bar keeps its height with no item (reading mode while it loads). */
+  min-block-size: calc(var(--nph-control-height-compact) + 2 * var(--nph-space-container-padding));
+}
+.file-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nph-text-label-md-font-family);
+  font-size: var(--nph-text-label-md-font-size);
+  font-weight: var(--nph-text-label-md-font-weight);
+  line-height: var(--nph-text-label-md-line-height);
+  letter-spacing: var(--nph-text-label-md-letter-spacing);
+  color: var(--nph-color-card-foreground);
+}
+.group {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+}
+.counter {
+  white-space: nowrap;
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+  color: var(--nph-color-card-foreground);
+}
+/* In reading mode the counter takes the room the file name would take. */
+:host([mode='reading']) .bar .counter {
+  flex: 1 1 auto;
+}
+.wide-only,
+.narrow-only {
+  display: contents;
+}
+.narrow-only {
+  display: none;
+}
+@container (width < 48rem) {
+  .wide-only {
+    display: none;
+  }
+  .narrow-only {
+    display: contents;
+  }
+}
+/* ----- the sheet area ------------------------------------------------------------------------- */
+.area {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nph-space-stack);
+  padding: var(--nph-space-container-padding);
+  overflow: auto;
+  background: var(--nph-color-muted);
+  scrollbar-color: var(--nph-scrollbar-thumb) var(--nph-scrollbar-track);
+}
+.area:focus {
+  outline: none;
+}
+/* The focus on the area shows as an inset ring: it is a Tab stop. */
+.area:focus-visible {
+  box-shadow: inset 0 0 0 var(--nph-focus-ring-width) var(--nph-focus-halo);
+}
+/* The sheet: light in both themes (DP-DV1), because a PDF is white paper. */
+.sheet {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  margin-inline: auto;
+  inline-size: calc(var(--_page-width) * var(--_scale));
+  block-size: calc(var(--_page-height) * var(--_scale));
+  background: var(--nph-color-card);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-inset);
+  color: var(--nph-color-card-foreground);
+}
+/* The drawing of the engine fills the sheet. */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.skeleton {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* ----- the states ----------------------------------------------------------------------------- */
+.state-content {
+  box-sizing: border-box;
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+}
+.state-content nph-notification,
+.state-content nph-empty {
+  max-inline-size: var(--nph-layout-input-width);
+  inline-size: 100%;
+}
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+  padding-block: var(--nph-space-section);
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+}
+/* ----- the field box -------------------------------------------------------------------------- */
+.field {
+  position: absolute;
+  box-sizing: border-box;
+}
+.avatar {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  translate: 0 -50%;
+  margin-inline-end: var(--nph-space-inline-tight);
+}
+.box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--nph-space-control-padding);
+  border: var(--nph-border-width) solid var(--_border);
+  border-radius: var(--nph-radius-control);
+  background: var(--_background);
+  color: var(--_foreground);
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+button.box {
+  cursor: pointer;
+}
+.box:focus {
+  outline: none;
+}
+/* The click area of a box under the smallest target grows outside the drawing, never over another box (WCAG 2.5.8). */
+button.box::before {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--_grow-x));
+  inset-block: calc(-1 * var(--_grow-y));
+}
+.texts {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+  overflow: hidden;
+}
+.box-state {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nph-text-label-sm-font-family);
+  font-size: var(--nph-text-label-sm-font-size);
+  font-weight: var(--nph-text-label-sm-font-weight);
+  line-height: var(--nph-text-label-sm-line-height);
+  letter-spacing: var(--nph-text-label-sm-letter-spacing);
+}
+.box-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+}
+.check {
+  flex: none;
+}
+/* The states of the box: the text and the shape say it, not only the color (WCAG 1.4.1). */
+.box[data-state='to-sign'] {
+  --_background: var(--nph-color-primary-surface);
+  --_foreground: var(--nph-color-primary-on-surface);
+  --_border: transparent;
+  --_dash: var(--nph-color-primary-on-surface);
+}
+.box[data-state='placed'] {
+  --_background: var(--nph-color-card);
+  --_foreground: var(--nph-color-card-foreground);
+  --_border: var(--nph-color-input);
+}
+.box[data-state='selected'] {
+  --_background: var(--nph-color-primary-surface);
+  --_foreground: var(--nph-color-primary-text);
+  --_border: var(--nph-color-primary-border);
+}
+.box[data-state='signed'] {
+  --_background: var(--nph-color-card);
+  --_foreground: var(--nph-color-card-foreground);
+  --_border: var(--nph-color-border);
+}
+.box[data-state='missing'] {
+  --_background: var(--nph-color-primary-surface);
+  --_foreground: var(--nph-color-primary-on-surface);
+  --_border: transparent;
+  --_dash: var(--nph-status-error);
+}
+.box[data-state='read-only'] {
+  --_background: var(--nph-color-muted);
+  --_foreground: var(--nph-color-card-foreground);
+  --_border: var(--nph-color-border);
+}
+/* The dashed border: an SVG over the box, because the CSS keyword does not set the lengths (DP-DV2). */
+.dash {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dash-line {
+  x: calc(var(--nph-border-width) / 2);
+  y: calc(var(--nph-border-width) / 2);
+  width: calc(100% - var(--nph-border-width));
+  height: calc(100% - var(--nph-border-width));
+  rx: var(--nph-radius-control);
+  fill: none;
+  stroke: var(--_dash);
+  stroke-width: var(--nph-border-width);
+}
+/* Focus: the border and the halo outside the box. Signed and read-only take no focus. */
+button.box:focus-visible {
+  border-color: var(--nph-focus-border);
+  box-shadow: 0 0 0 var(--nph-focus-ring-width) var(--nph-focus-halo);
+}
+button.box[data-state='to-sign']:focus-visible {
+  --_dash: var(--nph-focus-border);
+}
+button.box[data-state='missing']:focus-visible {
+  --_dash: var(--nph-status-error);
+  box-shadow: 0 0 0 var(--nph-focus-ring-width) var(--nph-focus-halo-error);
+}
+button.box[data-state='selected']:focus-visible {
+  border-color: var(--nph-color-primary-border);
+}
+/* The `Obrigatório` tag: only on the missing box, below it, at the start. */
+.required {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  margin-block-start: var(--nph-space-stack-tight);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+  padding-inline: var(--nph-space-control-padding);
+  background: var(--nph-color-card);
+  color: var(--nph-status-error-text);
+  border-radius: var(--nph-radius-control);
+  white-space: nowrap;
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+}
+.required nph-icon {
+  color: var(--nph-status-error);
+}
+/* Where a field dragged from the palette will land (DP-DV13). */
+.drop-preview {
+  position: absolute;
+  box-sizing: border-box;
+  translate: -50% -50%;
+  border: var(--nph-border-width) dashed var(--nph-color-primary-border);
+  border-radius: var(--nph-radius-control);
+  background: var(--nph-color-primary-surface);
+  pointer-events: none;
+}
+/* The status for the screen reader only: clipped, not `display: none`, so it is announced. */
+.status {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}

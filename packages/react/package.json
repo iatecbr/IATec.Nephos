@@ -38,6 +38,10 @@
       "types": "./dist/blocs/nph-document-upload/nph-document-upload.d.ts",
       "import": "./dist/blocs/nph-document-upload/nph-document-upload.js"
     },
+    "./nph-document-viewer": {
+      "types": "./dist/blocs/nph-document-viewer/nph-document-viewer.d.ts",
+      "import": "./dist/blocs/nph-document-viewer/nph-document-viewer.js"
+    },
     "./nph-draggable-item-palette": {
       "types": "./dist/blocs/nph-draggable-item-palette/nph-draggable-item-palette.d.ts",
       "import": "./dist/blocs/nph-draggable-item-palette/nph-draggable-item-palette.js"

@@ -188,7 +188,7 @@ relations:
   combines_with: [nph-button, nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner]
   parents: ["a toolbar", "a page header", "a table row", "a card"]
   children: [nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner]
-  complements_block: [page-header, app-launcher, footer-action-bar]
+  complements_block: [page-header, app-launcher, footer-action-bar, document-viewer]
   appears_in: []
 anti_patterns:
   - "Using the menu as the main navigation of the screen."
@@ -338,7 +338,7 @@ takes the destructive item with the color change only.
 **What is the child:** `nph-icon`, `nph-avatar`, `nph-badge`, `nph-checkbox`, `nph-switch`,
 `nph-separator` and `nph-spinner`, drawn by the menu. The item is not a tag of its own.
 
-**Which block this piece complements:** `page-header`, for the More actions panel (optional), and `app-launcher`, whose area title uses the group label tokens (provisional, M-PD6), and `footer-action-bar`, for the More actions menu above three actions.
+**Which block this piece complements:** `page-header`, for the More actions panel (optional), and `app-launcher`, whose area title uses the group label tokens (provisional, M-PD6), and `footer-action-bar`, for the More actions menu above three actions. It is also used by `document-viewer`, for the zoom menu and the More menu of the narrow bar.
 
 **Appears in layouts:** none yet.
 

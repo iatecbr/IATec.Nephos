@@ -93,7 +93,8 @@
     "children": [],
     "complements_block": [
       "empty-and-loading-states",
-      "app-launcher"
+      "app-launcher",
+      "document-viewer"
     ],
     "appears_in": []
   },

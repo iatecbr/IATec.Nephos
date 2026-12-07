@@ -336,7 +336,8 @@
       "app-launcher",
       "footer-action-bar",
       "edit-panel",
-      "ai-panel"
+      "ai-panel",
+      "document-viewer"
     ],
     "appears_in": []
   },

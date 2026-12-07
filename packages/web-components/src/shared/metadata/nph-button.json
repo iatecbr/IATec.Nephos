@@ -393,7 +393,8 @@
       "document-upload",
       "edit-panel",
       "ai-panel",
-      "draggable-item-palette"
+      "draggable-item-palette",
+      "document-viewer"
     ],
     "appears_in": []
   },

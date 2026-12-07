@@ -290,7 +290,8 @@
     "complements_block": [
       "page-header",
       "app-launcher",
-      "footer-action-bar"
+      "footer-action-bar",
+      "document-viewer"
     ],
     "appears_in": []
   },
