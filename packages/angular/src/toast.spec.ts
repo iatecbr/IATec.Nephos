@@ -13,9 +13,14 @@ import { NphToastController, withToasts, type NphToastDefaults, type NphToastOpt
 const EXIT_MS = 120;
 let tokens: HTMLStyleElement;
 
+/*
+ * The inset puts the region at its corner, the end of the page. Without it the region falls to the top-left corner, under the pointer
+ * of the browser where Playwright starts it (0, 0) and where the real click of dialog.spec.ts leaves it (2, 2): a pointer on the region
+ * pauses every toast, and the toast that waits for its time never closes.
+ */
 beforeEach(() => {
   tokens = document.createElement('style');
-  tokens.textContent = `:root { --nph-toast-region-exit-duration: ${EXIT_MS}ms; --nph-toast-region-enter-duration: 0ms; --nph-motion-exit-easing: linear; --nph-motion-enter-easing: linear; }`;
+  tokens.textContent = `:root { --nph-toast-region-inset: 16px; --nph-toast-region-inset-compact: 8px; --nph-toast-region-exit-duration: ${EXIT_MS}ms; --nph-toast-region-enter-duration: 0ms; --nph-motion-exit-easing: linear; --nph-motion-enter-easing: linear; }`;
   document.head.append(tokens);
 });
 
