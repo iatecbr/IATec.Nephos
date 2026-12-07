@@ -744,7 +744,12 @@
     "blocs-nph-document-upload-validation--layout": "Layout",
     "blocs-nph-document-upload-validation--states": "States",
     "blocs-nph-document-upload-validation--required-examples": "Required examples",
-    "blocs-nph-document-upload-validation--limits": "Limits"
+    "blocs-nph-document-upload-validation--limits": "Limits",
+    "blocs-nph-validation-checklist-validation": "Validation",
+    "blocs-nph-validation-checklist-validation--status-list": "Status list",
+    "blocs-nph-validation-checklist-validation--attestation": "Attestation",
+    "blocs-nph-validation-checklist-validation--required-examples": "Required examples",
+    "blocs-nph-validation-checklist-validation--limits": "Limits"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9169,7 +9174,11 @@
       "blocs-nph-document-upload-validation--layout": "The block inside the Form section: Name and Type side by side when the block is 668 px wide or more, and stacked below it, where the zone also uses its default format. Light and dark mode.",
       "blocs-nph-document-upload-validation--states": "The zone at rest (hover, focus and dragging come from the zone: move the mouse, press Tab and drag a file), the five states of an item, an error under Name and Type, and the whole block disabled.",
       "blocs-nph-document-upload-validation--required-examples": "The three required examples: a document sent, the limit of files reached, and a type error in the zone.",
-      "blocs-nph-document-upload-validation--limits": "An empty list, many items, a long file name that is cut on one line, the 320 px width with the large size, and an item uploading."
+      "blocs-nph-document-upload-validation--limits": "An empty list, many items, a long file name that is cut on one line, the 320 px width with the large size, and an item uploading.",
+      "blocs-nph-validation-checklist-validation--status-list": "The informative list with its four rows, met, not met, not applicable and pending, with the badge only where action is needed; with and without subtitle; and the empty list with its phrase. Light and dark mode.",
+      "blocs-nph-validation-checklist-validation--attestation": "The attestation through nph-field and nph-checkbox: default, with the required mark and the help text, and in group error, with the error phrase in place of the help and the border of every box in the error color. Press Tab to go through the boxes.",
+      "blocs-nph-validation-checklist-validation--required-examples": "The three required examples: the default, with the informative list and the attestation; a list with a not-met row and its badge; and the attestation with the group error.",
+      "blocs-nph-validation-checklist-validation--limits": "Long texts that wrap in both roles with no cut, seven items in one list, and the 288 px usable at a 320 px window, where both roles reflow."
     }
   },
   "multiComboboxDocs": {
@@ -19017,5 +19026,40 @@
     "longNameCaption": "A long file name is cut with an ellipsis on one line; the whole name stays in the accessible name.",
     "narrowCaption": "At 320 px, with the large size: the zone uses its default format and the fields take the inner width.",
     "loadingCaption": "An item uploading: the spinner and the percentage in text, with no bar."
+  },
+  "validationChecklistValidation": {
+    "heading": "Signature level",
+    "subtitle": "Service agreement - Supplier X",
+    "emptyText": "No items to show.",
+    "metOne": "Everyone who signs is at or above the minimum level",
+    "metTwo": "The signing order follows the approved flow",
+    "metThree": "Every signer has a valid certificate",
+    "notMet": "One signer is below the minimum level",
+    "notApplicable": "Witness signature is not required for this contract",
+    "pending": "Certificate check pending",
+    "badgeNotMet": "Not met",
+    "badgeNotApplicable": "Not applicable",
+    "attestationLabel": "Review checklist",
+    "help": "Check each item to confirm the review.",
+    "error": "Some items are unchecked. Check all of them to approve.",
+    "boxOne": "I read the full text of the template",
+    "boxTwo": "The variables match the contract data",
+    "boxThree": "The signature clauses were reviewed",
+    "longText": "This requirement has a long text that wraps to more than one line, so the person can read the whole result and nothing is cut at the edge of the container",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "statesCaption": "The four rows: met, not met with its badge, not applicable with its badge, and pending with the clock icon and no badge.",
+    "noSubtitleCaption": "The same list with no subtitle.",
+    "emptyCaption": "The empty list: the title, the subtitle and the short phrase.",
+    "attestationDefaultCaption": "The attestation at rest: boxes checked and one unchecked, no error, no help text.",
+    "attestationRequiredCaption": "With the required mark and the help text.",
+    "attestationErrorCaption": "In group error: the error phrase takes the place of the help text, and every box shows the error border.",
+    "exampleOneCaption": "Example 1: the default, the informative list and the attestation.",
+    "exampleTwoCaption": "Example 2: a list with a not-met row and its badge.",
+    "exampleThreeCaption": "Example 3: the attestation with the group error.",
+    "longCaption": "Long texts wrap next to the badge, which stays on one line; the icon sits at the top.",
+    "longAttestationCaption": "A long title and long box texts wrap; the box sits at the top and the asterisk stays with the title.",
+    "manyCaption": "Seven items, the limit of one group: the fixed order, no scroll and no counter.",
+    "narrowCaption": "At 288 px, the usable width of a 320 px window: both roles reflow and nothing leaves the container."
   }
 }

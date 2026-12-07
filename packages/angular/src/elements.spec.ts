@@ -85,6 +85,7 @@ import { NphTooltipDirective } from '../nph-tooltip/nph-tooltip.directive';
 import { NphTreeDirective } from '../nph-tree/nph-tree.directive';
 import { NphTreeSelectDirective } from '../nph-tree-select/nph-tree-select.directive';
 import { NphTreeTableDirective } from '../nph-tree-table/nph-tree-table.directive';
+import { NphValidationChecklistDirective } from '../blocs/nph-validation-checklist/nph-validation-checklist.directive';
 
 /* Every input is bound to `undefined`, which writes nothing: the element keeps its defaults. */
 @Component({
@@ -735,6 +736,14 @@ class NphTreeTableHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
+@Component({
+  imports: [NphValidationChecklistDirective],
+  template: `<nph-validation-checklist [kind]="undefined" [heading]="undefined" [subtitle]="undefined" [items]="undefined" [emptyText]="undefined" />`,
+})
+class NphValidationChecklistHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
 const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> = [
   ['nph-accordion', NphAccordionHost, NphAccordionDirective],
   ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemDirective],
@@ -817,6 +826,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-tree', NphTreeHost, NphTreeDirective],
   ['nph-tree-select', NphTreeSelectHost, NphTreeSelectDirective],
   ['nph-tree-table', NphTreeTableHost, NphTreeTableDirective],
+  ['nph-validation-checklist', NphValidationChecklistHost, NphValidationChecklistDirective],
 ];
 
 describe('a directive for every element of the manifest', () => {

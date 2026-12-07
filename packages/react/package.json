@@ -62,6 +62,10 @@
       "types": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.d.ts",
       "import": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.js"
     },
+    "./nph-validation-checklist": {
+      "types": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.d.ts",
+      "import": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
