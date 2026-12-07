@@ -316,12 +316,12 @@ export interface FrameParameters {
   form: NphAiPanelForm;
   state: NphAiPanelState;
   detection: 'on' | 'off';
-  notext: 'on' | 'off';
+  noText: 'on' | 'off';
   data: DemoData;
   scenario: DemoScenario | 'none';
 }
 
-export const DEFAULT_FRAME: FrameParameters = { scheme: 'light', form: 'inline', state: 'result', detection: 'on', notext: 'off', data: 'default', scenario: 'none' };
+export const DEFAULT_FRAME: FrameParameters = { scheme: 'light', form: 'inline', state: 'result', detection: 'on', noText: 'off', data: 'default', scenario: 'none' };
 
 /**
  * The modal covers the window, so it can only be shown at a window of its own: an `iframe` of the
@@ -358,7 +358,7 @@ export function framePage(texts: AiPanelTexts, parameters: Partial<Record<keyof 
   const form = pick('form', ['inline', 'modal']);
   const state = pick('state', ['result', 'generating', 'error']);
   const detection = pick('detection', ['on', 'off']);
-  const notext = pick('notext', ['on', 'off']);
+  const noText = pick('noText', ['on', 'off']);
   const data = pick('data', ['default', 'long-value', 'long-list']);
   const scenario = pick('scenario', ['send', 'menu', 'none']);
   const content =
@@ -368,6 +368,6 @@ export function framePage(texts: AiPanelTexts, parameters: Partial<Record<keyof 
           <h1 style=${titleStyle}>${texts.listTitle}</h1>
           ${texts.documents.map((name) => html`<div style=${row}>${name}</div>`)}
         </div>
-        ${aiPanel({ texts, form, state, detection: detection === 'on', noText: notext === 'on', data, open: form === 'modal' })}`;
+        ${aiPanel({ texts, form, state, detection: detection === 'on', noText: noText === 'on', data, open: form === 'modal' })}`;
   return html`<div data-nph-color-scheme=${scheme} style="background: var(--nph-color-background); min-block-size: 100vh; box-sizing: border-box;">${content}</div>`;
 }
