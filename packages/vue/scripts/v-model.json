@@ -1,0 +1,80 @@
+{
+  "$comment": "The v-model of @iatec/nephos-vue (P151 item 5), the package's own table: it shares nothing with the form table of the Angular package. One entry per element that takes v-model. Each model: name is the prop and the update event of v-model (modelValue is the one written v-model=\"x\", any other is v-model:name=\"x\"); prop is the property of the element that holds the value; event is what a change by the person fires, and the wrapper emits update:name with the property read from the element at that moment; kind is value (default), radio (the model is the value of the radio that is checked, as a native radio input does) or by-control (radio when the control property is radio, value otherwise). The event follows Ionic Vue: a control that changes with each keystroke, or while a handle is dragged, updates on input; a control that changes by a choice updates on change. Checked by scripts/generate.mjs, and by scripts/parity.test.mjs against the form table of the Angular package, so no control is left without it.",
+  "controls": {
+    "nph-checkbox": {
+      "models": [{ "name": "modelValue", "prop": "checked", "event": "change" }],
+      "note": "Ionic ion-checkbox: modelProp checked, updated on its change event. The value property is what a checked piece submits, not the model."
+    },
+    "nph-combobox": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "input" }],
+      "note": "The value is the typed text, which is not the query of the filter."
+    },
+    "nph-date-picker": {
+      "models": [
+        { "name": "modelValue", "prop": "value", "event": "change" },
+        { "name": "start", "prop": "start", "event": "change" },
+        { "name": "end", "prop": "end", "event": "change" }
+      ],
+      "note": "mode single holds value; mode range holds start and end. Only change fires. Ionic ion-datetime: value, updated on change."
+    },
+    "nph-input": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "input" }],
+      "note": "Ionic ion-input: modelProp value, updated while the person types."
+    },
+    "nph-input-otp": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "input" }],
+      "note": "Ionic ion-input-otp: value, updated while the person types."
+    },
+    "nph-multi-combobox": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "change" }],
+      "note": "value is a list and every read returns a new copy: the wrapper compares by content. Ionic ion-select with multiple: value, updated on change."
+    },
+    "nph-radio": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "change", "kind": "radio" }],
+      "note": "The group is not an element: radios with the same name are one field. v-model on each radio holds the value of the one checked, as a native radio input does. Ionic ion-radio-group: value, updated on change."
+    },
+    "nph-rich-option": {
+      "models": [{ "name": "modelValue", "prop": "checked", "event": "change", "kind": "by-control" }],
+      "note": "control radio behaves as nph-radio (the model is the value of the checked card); checkbox and switch hold a boolean in checked."
+    },
+    "nph-rich-text-editor": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "change" }],
+      "note": "value is clean HTML. It updates when the focus leaves after a change (the change event of the element), so the editor is not written back while the person types."
+    },
+    "nph-select": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "change" }],
+      "note": "Ionic ion-select: value, updated on change."
+    },
+    "nph-slider": {
+      "models": [
+        { "name": "modelValue", "prop": "value", "event": "input" },
+        { "name": "start", "prop": "start", "event": "input" },
+        { "name": "end", "prop": "end", "event": "input" }
+      ],
+      "note": "mode single holds value, a number; mode range holds start and end. A drag fires input at each value, so the model follows the handle."
+    },
+    "nph-switch": {
+      "models": [{ "name": "modelValue", "prop": "checked", "event": "change" }],
+      "note": "Ionic ion-toggle: checked, updated on change. The piece is not form-associated, which v-model does not need."
+    },
+    "nph-textarea": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "input" }],
+      "note": "Ionic ion-textarea: value, updated while the person types."
+    },
+    "nph-toggle-group": {
+      "models": [{ "name": "modelValue", "prop": "value", "event": "nph-value-change" }],
+      "note": "Ionic ion-segment: value, updated when the person changes the selection; setting it from code fires nothing."
+    },
+    "nph-togglebutton": {
+      "models": [{ "name": "modelValue", "prop": "pressed", "event": "nph-change" }],
+      "note": "pressed is the model; changing it from code does not fire nph-change."
+    },
+    "nph-tree-select": {
+      "models": [
+        { "name": "modelValue", "prop": "value", "event": "change" },
+        { "name": "values", "prop": "values", "event": "change" }
+      ],
+      "note": "mode single and search hold value, an id; mode multiple holds values, a list the wrapper compares by content."
+    }
+  }
+}

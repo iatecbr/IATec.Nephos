@@ -17,9 +17,14 @@
     "test:angular": "npm run test -w @iatec/nephos-angular && npm run test -w @iatec/nephos-angular-poc",
     "build:react": "npm run build -w @iatec/nephos-react",
     "generate:react": "npm run generate -w @iatec/nephos-react",
-    "generate:wrappers": "npm run build:lib && npm run generate:angular && npm run generate:react",
-    "generate:wrappers:check": "npm run build:lib && npm run generate:check -w @iatec/nephos-angular && npm run generate:check -w @iatec/nephos-react",
+    "build:vue": "npm run build -w @iatec/nephos-vue",
+    "generate:vue": "npm run generate -w @iatec/nephos-vue",
+    "generate:wrappers": "npm run build:lib && npm run generate:angular && npm run generate:react && npm run generate:vue",
+    "generate:wrappers:check": "npm run build:lib && npm run generate:check -w @iatec/nephos-angular && npm run generate:check -w @iatec/nephos-react && npm run generate:check -w @iatec/nephos-vue",
     "test:react": "npm run test -w @iatec/nephos-react",
+    "test:vue": "npm run test -w @iatec/nephos-vue",
+    "start:vue-poc": "npm run build:lib && npm run build:vue && npm run start -w @iatec/nephos-vue-poc",
+    "build:vue-poc": "npm run build:lib && npm run build:vue && npm run build -w @iatec/nephos-vue-poc",
     "start:react-poc": "npm run build:lib && npm run build:react && npm run start -w @iatec/nephos-react-poc",
     "build:react-poc": "npm run build:lib && npm run build:react && npm run build -w @iatec/nephos-react-poc",
     "start:poc": "npm run build:lib && npm run build:angular && npm run start -w @iatec/nephos-angular-poc",
@@ -74,6 +79,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/browser-playwright": "^5.0.5",
     "cspell": "^10.4.0",
     "d3-array": "^3.2.5",
@@ -93,6 +99,9 @@
     "tslib": "^2.9.1",
     "typescript": "~6.0",
     "vite": "^8.2.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1",
+    "vue-tsc": "^3.4.1"
   }
 }
