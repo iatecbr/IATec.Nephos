@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Edit panel block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2317:15120, with the Annex frame 2317:15124, on page 1504:94205 of the blocks file, and the block is the COMPONENT_SET 2306:9124 \"Painel de edição\", with two variant properties, Largura (Padrão or Estreita) and Estado (Repouso, Carregando, Salvando or Erro ao salvar), eight variants in all. The approved origin required by fichas/blocos/README.md (section 4) is the screens of the first delivery of the Signature prototype, page 1838:46944, decided by its recommendation on the same day under the design owner's delegation."
+    "converted_decision": "The design owner accepted the Edit panel block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2317:15120, with the Annex frame 2317:15124, on page 1504:94205 of the blocks file, and the block is the COMPONENT_SET 2306:9124 `Painel de edição`, with two variant properties, `Largura` (`Padrão` or `Estreita`) and `Estado` (Repouso, `Carregando`, Salvando or `Erro ao salvar`), eight variants in all. The approved origin required by fichas/blocos/README.md (section 4) is the screens of the first delivery of the Signature prototype, page 1838:46944, decided by its recommendation on the same day under the design owner's delegation."
   }
 }
 ```
@@ -40,7 +40,7 @@ with no blocking item. The Figma checklist passed with 0 failures; it accepted f
 from nph-select, by instance (finding 1 of the task).
 
 The first work on the page, by the blocks designer, was kept: its eight sections moved to the section
-"Para apagar depois" (`2417:15116`); nothing was deleted. The scrim master `2249:20225`, used by the new
+`Para apagar depois` (`2417:15116`); nothing was deleted. The scrim master `2249:20225`, used by the new
 frames, moved to the Root (`2305:8539`).
 
 What the frame holds: purpose, description of the block, anatomy, accessibility, properties, variants

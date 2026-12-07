@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Page thumbnails block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2503:880, with the Annex frame 2503:882, on page 7:18 of the blocks file, and the block is the COMPONENT_SET 1910:88 \"Miniaturas de páginas\" (the strip, variant property orientação: vertical or horizontal) with the COMPONENT_SET 1910:29 \"Miniaturas de páginas / item\" (the item, variant property estado: repouso, hover, foco, atual or atual com foco, and the text property número). The function comes from the screen E4a of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1910:2 makes it the approved mock required by fichas/blocos/README.md (section 4)."
+    "converted_decision": "The design owner accepted the Page thumbnails block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2503:880, with the Annex frame 2503:882, on page 7:18 of the blocks file, and the block is the COMPONENT_SET 1910:88 `Miniaturas de páginas` (the strip, variant property `orientação`: vertical or horizontal) with the COMPONENT_SET 1910:29 `Miniaturas de páginas / item` (the item, variant property `estado`: repouso, hover, `foco`, `atual` or `atual com foco`, and the text property `número`). The function comes from the screen E4a of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1910:2 makes it the approved mock required by fichas/blocos/README.md (section 4)."
   }
 }
 ```
@@ -39,8 +39,8 @@ The Figma QA and the textual audit ran with an independent reviewer: a first rou
 items and was corrected; the final round, with two reviewers, approved it with no blocking item. The
 Figma checklist passed with 0 failures; the accepted items are cuts of the scroll on purpose.
 
-The first work on the page, by the blocks designer, was kept: it moved to the section "Para apagar
-depois" (`2503:884`); nothing was deleted. The board with the design owner's corrections
+The first work on the page, by the blocks designer, was kept: it moved to the section `Para apagar depois`
+(`2503:884`); nothing was deleted. The board with the design owner's corrections
 (`1892:28575`) sits below the Annex.
 
 What the frame holds: purpose, description of the block, anatomy, accessibility, properties, variants

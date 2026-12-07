@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Form section block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2231:1373, with the Annex frame 2231:2110, on page 2:7 of the blocks file, and the Root is the frame 2231:555. COMPONENT_SET: none; single COMPONENT 1397:251 \"Seção de formulário\", no variants, with the boolean `cabeçalho` and the slot `campos`. No variant applies: the block has no appearance, size or density of its own, and the boolean only turns the header on. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens are only a reference of use."
+    "converted_decision": "The design owner accepted the Form section block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2231:1373, with the Annex frame 2231:2110, on page 2:7 of the blocks file, and the Root is the frame 2231:555. COMPONENT_SET: none; single COMPONENT 1397:251 `Seção de formulário`, no variants, with the boolean `cabeçalho` and the slot `campos`. No variant applies: the block has no appearance, size or density of its own, and the boolean only turns the header on. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens are only a reference of use."
   }
 }
 ```
@@ -42,7 +42,7 @@ The Figma QA and the textual audit ran with an independent reviewer: the first r
 `card/padding`, a token of another function) and was corrected; the final round, with two reviewers,
 approved it with no blocking item. The Figma checklist passed with 0 failures.
 
-The earlier work on the page was kept: it moved to the section "Para apagar depois" (`2587:5618`);
+The earlier work on the page was kept: it moved to the section `Para apagar depois` (`2587:5618`);
 nothing was deleted.
 
 No token was created or changed with this task. The blocks file has no local variable: every variable

@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Document viewer block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2551:3468, with the Annex frame 2551:3470, on page 1504:94843 of the blocks file, and the block is the COMPONENT_SET 1935:416 \"Visualizador de documento\" (variant properties modo: assinar, montar or leitura, and navegação: rolagem contínua or página única), with the COMPONENT_SET 1934:116 \"Caixa de campo\" (estado and foco) and the COMPONENT_SET 1936:785 \"Estado do visualizador\" (estado). The frame is a named region, the bar a toolbar with aria-label (not in reading mode), the sheet area one Tab stop after the bar, and each operable field box a button named by type, person and state, as the WAI-ARIA Authoring Practices Guide patterns allow (https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/, https://www.w3.org/WAI/ARIA/apg/patterns/button/). The function comes from the screens 1028:6974, 937:5216 and 1144:7036 of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1934:38 makes it the approved mock required by fichas/blocos/README.md (section 4)."
+    "converted_decision": "The design owner accepted the Document viewer block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2551:3468, with the Annex frame 2551:3470, on page 1504:94843 of the blocks file, and the block is the COMPONENT_SET 1935:416 `Visualizador de documento` (variant properties `modo`: assinar, `montar` or `leitura`, and `navegação`: `rolagem contínua` or `página única`), with the COMPONENT_SET 1934:116 `Caixa de campo` (`estado` and `foco`) and the COMPONENT_SET 1936:785 `Estado do visualizador` (`estado`). The frame is a named region, the bar a toolbar with aria-label (not in reading mode), the sheet area one Tab stop after the bar, and each operable field box a button named by type, person and state, as the WAI-ARIA Authoring Practices Guide patterns allow (https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/, https://www.w3.org/WAI/ARIA/apg/patterns/button/). The function comes from the screens 1028:6974, 937:5216 and 1144:7036 of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 1934:38 makes it the approved mock required by fichas/blocos/README.md (section 4)."
   }
 }
 ```
@@ -46,10 +46,10 @@ The accessibility roles the review asked to carry to the code: the frame `role="
 name; the bar `role="toolbar"` with `aria-label`, one Tab stop and the left and right arrows, and no
 toolbar in reading mode; the sheet area one Tab stop after the bar; each sheet a region named by its
 page; the zoom value a menu button with `menuitemradio` options; each operable box a button named by type,
-person and state, with Obrigatório through `aria-describedby`.
+person and state, with `Obrigatório` through `aria-describedby`.
 
-The first work on the page, by the blocks designer, was kept: it moved to the section "Para apagar
-depois" (`2551:3472`); nothing was deleted.
+The first work on the page, by the blocks designer, was kept: it moved to the section `Para apagar depois`
+(`2551:3472`); nothing was deleted.
 
 What the frame holds: purpose, description of the block, anatomy, accessibility, properties, variants
 and states, relations and context, when to use, required examples, do, and do not use, each with its own

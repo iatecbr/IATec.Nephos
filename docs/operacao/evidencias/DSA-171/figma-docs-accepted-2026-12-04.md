@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the AI panel block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2267:3833, with the Annex frame 2267:3835, on page 7:15 of the blocks file, and the block is the COMPONENT_SET 2255:955 \"Painel de IA\", with two variant properties, forma (inline or modal) and estado (resultado, gerando or erro), six variants in all, and the boolean property detecção. The functions come from the screens of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 2254:807 makes it the approved mock required by fichas/blocos/README.md (section 4)."
+    "converted_decision": "The design owner accepted the AI panel block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2267:3833, with the Annex frame 2267:3835, on page 7:15 of the blocks file, and the block is the COMPONENT_SET 2255:955 `Painel de IA`, with two variant properties, forma (inline or modal) and `estado` (`resultado`, gerando or `erro`), six variants in all, and the boolean property `detecção`. The functions come from the screens of the Signature prototype (file ZvznRQvsmolyCbpKvi1VPs), and the design owner's acceptance of the Root 2254:807 makes it the approved mock required by fichas/blocos/README.md (section 4)."
   }
 }
 ```
@@ -39,8 +39,8 @@ The Figma QA and the textual audit ran with an independent reviewer: a first rou
 items and was corrected; the final round, with two reviewers, approved it with no blocking item. The
 Figma checklist passed with 0 failures, 0 accepted failures and 0 warnings.
 
-The first work on the page, by the blocks designer, was kept: it moved to the section "Para apagar
-depois" (`2478:3833`); nothing was deleted.
+The first work on the page, by the blocks designer, was kept: it moved to the section `Para apagar depois`
+(`2478:3833`); nothing was deleted.
 
 What the frame holds: purpose, description of the block, anatomy, accessibility, properties, variants
 and states, relations and context, when to use, required examples, do, and do not use, each with its

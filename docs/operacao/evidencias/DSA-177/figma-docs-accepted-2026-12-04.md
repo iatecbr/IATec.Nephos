@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Summary row with action block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2065:12846, with the Annex frame 2065:12609, on page 7:11 of the blocks file, and the Root is the frame 2094:4005. COMPONENT_SET: 663:4669 \"Linha de resumo com ação\" (variants `estado`: fechada, aberta; `ícone`: com, sem; `ação`: com, sem; `disposição`: empilhada, lado a lado; text properties `rótulo` and `valor`; slot `conteúdo`, only when open), in the Component card 2652:3720 of the Root. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens are only a reference of use."
+    "converted_decision": "The design owner accepted the Summary row with action block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2065:12846, with the Annex frame 2065:12609, on page 7:11 of the blocks file, and the Root is the frame 2094:4005. COMPONENT_SET: 663:4669 `Linha de resumo com ação` (variants `estado`: fechada, `aberta`; `ícone`: `com`, sem; `ação`: `com`, sem; `disposição`: empilhada, `lado` a `lado`; text properties `rótulo` and `valor`; slot `conteúdo`, only when open), in the Component card 2652:3720 of the Root. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens are only a reference of use."
   }
 }
 ```
@@ -34,19 +34,19 @@ demos, the required examples, Do not use with a written correction for each item
 icon and image, pending items with the recommendation, measures, contrast and ids, default behavior,
 tokens used and where the row appears).
 
-The block has one COMPONENT_SET node: `663:4669` "Linha de resumo com ação" (summary row with action),
-with the variants `estado` (fechada, aberta), `ícone` (com, sem), `ação` (com, sem) and `disposição`
-(empilhada, lado a lado), the text properties `rótulo` and `valor`, and the slot `conteúdo`, only in the
+The block has one COMPONENT_SET node: `663:4669` `Linha de resumo com ação` (summary row with action),
+with the variants `estado` (fechada, `aberta`), `ícone` (`com`, sem), `ação` (`com`, sem) and `disposição`
+(empilhada, `lado` a `lado`), the text properties `rótulo` and `valor`, and the slot `conteúdo`, only in the
 open variants. The open row without action does not exist in the set.
 
 The Figma QA and the textual audit ran with an independent reviewer: the first round failed on two items
-(the open variants read Fechar while the Documentation and the description read Recolher; the
+(the open variants read `Fechar` while the Documentation and the description read `Recolher`; the
 Documentation put the text of nph-button in a property instead of its default slot, against
-fichas/nph-button.md, P149) and was corrected: the open variants now read Recolher, with no instance
+fichas/nph-button.md, P149) and was corrected: the open variants now read `Recolher`, with no instance
 changing on screen, and the text of nph-button goes in its default slot. The final round, with two
 reviewers, approved it with no blocking item. The Figma checklist passed with 0 failures.
 
-The earlier work on the page was kept: it moved to the section "Para apagar depois" (`2652:3724`);
+The earlier work on the page was kept: it moved to the section `Para apagar depois` (`2652:3724`);
 nothing was deleted.
 
 No token was created or changed with this task. The blocks file has no local variable: every variable

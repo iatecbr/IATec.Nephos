@@ -13,7 +13,7 @@
     "date": "2026-12-04",
     "author": "indiane",
     "excerpt": null,
-    "converted_decision": "The design owner accepted the Validation checklist block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2248:12711, with the Annex frame 2248:12717, on page 7:14 of the blocks file, and the Root is the frame 2248:12671. COMPONENT_SET: 715:1140 \"Linha de status\" (variant `estado`: atendido, não atendido, não aplicável), 716:1230 \"Lista de status informativa\" (variant `disposição`: vertical) and 716:1162 \"Atestado\" (variants `state`: default, erro, and `disposição`: vertical), in the Component card 2617:3081 of the Root. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens E2a and M4 are only a reference of use."
+    "converted_decision": "The design owner accepted the Validation checklist block on 2026-12-04, moving its page from the eye icon to the green dot, ready to follow the repository flow. By the design owner's decision of the same day that the blocks are only ours, the documentation was completed in Figma and passed the Figma QA and the textual audit with an independent reviewer, with no blocking item. The source frame is the Documentation frame 2248:12711, with the Annex frame 2248:12717, on page 7:14 of the blocks file, and the Root is the frame 2248:12671. COMPONENT_SET: 715:1140 `Linha de status` (variant `estado`: `atendido`, `não atendido`, `não aplicável`), 716:1230 `Lista de status informativa` (variant `disposição`: vertical) and 716:1162 `Atestado` (variants `state`: default, `erro`, and `disposição`: vertical), in the Component card 2617:3081 of the Root. The drawing accepted on this page is the approved mock required by fichas/blocos/README.md (section 4); the Signature screens E2a and M4 are only a reference of use."
   }
 }
 ```
@@ -34,10 +34,10 @@ frame (`2248:12717`: tokens, behavior and responsive, combined states, inherited
 alignment, icon and image, pending items with the recommendation, measures, contrast and ids, default
 behavior and tokens used).
 
-The block has COMPONENT_SET nodes, one per local piece: `715:1140` "Linha de status" (status row, with
-the variant `estado`: atendido, não atendido, não aplicável), `716:1230` "Lista de status informativa"
+The block has COMPONENT_SET nodes, one per local piece: `715:1140` `Linha de status` (status row, with
+the variant `estado`: `atendido`, `não atendido`, `não aplicável`), `716:1230` `Lista de status informativa`
 (informative status list, with the single variant value `disposição=vertical`) and `716:1162`
-"Atestado" (attestation, with the variants `state`: default, erro, and `disposição=vertical`).
+`Atestado` (attestation, with the variants `state`: default, `erro`, and `disposição=vertical`).
 
 The Figma QA and the textual audit ran with an independent reviewer: the first round failed on two items
 (the properties of the status row had no effect in two variants; section 4 of the Documentation
@@ -48,7 +48,7 @@ failures. After the review of this task, the Documentation (`2384:3220`) and the
 behavior (`2622:3123`), were aligned with fichas/nph-field.md: nph-field writes aria-invalid on each box
 and also on the group.
 
-The earlier work on the page was kept: it moved to the section "Para apagar depois" (`2617:3085`);
+The earlier work on the page was kept: it moved to the section `Para apagar depois` (`2617:3085`);
 nothing was deleted.
 
 No token was created or changed with this task. The blocks file has no local variable: every variable
