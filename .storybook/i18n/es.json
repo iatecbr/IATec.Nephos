@@ -730,7 +730,11 @@
     "blocs-nph-collapsible-option-group-validation--trigger-states": "Estados del disparador",
     "blocs-nph-collapsible-option-group-validation--loading": "Cargando",
     "blocs-nph-collapsible-option-group-validation--limits": "Límites",
-    "blocs-nph-collapsible-option-group-validation--required-examples": "Ejemplos obligatorios"
+    "blocs-nph-collapsible-option-group-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-form-section-validation": "Validación",
+    "blocs-nph-form-section-validation--default": "Predeterminado",
+    "blocs-nph-form-section-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-form-section-validation--limits": "Límites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9144,7 +9148,10 @@
       "blocs-nph-collapsible-option-group-validation--trigger-states": "El disparador en reposo, deshabilitado (cerrado y abierto, atenuado y fuera del orden del Tab) y grande. Hover y foco vienen de nph-collapsible: mueva el mouse y presione Tab.",
       "blocs-nph-collapsible-option-group-validation--loading": "Tres filas de carga en lugar de las filas, cada una una caja con contorno y dos líneas de skeleton, el contenido marcado como ocupado y oculto a la tecnología de asistencia; cerrado, el grupo queda como en reposo.",
       "blocs-nph-collapsible-option-group-validation--limits": "Un título y una descripción largos que se dividen sin corte, una sola fila, y el ancho de 320 px con el disparador grande.",
-      "blocs-nph-collapsible-option-group-validation--required-examples": "Los tres ejemplos obligatorios: cerrado al final del paso, abierto con dos filas abiertas para edición, y una fila con error que la página abrió."
+      "blocs-nph-collapsible-option-group-validation--required-examples": "Los tres ejemplos obligatorios: cerrado al final del paso, abierto con dos filas abiertas para edición, y una fila con error que la página abrió.",
+      "blocs-nph-form-section-validation--default": "La sección con el encabezado activo, en reposo y con un título largo que pasa a dos líneas y baja el slot, sin cortar nada. El contenedor es el fondo de tarjeta, el contorno suave y la sombra elevada, en modo claro y oscuro.",
+      "blocs-nph-form-section-validation--required-examples": "Los dos ejemplos obligatorios: el contenido predeterminado (un campo de texto, un select, un área de texto, un divisor y tres switches, los dos primeros activos) y dos secciones de un formulario apiladas por su contenedor con space/section.",
+      "blocs-nph-form-section-validation--limits": "Un slot vacío, solo con el título; muchos elementos, con el mismo espacio entre ellos y sin desplazamiento propio; y una columna estrecha de 256 px con un título largo."
     }
   },
   "multiComboboxDocs": {
@@ -18855,5 +18862,44 @@
     "closedCaption": "Cerrado al final del paso: la persona ve el título, la insignia y la descripción.",
     "twoOpenCaption": "Abierto, con dos filas abiertas para edición.",
     "errorCaption": "Una fila con error: la página abrió el grupo y la fila, y el error aparece en el campo."
+  },
+  "formSectionValidation": {
+    "heading": "Título de la sección",
+    "longHeading": "Título de la sección lo bastante largo para pasar a una segunda línea y bajar los campos",
+    "inputLabel": "Etiqueta del campo",
+    "inputValue": "Valor del campo",
+    "selectLabel": "Opción",
+    "option": "Opción",
+    "optionOther": "Otra opción",
+    "textareaLabel": "Área de texto",
+    "switchGroup": "Ajustes",
+    "switchOn": "Etiqueta de la opción activa",
+    "switchOff": "Etiqueta de la opción inactiva",
+    "personal": "Datos personales",
+    "name": "Nombre completo",
+    "nameValue": "Ana Lima",
+    "email": "Correo electrónico",
+    "emailValue": "ana.lima@example.com",
+    "department": "Departamento",
+    "finance": "Finanzas",
+    "people": "Personas",
+    "contact": "Preferencias de contacto",
+    "channel": "Canal preferido",
+    "channelEmail": "Correo electrónico",
+    "channelPhone": "Teléfono",
+    "notes": "Notas",
+    "notesValue": "Llamar solo por la mañana.",
+    "alerts": "Alertas",
+    "alertEmail": "Enviar alertas por correo",
+    "alertSummary": "Resumen semanal",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "defaultCaption": "Predeterminado: el título como encabezado de nivel 2 y, debajo, el slot con los campos, a 24 px.",
+    "longCaption": "Un título largo pasa a dos líneas y el slot baja; nada se corta.",
+    "exampleOneCaption": "Ejemplo 1: el contenido predeterminado de la sección.",
+    "exampleTwoCaption": "Ejemplo 2: dos secciones de un formulario, apiladas con space/section.",
+    "emptyCaption": "Un slot vacío: solo el título.",
+    "manyCaption": "Muchos elementos: la sección crece con el slot, sin desplazamiento propio.",
+    "narrowCaption": "Una columna estrecha de 256 px, con un título largo."
   }
 }

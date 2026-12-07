@@ -1,0 +1,70 @@
+/**
+ * Internal style of `nph-form-section`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom
+ * property of its own: it has no token layer (DSA-175). The pieces in the slot bring their
+ * own tokens.
+ *
+ * The one exception is the gap: `--nph-core-space-600` (24 px) between the header and the
+ * slot and between the items of the slot, until the token `form-section/gap` of DP-FS2
+ * exists. It is a declared exception to A24 and A25 of design.md, a debt that leaves when the
+ * token enters (DSA-175).
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `100%`).
+ */
+
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+
+/* The section takes the width of the form column and the height of its content (DP-FS4). */
+:host([data-nph-rendered]:not([hidden])) {
+  display: block;
+}
+
+/*
+ * The container, a local piece of the block (DP-FS3): the card background, the subtle
+ * outline with the raised shadow in both modes, the surface corner and the surface padding.
+ * The slot is a `display: contents` child, so its items are items of this column and
+ * an empty slot adds no gap.
+ */
+.section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-core-space-600);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--nph-space-surface-padding);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-surface);
+  background: var(--nph-color-card);
+  box-shadow: var(--nph-elevation-raised);
+  color: var(--nph-color-foreground);
+}
+
+/* The section title: `text/heading-md` in `color/foreground` (DP-FS1). It wraps, never cut. */
+.heading {
+  margin: 0;
+  font-family: var(--nph-text-heading-md-font-family);
+  font-size: var(--nph-text-heading-md-font-size);
+  font-weight: var(--nph-text-heading-md-font-weight);
+  line-height: var(--nph-text-heading-md-line-height);
+  letter-spacing: var(--nph-text-heading-md-letter-spacing);
+  color: var(--nph-color-foreground);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Each item takes the width of the slot: a flex item of the column, stretched. `inline-size: auto`
+ * overrides the width a piece gives its own host, such as the `layout/field-width` of nph-field,
+ * which may stretch to its container (fichas/nph-field.md, D6): this rule comes from an outer tree
+ * and wins over `:host`. A rule of the author on the item still wins over it.
+ */
+::slotted(*) {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

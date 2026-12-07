@@ -730,7 +730,11 @@
     "blocs-nph-collapsible-option-group-validation--trigger-states": "Estados do gatilho",
     "blocs-nph-collapsible-option-group-validation--loading": "Carregando",
     "blocs-nph-collapsible-option-group-validation--limits": "Limites",
-    "blocs-nph-collapsible-option-group-validation--required-examples": "Exemplos obrigatórios"
+    "blocs-nph-collapsible-option-group-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-form-section-validation": "Validação",
+    "blocs-nph-form-section-validation--default": "Padrão",
+    "blocs-nph-form-section-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-form-section-validation--limits": "Limites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9144,7 +9148,10 @@
       "blocs-nph-collapsible-option-group-validation--trigger-states": "O gatilho em repouso, desabilitado (fechado e aberto, esmaecido e fora da ordem do Tab) e grande. Hover e foco vêm do nph-collapsible: mova o mouse e aperte Tab.",
       "blocs-nph-collapsible-option-group-validation--loading": "Três linhas de carregamento no lugar das linhas, cada uma uma caixa com contorno e duas linhas de skeleton, o conteúdo marcado como ocupado e escondido da tecnologia assistiva; fechado, o grupo fica como em repouso.",
       "blocs-nph-collapsible-option-group-validation--limits": "Um título e uma descrição longos que quebram sem corte, uma linha só, e a largura de 320 px com o gatilho grande.",
-      "blocs-nph-collapsible-option-group-validation--required-examples": "Os três exemplos obrigatórios: fechado no fim do passo, aberto com duas linhas abertas para edição, e uma linha com erro que a página abriu."
+      "blocs-nph-collapsible-option-group-validation--required-examples": "Os três exemplos obrigatórios: fechado no fim do passo, aberto com duas linhas abertas para edição, e uma linha com erro que a página abriu.",
+      "blocs-nph-form-section-validation--default": "A seção com o cabeçalho ligado, em repouso e com um título longo que quebra em duas linhas e desce o slot, sem cortar nada. O contêiner é o fundo de cartão, o contorno suave e a sombra elevada, no modo claro e no escuro.",
+      "blocs-nph-form-section-validation--required-examples": "Os dois exemplos obrigatórios: o conteúdo padrão (um campo de texto, um select, uma área de texto, um divisor e três switches, os dois primeiros ligados) e duas seções de um formulário empilhadas pelo contêiner pai com space/section.",
+      "blocs-nph-form-section-validation--limits": "Um slot vazio, só com o título; muitos itens, com o mesmo espaço entre eles e sem rolagem própria; e uma coluna estreita de 256 px com um título longo."
     }
   },
   "multiComboboxDocs": {
@@ -18855,5 +18862,44 @@
     "closedCaption": "Fechado no fim do passo: a pessoa vê o título, o selo e a descrição.",
     "twoOpenCaption": "Aberto, com duas linhas abertas para edição.",
     "errorCaption": "Uma linha com erro: a página abriu o grupo e a linha, e o erro aparece no campo."
+  },
+  "formSectionValidation": {
+    "heading": "Título da seção",
+    "longHeading": "Título da seção longo o bastante para quebrar em uma segunda linha e descer os campos",
+    "inputLabel": "Rótulo do campo",
+    "inputValue": "Valor do campo",
+    "selectLabel": "Opção",
+    "option": "Opção",
+    "optionOther": "Outra opção",
+    "textareaLabel": "Área de texto",
+    "switchGroup": "Configurações",
+    "switchOn": "Rótulo da opção ligada",
+    "switchOff": "Rótulo da opção desligada",
+    "personal": "Dados pessoais",
+    "name": "Nome completo",
+    "nameValue": "Ana Lima",
+    "email": "E-mail",
+    "emailValue": "ana.lima@example.com",
+    "department": "Departamento",
+    "finance": "Financeiro",
+    "people": "Pessoas",
+    "contact": "Preferências de contato",
+    "channel": "Canal preferido",
+    "channelEmail": "E-mail",
+    "channelPhone": "Telefone",
+    "notes": "Observações",
+    "notesValue": "Ligar só pela manhã.",
+    "alerts": "Alertas",
+    "alertEmail": "Enviar alertas por e-mail",
+    "alertSummary": "Resumo semanal",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "defaultCaption": "Padrão: o título como heading de nível 2 e, abaixo, o slot com os campos, a 24 px.",
+    "longCaption": "Um título longo quebra em duas linhas e o slot desce; nada é cortado.",
+    "exampleOneCaption": "Exemplo 1: o conteúdo padrão da seção.",
+    "exampleTwoCaption": "Exemplo 2: duas seções de um formulário, empilhadas com space/section.",
+    "emptyCaption": "Um slot vazio: só o título.",
+    "manyCaption": "Muitos itens: a seção cresce com o slot, sem rolagem própria.",
+    "narrowCaption": "Uma coluna estreita de 256 px, com um título longo."
   }
 }

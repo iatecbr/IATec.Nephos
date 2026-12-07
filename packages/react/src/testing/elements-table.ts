@@ -34,6 +34,7 @@ import { NphFileUpload } from '../elements/nph-file-upload/nph-file-upload.js';
 import { NphFileUploadItem } from '../elements/nph-file-upload-item/nph-file-upload-item.js';
 import { NphFilterBar } from '../blocs/nph-filter-bar/nph-filter-bar.js';
 import { NphFooterActionBar } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.js';
+import { NphFormSection } from '../blocs/nph-form-section/nph-form-section.js';
 import { NphHoverCard } from '../elements/nph-hover-card/nph-hover-card.js';
 import { NphIcon } from '../elements/nph-icon/nph-icon.js';
 import { NphImage } from '../elements/nph-image/nph-image.js';
@@ -310,6 +311,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['backPosition' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'background' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'moreLabel' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'status' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, 'label' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphFooterActionBar>, name: 'input' }],
+  },
+  {
+    tag: 'nph-form-section',
+    Component: NphFormSection,
+    inputs: ['heading' as const satisfies keyof ComponentProps<typeof NphFormSection>, 'headingLevel' as const satisfies keyof ComponentProps<typeof NphFormSection>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphFormSection>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphFormSection>, name: 'input' }],
   },
   {
     tag: 'nph-hover-card',

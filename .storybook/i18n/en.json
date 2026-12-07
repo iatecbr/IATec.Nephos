@@ -730,7 +730,11 @@
     "blocs-nph-collapsible-option-group-validation--trigger-states": "Trigger states",
     "blocs-nph-collapsible-option-group-validation--loading": "Loading",
     "blocs-nph-collapsible-option-group-validation--limits": "Limits",
-    "blocs-nph-collapsible-option-group-validation--required-examples": "Required examples"
+    "blocs-nph-collapsible-option-group-validation--required-examples": "Required examples",
+    "blocs-nph-form-section-validation": "Validation",
+    "blocs-nph-form-section-validation--default": "Default",
+    "blocs-nph-form-section-validation--required-examples": "Required examples",
+    "blocs-nph-form-section-validation--limits": "Limits"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9144,7 +9148,10 @@
       "blocs-nph-collapsible-option-group-validation--trigger-states": "The trigger at rest, disabled (closed and open, faded and out of the Tab order) and large. Hover and focus come from nph-collapsible: move the mouse and press Tab.",
       "blocs-nph-collapsible-option-group-validation--loading": "Three loading rows in place of the rows, each an outlined box with two skeleton lines, the content marked busy and hidden from assistive technology; closed, the group looks as at rest.",
       "blocs-nph-collapsible-option-group-validation--limits": "A long title and description that wrap with no cut, a single row, and the 320 px width with the large trigger.",
-      "blocs-nph-collapsible-option-group-validation--required-examples": "The three required examples: closed at the end of the step, open with two rows open for editing, and a row with an error that the page opened."
+      "blocs-nph-collapsible-option-group-validation--required-examples": "The three required examples: closed at the end of the step, open with two rows open for editing, and a row with an error that the page opened.",
+      "blocs-nph-form-section-validation--default": "The section with the header on, at rest and with a long title that wraps to two lines and moves the slot down, nothing cut. The container is the card background, the subtle outline and the raised shadow, in light and dark mode.",
+      "blocs-nph-form-section-validation--required-examples": "The two required examples: the default content (a text field, a select, a text area, a divider and three switches, the first two on), and two sections of one form stacked by their parent with space/section.",
+      "blocs-nph-form-section-validation--limits": "An empty slot, with only the title; many items, with the same gap between them and no scroll of its own; and a narrow column of 256 px with a long title."
     }
   },
   "multiComboboxDocs": {
@@ -18855,5 +18862,44 @@
     "closedCaption": "Closed at the end of the step: the person sees the title, the badge and the description.",
     "twoOpenCaption": "Open, with two rows open for editing.",
     "errorCaption": "A row with an error: the page opened the group and the row, and the error shows in the field."
+  },
+  "formSectionValidation": {
+    "heading": "Section title",
+    "longHeading": "Section title that is long enough to wrap to a second line and move the fields down",
+    "inputLabel": "Field label",
+    "inputValue": "Field value",
+    "selectLabel": "Option",
+    "option": "Option",
+    "optionOther": "Other option",
+    "textareaLabel": "Text area",
+    "switchGroup": "Settings",
+    "switchOn": "Option label on",
+    "switchOff": "Option label off",
+    "personal": "Personal data",
+    "name": "Full name",
+    "nameValue": "Ana Lima",
+    "email": "E-mail",
+    "emailValue": "ana.lima@example.com",
+    "department": "Department",
+    "finance": "Finance",
+    "people": "People",
+    "contact": "Contact preferences",
+    "channel": "Preferred channel",
+    "channelEmail": "E-mail",
+    "channelPhone": "Phone",
+    "notes": "Notes",
+    "notesValue": "Call only in the morning.",
+    "alerts": "Alerts",
+    "alertEmail": "Send alerts by e-mail",
+    "alertSummary": "Weekly summary",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "defaultCaption": "Default: the title as a level 2 heading, then the slot with the fields, 24 px apart.",
+    "longCaption": "A long title wraps to two lines and the slot moves down; nothing is cut.",
+    "exampleOneCaption": "Example 1: the default content of the section.",
+    "exampleTwoCaption": "Example 2: two sections of one form, stacked with space/section.",
+    "emptyCaption": "An empty slot: only the title.",
+    "manyCaption": "Many items: the section grows with the slot, with no scroll of its own.",
+    "narrowCaption": "A narrow column of 256 px, with a long title."
   }
 }
