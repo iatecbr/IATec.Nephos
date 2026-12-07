@@ -408,5 +408,19 @@
     "names": [
       "Páginas"
     ]
+  },
+  {
+    "file": "packages/web-components/src/blocs/nph-draggable-item-palette/nph-draggable-item-palette.ts",
+    "class": "ui-text",
+    "names": [
+      "Campos"
+    ]
+  },
+  {
+    "file": "packages/web-components/src/blocs/nph-draggable-item-palette/nph-draggable-item-palette.test.ts",
+    "class": "ui-text",
+    "names": [
+      "Campos"
+    ]
   }
 ]

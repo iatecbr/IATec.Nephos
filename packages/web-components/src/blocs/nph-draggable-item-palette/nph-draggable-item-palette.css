@@ -1,0 +1,162 @@
+/**
+ * Internal style of `nph-draggable-item-palette`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-173). The `--_*` variables are internal to the shadow
+ * root and are not API.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1`,
+ * `auto`, `100%`, `none`, `-1`, `inset(50%)`) and two values that no token carries yet, each with its reason:
+ * `16.375rem`, the 262 px minimum inline size of the panel (DP-PD1, the narrowest width the Matrix
+ * draws), and `0.4`, the opacity of the source while it is dragged (DP-PD9, decided: the semantic
+ * token `state/drag-source-opacity` enters first in Figma, and this value is replaced by it then).
+ */
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+:host([data-nph-rendered]) {
+  display: block;
+  min-block-size: 0;
+  /* The panel follows the width of its container and never goes below the narrowest the Matrix draws (DP-PD1). */
+  min-inline-size: 16.375rem;
+  block-size: 100%;
+  position: relative;
+}
+/*
+ * The card is the surface and the scroll area: the outline stays whole and the header, the notice and the groups
+ * scroll inside it. Its padding keeps the halo of an edge item whole (DP-PD12). The 4 px between the marker and
+ * the title are the public hook of the card (DP-PD2).
+ */
+nph-card {
+  display: block;
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--nph-scrollbar-thumb) var(--nph-scrollbar-track);
+  --nph-card-header-item-gap: var(--nph-space-inline-tight);
+}
+/* The person marker: an 8 px dot, in skeleton until the color of the person has a token (DP-PD11). */
+.marker {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  inline-size: var(--nph-space-inline);
+  block-size: var(--nph-space-inline);
+  border: var(--nph-border-width) solid var(--nph-color-muted-foreground);
+  border-radius: var(--nph-radius-full);
+  background: var(--nph-skeleton-background);
+}
+/* Header, notice and groups are `space/stack` apart. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+  min-inline-size: 0;
+}
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nph-space-inline-tight);
+  margin: 0;
+  color: var(--nph-color-card-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  overflow-wrap: anywhere;
+}
+.notice nph-icon {
+  flex: none;
+  /* The icon sits on the first line of the sentence. */
+  block-size: var(--nph-text-body-md-line-height);
+  display: inline-flex;
+  align-items: center;
+}
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+  min-inline-size: 0;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+  min-inline-size: 0;
+}
+.group-title {
+  color: var(--nph-color-card-foreground);
+  font-family: var(--nph-text-heading-xs-font-family);
+  font-size: var(--nph-text-heading-xs-font-size);
+  font-weight: var(--nph-text-heading-xs-font-weight);
+  line-height: var(--nph-text-heading-xs-line-height);
+  letter-spacing: var(--nph-text-heading-xs-letter-spacing);
+  overflow-wrap: anywhere;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-inline);
+}
+/* The item: the grip, then the button, which takes the rest of the width. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+  min-inline-size: 0;
+  cursor: grab;
+}
+.item[draggable='false'] {
+  cursor: default;
+}
+.item nph-button {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.grip {
+  flex: none;
+  color: var(--nph-color-muted-foreground);
+}
+/* No person: the grip goes under the opacity of the disabled item. */
+.item[draggable='false'] .grip {
+  opacity: var(--nph-state-disabled-opacity);
+}
+/* The source stays in place while its copy follows the pointer. */
+.item[data-dragging] {
+  opacity: 0.4;
+}
+/*
+ * The drag image of each item: out of the view and out of the way, still drawn, because the browser takes the image
+ * of an element that is rendered. It sits at the top start of the window and is moved by its own size, so it is
+ * never seen. It follows the theme of the application and, in light, takes the shadow of a floating layer (DP-PD10).
+ */
+.previews {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  translate: -100% -100%;
+  inline-size: max-content;
+  pointer-events: none;
+}
+.preview {
+  inline-size: max-content;
+  padding: var(--nph-space-inline);
+}
+.preview nph-button {
+  border-radius: var(--nph-radius-control);
+  box-shadow: var(--nph-elevation-dropdown);
+}
+/* The result of an insertion, for the screen reader only: clipped, not `display: none`, so it is announced. */
+.status {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}

@@ -445,3 +445,28 @@ describe('color and box', () => {
     expect(Math.round(drawing.width)).toBe(24);
   });
 });
+
+describe('field type icons of the Draggable item palette (DSA-173, D1)', () => {
+  const NAMES = ['calendar-check', 'input-text', 'hashtag', 'id-card', 'square-check'];
+  it('are core names, listed in the content category of design.md (the fifth list of the block)', () => {
+    const start = designMd.indexOf('icones_nucleo:');
+    const block = designMd.slice(start, designMd.indexOf('icones_segunda_leva:'));
+    const content = [...block.matchAll(/icones:\s*\[([^\]]+)\]/g)][4]?.[1] ?? '';
+    const listed = content.split(',').map((name) => name.trim());
+    expect(listed).toContain('file');
+    for (const name of NAMES) {
+      expect(NPH_ICON_NAMES as readonly string[], name).toContain(name);
+      expect(listed, name).toContain(name);
+    }
+  });
+  it('draw a different artwork in light and in solid, with no error', async () => {
+    for (const name of NAMES) {
+      const light = await mount({ name, variant: 'light', size: 'sm' });
+      const solid = await mount({ name, variant: 'solid', size: 'sm' });
+      expect(pathOf(light).length, name).toBeGreaterThan(0);
+      expect(pathOf(solid).length, name).toBeGreaterThan(0);
+      expect(pathOf(solid), name).not.toBe(pathOf(light));
+    }
+    expect(errors).not.toHaveBeenCalled();
+  });
+});

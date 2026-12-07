@@ -375,7 +375,8 @@
     ],
     "complements_block": [
       "action-result",
-      "ai-panel"
+      "ai-panel",
+      "draggable-item-palette"
     ],
     "appears_in": [
       "a summary of a record with actions, in the base type",

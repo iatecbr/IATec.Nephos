@@ -29,6 +29,7 @@ import { NphDataTableDirective } from '../nph-data-table/nph-data-table.directiv
 import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.directive';
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
 import { NphDocumentUploadDirective } from '../blocs/nph-document-upload/nph-document-upload.directive';
+import { NphDraggableItemPaletteDirective } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
 import { NphEditPanelDirective } from '../blocs/nph-edit-panel/nph-edit-panel.directive';
 import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
@@ -288,6 +289,14 @@ class NphDialogHost {
   template: `<nph-document-upload />`,
 })
 class NphDocumentUploadHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphDraggableItemPaletteDirective],
+  template: `<nph-draggable-item-palette [person]="undefined" [groups]="undefined" [heading]="undefined" [emptyHeading]="undefined" [notice]="undefined" [announcement]="undefined" [stopId]="undefined" [draggingId]="undefined" (nphFieldInsert)="record($event)" />`,
+})
+class NphDraggableItemPaletteHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -797,6 +806,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-date-picker', NphDatePickerHost, NphDatePickerDirective],
   ['nph-dialog', NphDialogHost, NphDialogDirective],
   ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadDirective],
+  ['nph-draggable-item-palette', NphDraggableItemPaletteHost, NphDraggableItemPaletteDirective],
   ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
   ['nph-edit-panel', NphEditPanelHost, NphEditPanelDirective],
   ['nph-empty', NphEmptyHost, NphEmptyDirective],

@@ -28,6 +28,7 @@ import { NphDataTable } from '../elements/nph-data-table/nph-data-table.js';
 import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
 import { NphDocumentUpload } from '../blocs/nph-document-upload/nph-document-upload.js';
+import { NphDraggableItemPalette } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
 import { NphEditPanel } from '../blocs/nph-edit-panel/nph-edit-panel.js';
 import { NphEmpty } from '../elements/nph-empty/nph-empty.js';
@@ -275,6 +276,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: [],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDocumentUpload>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDocumentUpload>, name: 'input' }],
+  },
+  {
+    tag: 'nph-draggable-item-palette',
+    Component: NphDraggableItemPalette,
+    inputs: ['person' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'groups' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'heading' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'emptyHeading' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'notice' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'announcement' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'stopId' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, 'draggingId' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>],
+    events: [{ prop: 'onNphFieldInsert' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, name: 'nph-field-insert' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDraggableItemPalette>, name: 'input' }],
   },
   {
     tag: 'nph-dropdown-menu',

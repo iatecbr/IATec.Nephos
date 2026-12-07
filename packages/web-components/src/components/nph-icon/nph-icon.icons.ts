@@ -236,6 +236,16 @@ import { faBlockQuote as lBlockQuote } from '@fortawesome/pro-light-svg-icons/fa
 import { faBlockQuote as sBlockQuote } from '@fortawesome/pro-solid-svg-icons/faBlockQuote';
 import { faTextSlash as lTextSlash } from '@fortawesome/pro-light-svg-icons/faTextSlash';
 import { faTextSlash as sTextSlash } from '@fortawesome/pro-solid-svg-icons/faTextSlash';
+import { faCalendarCheck as lCalendarCheck } from '@fortawesome/pro-light-svg-icons/faCalendarCheck';
+import { faCalendarCheck as sCalendarCheck } from '@fortawesome/pro-solid-svg-icons/faCalendarCheck';
+import { faInputText as lInputText } from '@fortawesome/pro-light-svg-icons/faInputText';
+import { faInputText as sInputText } from '@fortawesome/pro-solid-svg-icons/faInputText';
+import { faHashtag as lHashtag } from '@fortawesome/pro-light-svg-icons/faHashtag';
+import { faHashtag as sHashtag } from '@fortawesome/pro-solid-svg-icons/faHashtag';
+import { faIdCard as lIdCard } from '@fortawesome/pro-light-svg-icons/faIdCard';
+import { faIdCard as sIdCard } from '@fortawesome/pro-solid-svg-icons/faIdCard';
+import { faSquareCheck as lSquareCheck } from '@fortawesome/pro-light-svg-icons/faSquareCheck';
+import { faSquareCheck as sSquareCheck } from '@fortawesome/pro-solid-svg-icons/faSquareCheck';
 import { faImage as lImage } from '@fortawesome/pro-light-svg-icons/faImage';
 import { faImage as sImage } from '@fortawesome/pro-solid-svg-icons/faImage';
 import { faImageLandscape as lImageLandscape } from '@fortawesome/pro-light-svg-icons/faImageLandscape';
@@ -363,6 +373,11 @@ export const NPH_ICON_NAMES = [
   'image',
   'image-landscape',
   'image-slash',
+  'calendar-check',
+  'input-text',
+  'hashtag',
+  'id-card',
+  'square-check',
 ] as const;
 
 export type NphIconName = (typeof NPH_ICON_NAMES)[number];
@@ -504,6 +519,11 @@ const GLYPHS = {
   image: glyph(lImage, sImage),
   'image-landscape': glyph(lImageLandscape, sImageLandscape),
   'image-slash': glyph(lImageSlash, sImageSlash),
+  'calendar-check': glyph(lCalendarCheck, sCalendarCheck),
+  'input-text': glyph(lInputText, sInputText),
+  'hashtag': glyph(lHashtag, sHashtag),
+  'id-card': glyph(lIdCard, sIdCard),
+  'square-check': glyph(lSquareCheck, sSquareCheck),
 } satisfies Readonly<Record<NphIconName, IconGlyph>>;
 
 const NAMES = new Set<string>(NPH_ICON_NAMES);
