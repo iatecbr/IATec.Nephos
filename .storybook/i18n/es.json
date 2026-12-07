@@ -765,7 +765,13 @@
     "blocs-nph-validation-checklist-validation--status-list": "Lista de estado",
     "blocs-nph-validation-checklist-validation--attestation": "Atestación",
     "blocs-nph-validation-checklist-validation--required-examples": "Ejemplos obligatorios",
-    "blocs-nph-validation-checklist-validation--limits": "Límites"
+    "blocs-nph-validation-checklist-validation--limits": "Límites",
+    "blocs-nph-page-thumbnails-validation": "Validación",
+    "blocs-nph-page-thumbnails-validation--orientations": "Orientaciones",
+    "blocs-nph-page-thumbnails-validation--photo-states": "Estados de la foto",
+    "blocs-nph-page-thumbnails-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-page-thumbnails-validation--limits": "Límites",
+    "blocs-nph-page-thumbnails-validation--interaction": "Interacción"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9208,7 +9214,12 @@
       "blocs-nph-validation-checklist-validation--status-list": "La lista informativa con las cuatro filas, cumplido, no cumplido, no aplicable y pendiente, con la insignia solo donde hay una acción que tomar; con y sin subtítulo; y la lista vacía con su frase. Modo claro y oscuro.",
       "blocs-nph-validation-checklist-validation--attestation": "La atestación con nph-field y nph-checkbox: predeterminada, con la marca de obligatorio y el texto de ayuda, y con error en el grupo, con la frase de error en lugar de la ayuda y el borde de cada casilla en el color de error. Pulse Tab para recorrer las casillas.",
       "blocs-nph-validation-checklist-validation--required-examples": "Los tres ejemplos obligatorios: el predeterminado, con la lista informativa y la atestación; una lista con una fila no cumplida y su insignia; y la atestación con el error en el grupo.",
-      "blocs-nph-validation-checklist-validation--limits": "Textos largos que se ajustan en los dos roles sin corte, siete elementos en una lista y los 288 px útiles de una ventana de 320 px, donde los dos roles se reorganizan."
+      "blocs-nph-validation-checklist-validation--limits": "Textos largos que se ajustan en los dos roles sin corte, siete elementos en una lista y los 288 px útiles de una ventana de 320 px, donde los dos roles se reorganizan.",
+      "blocs-nph-page-thumbnails-validation--orientations": "La tira en las dos orientaciones: vertical, un panel con título junto al visor, y horizontal, una fila sin título debajo de él. Modo claro y oscuro.",
+      "blocs-nph-page-thumbnails-validation--photo-states": "La foto de una página cargada, cargando, con error y vacía, con el número y el nombre del elemento siempre en su lugar.",
+      "blocs-nph-page-thumbnails-validation--required-examples": "Los tres ejemplos obligatorios: el predeterminado, un documento largo con la última miniatura cortada y la tira horizontal debajo del visor.",
+      "blocs-nph-page-thumbnails-validation--limits": "Una página, muchas páginas, un número de cuatro dígitos, sin páginas y una ventana baja.",
+      "blocs-nph-page-thumbnails-validation--interaction": "Una sola parada de Tab que sigue la página actual, flechas según la orientación con vuelta, Inicio y Fin, y Enter, Espacio o clic que eligen la página y disparan un evento."
     }
   },
   "multiComboboxDocs": {
@@ -19282,5 +19293,26 @@
     "severalFilesCaption": "Envío con varios archivos: un resumen a la vez, del documento seleccionado. La selección es de la página.",
     "limitsCaption": "Un valor largo se ajusta dentro de su fila y nada se corta. En una ventana baja se desplaza toda la ventana; por debajo de 768 px el pie se apila con Copiar resumen arriba.",
     "copyToastCaption": "Tras Copiar resumen, la página muestra el aviso Resumen copiado en su región."
+  },
+  "pageThumbnailsValidation": {
+    "heading": "Páginas",
+    "label": "Miniaturas de las páginas",
+    "itemLabel": "Página {page} de {total}",
+    "viewer": "Visor de documentos",
+    "pageOfViewer": "Página {page} en el visor",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "verticalCaption": "La tira vertical, un panel con título, junto al visor en una pantalla ancha. La página 3 es la actual.",
+    "horizontalCaption": "La tira horizontal, una fila sin título, debajo del visor en una pantalla estrecha y en el teléfono.",
+    "photoCaption": "La foto de cada página: cargada, cargando (página 2), con error (página 3) y vacía (página 4). El elemento conserva su número y sigue llevando a la página.",
+    "exampleOneCaption": "Ejemplo 1: el predeterminado, cinco páginas con la primera como actual.",
+    "exampleTwoCaption": "Ejemplo 2: un documento largo; la última miniatura se muestra cortada al final del panel, lo que indica que hay más páginas.",
+    "exampleThreeCaption": "Ejemplo 3: la tira horizontal debajo del visor.",
+    "onePageCaption": "Una página: la tira muestra una miniatura.",
+    "manyCaption": "Muchas páginas: la lista se desplaza bajo el título y la última miniatura se muestra cortada. Solo las miniaturas cercanas a la vista reciben una imagen.",
+    "fourDigitCaption": "Un número de cuatro dígitos cabe en el marco de la miniatura.",
+    "noPagesCaption": "Sin páginas: el bloque no dibuja nada.",
+    "shortWindowCaption": "Una ventana baja: la tira sigue la altura de su panel y se desplaza, y el foco se ve completo.",
+    "interactionCaption": "Pulse Tab para entrar en la miniatura actual, Arriba y Abajo para mover el foco, Inicio y Fin para ir a los extremos, y Enter, Espacio o un clic para elegir la página."
   }
 }

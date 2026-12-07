@@ -394,5 +394,19 @@
     "names": [
       "sistemas"
     ]
+  },
+  {
+    "file": "packages/web-components/src/blocs/nph-page-thumbnails/nph-page-thumbnails.ts",
+    "class": "ui-text",
+    "names": [
+      "Páginas"
+    ]
+  },
+  {
+    "file": "packages/web-components/src/blocs/nph-page-thumbnails/nph-page-thumbnails.test.ts",
+    "class": "ui-text",
+    "names": [
+      "Páginas"
+    ]
   }
 ]

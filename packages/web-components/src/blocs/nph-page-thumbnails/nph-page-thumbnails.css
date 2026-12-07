@@ -1,0 +1,169 @@
+/**
+ * Internal style of `nph-page-thumbnails`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-172). The `--_*` variables are internal to the shadow
+ * root and are not API.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1`,
+ * `auto`, `100%`, `none`, `transparent`).
+ */
+/* Invalid input, or no page, takes up no space. */
+:host {
+  display: none;
+}
+:host([data-nph-rendered]) {
+  display: block;
+  min-inline-size: 0;
+  min-block-size: 0;
+  /* The room the focus ring needs on every side of an item: border plus halo (PT-PD9). */
+  --_ring-room: calc(var(--nph-border-width) + var(--nph-focus-ring-width));
+  /* The item: the photo plus the padding on each side. */
+  --_item-inline-size: calc(var(--nph-image-size-lg) + 2 * var(--nph-space-inline));
+}
+:host([data-nph-rendered][orientation='vertical']) {
+  /* The vertical strip follows the height of its panel and is as wide as one item plus the panel padding. */
+  inline-size: calc(var(--_item-inline-size) + 2 * var(--nph-space-container-padding));
+  block-size: 100%;
+}
+:host([data-nph-rendered][orientation='horizontal']) {
+  inline-size: 100%;
+}
+:host([disabled]) {
+  opacity: var(--nph-state-disabled-opacity);
+}
+/* ----- the strip panel ------------------------------------------------------------------------ */
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: var(--nph-space-container-padding);
+  background: var(--nph-color-card);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-surface);
+}
+/* The title stays and only the list scrolls (PT-PD9). */
+.title {
+  flex: none;
+  padding-inline: var(--nph-space-inline);
+  padding-block-end: var(--nph-space-stack-tight);
+  font-family: var(--nph-text-label-sm-font-family);
+  font-size: var(--nph-text-label-sm-font-size);
+  font-weight: var(--nph-text-label-sm-font-weight);
+  line-height: var(--nph-text-label-sm-line-height);
+  letter-spacing: var(--nph-text-label-sm-letter-spacing);
+  color: var(--nph-color-card-foreground);
+  overflow-wrap: anywhere;
+}
+/*
+ * The list scrolls natively. The inner space is the room of the focus ring, taken back with a
+ * negative margin, so the items sit where the panel padding puts them and the ring of an item at
+ * an edge is not cut by the scroll container (PT-PD9, M-PD17). The last item shows cut at the end
+ * of the strip, which says there is more.
+ */
+.list {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  margin: calc(-1 * var(--_ring-room));
+  padding: var(--_ring-room);
+  overscroll-behavior: contain;
+  scrollbar-color: var(--nph-scrollbar-thumb) var(--nph-scrollbar-track);
+}
+:host([orientation='vertical']) .list {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+:host([orientation='horizontal']) .list {
+  flex-direction: row;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* ----- the item ------------------------------------------------------------------------------- */
+.item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--nph-space-stack-tight);
+  inline-size: var(--_item-inline-size);
+  margin: 0;
+  padding: var(--nph-space-inline);
+  /* The outline of the current page lives here, so the item never changes size between states. */
+  border: var(--nph-border-width) solid transparent;
+  border-radius: var(--nph-radius-control);
+  background: transparent;
+  color: var(--nph-color-card-foreground);
+  font: inherit;
+  cursor: pointer;
+  /* The whole focus ring shows when the scroll brings the item to the edge (PT-PD8). */
+  scroll-margin: var(--_ring-room);
+  -webkit-tap-highlight-color: transparent;
+}
+.item:disabled {
+  cursor: default;
+}
+.item:focus {
+  outline: none;
+}
+.item:focus-visible {
+  /* Above its neighbors, so the halo is not covered by the next thumbnail. */
+  z-index: 1;
+}
+nph-image {
+  flex: none;
+  pointer-events: none;
+}
+.number {
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+  color: inherit;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+/* Hover: the background only, with no growth and no shadow. Focus and the current page do not take it. */
+.item:hover:not(:disabled, :focus-visible, [aria-current='page']) {
+  background: var(--nph-color-accent);
+  color: var(--nph-color-accent-foreground);
+}
+/* Current: background, outline and number color. */
+.item[aria-current='page'] {
+  background: var(--nph-color-primary-surface);
+  border-color: var(--nph-color-primary-border);
+  color: var(--nph-color-primary-text);
+}
+/* Focus with the keyboard: the border over the item and the halo just outside it. */
+.item:focus-visible::before,
+.item:focus-visible::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.item:focus-visible::before {
+  inset: calc(-1 * var(--nph-border-width));
+  border: var(--nph-border-width) solid var(--nph-focus-border);
+  border-radius: var(--nph-focus-border-radius-control);
+}
+.item:focus-visible::after {
+  inset: calc(-1 * var(--_ring-room));
+  border: var(--nph-focus-ring-width) solid var(--nph-focus-halo);
+  border-radius: var(--nph-focus-radius-control-with-border);
+}

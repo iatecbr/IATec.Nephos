@@ -765,7 +765,13 @@
     "blocs-nph-validation-checklist-validation--status-list": "Status list",
     "blocs-nph-validation-checklist-validation--attestation": "Attestation",
     "blocs-nph-validation-checklist-validation--required-examples": "Required examples",
-    "blocs-nph-validation-checklist-validation--limits": "Limits"
+    "blocs-nph-validation-checklist-validation--limits": "Limits",
+    "blocs-nph-page-thumbnails-validation": "Validation",
+    "blocs-nph-page-thumbnails-validation--orientations": "Orientations",
+    "blocs-nph-page-thumbnails-validation--photo-states": "Photo states",
+    "blocs-nph-page-thumbnails-validation--required-examples": "Required examples",
+    "blocs-nph-page-thumbnails-validation--limits": "Limits",
+    "blocs-nph-page-thumbnails-validation--interaction": "Interaction"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9208,7 +9214,12 @@
       "blocs-nph-validation-checklist-validation--status-list": "The informative list with its four rows, met, not met, not applicable and pending, with the badge only where action is needed; with and without subtitle; and the empty list with its phrase. Light and dark mode.",
       "blocs-nph-validation-checklist-validation--attestation": "The attestation through nph-field and nph-checkbox: default, with the required mark and the help text, and in group error, with the error phrase in place of the help and the border of every box in the error color. Press Tab to go through the boxes.",
       "blocs-nph-validation-checklist-validation--required-examples": "The three required examples: the default, with the informative list and the attestation; a list with a not-met row and its badge; and the attestation with the group error.",
-      "blocs-nph-validation-checklist-validation--limits": "Long texts that wrap in both roles with no cut, seven items in one list, and the 288 px usable at a 320 px window, where both roles reflow."
+      "blocs-nph-validation-checklist-validation--limits": "Long texts that wrap in both roles with no cut, seven items in one list, and the 288 px usable at a 320 px window, where both roles reflow.",
+      "blocs-nph-page-thumbnails-validation--orientations": "The strip in both orientations: vertical, a panel with the title beside the viewer, and horizontal, a row with no title below it. Light and dark mode.",
+      "blocs-nph-page-thumbnails-validation--photo-states": "The photo of a page loaded, loading, in error and empty, with the number and the name of the item always in place.",
+      "blocs-nph-page-thumbnails-validation--required-examples": "The three required examples: the default, a long document with the last thumbnail cut, and the horizontal strip below the viewer.",
+      "blocs-nph-page-thumbnails-validation--limits": "One page, many pages, a four-digit number, no pages and a short window.",
+      "blocs-nph-page-thumbnails-validation--interaction": "One Tab stop that follows the current page, arrows by orientation with wrap, Home and End, and Enter, Space or click that choose the page and fire one event."
     }
   },
   "multiComboboxDocs": {
@@ -19282,5 +19293,26 @@
     "severalFilesCaption": "Send with several files: one summary at a time, of the selected document. The selection is the page's.",
     "limitsCaption": "A long value wraps inside its row and nothing is cut. In a short window the whole window scrolls; below 768 px the footer stacks with Copy summary on top.",
     "copyToastCaption": "After Copy summary the page shows the toast Summary copied in its region."
+  },
+  "pageThumbnailsValidation": {
+    "heading": "Pages",
+    "label": "Page thumbnails",
+    "itemLabel": "Page {page} of {total}",
+    "viewer": "Document viewer",
+    "pageOfViewer": "Page {page} in the viewer",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "verticalCaption": "The vertical strip, a panel with the title, beside the viewer on a wide screen. Page 3 is the current one.",
+    "horizontalCaption": "The horizontal strip, a row with no title, below the viewer on a narrow screen and on the phone.",
+    "photoCaption": "The photo of each page: loaded, loading (page 2), in error (page 3) and empty (page 4). The item keeps its number and still goes to the page.",
+    "exampleOneCaption": "Example 1: the default, five pages with the first one current.",
+    "exampleTwoCaption": "Example 2: a long document; the last thumbnail shows cut at the end of the panel, which says there are more pages.",
+    "exampleThreeCaption": "Example 3: the horizontal strip below the viewer.",
+    "onePageCaption": "One page: the strip shows one thumbnail.",
+    "manyCaption": "Many pages: the list scrolls under the title, and the last thumbnail shows cut. Only the thumbnails near the view get an image.",
+    "fourDigitCaption": "A four-digit number fits in the frame of the thumbnail.",
+    "noPagesCaption": "No pages: the block draws nothing.",
+    "shortWindowCaption": "A short window: the strip follows the height of its panel and scrolls, and the focus shows whole.",
+    "interactionCaption": "Press Tab to enter on the current thumbnail, Up and Down to move the focus, Home and End to go to the ends, and Enter, Space or a click to choose the page."
   }
 }

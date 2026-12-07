@@ -127,7 +127,8 @@
       "app-launcher",
       "action-result",
       "summary-row-with-action",
-      "document-upload"
+      "document-upload",
+      "page-thumbnails"
     ],
     "appears_in": [
       "pending"
