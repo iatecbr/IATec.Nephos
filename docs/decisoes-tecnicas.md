@@ -11423,7 +11423,8 @@ group, a date range or a list, and the viewport, the toasts, the dialogs and the
 P146 gave Angular a package for the same gaps and P147 gave one to React; both left "A Vue package" out of scope, and `AGENTS.md` lists no
 directory for one, so the next task would be invention.
 **Decision.** Brought by task `DSA-179` on 07/12/2026, at the request of the code owners. Decided in a conversation of 07/12/2026 with Helielton,
-the code owner: one pull request, a `v-model` table of the package's own, the overlay code copied from React, and a host with `Teleport`.
+the code owner: one pull request, a `v-model` table of the package's own, the overlay code copied from React, and a host with `Teleport`. In a second message of the same day the other choices (the form of each `v-model`, who mounts the host, what `create` takes as content, the `.vue`
+rule of the naming proof and the router) were left to the best fit, with Ionic Vue as the reference when a control is hard to bind; items 7, 9, 10 and 13 record them.
 1. **What the package is.** `@iatec/nephos-vue`, in `packages/vue`, adapts the custom elements of `@iatec/nephos` to Vue 3: typed components,
    typed events, `v-model`, a plugin and composables. It has no markup, CSS or visual of its own. Keyboard, focus and ARIA stay in the components
    and in `packages/behaviors` (P145). A component is still written only in Lit. The wording of P146 item 1 holds.
