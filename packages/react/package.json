@@ -42,6 +42,10 @@
       "types": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.d.ts",
       "import": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.js"
     },
+    "./nph-form-section": {
+      "types": "./dist/blocs/nph-form-section/nph-form-section.d.ts",
+      "import": "./dist/blocs/nph-form-section/nph-form-section.js"
+    },
     "./nph-page-header": {
       "types": "./dist/blocs/nph-page-header/nph-page-header.d.ts",
       "import": "./dist/blocs/nph-page-header/nph-page-header.js"

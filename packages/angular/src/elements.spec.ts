@@ -35,6 +35,7 @@ import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.direc
 import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
 import { NphFilterBarDirective } from '../blocs/nph-filter-bar/nph-filter-bar.directive';
 import { NphFooterActionBarDirective } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.directive';
+import { NphFormSectionDirective } from '../blocs/nph-form-section/nph-form-section.directive';
 import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
 import { NphIconDirective } from '../nph-icon/nph-icon.directive';
 import { NphImageDirective } from '../nph-image/nph-image.directive';
@@ -329,6 +330,14 @@ class NphFilterBarHost {
   template: `<nph-footer-action-bar [backPosition]="undefined" [background]="undefined" [moreLabel]="undefined" [status]="undefined" [label]="undefined" />`,
 })
 class NphFooterActionBarHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphFormSectionDirective],
+  template: `<nph-form-section [heading]="undefined" [headingLevel]="undefined" />`,
+})
+class NphFormSectionHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -740,6 +749,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemDirective],
   ['nph-filter-bar', NphFilterBarHost, NphFilterBarDirective],
   ['nph-footer-action-bar', NphFooterActionBarHost, NphFooterActionBarDirective],
+  ['nph-form-section', NphFormSectionHost, NphFormSectionDirective],
   ['nph-hover-card', NphHoverCardHost, NphHoverCardDirective],
   ['nph-icon', NphIconHost, NphIconDirective],
   ['nph-image', NphImageHost, NphImageDirective],
