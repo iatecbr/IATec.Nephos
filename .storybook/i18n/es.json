@@ -744,7 +744,12 @@
     "blocs-nph-document-upload-validation--layout": "Disposición",
     "blocs-nph-document-upload-validation--states": "Estados",
     "blocs-nph-document-upload-validation--required-examples": "Ejemplos obligatorios",
-    "blocs-nph-document-upload-validation--limits": "Límites"
+    "blocs-nph-document-upload-validation--limits": "Límites",
+    "blocs-nph-validation-checklist-validation": "Validación",
+    "blocs-nph-validation-checklist-validation--status-list": "Lista de estado",
+    "blocs-nph-validation-checklist-validation--attestation": "Atestación",
+    "blocs-nph-validation-checklist-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-validation-checklist-validation--limits": "Límites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9169,7 +9174,11 @@
       "blocs-nph-document-upload-validation--layout": "El bloque dentro de la Sección de formulario: Nombre y Tipo lado a lado cuando el bloque mide 668 px o más, y apilados por debajo, donde la zona también usa el formato predeterminado. Modo claro y oscuro.",
       "blocs-nph-document-upload-validation--states": "La zona en reposo (hover, foco y arrastre vienen de la zona: pase el mouse, pulse Tab y arrastre un archivo), los cinco estados de un ítem, un error bajo Nombre y Tipo y el bloque entero deshabilitado.",
       "blocs-nph-document-upload-validation--required-examples": "Los tres ejemplos obligatorios: un documento enviado, el límite de archivos alcanzado y un error de tipo en la zona.",
-      "blocs-nph-document-upload-validation--limits": "Una lista vacía, muchos ítems, un nombre de archivo largo que se corta en una línea, el ancho de 320 px con el tamaño grande y un ítem enviándose."
+      "blocs-nph-document-upload-validation--limits": "Una lista vacía, muchos ítems, un nombre de archivo largo que se corta en una línea, el ancho de 320 px con el tamaño grande y un ítem enviándose.",
+      "blocs-nph-validation-checklist-validation--status-list": "La lista informativa con las cuatro filas, cumplido, no cumplido, no aplicable y pendiente, con la insignia solo donde hay una acción que tomar; con y sin subtítulo; y la lista vacía con su frase. Modo claro y oscuro.",
+      "blocs-nph-validation-checklist-validation--attestation": "La atestación con nph-field y nph-checkbox: predeterminada, con la marca de obligatorio y el texto de ayuda, y con error en el grupo, con la frase de error en lugar de la ayuda y el borde de cada casilla en el color de error. Pulse Tab para recorrer las casillas.",
+      "blocs-nph-validation-checklist-validation--required-examples": "Los tres ejemplos obligatorios: el predeterminado, con la lista informativa y la atestación; una lista con una fila no cumplida y su insignia; y la atestación con el error en el grupo.",
+      "blocs-nph-validation-checklist-validation--limits": "Textos largos que se ajustan en los dos roles sin corte, siete elementos en una lista y los 288 px útiles de una ventana de 320 px, donde los dos roles se reorganizan."
     }
   },
   "multiComboboxDocs": {
@@ -19017,5 +19026,40 @@
     "longNameCaption": "Un nombre de archivo largo se corta con puntos suspensivos en una línea; el nombre entero queda en el nombre accesible.",
     "narrowCaption": "A 320 px, con el tamaño grande: la zona usa el formato predeterminado y los campos ocupan el ancho interno.",
     "loadingCaption": "Un ítem enviándose: el spinner y el porcentaje en texto, sin barra."
+  },
+  "validationChecklistValidation": {
+    "heading": "Nivel de firma",
+    "subtitle": "Contrato de prestación de servicios - Proveedor X",
+    "emptyText": "No hay elementos para mostrar.",
+    "metOne": "Nadie firma por debajo del nivel mínimo",
+    "metTwo": "El orden de firma sigue el flujo aprobado",
+    "metThree": "Todos los firmantes tienen un certificado válido",
+    "notMet": "Un firmante está por debajo del nivel mínimo",
+    "notApplicable": "La firma de testigo no se exige en este contrato",
+    "pending": "Verificación del certificado pendiente",
+    "badgeNotMet": "No cumplido",
+    "badgeNotApplicable": "No aplicable",
+    "attestationLabel": "Lista de verificación de la revisión",
+    "help": "Marque cada elemento para confirmar la revisión.",
+    "error": "Faltan elementos por marcar. Márquelos todos para aprobar.",
+    "boxOne": "Leí el texto completo del modelo",
+    "boxTwo": "Las variables coinciden con los datos del contrato",
+    "boxThree": "Se revisaron las cláusulas de firma",
+    "longText": "Este requisito tiene un texto largo que se ajusta a más de una línea, para que la persona lea el resultado completo y nada se corte en el borde del contenedor",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "statesCaption": "Las cuatro filas: cumplido, no cumplido con su insignia, no aplicable con su insignia, y pendiente con el icono de reloj y sin insignia.",
+    "noSubtitleCaption": "La misma lista sin subtítulo.",
+    "emptyCaption": "La lista vacía: el título, el subtítulo y la frase corta.",
+    "attestationDefaultCaption": "La atestación en reposo: casillas marcadas y una sin marcar, sin error y sin texto de ayuda.",
+    "attestationRequiredCaption": "Con la marca de obligatorio y el texto de ayuda.",
+    "attestationErrorCaption": "Con error en el grupo: la frase de error ocupa el lugar de la ayuda, y cada casilla muestra el borde de error.",
+    "exampleOneCaption": "Ejemplo 1: el predeterminado, la lista informativa y la atestación.",
+    "exampleTwoCaption": "Ejemplo 2: una lista con una fila no cumplida y su insignia.",
+    "exampleThreeCaption": "Ejemplo 3: la atestación con el error en el grupo.",
+    "longCaption": "Los textos largos se ajustan junto a la insignia, que queda en una línea; el icono queda arriba.",
+    "longAttestationCaption": "Un título largo y textos largos en las casillas se ajustan; la casilla queda arriba y el asterisco queda con el título.",
+    "manyCaption": "Siete elementos, el límite de un grupo: orden fijo, sin desplazamiento y sin contador.",
+    "narrowCaption": "En 288 px, el ancho útil de una ventana de 320 px: los dos roles se reorganizan y nada sale del contenedor."
   }
 }

@@ -1,0 +1,122 @@
+/**
+ * Internal style of `nph-validation-checklist`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property
+ * of its own: it has no token layer (DSA-176). It draws no card and no outline; the pieces in
+ * the rows and the slot bring their own tokens.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `100%`,
+ * `none`, `nowrap`).
+ */
+:host {
+  display: block;
+  /* The width is the one of the container; 660 and 420 px are drawing measures only (DP-VC4). */
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--nph-color-foreground);
+}
+:host([kind='attestation']) {
+  /* The attestation is the field the page writes; the block only gives it the width of the container. */
+  min-inline-size: 0;
+}
+/* Title, subtitle and list, stacked, aligned to the start, with no card. */
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--nph-space-stack);
+  min-inline-size: 0;
+}
+/* Title and subtitle are one unit: they sit `space/stack-tight` apart. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+  min-inline-size: 0;
+}
+.title {
+  margin: 0;
+  font-family: var(--nph-text-heading-sm-font-family);
+  font-size: var(--nph-text-heading-sm-font-size);
+  font-weight: var(--nph-text-heading-sm-font-weight);
+  line-height: var(--nph-text-heading-sm-line-height);
+  letter-spacing: var(--nph-text-heading-sm-letter-spacing);
+  color: var(--nph-color-foreground);
+  overflow-wrap: anywhere;
+}
+.subtitle {
+  margin: 0;
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+  color: var(--nph-color-muted-foreground);
+  overflow-wrap: anywhere;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/*
+ * A row: icon, result text and, only where action is needed, the badge, in this order. When the text
+ * wraps, the icon sits at the top, centered on the first line (DP-VC3); the badge stays on one line.
+ */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nph-space-inline);
+  min-inline-size: 0;
+}
+.row__icon,
+.row__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  /* The height of the first line of the text, so both sit centered on it. */
+  block-size: var(--nph-text-body-md-line-height);
+}
+.row__icon {
+  color: var(--nph-color-foreground);
+}
+.row__badge {
+  white-space: nowrap;
+}
+/* The result text wraps and is never cut. */
+.row__text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  color: var(--nph-color-foreground);
+  overflow-wrap: anywhere;
+}
+/* The empty list keeps the title and the subtitle and says there is nothing to show. */
+.empty {
+  margin: 0;
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+  color: var(--nph-color-muted-foreground);
+  overflow-wrap: anywhere;
+}
+/*
+ * The field of the attestation takes the width of the container: `inline-size: auto` overrides the
+ * width a piece gives its own host, such as the `layout/field-width` of nph-field (fichas/nph-field.md,
+ * D6). A rule of the author on the field still wins over it.
+ */
+::slotted(*) {
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

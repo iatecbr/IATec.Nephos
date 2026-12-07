@@ -744,7 +744,12 @@
     "blocs-nph-document-upload-validation--layout": "Disposição",
     "blocs-nph-document-upload-validation--states": "Estados",
     "blocs-nph-document-upload-validation--required-examples": "Exemplos obrigatórios",
-    "blocs-nph-document-upload-validation--limits": "Limites"
+    "blocs-nph-document-upload-validation--limits": "Limites",
+    "blocs-nph-validation-checklist-validation": "Validação",
+    "blocs-nph-validation-checklist-validation--status-list": "Lista de status",
+    "blocs-nph-validation-checklist-validation--attestation": "Atestado",
+    "blocs-nph-validation-checklist-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-validation-checklist-validation--limits": "Limites"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9169,7 +9174,11 @@
       "blocs-nph-document-upload-validation--layout": "O bloco dentro da Seção de formulário: Nome e Tipo lado a lado quando o bloco tem 668 px ou mais, e empilhados abaixo disso, onde a zona também usa o formato padrão. Modos claro e escuro.",
       "blocs-nph-document-upload-validation--states": "A zona em repouso (hover, foco e arrastar vêm da zona: passe o mouse, pressione Tab e arraste um arquivo), os cinco estados de um item, um erro sob Nome e Tipo e o bloco inteiro desabilitado.",
       "blocs-nph-document-upload-validation--required-examples": "Os três exemplos obrigatórios: um documento enviado, o limite de arquivos atingido e um erro de tipo na zona.",
-      "blocs-nph-document-upload-validation--limits": "Uma lista vazia, muitos itens, um nome de arquivo longo que é cortado em uma linha, a largura de 320 px com o tamanho grande e um item sendo enviado."
+      "blocs-nph-document-upload-validation--limits": "Uma lista vazia, muitos itens, um nome de arquivo longo que é cortado em uma linha, a largura de 320 px com o tamanho grande e um item sendo enviado.",
+      "blocs-nph-validation-checklist-validation--status-list": "A lista informativa com as quatro linhas, atendido, não atendido, não aplicável e pendente, com o selo só onde há ação a tomar; com e sem subtítulo; e a lista vazia com a sua frase. Modo claro e escuro.",
+      "blocs-nph-validation-checklist-validation--attestation": "O atestado por nph-field e nph-checkbox: padrão, com a marca de obrigatório e o texto de apoio, e com erro no grupo, com a frase de erro no lugar do apoio e a borda de cada caixa na cor de erro. Aperte Tab para percorrer as caixas.",
+      "blocs-nph-validation-checklist-validation--required-examples": "Os três exemplos obrigatórios: o padrão, com a lista informativa e o atestado; uma lista com uma linha não atendida e o seu selo; e o atestado com o erro no grupo.",
+      "blocs-nph-validation-checklist-validation--limits": "Textos longos que quebram nos dois papéis sem corte, sete itens em uma lista e os 288 px úteis de uma janela de 320 px, em que os dois papéis se reorganizam."
     }
   },
   "multiComboboxDocs": {
@@ -19017,5 +19026,40 @@
     "longNameCaption": "Um nome de arquivo longo é cortado com reticências em uma linha; o nome inteiro fica no nome acessível.",
     "narrowCaption": "Em 320 px, com o tamanho grande: a zona usa o formato padrão e os campos ocupam a largura interna.",
     "loadingCaption": "Um item sendo enviado: o spinner e a porcentagem em texto, sem barra."
+  },
+  "validationChecklistValidation": {
+    "heading": "Nível de assinatura",
+    "subtitle": "Contrato de prestação de serviços - Fornecedor X",
+    "emptyText": "Sem itens para mostrar.",
+    "metOne": "Ninguém assina abaixo do nível mínimo",
+    "metTwo": "A ordem de assinatura segue o fluxo aprovado",
+    "metThree": "Todos os signatários têm certificado válido",
+    "notMet": "Um signatário está abaixo do nível mínimo",
+    "notApplicable": "A assinatura de testemunha não é exigida neste contrato",
+    "pending": "Verificação do certificado pendente",
+    "badgeNotMet": "Não atendido",
+    "badgeNotApplicable": "Não aplicável",
+    "attestationLabel": "Checklist da revisão",
+    "help": "Marque cada item para confirmar a revisão.",
+    "error": "Falta marcar itens. Marque todos para aprovar.",
+    "boxOne": "Li o texto completo do modelo",
+    "boxTwo": "As variáveis conferem com os dados do contrato",
+    "boxThree": "As cláusulas de assinatura foram revisadas",
+    "longText": "Este requisito tem um texto longo que quebra em mais de uma linha, para que a pessoa leia o resultado inteiro e nada seja cortado na borda do contêiner",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "statesCaption": "As quatro linhas: atendido, não atendido com o selo, não aplicável com o selo, e pendente com o ícone de relógio e sem selo.",
+    "noSubtitleCaption": "A mesma lista sem subtítulo.",
+    "emptyCaption": "A lista vazia: o título, o subtítulo e a frase curta.",
+    "attestationDefaultCaption": "O atestado em repouso: caixas marcadas e uma desmarcada, sem erro e sem texto de apoio.",
+    "attestationRequiredCaption": "Com a marca de obrigatório e o texto de apoio.",
+    "attestationErrorCaption": "Com erro no grupo: a frase de erro ocupa o lugar do apoio, e cada caixa mostra a borda de erro.",
+    "exampleOneCaption": "Exemplo 1: o padrão, a lista informativa e o atestado.",
+    "exampleTwoCaption": "Exemplo 2: uma lista com uma linha não atendida e o seu selo.",
+    "exampleThreeCaption": "Exemplo 3: o atestado com o erro no grupo.",
+    "longCaption": "Textos longos quebram ao lado do selo, que fica em uma linha; o ícone fica no topo.",
+    "longAttestationCaption": "Um título longo e textos longos nas caixas quebram; a caixa fica no topo e o asterisco fica com o título.",
+    "manyCaption": "Sete itens, o limite de um grupo: a ordem fixa, sem rolagem e sem contador.",
+    "narrowCaption": "Em 288 px, a largura útil de uma janela de 320 px: os dois papéis se reorganizam e nada sai do contêiner."
   }
 }

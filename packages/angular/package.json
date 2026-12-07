@@ -91,7 +91,8 @@
     "./nph-tooltip": "./nph-tooltip/nph-tooltip.directive.ts",
     "./nph-tree": "./nph-tree/nph-tree.directive.ts",
     "./nph-tree-select": "./nph-tree-select/nph-tree-select.directive.ts",
-    "./nph-tree-table": "./nph-tree-table/nph-tree-table.directive.ts"
+    "./nph-tree-table": "./nph-tree-table/nph-tree-table.directive.ts",
+    "./nph-validation-checklist": "./blocs/nph-validation-checklist/nph-validation-checklist.directive.ts"
   },
   "publishConfig": {
     "registry": "https://sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community/npm/registry/",
