@@ -80,7 +80,8 @@
     "complements_block": [
       "app-launcher",
       "footer-action-bar",
-      "summary-row-with-action"
+      "summary-row-with-action",
+      "edit-panel"
     ],
     "appears_in": []
   },

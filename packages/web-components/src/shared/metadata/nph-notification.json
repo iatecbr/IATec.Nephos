@@ -334,7 +334,8 @@
     "complements_block": [
       "empty-and-loading-states",
       "app-launcher",
-      "footer-action-bar"
+      "footer-action-bar",
+      "edit-panel"
     ],
     "appears_in": []
   },

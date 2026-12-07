@@ -28,6 +28,7 @@ import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
 import { NphDocumentUpload } from '../blocs/nph-document-upload/nph-document-upload.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
+import { NphEditPanel } from '../blocs/nph-edit-panel/nph-edit-panel.js';
 import { NphEmpty } from '../elements/nph-empty/nph-empty.js';
 import { NphEmptyAndLoadingStates } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js';
 import { NphField } from '../elements/nph-field/nph-field.js';
@@ -272,6 +273,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['for' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'open' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'items' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'header' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'size' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'align' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, 'label' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>],
     events: [{ prop: 'onNphItemSelect' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, name: 'nph-item-select' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDropdownMenu>, name: 'input' }],
+  },
+  {
+    tag: 'nph-edit-panel',
+    Component: NphEditPanel,
+    inputs: ['open' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'state' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'size' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'heading' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'description' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'dirty' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'back' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'backLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'badgeText' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'headerSeparator' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'closeLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'cancelLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'saveLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'tertiaryLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'tertiaryDanger' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'loadingLabel' as const satisfies keyof ComponentProps<typeof NphEditPanel>, 'errorText' as const satisfies keyof ComponentProps<typeof NphEditPanel>],
+    events: [{ prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'nph-close' }, { prop: 'onNphSave' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'nph-save' }, { prop: 'onNphBack' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'nph-back' }, { prop: 'onNphTertiary' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'nph-tertiary' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphEditPanel>, name: 'input' }],
   },
   {
     tag: 'nph-empty',

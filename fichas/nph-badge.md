@@ -111,7 +111,7 @@ relations:
   combines_with: [nph-icon]
   parents: ["list or table row", "item header"]
   children: [nph-icon]
-  complements_block: [page-header, collapsible-option-group]
+  complements_block: [page-header, collapsible-option-group, edit-panel]
   appears_in: []
 anti_patterns:
   - "Using it as a button."
@@ -208,7 +208,7 @@ words, so the person recognizes the item without reading the detail.
 
 **What is the child:** `nph-icon`, through the `icon` property. The badge has no slot.
 
-**Which block this piece complements:** `page-header`, for the status of the item header (optional), and `collapsible-option-group`, for the badge that says the options are optional.
+**Which block this piece complements:** `page-header`, for the status of the item header (optional), and `collapsible-option-group`, for the badge that says the options are optional, and `edit-panel`, for the warning badge that says the situation of the record beside the title (optional).
 
 **Appears in layouts:** none.
 

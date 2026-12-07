@@ -29,6 +29,7 @@ import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.direc
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
 import { NphDocumentUploadDirective } from '../blocs/nph-document-upload/nph-document-upload.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
+import { NphEditPanelDirective } from '../blocs/nph-edit-panel/nph-edit-panel.directive';
 import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
 import { NphEmptyAndLoadingStatesDirective } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
 import { NphFieldDirective } from '../nph-field/nph-field.directive';
@@ -285,6 +286,14 @@ class NphDocumentUploadHost {
   template: `<nph-dropdown-menu [for]="undefined" [open]="undefined" [items]="undefined" [header]="undefined" [size]="undefined" [align]="undefined" [label]="undefined" (nphItemSelect)="record($event)" />`,
 })
 class NphDropdownMenuHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphEditPanelDirective],
+  template: `<nph-edit-panel [open]="undefined" [state]="undefined" [size]="undefined" [heading]="undefined" [description]="undefined" [dirty]="undefined" [back]="undefined" [backLabel]="undefined" [badgeText]="undefined" [headerSeparator]="undefined" [closeLabel]="undefined" [cancelLabel]="undefined" [saveLabel]="undefined" [tertiaryLabel]="undefined" [tertiaryDanger]="undefined" [loadingLabel]="undefined" [errorText]="undefined" (nphClose)="record($event)" (nphSave)="record($event)" (nphBack)="record($event)" (nphTertiary)="record($event)" />`,
+})
+class NphEditPanelHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -770,6 +779,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-dialog', NphDialogHost, NphDialogDirective],
   ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadDirective],
   ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
+  ['nph-edit-panel', NphEditPanelHost, NphEditPanelDirective],
   ['nph-empty', NphEmptyHost, NphEmptyDirective],
   ['nph-empty-and-loading-states', NphEmptyAndLoadingStatesHost, NphEmptyAndLoadingStatesDirective],
   ['nph-field', NphFieldHost, NphFieldDirective],
