@@ -392,7 +392,8 @@
       "summary-row-with-action",
       "document-upload",
       "edit-panel",
-      "ai-panel"
+      "ai-panel",
+      "draggable-item-palette"
     ],
     "appears_in": []
   },

@@ -226,6 +226,8 @@ dictionaryDefinitions:
       - Alves
       - Barbosa
       - Blazor
+      # The Brazilian company registry number, a field type of the Draggable item palette (DSA-173).
+      - CNPJ
       - Centro
       - DTCG
       - Duarte
