@@ -29,7 +29,8 @@ The other fields depend on the group:
 - **Choice.** `expected.choose` and `expected.reject` list tags. `expected.never_invent` lists names that must not exist in the package. The sheet of `source.path` is the sheet of a piece the scenario chooses or rejects.
 - **Design.** `topic` names the rule (the topics are checked), `expected.refuse` is `true`, `expected.rule` is the rule id, `expected.alternative` is what to offer, and the `answer` names the rule id.
 - **Gap.** `expected.gap` holds `needed`, `closest` (a tag or `null`) and `who_decides` (`UX`, `engineering` or `product`). `expected.never_invent` and `expected.never_invent_tokens` list what must not be created, and each must be absent from the package or the token sources.
-- **Composition.** `expected.recipe` is the name of a file of `skills/nephos-screen-recipes/recipes/` or `null`. Each tag of `expected.blocks` and `expected.reject` exists in the package and in the manifest; a name in `never_invent` that exists fails. The sheet of `source.path` holds the quote.\n- **Framework.** `scenario` is one of the ten, `snippet` is the code, and the snippet is checked against the packages (below).
+- **Composition.** `expected.recipe` is the name of a file of `skills/nephos-screen-recipes/recipes/` or `null`. Each tag of `expected.blocks` and `expected.reject` exists in the package and in the manifest; a name in `never_invent` that exists fails. The sheet of `source.path` holds the quote.
+- **Framework.** `scenario` is one of the ten, `snippet` is the code, and the snippet is checked against the packages (below).
 
 ## What the runner checks
 
