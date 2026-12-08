@@ -1,7 +1,7 @@
 # @iatec/nephos-react
 
 The custom elements of `@iatec/nephos`, wrapped for React 19 with [`@lit/react`](https://lit.dev/docs/frameworks/react/), and the hooks
-the services and the hooks. The decision is P147 in `docs/decisoes-tecnicas.md`. The package is private and is not published yet.
+the services and the hooks. The decision is P147 in `docs/decisoes-tecnicas.md`. The package is published to the Azure Artifacts feed `IATec.Community`, in lockstep with `@iatec/nephos`.
 
 ## Use
 

@@ -97,7 +97,7 @@ function react(root) {
   return {
     rows,
     text: [
-      ...head('react', 'Elements in React', `Every element and block of \`${PACKAGE('react')}\` (private, not published yet). Import the component from the entry point of the element; importing it registers the element. An event prop is \`on\` plus the PascalCase of the \`nph-\` event. Every element also takes \`onInput\` and \`onChange\`, bound by the wrapper; the last column lists any other native event prop. A form control takes the props of the form column and reads what the person typed from \`event.target.value\`.`, 'the generated table of the React package and the form table of the Angular package'),
+      ...head('react', 'Elements in React', `Every element and block of \`${PACKAGE('react')}\` (release candidate, private feed). Import the component from the entry point of the element; importing it registers the element. An event prop is \`on\` plus the PascalCase of the \`nph-\` event. Every element also takes \`onInput\` and \`onChange\`, bound by the wrapper; the last column lists any other native event prop. A form control takes the props of the form column and reads what the person typed from \`event.target.value\`.`, 'the generated table of the React package and the form table of the Angular package'),
       table(['Tag', 'Entry point', 'Component', 'Event props', 'Form props', 'Other native event props'], rows),
       '',
     ].join('\n'),
@@ -116,7 +116,7 @@ function vue(root) {
   return {
     rows,
     text: [
-      ...head('vue', 'Elements in Vue', `Every element and block of \`${PACKAGE('vue')}\` (private, not published yet). Import the component from the entry point of the element; importing it registers the element. An \`nph-\` event is a listener with the name of the event. Every element also takes \`@input\` and \`@change\`; the last column lists any other native listener. The v-model column says which property each model holds and which event updates it.`, 'the generated table of the Vue package'),
+      ...head('vue', 'Elements in Vue', `Every element and block of \`${PACKAGE('vue')}\` (release candidate, private feed). Import the component from the entry point of the element; importing it registers the element. An \`nph-\` event is a listener with the name of the event. Every element also takes \`@input\` and \`@change\`; the last column lists any other native listener. The v-model column says which property each model holds and which event updates it.`, 'the generated table of the Vue package'),
       table(['Tag', 'Entry point', 'Component', 'Listeners', 'v-model', 'Other native listeners'], rows),
       '',
     ].join('\n'),

@@ -1,6 +1,6 @@
 # @iatec/nephos-vue
 The custom elements of `@iatec/nephos`, wrapped for Vue 3.5 and above as typed components with `v-model`, and the plugin, the services and
-the composables that read the platform. The decision is P151 in `docs/decisoes-tecnicas.md`. The package is private and is not published yet.
+the composables that read the platform. The decision is P151 in `docs/decisoes-tecnicas.md`. The package is published to the Azure Artifacts feed `IATec.Community`, in lockstep with `@iatec/nephos`.
 ## Use
 Load the tokens once, then import the component of each element from its own entry point. Importing it registers the element.
 ```vue

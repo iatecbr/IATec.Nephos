@@ -106,6 +106,7 @@ P62.4 subsection for the detail).
 | **P148** | `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87) | 03/12/2026 | Low. It only adds API: no look, token, variant or state changes. Renaming the event or changing its detail after a consumer listens to it requires changing the consumer | Brought by `DSA-142`. Reviewed in the pull request that brings it |
 | **P149** | `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68) | 03/12/2026 | Medium. Every consumer of the button writes its text; the property stays for one release candidate so a consumer moves at its own pace, and removing it later breaks the consumer that did not move | Brought by `DSA-166`. Reviewed in the pull request that brings it |
 | **P151** | The Vue package `@iatec/nephos-vue`: wrappers made by a runtime of the package, `v-model` from a table of its own, the plugin and the composables of the platform (extends P144, P146, P147 and P150) | 07/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the table of `v-model` or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-179`. Reviewed in the pull request that brings it |
+| **P153** | The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146) | 08/12/2026 | Medium. The names and the exact peer are what a consumer writes in a lockfile; a version in the feed can never be replaced, so the first `rc` of each package fixes its content for good | Brought by `DSA-196`. Reviewed in the pull request that brings it; the merge is the approval |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -11571,6 +11572,37 @@ repository takes `skills/<name>/` from a clone or a checkout of the repository, 
 copies the folder into the skills directory of its agent; nothing is installed and no script writes outside the repository. No package, artifact or installer
 is created for the skills. The text of `docs/consuming.md` that says this is DSA-191. Open item: a consumer that cannot clone the repository has no way to
 get the skills; a separate artifact of the pipeline would be a new decision.
+## P153 — The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146)
+
+**Technical conflict.** P147 item 14 and P151 item 14 keep `@iatec/nephos-react` and `@iatec/nephos-vue` `private: true`, outside the lockstep and outside the pack of the
+pipeline, while `docs/consuming.md` tells a React or Vue application to use the tag directly because the package is "not published yet". The two packages are complete
+(generated wrappers, tests in a real browser, proof apps), and an application that wants the typed wrappers cannot install them. P146 already publishes the Angular package
+from the same feed with the same version, so the three framework packages differ only in a flag.
+
+**Decision.**
+1. **Published, same feed, same tag.** `@iatec/nephos-react` and `@iatec/nephos-vue` lose `private: true` and get the `publishConfig` of the Angular package (the
+   `IATec.Community` registry and the tag `rc`). The pipeline publishes them with the same dist-tag rule as the other two: `-rc.N` goes to `rc`, a stable version to
+   `latest`, any other prerelease is refused.
+2. **Lockstep of four.** The four packages have one version, and each framework package has an exact peer on `@iatec/nephos`. `scripts/version-lockstep.mjs` takes a
+   list of followers (`packages/angular`, `packages/react`, `packages/vue`); `npm run version:rc` moves all of them, and `npm run version:check` and the Test stage fail
+   when one differs, in its `package.json` or in `package-lock.json`.
+3. **What is packed.** React and Vue are packed from their own workspace folder: `files` is `dist`, and `prepack` and `postpack` copy the `LICENSE` of the root in and
+   out. Each has `pack:check` (publint and attw, as the Angular package) and the Build stage runs `generate:check`, the build and `pack:check` of both. The Build stage
+   packs four tarballs and fails if there are not exactly four; the Publish stage resolves them by name, checks the lockstep of each, checks that no version exists
+   in the feed before it publishes any, and publishes `@iatec/nephos` first.
+4. **No new tool.** The monorepo keeps npm workspaces (P144). Lerna, Nx, Turborepo and changesets were considered and not adopted: the four packages move in lockstep
+   by a rule that the 140-line script and the pipeline already prove, there is one build graph that `npm run` orders, and each of those tools would add a
+   configuration and a dependency to solve problems the repository does not have (independent versions, a build cache, a changelog per package). The decision is
+   reopened if the packages stop sharing a version or if the build time of the pipeline becomes a problem.
+5. **The text that said "private".** `docs/consuming.md` (and its translations), the READMEs of the two packages, the skills `nephos-react` and `nephos-vue` and the
+   generator of their references, `docs/release.md` and `AGENTS.md` say the packages are release candidates in the private feed, as they already say for Angular.
+   Public publishing stays out of scope (P19, P75).
+
+**Out of scope.** Publishing outside the private feed; a changelog per package; separate versions for the framework packages; the proof apps, which stay private.
+
+**Status.** Brought by `DSA-196` on 08/12/2026. Reviewed in the pull request that brings it; the merge is the approval. The first publication of each package is checked in the
+feed after the tag (`npm view <package> dist-tags`), as `docs/release.md` says; until that check has evidence, the item stays open.
+
 ---
 ## How to change one of these decisions
 

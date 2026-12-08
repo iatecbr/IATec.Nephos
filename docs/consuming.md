@@ -15,10 +15,11 @@ which exists in English only.
 
 ## What the package is
 
-Custom elements, written in Lit, with the `nph-` prefix. React, Vue and Blazor
-use the element directly. Angular has its own package, `@iatec/nephos-angular`,
-which adapts the elements to Angular (typed inputs and outputs, forms, routes,
-toasts and dialogs) and has no markup or CSS of its own; see [Angular](#angular).
+Custom elements, written in Lit, with the `nph-` prefix. Blazor uses the element
+directly. Angular, React and Vue have their own packages, `@iatec/nephos-angular`,
+`@iatec/nephos-react` and `@iatec/nephos-vue`, which adapt the elements to the
+framework (typed props, events, forms, routes, toasts and dialogs) and have no
+markup or CSS of their own; see [Angular](#angular), [React](#react) and [Vue 3](#vue-3).
 The package ships the JavaScript of each component, TypeScript declarations, a
 Custom Elements Manifest (`custom-elements.json`), the token stylesheet and the
 native scrollbar stylesheet.
@@ -39,7 +40,8 @@ its sheet, `fichas/<name>.md`.
 
 The package and its peers come from two registries, and each needs a token:
 
-- `@iatec/nephos` and `@iatec/nephos-angular` are in the Azure DevOps Artifacts
+- `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` and
+  `@iatec/nephos-vue` are in the Azure DevOps Artifacts
   feed `IATec.Community`. Ask the team for access to the feed.
 - `@fortawesome/pro-*` is **Font Awesome Pro**. **Every consumer, and every CI
   that installs the package, needs a Font Awesome Pro npm token.** The license
@@ -316,7 +318,8 @@ point and its own component: props are typed from the element, an `nph-` event i
 (`nph-input` and `nph-select` bind `value`, `nph-checkbox` and `nph-switch` bind `checked`, the radios of one `name` share one model). The plugin
 `createNephos` and the composables `useNphCompact()`, `useNphToast()` and `useNphDialog()` come from the primary entry point, and `<NphOverlayHost />` renders
 the content of the dialogs. The wrappers render the element for you, so do not set `isCustomElement`: a tag the compiler leaves alone gets neither types
-nor `v-model`. The package is private and is not published yet; until it is, use the tag as below.
+nor `v-model`. The package is published to the same feed, under the same `rc` tag and in lockstep with `@iatec/nephos` (the same version and an
+exact peer dependency). Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-vue@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
 
 ```vue
 <script setup lang="ts">
@@ -372,7 +375,8 @@ import '@iatec/nephos/nph-togglebutton';
 **Typed wrappers (`@iatec/nephos-react`).** The repository has a React package, `packages/react` (P147), that wraps each element with
 `@lit/react`: props are typed from the component, and an `nph-` event is a prop (`nph-tab-change` is `onNphTabChange`). Each element has its
 own entry point, a native event such as `input` or `change` is a prop too (`onInput`, `onChange`), and the hooks `useNphCompact()` and `useNphAtLeast('md')` read the viewport.
-The package is private and is not published yet; until it is, use the tag as below.
+The package is published to the same feed, under the same `rc` tag and in lockstep with `@iatec/nephos` (the same version and an exact peer dependency).
+Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-react@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
 
 ```tsx
 import { NphTabs } from '@iatec/nephos-react/nph-tabs';

@@ -22,12 +22,13 @@
 # `pack:check`, `prepublishOnly` and `publishConfig`. Do not merge it before
 # that PR.
 #
-# Two packages are published in lockstep (P144 item 7, P146, DSA-160):
-# `@iatec/nephos` (`packages/web-components`) and `@iatec/nephos-angular`
-# (the output folder of `ng-packagr`, `packages/angular/dist/nephos-angular`).
-# Both have the same version, and the Angular package has an exact peer on
-# `@iatec/nephos`. The private proof application `apps/angular-poc` is never
-# packed or published.
+# Four packages are published in lockstep (P144 item 7, P146, DSA-160, P153):
+# `@iatec/nephos` (`packages/web-components`), `@iatec/nephos-angular`
+# (the output folder of `ng-packagr`, `packages/angular/dist/nephos-angular`),
+# `@iatec/nephos-react` (`packages/react`) and `@iatec/nephos-vue`
+# (`packages/vue`). All have the same version, and each framework package has
+# an exact peer on `@iatec/nephos`. The private proof applications
+# (`apps/*-poc`) are never packed or published.
 #
 # Secrets: this file holds only references to pipeline variables. Real values
 # live in the variable group `nuget-credentials`, which also holds the secret
@@ -71,6 +72,10 @@ variables:
     value: '@iatec/nephos'
   - name: angularPackageName
     value: '@iatec/nephos-angular'
+  - name: reactPackageName
+    value: '@iatec/nephos-react'
+  - name: vuePackageName
+    value: '@iatec/nephos-vue'
   # dist-tag used for `-rc.N` versions. A prerelease never goes to `latest`.
   - name: prereleaseTag
     value: 'rc'
@@ -157,19 +162,20 @@ stages:
               npm run pack:check -w @iatec/nephos-angular
             displayName: Build the Angular package and check it
             workingDirectory: $(Build.SourcesDirectory)
-          # The React wrappers (P147) follow the same rule as the directives above: the same manifest and the same source of the
-          # components, so a component that arrives with no `npm run generate:wrappers` fails here, in the build, and not only in the tests.
+          # The React (P147) and Vue (P151) wrappers follow the same rule as the directives above: the same manifest and the same
+          # source of the components (and, for Vue, the v-model table of the package), so a component that arrives with no
+          # `npm run generate:wrappers` fails here, in the build, and not only in the tests. `build:react` and `build:vue` write the
+          # `dist` that Pack ships (the packages are packed from their own folder, which has `files: dist`), and `pack:check` runs
+          # publint and attw on the tarball, as for the other two packages (P153). Their tests run in the Test stage, which has Chromium.
           - bash: |
               set -euo pipefail
               npm run generate:check -w @iatec/nephos-react
-            displayName: Check the React wrappers
-            workingDirectory: $(Build.SourcesDirectory)
-          # The Vue wrappers (P151) follow the same rule: the same manifest and the same source of the components, and the v-model table of
-          # the package, so a component that arrives with no `npm run generate:wrappers` fails here, in the build.
-          - bash: |
-              set -euo pipefail
+              npm run build:react
+              npm run pack:check -w @iatec/nephos-react
               npm run generate:check -w @iatec/nephos-vue
-            displayName: Check the Vue wrappers
+              npm run build:vue
+              npm run pack:check -w @iatec/nephos-vue
+            displayName: Build the React and Vue packages and check them
             workingDirectory: $(Build.SourcesDirectory)
 
           # Version guard. On a tag build the tag must be `v<package.json version>`,
@@ -178,7 +184,7 @@ stages:
           # It also fails early on a prerelease id this pipeline does not publish.
           - bash: |
               set -euo pipefail
-              # The Angular package has the same version, and its peer on @iatec/nephos is that exact version.
+              # The Angular, React and Vue packages have the same version, and their peer on @iatec/nephos is that exact version.
               npm run version:check
               VERSION="$(node -p "require('./packages/web-components/package.json').version")"
               echo "package.json version: ${VERSION}"
@@ -206,14 +212,17 @@ stages:
           # README files and LICENSE into it. `@iatec/nephos-angular` is packed from the
           # output folder of `ng-packagr`, never from `packages/angular`: the folder of the
           # source has `exports` that point to TypeScript, and its README and LICENSE are
-          # copied into the output folder by the build. The proof application is not packed.
+          # copied into the output folder by the build. `@iatec/nephos-react` and `@iatec/nephos-vue` are packed
+          # from their workspaces: `files` is `dist` and their prepack copies the LICENSE. The proof applications are not packed.
           - bash: |
               set -euo pipefail
               mkdir -p "$(Build.ArtifactStagingDirectory)"
               npm pack -w @iatec/nephos --pack-destination "$(Build.ArtifactStagingDirectory)"
               npm pack ./packages/angular/dist/nephos-angular --pack-destination "$(Build.ArtifactStagingDirectory)"
+              npm pack -w @iatec/nephos-react --pack-destination "$(Build.ArtifactStagingDirectory)"
+              npm pack -w @iatec/nephos-vue --pack-destination "$(Build.ArtifactStagingDirectory)"
               ls -l "$(Build.ArtifactStagingDirectory)"
-              test "$(ls "$(Build.ArtifactStagingDirectory)"/*.tgz | wc -l)" -eq 2
+              test "$(ls "$(Build.ArtifactStagingDirectory)"/*.tgz | wc -l)" -eq 4
             displayName: Pack tarballs
             workingDirectory: $(Build.SourcesDirectory)
 
@@ -394,7 +403,7 @@ stages:
               (cd packages/angular && npx --no-install ng version)
             displayName: Angular package (build, test, pack)
             workingDirectory: $(Build.SourcesDirectory)
-          # The React package (P147) is private and is not packed or published yet. Like the Angular
+          # The React package (P147) is packed and published by Build and Publish (P153). Like the Angular
           # one, it is generated from the manifest of build:lib and the source of the components, so the
           # step fails when the committed wrappers differ from the output, and it runs in a real browser.
           - bash: |
@@ -406,7 +415,7 @@ stages:
               npm run build -w @iatec/nephos-react-poc
             displayName: React package and proof app (build, test)
             workingDirectory: $(Build.SourcesDirectory)
-          # The Vue package (P151) is private and is not packed or published yet, as the React one. It is generated from the manifest of
+          # The Vue package (P151) is packed and published by Build and Publish (P153), as the React one. It is generated from the manifest of
           # build:lib, the source of the components and its v-model table, and it runs in a real browser. The proof app is type checked with its
           # templates (vue-tsc) before it is built.
           - bash: |
@@ -521,46 +530,53 @@ stages:
             inputs:
               workingFile: $(Build.SourcesDirectory)/.npmrc
 
-          # Resolve the two tarballs, their version and the dist-tag from the tarballs
+          # Resolve the four tarballs, their version and the dist-tag from the tarballs
           # themselves, refuse a prerelease on `latest`, and refuse an already published
-          # version (Azure Artifacts versions are immutable). Both versions are checked
-          # before either package is published, so a version that exists in the feed stops
+          # version (Azure Artifacts versions are immutable). All versions are checked
+          # before any package is published, so a version that exists in the feed stops
           # the job before anything is written.
           - bash: |
               set -euo pipefail
               export NPM_CONFIG_USERCONFIG="$(Build.SourcesDirectory)/.npmrc"
-              # Exactly two tarballs must be there: never publish a guess.
-              set -- "$(Pipeline.Workspace)/$(packArtifactName)"/*.tgz
-              if [ "$#" -ne 2 ] || [ ! -f "$1" ] || [ ! -f "$2" ]; then
-                echo "##vso[task.logissue type=error]Expected exactly two tarballs in the package artifact, found: $*"
+              # Exactly four tarballs must be there: never publish a guess.
+              TARBALLS=("$(Pipeline.Workspace)/$(packArtifactName)"/*.tgz)
+              if [ "${#TARBALLS[@]}" -ne 4 ] || [ ! -f "${TARBALLS[0]}" ]; then
+                echo "##vso[task.logissue type=error]Expected exactly four tarballs in the package artifact, found: ${TARBALLS[*]}"
                 exit 1
               fi
               field() { tar -xzOf "$1" package/package.json | node -p "$2"; }
               CORE=""
               ANGULAR=""
-              for TARBALL in "$1" "$2"; do
+              REACT=""
+              VUE=""
+              for TARBALL in "${TARBALLS[@]}"; do
                 NAME="$(field "${TARBALL}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).name")"
                 case "${NAME}" in
                   "$(packageName)") CORE="${TARBALL}" ;;
                   "$(angularPackageName)") ANGULAR="${TARBALL}" ;;
+                  "$(reactPackageName)") REACT="${TARBALL}" ;;
+                  "$(vuePackageName)") VUE="${TARBALL}" ;;
                   *)
-                    echo "##vso[task.logissue type=error]Tarball ${TARBALL} is '${NAME}', expected '$(packageName)' or '$(angularPackageName)'."
+                    echo "##vso[task.logissue type=error]Tarball ${TARBALL} is '${NAME}', expected one of '$(packageName)', '$(angularPackageName)', '$(reactPackageName)' or '$(vuePackageName)'."
                     exit 1 ;;
                 esac
               done
-              if [ -z "${CORE}" ] || [ -z "${ANGULAR}" ]; then
-                echo "##vso[task.logissue type=error]The artifact must hold one tarball of '$(packageName)' and one of '$(angularPackageName)'."
+              if [ -z "${CORE}" ] || [ -z "${ANGULAR}" ] || [ -z "${REACT}" ] || [ -z "${VUE}" ]; then
+                echo "##vso[task.logissue type=error]The artifact must hold one tarball of each of '$(packageName)', '$(angularPackageName)', '$(reactPackageName)' and '$(vuePackageName)'."
                 exit 1
               fi
-              echo "Tarballs: ${CORE} and ${ANGULAR}"
+              echo "Tarballs: ${CORE}, ${ANGULAR}, ${REACT} and ${VUE}"
 
               VERSION="$(field "${CORE}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
-              ANGULAR_VERSION="$(field "${ANGULAR}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
-              ANGULAR_PEER="$(field "${ANGULAR}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).peerDependencies['$(packageName)']")"
-              if [ "${ANGULAR_VERSION}" != "${VERSION}" ] || [ "${ANGULAR_PEER}" != "${VERSION}" ]; then
-                echo "##vso[task.logissue type=error]The packages are not in lockstep: $(packageName)@${VERSION}, $(angularPackageName)@${ANGULAR_VERSION} with the peer on $(packageName) at '${ANGULAR_PEER}'."
-                exit 1
-              fi
+              for FOLLOWER in "${ANGULAR}" "${REACT}" "${VUE}"; do
+                FOLLOWER_NAME="$(field "${FOLLOWER}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).name")"
+                FOLLOWER_VERSION="$(field "${FOLLOWER}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+                FOLLOWER_PEER="$(field "${FOLLOWER}" "JSON.parse(require('fs').readFileSync(0, 'utf8')).peerDependencies['$(packageName)']")"
+                if [ "${FOLLOWER_VERSION}" != "${VERSION}" ] || [ "${FOLLOWER_PEER}" != "${VERSION}" ]; then
+                  echo "##vso[task.logissue type=error]The packages are not in lockstep: $(packageName)@${VERSION}, ${FOLLOWER_NAME}@${FOLLOWER_VERSION} with the peer on $(packageName) at '${FOLLOWER_PEER}'."
+                  exit 1
+                fi
+              done
 
               case "${VERSION}" in
                 *-rc.*) TAG="$(prereleaseTag)" ;;
@@ -572,7 +588,7 @@ stages:
               echo "Version ${VERSION} -> dist-tag ${TAG}"
 
               # The @iatec registry comes from .npmrc (NPM_IATEC_HOST_COMMUNITY).
-              for PACKAGE in "$(packageName)" "$(angularPackageName)"; do
+              for PACKAGE in "$(packageName)" "$(angularPackageName)" "$(reactPackageName)" "$(vuePackageName)"; do
                 set +e
                 EXISTING="$(npm view "${PACKAGE}@${VERSION}" version 2>"$(Agent.TempDirectory)/view.err")"
                 STATUS=$?
@@ -590,6 +606,8 @@ stages:
 
               echo "##vso[task.setvariable variable=tarballCore]${CORE}"
               echo "##vso[task.setvariable variable=tarballAngular]${ANGULAR}"
+              echo "##vso[task.setvariable variable=tarballReact]${REACT}"
+              echo "##vso[task.setvariable variable=tarballVue]${VUE}"
               echo "##vso[task.setvariable variable=distTag]${TAG}"
             displayName: Resolve the tarballs and dist-tag, and check the version is new
             workingDirectory: $(Build.SourcesDirectory)
@@ -598,8 +616,8 @@ stages:
           # `prepublishOnly` hook (npm run test:package) must not run here; this job has
           # no dist/ and would fail. `--tag` overrides `publishConfig.tag`.
           #
-          # `@iatec/nephos` goes first: the Angular package has an exact peer on it. If
-          # the second publish fails, the first version stays in the feed (immutable), so
+          # `@iatec/nephos` goes first: the framework packages have an exact peer on it. If
+          # a later publish fails, the versions already published stay in the feed (immutable), so
           # the fix is the next rc.N, as for any failed release.
           - task: Npm@1
             displayName: Publish @iatec/nephos
@@ -616,6 +634,26 @@ stages:
             inputs:
               command: custom
               customCommand: publish "$(tarballAngular)" --ignore-scripts --tag "$(distTag)"
+              customRegistry: useNpmrc
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
+          - task: Npm@1
+            displayName: Publish @iatec/nephos-react
+            inputs:
+              command: custom
+              customCommand: publish "$(tarballReact)" --ignore-scripts --tag "$(distTag)"
+              customRegistry: useNpmrc
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
+          - task: Npm@1
+            displayName: Publish @iatec/nephos-vue
+            inputs:
+              command: custom
+              customCommand: publish "$(tarballVue)" --ignore-scripts --tag "$(distTag)"
               customRegistry: useNpmrc
               workingDir: $(Build.SourcesDirectory)
             env:
