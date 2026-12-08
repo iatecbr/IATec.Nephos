@@ -42,6 +42,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SpecError, readSpec } from './spec-lib.mjs';
 import { DESIGN_REFERENCES_DIR, DesignReferenceError, buildDesignReferences } from './skill-design-references.mjs';
+import { FRAMEWORK_REFERENCES, FRAMEWORK_SKILLS, buildFrameworkReferences, packageExports } from './skill-framework-references.mjs';
 import { TOKENS_DIR, TokenReferenceError, buildTokenReferences } from './skill-token-references.mjs';
 import { leaves } from './tokens-lib.mjs';
 
@@ -54,7 +55,7 @@ const MANIFEST = 'packages/web-components/dist/custom-elements.json';
 const TOKEN_SOURCES = ['core', 'theme', 'semantic'].map((n) => `packages/web-components/src/tokens/source/${n}.tokens.json`);
 const GENERATED_BY = 'scripts/generate-skill-references.mjs';
 /** The folders whose every file is generated: a file there that is not expected is stale. */
-const MANAGED_DIRS = [REFERENCES_DIR, DESIGN_REFERENCES_DIR];
+const MANAGED_DIRS = [REFERENCES_DIR, DESIGN_REFERENCES_DIR, ...Object.keys(FRAMEWORK_SKILLS).map(FRAMEWORK_REFERENCES)];
 
 /**
  * Child pieces that have no sheet of their own: each is documented through the sheet of its parent, which must cite it.
@@ -479,6 +480,41 @@ function handWritten(root, files) {
   return out.sort();
 }
 
+/**
+ * What a framework skill may cite: an import path that the package exports, and an event that its wrappers hold
+ * (`onNphTabChange` in React, `@nph-tab-change` in Vue, `(nphTabChange)` in Angular). Only a framework whose reference was built is checked.
+ */
+function frameworkTextProblems(root, file, text, frameworks, known) {
+  const problems = [];
+  for (const [, framework, sub] of text.matchAll(/@iatec\/nephos-(angular|react|vue)(?:\/([a-z0-9-]+))?(?![\w/-])/g)) {
+    const exportsList = packageExports(root, framework);
+    if (!exportsList) continue;
+    const key = sub ? `./${sub}` : '.';
+    const ok = exportsList.includes(key) || (sub && /^nph-/.test(sub) && exportsList.includes('./nph-*') && known.has(sub));
+    if (!ok) problems.push(`${file}: imports @iatec/nephos-${framework}${sub ? `/${sub}` : ''}, which the package does not export`);
+  }
+  const rows = (framework) => frameworks[framework]?.text ?? '';
+  const react = rows('react');
+  if (react) {
+    for (const name of new Set(text.match(/\bonNph[A-Za-z0-9]+/g) ?? [])) {
+      if (!react.includes(`\`${name}\``)) problems.push(`${file}: names the event prop ${name}, which no React wrapper holds`);
+    }
+  }
+  const vue = rows('vue');
+  if (vue) {
+    for (const name of new Set(text.match(/@nph-[a-z0-9-]+/g) ?? [])) {
+      if (!vue.includes(`\`${name}\``)) problems.push(`${file}: names the listener ${name}, which no Vue wrapper holds`);
+    }
+  }
+  const angular = rows('angular');
+  if (angular) {
+    for (const [, name] of new Set([...text.matchAll(/\((nph[A-Z][A-Za-z0-9]*)\)/g)].map((m) => [m[0], m[1]]))) {
+      if (!angular.includes(`\`${name}\``)) problems.push(`${file}: names the output ${name}, which no Angular directive holds`);
+    }
+  }
+  return problems;
+}
+
 /** The skills of this repository: `skills/nephos-*`. `skills/evaluation` is not a skill. */
 function skillNames(root) {
   const dir = join(root, 'skills');
@@ -517,7 +553,7 @@ const SECTION_CITATION = /§(\d+[a-z]?)/g;
  * `codes` the `A` codes of section 5 of `design.md`, `sectionIds` its section numbers and `entries` the generated
  * references of the sheets.
  */
-function skillTextProblems(root, files, { known, codes, sectionIds, entries }) {
+function skillTextProblems(root, files, { known, codes, sectionIds, entries, frameworks }) {
   const problems = [];
   const written = handWritten(root, files);
   for (const name of skillNames(root)) {
@@ -539,6 +575,11 @@ function skillTextProblems(root, files, { known, codes, sectionIds, entries }) {
       for (const e of entries) if (!targets.has(e.file)) problems.push(`${skill}: does not link to the reference of ${e.tag} (${e.file})`);
       for (const f of ['blocks.md', 'usage-evidence.md', 'index.md']) if (!targets.has(`${REFERENCES_DIR}/${f}`)) problems.push(`${skill}: does not link to ${REFERENCES_DIR}/${f}`);
     }
+    const framework = Object.keys(FRAMEWORK_SKILLS).find((f) => FRAMEWORK_SKILLS[f] === name);
+    if (framework && frameworks[framework]) {
+      const f = `${FRAMEWORK_REFERENCES(framework)}/elements.md`;
+      if (!targets.has(f)) problems.push(`${skill}: does not link to ${f}`);
+    }
     if (name === 'nephos-design-contract') {
       const own = [...files.keys()].filter((f) => f.startsWith(`${DESIGN_REFERENCES_DIR}/`) && !f.slice(DESIGN_REFERENCES_DIR.length + 1).includes('/'));
       for (const f of [...own, `${TOKENS_DIR}/index.md`]) if (!targets.has(f)) problems.push(`${skill}: does not link to ${f}`);
@@ -549,6 +590,7 @@ function skillTextProblems(root, files, { known, codes, sectionIds, entries }) {
     for (const word of new Set(text.match(TAG_WORD) ?? [])) {
       if (!known.has(word)) problems.push(`${file}: names ${word}, which is not a piece, an event or a custom property of the package`);
     }
+    problems.push(...frameworkTextProblems(root, file, text, frameworks, known));
     for (const code of new Set(text.match(A_CODE) ?? [])) {
       if (!codes.has(code)) problems.push(`${file}: cites the anti-pattern ${code}, which is not a row of section 5 of design.md`);
     }
@@ -610,6 +652,9 @@ export function build(root) {
   }
   for (const [file, text] of tokenReferences.files) files.set(file, text);
   problems.push(...tokenReferences.problems);
+  const frameworkReferences = buildFrameworkReferences(root);
+  for (const [file, text] of frameworkReferences.files) files.set(file, text);
+  problems.push(...frameworkReferences.problems);
   const groups = new Set([...ctx.tokens].map((t) => t.split('/')[0]));
   for (const [file, text] of files) {
     for (const t of missingTokens(text, ctx.tokens, groups)) problems.push(`${file}: names the token ${t}, which is not in the token sources`);
@@ -618,7 +663,7 @@ export function build(root) {
   for (const file of handWritten(root, files)) {
     for (const t of missingTokens(readFileSync(join(root, file), 'utf8'), ctx.tokens, groups)) problems.push(`${file}: names the token ${t}, which is not in the token sources`);
   }
-  problems.push(...skillTextProblems(root, files, { known, codes: designReferences.codes, sectionIds: designReferences.sections, entries }));
+  problems.push(...skillTextProblems(root, files, { known, codes: designReferences.codes, sectionIds: designReferences.sections, entries, frameworks: frameworkReferences.built }));
   return { files, problems, entries, tokens: ctx.tokens, groups };
 }
 

@@ -68,7 +68,7 @@ export class EvaluationError extends Error {}
 
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 const kebabToCamel = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-const pascal = (tag) => tag.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+export const pascal = (tag) => tag.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -144,7 +144,7 @@ function exportedNames(text) {
 }
 
 /** The entry points of the Angular package and the names each one exports. */
-function readAngular(root) {
+export function readAngular(root) {
   const pkgPath = join(root, 'packages/angular/package.json');
   if (!existsSync(pkgPath)) throw new EvaluationError('packages/angular/package.json does not exist');
   const exportsMap = JSON.parse(readFileSync(pkgPath, 'utf8')).exports ?? {};
@@ -392,7 +392,10 @@ function checkAngular(snippet, ctx) {
     else if (module.startsWith('@iatec/nephos')) checkCoreImport(module, problems, ctx);
   }
   if (!any) problems.push('the snippet imports nothing from @iatec/nephos-angular');
-  const ambient = new Set(['class', 'id', 'slot', 'title', 'hidden', 'role', 'lang', 'dir', 'tabindex', 'part', 'style', 'name', 'routerLink', 'routerLinkActive', 'ngModel', 'formControl', 'formControlName', 'formField']);
+  /* An attribute directive of the package puts its own input on any element: the name it answers to, by the class that is imported. */
+  const attributeInputs = { NphDialogClose: 'nphDialogClose', NphDialogFooter: 'nphDialogFooter', NphRouterLinks: 'nphRouterLinks' };
+  const imported = new Set(Object.entries(attributeInputs).filter(([cls]) => directives.has(cls)).map(([, input]) => input));
+  const ambient = new Set([...imported, 'class', 'id', 'slot', 'title', 'hidden', 'role', 'lang', 'dir', 'tabindex', 'part', 'style', 'name', 'routerLink', 'routerLinkActive', 'ngModel', 'formControl', 'formControlName', 'formField']);
   for (const tag of scanTags(snippet, /nph-[a-z][a-z0-9-]*/)) {
     const element = elements.get(tag.name);
     if (!element) {
