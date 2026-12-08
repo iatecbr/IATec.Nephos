@@ -246,7 +246,13 @@ tokens_semantic:
     claro: core/base/white
     escuro: core/slate/900
     use: "Page background and background of any area that is not a card. Also the active tab of the segmented nph-tabs and the counter inside its rail (tabs/item-background-active, tabs/counter-background-rail). Also the background of the nph-tree-table branch error row at rest and in focus (tree-table/row-background), as the table row. Also the background of the nph-rich-text-editor box (rich-text-editor/background)."
-    nao_use: "On a card, popover or sidebar."
+    nao_use: "On a card, popover or sidebar. Behind a floating menu and floating cards: there it is color/background-sunken."
+  color/background-sunken:
+    css: '--nph-color-background-sunken'
+    claro: core/surface/50
+    escuro: core/slate/950
+    use: "Page background behind a floating menu and floating cards: the Shell block, with the neutral nph-sidebar floating over it and the content in cards. It recedes in both themes: in light it sits below color/card (white); in dark core/slate/950 is the darkest step, below color/card."
+    nao_use: "Inside a card: there it is color/muted. Page with no floating menu and no floating card: there it is color/background. Under an nph-skeleton placed straight on it: in light color/skeleton has the same value and the skeleton does not show."
   color/foreground:
     css: '--nph-color-foreground'
     claro: core/base/black
@@ -298,7 +304,7 @@ tokens_semantic:
     claro: core/surface/50
     escuro: core/slate/700
     use: "Permanent background without emphasis: table header, disabled area. Also the background of the outline secondary nph-button and the rail of the segmented nph-tabs (tabs/list-background). Also the background of the pending nph-stepper step marker (stepper/marker-background), decorative: the number carries the status. Also the tonal section of the nph-card (card/section-background): it separates by background, with no border. Also the background of the disabled nph-rich-text-editor box (rich-text-editor/background-disabled). Also the symbol square of each app of the App launcher block, inside a floating panel, with an outline in color/border-subtle at border/width: in dark color/muted is the same as color/popover, and the outline keeps the square visible (DSA-163, M-PD16)."
-    nao_use: "Hover: there it is color/accent, including the ghost secondary nph-button (button/secondary-ghost-background-hover, DSA-60). The nph-skeleton shape: there it is color/skeleton (skeleton/background, DSA-94); in dark, color/muted is the same as color/popover and the shape would vanish on a floating panel."
+    nao_use: "Hover: there it is color/accent, including the ghost secondary nph-button (button/secondary-ghost-background-hover, DSA-60). The nph-skeleton shape: there it is color/skeleton (skeleton/background, DSA-94); in dark, color/muted is the same as color/popover and the shape would vanish on a floating panel. Page background: there it is color/background-sunken."
   color/skeleton:
     css: '--nph-color-skeleton'
     claro: core/surface/50
@@ -649,6 +655,7 @@ tokens_semantic:
     claro: core/surface/50
     escuro: core/slate/950
     use: "Sidebar background."
+    nao_use: "Page background: there it is color/background-sunken."
   sidebar/foreground:
     css: '--nph-sidebar-foreground'
     claro: core/slate/700
@@ -2565,12 +2572,12 @@ tokens_layout:
     css: '--nph-layout-margin-default'
     alias: core/space/600
     valor: 24
-    use: "Side margin of the page from 768 to 1279px. It is the default margin."
+    use: "Side margin of the page from 768 to 1279px, and from 768px when the page has a sidebar. It is the default margin."
   layout/margin-wide:
     css: '--nph-layout-margin-wide'
     alias: core/space/900
     valor: 48
-    use: "Side margin of the page from 1280px. Gives breathing room on a large screen without stretching the content."
+    use: "Side margin of the page from 1280px, only on a page without a sidebar. Gives breathing room on a large screen without stretching the content."
   layout/max-app:
     css: '--nph-layout-max-app'
     alias: core/layout-width/app

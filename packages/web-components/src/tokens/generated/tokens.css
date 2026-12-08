@@ -2185,6 +2185,7 @@
   --nph-color-tooltip: var(--nph-core-slate-500);
   --nph-color-tooltip-foreground: var(--nph-core-base-white);
   --nph-color-background-subtle: var(--nph-core-surface-25);
+  --nph-color-background-sunken: var(--nph-core-surface-50);
   --nph-color-inverse: var(--nph-core-slate-500);
   --nph-color-inverse-foreground: var(--nph-core-base-white);
   --nph-color-border-subtle: var(--nph-core-surface-200);
@@ -2420,6 +2421,7 @@
   --nph-color-tooltip: var(--nph-core-slate-700);
   --nph-color-tooltip-foreground: var(--nph-core-slate-100);
   --nph-color-background-subtle: var(--nph-core-slate-900);
+  --nph-color-background-sunken: var(--nph-core-slate-950);
   --nph-color-inverse: var(--nph-core-slate-700);
   --nph-color-inverse-foreground: var(--nph-core-slate-100);
   --nph-color-border-subtle: var(--nph-core-alpha-white-15);
