@@ -27,6 +27,7 @@ import { NphDataTable } from '../elements/nph-data-table/nph-data-table.js';
 import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
 import { NphDocumentUpload } from '../blocs/nph-document-upload/nph-document-upload.js';
+import { NphDocumentViewer } from '../blocs/nph-document-viewer/nph-document-viewer.js';
 import { NphDraggableItemPalette } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.js';
 import { NphDropdownMenu } from '../elements/nph-dropdown-menu/nph-dropdown-menu.js';
 import { NphEditPanel } from '../blocs/nph-edit-panel/nph-edit-panel.js';
@@ -304,6 +305,14 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: [],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphDocumentUpload>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphDocumentUpload>, name: 'input' }],
+    models: [],
+  },
+  {
+    tag: 'nph-document-viewer',
+    Component: NphDocumentViewer,
+    inputs: ['mode' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'navigation' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'state' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'loadingShape' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'fileName' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'total' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'current' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'zoom' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'fit' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'pageWidth' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'pageHeight' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'fields' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'texts' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'announcement' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'areaSize' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, 'dropPoint' as const satisfies keyof PropsOf<typeof NphDocumentViewer>],
+    events: [{ prop: 'onNphViewerPageChange' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'nph-viewer-page-change' }, { prop: 'onNphViewerZoomChange' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'nph-viewer-zoom-change' }, { prop: 'onNphViewerDownload' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'nph-viewer-download' }, { prop: 'onNphViewerFieldActivate' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'nph-viewer-field-activate' }, { prop: 'onNphViewerFieldDrop' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'nph-viewer-field-drop' }],
+    native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphDocumentViewer>, name: 'input' }],
     models: [],
   },
   {
