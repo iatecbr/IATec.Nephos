@@ -57,7 +57,7 @@ api:
     required: false
     default: ""
     reflects: false
-    constraint: "The badge \"IA\", secondary light, in the result only. Never a sentence. Empty: no badge."
+    constraint: "The badge 'IA', secondary light, in the result only. Never a sentence. Empty: no badge."
   notice:
     type: string
     required: false
@@ -174,7 +174,7 @@ variants:
 states:
   result:
     token: "card/*, color/dialog, color/dialog-foreground, color/muted-foreground"
-    changes_for_user: "The title with the badge \"IA\", the notice, the summary and the actions: pairs in the card, blocks in the modal."
+    changes_for_user: "The title with the badge 'IA', the notice, the summary and the actions: pairs in the card, blocks in the modal."
   generating:
     token: "skeleton/background, skeleton/line-height"
     changes_for_user: "Only the title; after one second the text `Gerando resumo` and four skeleton lines. No badge, notice or footer actions. The content is `aria-busy`."
@@ -182,7 +182,7 @@ states:
     token: "notification/* of the error type"
     changes_for_user: "An inline error notification with a title, a text and, when there is one, `Tentar de novo`."
 business_rules:
-  - "The badge \"IA\" and the notice are in every result, because the person needs to know the text was generated."
+  - "The badge 'IA' and the notice are in every result, because the person needs to know the text was generated."
   - "Generation starts when the block opens; there is no empty state and no `Gerar resumo` button."
   - "The loading state of nph-card is never used: it hides the title and the waiting text (AI-PD5)."
   - "A wait under one second does not appear: the waiting look and its announcement come after one second, and never if the result or the error arrives first (AI-PD9)."
@@ -218,7 +218,7 @@ accessibility:
     - "In the modal, `Tentar de novo` sits in the content, before the footer, so from `Fechar` it is reached with Shift+Tab."
   focus: "Inline: the focus stays on the button of the page; when the control that has it leaves (`Gerar de novo`, `Tentar de novo`), it goes to the group the title names, with no ring and out of the Tab order; when the result or the error arrives the block moves no focus (AI-PD8). Modal: on open, the chain of nph-dialog (autofocus, the first focusable of the content, of the footer, the close button): `Fechar` in result, generating and the error with no action, `Tentar de novo` in a passing error; when `Tentar de novo` leaves, the focus goes to `Fechar`; on close it goes back to what opened the window. A content that scrolls with nothing focusable is a region named by the title, in the Tab order."
   contrast: "Each piece holds its own. Title and text 19.23:1 in light and 11.67:1 in dark on the card, 19.23:1 and 6.68:1 in the window; the notice 8.07:1 and 8.20:1 on the card, 8.07:1 and 4.69:1 in the window."
-  color_alternative: "The badge says \"IA\" in text; the wait has the text `Gerando resumo`; the error has an icon, a title and a text."
+  color_alternative: "The badge says 'IA' in text; the wait has the text `Gerando resumo`; the error has an icon, a title and a text."
   announcement: "A status region present before the change says `generating-text` once, after one second, and then `ready-text` once; in error it says nothing, and the role alert of the error notification is the only announcement. The content carries `aria-busy` from the start of generating."
 invalid_combinations:
   - "No heading, or a modal with no close-label: the block draws nothing and emits console.error in development."
