@@ -247,8 +247,10 @@ stages:
     displayName: Test Stage
     dependsOn: []
     jobs:
-      - job: TestJob
-        displayName: Test Job
+      # The Test stage used to run everything in one job and hit the 30 minute limit. Each job below has its own
+      # limit and runs in parallel on its own agent; no test was removed or changed.
+      - job: ChecksJob
+        displayName: Repository checks and skill references
         pool:
           name: IATec-Builds-Agents-Linux
         timeoutInMinutes: 30
@@ -297,14 +299,75 @@ stages:
             displayName: Typecheck and repository checks
             workingDirectory: $(Build.SourcesDirectory)
 
+          # The references of the agent skills (P152) are generated from the sheets and the manifest of build:lib. The step fails
+          # when a reference is stale, a link is broken, or a sheet cites a tag or a token that does not exist. It also runs the
+          # evaluation scenarios of the skills (DSA-183): a scenario fails when a tag, a quote or a framework snippet is wrong.
+          - bash: |
+              set -euo pipefail
+              npm run test:skills
+              npm run generate:skills:check
+              npm run evaluate:skills
+            displayName: Agent skill references (check)
+            workingDirectory: $(Build.SourcesDirectory)
+
+          - task: CmdLine@2
+            displayName: Remove .npmrc
+            condition: always()
+            inputs:
+              script: rm -f .npmrc
+              workingDirectory: $(Build.SourcesDirectory)
+      - job: ComponentTestsJob
+        displayName: Component tests (Chromium)
+        pool:
+          name: IATec-Builds-Agents-Linux
+        timeoutInMinutes: 30
+        strategy:
+          matrix:
+            shard1:
+              shard: '1/2'
+            shard2:
+              shard: '2/2'
+        steps:
+          - task: UseNode@1
+            displayName: Install Node.js
+            inputs:
+              version: $(nodeVersion)
+
+          - task: Bash@3
+            displayName: Prepare .npmrc file
+            inputs:
+              targetType: inline
+              workingDirectory: $(Build.SourcesDirectory)
+              script: cp .npmrc.pipeline .npmrc
+
+          - task: replacetokens@6
+            displayName: Replace variables in .npmrc
+            inputs:
+              targetFiles: .npmrc
+              encoding: auto
+              writeBOM: true
+              actionOnMissing: warn
+              keepToken: false
+              tokenPrefix: '#{'
+              tokenSuffix: '}#'
+
+          - task: Npm@1
+            displayName: Install dependencies
+            inputs:
+              command: ci
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
+
           # Browser-mode Vitest needs the Chromium build from Playwright. Only
           # the browser is downloaded: `--with-deps` installs system packages
           # through sudo, which the agents do not allow (run 609156). The
           # system libraries Chromium needs must already be on the agent.
           #
-          # The tests run in two shards, one after the other, so each Chromium
-          # process loads half the files (PR #142). Both shards always run, and
-          # the step fails if either one fails.
+          # The tests run in two shards, as a matrix of two parallel jobs, so each
+          # Chromium process loads half the files (PR #142) and the job fits in
+          # its own time limit. Each job fails if its shard fails.
           #
           # A shard that fails is run again, up to twice, when the only
           # failures of its last attempt come from a network change (P106).
@@ -375,18 +438,58 @@ stages:
                   echo "##vso[task.logissue type=warning]Shard ${shard}, attempt ${attempt} of 3: attempt $((attempt - 1)) failed only because Chromium could not load test files (${reason}); running the shard again (P106)."
                 done
               }
-              status=0
-              run_shard 1/2 || status=1
-              run_shard 2/2 || status=1
-              exit "${status}"
+              run_shard "$(shard)"
             displayName: Component tests (Chromium)
             workingDirectory: $(Build.SourcesDirectory)
             env:
               NEPHOS_TEST_DIAGNOSTICS: '1'
               VITEST_PW_DEBUG: '1'
-          # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in the same
-          # job as the tests above, so it reuses their Chromium, and its test runs in the same private
-          # network namespace. Build packs and publishes it (DSA-160), after its own pack checks.
+
+          - task: CmdLine@2
+            displayName: Remove .npmrc
+            condition: always()
+            inputs:
+              script: rm -f .npmrc
+              workingDirectory: $(Build.SourcesDirectory)
+      - job: AngularJob
+        displayName: Angular package
+        pool:
+          name: IATec-Builds-Agents-Linux
+        timeoutInMinutes: 30
+        steps:
+          - task: UseNode@1
+            displayName: Install Node.js
+            inputs:
+              version: $(nodeVersion)
+
+          - task: Bash@3
+            displayName: Prepare .npmrc file
+            inputs:
+              targetType: inline
+              workingDirectory: $(Build.SourcesDirectory)
+              script: cp .npmrc.pipeline .npmrc
+
+          - task: replacetokens@6
+            displayName: Replace variables in .npmrc
+            inputs:
+              targetFiles: .npmrc
+              encoding: auto
+              writeBOM: true
+              actionOnMissing: warn
+              keepToken: false
+              tokenPrefix: '#{'
+              tokenSuffix: '}#'
+
+          - task: Npm@1
+            displayName: Install dependencies
+            inputs:
+              command: ci
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
+          # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in a job of its own,
+          # which installs Chromium, and its test runs in a private network namespace. Build packs and publishes it (DSA-160), after its own pack checks.
           # test:angular builds the package again and builds a fixture against its output folder (DSA-149), so the
           # entry points are proved on what is packed.
           # The directives are generated from the manifest of build:lib and the source of the
@@ -394,6 +497,7 @@ stages:
           # when the generator cannot resolve an element or an event.
           - bash: |
               set -euo pipefail
+              npx playwright install chromium
               npm run build:lib
               npm run generate:check -w @iatec/nephos-angular
               npm run build:angular
@@ -403,11 +507,56 @@ stages:
               (cd packages/angular && npx --no-install ng version)
             displayName: Angular package (build, test, pack)
             workingDirectory: $(Build.SourcesDirectory)
+
+          - task: CmdLine@2
+            displayName: Remove .npmrc
+            condition: always()
+            inputs:
+              script: rm -f .npmrc
+              workingDirectory: $(Build.SourcesDirectory)
+      - job: ReactJob
+        displayName: React package
+        pool:
+          name: IATec-Builds-Agents-Linux
+        timeoutInMinutes: 30
+        steps:
+          - task: UseNode@1
+            displayName: Install Node.js
+            inputs:
+              version: $(nodeVersion)
+
+          - task: Bash@3
+            displayName: Prepare .npmrc file
+            inputs:
+              targetType: inline
+              workingDirectory: $(Build.SourcesDirectory)
+              script: cp .npmrc.pipeline .npmrc
+
+          - task: replacetokens@6
+            displayName: Replace variables in .npmrc
+            inputs:
+              targetFiles: .npmrc
+              encoding: auto
+              writeBOM: true
+              actionOnMissing: warn
+              keepToken: false
+              tokenPrefix: '#{'
+              tokenSuffix: '}#'
+
+          - task: Npm@1
+            displayName: Install dependencies
+            inputs:
+              command: ci
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
           # The React package (P147) is packed and published by Build and Publish (P153). Like the Angular
           # one, it is generated from the manifest of build:lib and the source of the components, so the
           # step fails when the committed wrappers differ from the output, and it runs in a real browser.
           - bash: |
               set -euo pipefail
+              npx playwright install chromium
               npm run build:lib
               npm run generate:check -w @iatec/nephos-react
               npm run build:react
@@ -415,27 +564,62 @@ stages:
               npm run build -w @iatec/nephos-react-poc
             displayName: React package and proof app (build, test)
             workingDirectory: $(Build.SourcesDirectory)
+
+          - task: CmdLine@2
+            displayName: Remove .npmrc
+            condition: always()
+            inputs:
+              script: rm -f .npmrc
+              workingDirectory: $(Build.SourcesDirectory)
+      - job: VueJob
+        displayName: Vue package
+        pool:
+          name: IATec-Builds-Agents-Linux
+        timeoutInMinutes: 30
+        steps:
+          - task: UseNode@1
+            displayName: Install Node.js
+            inputs:
+              version: $(nodeVersion)
+
+          - task: Bash@3
+            displayName: Prepare .npmrc file
+            inputs:
+              targetType: inline
+              workingDirectory: $(Build.SourcesDirectory)
+              script: cp .npmrc.pipeline .npmrc
+
+          - task: replacetokens@6
+            displayName: Replace variables in .npmrc
+            inputs:
+              targetFiles: .npmrc
+              encoding: auto
+              writeBOM: true
+              actionOnMissing: warn
+              keepToken: false
+              tokenPrefix: '#{'
+              tokenSuffix: '}#'
+
+          - task: Npm@1
+            displayName: Install dependencies
+            inputs:
+              command: ci
+              workingDir: $(Build.SourcesDirectory)
+            env:
+              NPM_CONFIG_USERCONFIG: $(Build.SourcesDirectory)/.npmrc
+
           # The Vue package (P151) is packed and published by Build and Publish (P153), as the React one. It is generated from the manifest of
           # build:lib, the source of the components and its v-model table, and it runs in a real browser. The proof app is type checked with its
           # templates (vue-tsc) before it is built.
           - bash: |
               set -euo pipefail
+              npx playwright install chromium
               npm run build:lib
               npm run generate:check -w @iatec/nephos-vue
               npm run build:vue
               node scripts/in-private-netns.mjs npm run test:vue
               npm run build -w @iatec/nephos-vue-poc
             displayName: Vue package and proof app (build, test)
-            workingDirectory: $(Build.SourcesDirectory)
-          # The references of the agent skills (P152) are generated from the sheets and the manifest of build:lib. The step fails
-          # when a reference is stale, a link is broken, or a sheet cites a tag or a token that does not exist. It also runs the
-          # evaluation scenarios of the skills (DSA-183): a scenario fails when a tag, a quote or a framework snippet is wrong.
-          - bash: |
-              set -euo pipefail
-              npm run test:skills
-              npm run generate:skills:check
-              npm run evaluate:skills
-            displayName: Agent skill references (check)
             workingDirectory: $(Build.SourcesDirectory)
 
           - task: CmdLine@2
