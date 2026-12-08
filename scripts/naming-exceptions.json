@@ -570,5 +570,14 @@
     "names": [
       "nao_use"
     ]
+  },
+  {
+    "file": "scripts/skill-evaluation.mjs",
+    "class": "contract-path",
+    "names": [
+      "^fichas\\/(?:blocos\\/)?[a-z][a-z0-9-]*\\.md$",
+      "^fichas\\/blocos\\/([a-z0-9-]+)\\.md$",
+      "^fichas\\/(nph-[a-z0-9-]+)\\.md$"
+    ]
   }
 ]

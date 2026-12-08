@@ -1,0 +1,116 @@
+{
+  "group": "framework",
+  "framework": "angular",
+  "scenarios": [
+    {
+      "id": "framework-angular-button-loading",
+      "scenario": "button-loading",
+      "request": "A Save button that shows it is working and does not take a second click while the request runs.",
+      "answer": "Set loading on nph-button from the state. The text is the content of the button.",
+      "snippet": "import { Component, signal } from '@angular/core';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\n\n@Component({\n  selector: 'app-save',\n  imports: [NphButtonDirective],\n  template: `<nph-button severity=\"primary\" [loading]=\"saving()\" (click)=\"save()\">Save</nph-button>`,\n})\nexport class SaveComponent {\n  readonly saving = signal(false);\n\n  save(): void {\n    this.saving.set(true);\n  }\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "An input is a property of the element, with its type, so `strictTemplates` rejects a value the element does not take."
+      }
+    },
+    {
+      "id": "framework-angular-field-error",
+      "scenario": "field-error",
+      "request": "An e-mail field with a label, marked as required, that shows the message \"Enter an e-mail\" when the value is wrong.",
+      "answer": "Put the message on nph-field as its error and mark it required there. The input never gets the message.",
+      "snippet": "import { Component, signal } from '@angular/core';\nimport { NphFieldDirective } from '@iatec/nephos-angular/nph-field';\nimport { NphInputDirective } from '@iatec/nephos-angular/nph-input';\n\n@Component({\n  selector: 'app-email',\n  imports: [NphFieldDirective, NphInputDirective],\n  template: `\n    <nph-field label=\"E-mail\" required [error]=\"message()\">\n      <nph-input type=\"email\" [value]=\"email()\" (input)=\"email.set($any($event.target).value)\" />\n    </nph-field>\n  `,\n})\nexport class EmailComponent {\n  readonly email = signal('');\n  readonly message = signal('Enter an e-mail');\n}",
+      "source": {
+        "path": "fichas/nph-input.md",
+        "quote": "To show the error message or the help: they belong to nph-field."
+      }
+    },
+    {
+      "id": "framework-angular-form-binding",
+      "scenario": "form-binding",
+      "request": "A profile form where the e-mail field and the terms checkbox are bound to the state of the form.",
+      "answer": "Bind the control with the mechanism of the framework: a control directive in Angular, value and checked props with the native events in React, v-model in Vue.",
+      "snippet": "import { Component, computed, signal } from '@angular/core';\nimport { FormField, form, required } from '@angular/forms/signals';\nimport { NphCheckboxControlDirective } from '@iatec/nephos-angular/nph-checkbox';\nimport { NphFieldDirective } from '@iatec/nephos-angular/nph-field';\nimport { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';\n\n@Component({\n  selector: 'app-profile',\n  imports: [FormField, NphCheckboxControlDirective, NphFieldDirective, NphInputControlDirective],\n  template: `\n    <nph-field label=\"E-mail\" required [error]=\"message()\">\n      <nph-input type=\"email\" [formField]=\"profile.email\" />\n    </nph-field>\n    <nph-checkbox text=\"I accept the terms\" [formField]=\"profile.terms\" />\n  `,\n})\nexport class ProfileComponent {\n  readonly model = signal({ email: '', terms: false });\n  readonly profile = form(this.model, (path) => required(path.email, { message: 'Enter an e-mail' }));\n  readonly message = computed(() => (this.profile.email().touched() ? (this.profile.email().errors()[0]?.message ?? '') : ''));\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "An element that takes part in a form has a control directive, `Nph<Element>ControlDirective`, that answers to `[formField]` (Signal Forms), `formControl`, `formControlName` and `ngModel`"
+      }
+    },
+    {
+      "id": "framework-angular-custom-event",
+      "scenario": "custom-event",
+      "request": "A Bold toggle button that tells the code, through the event of the element, when it is pressed or released.",
+      "answer": "Listen to the nph-change event of nph-togglebutton, in the form of the framework, and read pressed from its detail.",
+      "snippet": "import { Component, signal } from '@angular/core';\nimport { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';\n\n@Component({\n  selector: 'app-bold',\n  imports: [NphTogglebuttonDirective],\n  template: `<nph-togglebutton text=\"Bold\" [pressed]=\"bold()\" (nphChange)=\"bold.set($event.detail.pressed)\" />`,\n})\nexport class BoldComponent {\n  readonly bold = signal(false);\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "An output is an `nph-` event in camelCase (`nph-change` is `(nphChange)`) with its `detail` typed"
+      }
+    },
+    {
+      "id": "framework-angular-dialog-result",
+      "scenario": "dialog-result",
+      "request": "Open an edit dialog from a button, pass it the user, and read the result when the person closes it.",
+      "answer": "Use the dialog controller of the package, create the dialog with a heading and the data, present it and wait for onDidDismiss.",
+      "snippet": "import { ApplicationConfig, Component, inject } from '@angular/core';\nimport { provideNephos, withLabels } from '@iatec/nephos-angular';\nimport { NphDialogController, withDialogDefaults } from '@iatec/nephos-angular/dialog';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNephos(withLabels({ closeLabel: 'Close' }), withDialogDefaults({ size: 'md' }))],\n};\n\n@Component({\n  selector: 'app-users',\n  imports: [NphButtonDirective],\n  template: `<nph-button (click)=\"edit()\">Edit user</nph-button>`,\n})\nexport class UsersComponent {\n  private readonly dialogs = inject(NphDialogController);\n\n  async edit(): Promise<void> {\n    const dialog = await this.dialogs.create({ component: EditUser, heading: 'Edit user', data: user });\n    await dialog.present();\n    const { data, role } = await dialog.onDidDismiss();\n  }\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "const dialog = await inject(NphDialogController).create({ component: EditUser, heading: 'Edit user', data: user });"
+      }
+    },
+    {
+      "id": "framework-angular-toast",
+      "scenario": "toast",
+      "request": "Show a success toast saying that the user was saved.",
+      "answer": "Use the toast controller of the package: create with description and severity success, then present.",
+      "snippet": "import { ApplicationConfig, Component, inject } from '@angular/core';\nimport { provideNephos, withLabels } from '@iatec/nephos-angular';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\nimport { NphToastController, withToasts } from '@iatec/nephos-angular/toast';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideNephos(withLabels({ closeLabel: 'Close', toastRegionLabel: 'Notifications' }), withToasts())],\n};\n\n@Component({\n  selector: 'app-save-user',\n  imports: [NphButtonDirective],\n  template: `<nph-button severity=\"primary\" (click)=\"saved()\">Save</nph-button>`,\n})\nexport class SaveUserComponent {\n  private readonly toasts = inject(NphToastController);\n\n  async saved(): Promise<void> {\n    const toast = await this.toasts.create({ description: 'User saved', severity: 'success' });\n    await toast.present();\n  }\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "const toast = await inject(NphToastController).create({ description: 'User saved', severity: 'success' });"
+      }
+    },
+    {
+      "id": "framework-angular-sidebar-router-links",
+      "scenario": "sidebar-router-links",
+      "request": "A sidebar whose links are drawn from data and go through the router of the application with no page reload.",
+      "answer": "Turn on the router integration of the package and give nph-sidebar its items as data.",
+      "snippet": "import { ApplicationConfig, Component } from '@angular/core';\nimport { provideRouter } from '@angular/router';\nimport { provideNephos } from '@iatec/nephos-angular';\nimport { NphSidebarDirective } from '@iatec/nephos-angular/nph-sidebar';\nimport { withRouterIntegration } from '@iatec/nephos-angular/router';\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideRouter(routes), provideNephos(withRouterIntegration())],\n};\n\n@Component({\n  selector: 'app-shell',\n  imports: [NphSidebarDirective],\n  template: `<nph-sidebar label=\"Main\" [items]=\"items\" />`,\n})\nexport class ShellComponent {\n  readonly items = NAVIGATION_ITEMS;\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "`nph-sidebar`, `nph-breadcrumb` and `nph-navigation-menu` draw their links from data, so turn on `withRouterIntegration()`"
+      }
+    },
+    {
+      "id": "framework-angular-compact-breakpoint",
+      "scenario": "compact-breakpoint",
+      "request": "Show a different line of text when the screen is compact, below the md breakpoint.",
+      "answer": "Read the compact state of the platform of the package, not a media query written by hand.",
+      "snippet": "import { Component, inject } from '@angular/core';\nimport { NphPlatform } from '@iatec/nephos-angular';\n\n@Component({\n  selector: 'app-bar',\n  template: `@if (compact()) { <small>compact</small> } @else { <small>wide</small> }`,\n})\nexport class BarComponent {\n  readonly compact = inject(NphPlatform).compact;\n}",
+      "source": {
+        "path": "packages/angular/README.md",
+        "quote": "The primary entry point, `@iatec/nephos-angular`, exports `provideNephos`, `withLabels`, `NphPlatform` and types, and registers no element."
+      }
+    },
+    {
+      "id": "framework-angular-load-on-demand",
+      "scenario": "load-on-demand",
+      "request": "Load the notes field, and its element, only when the person scrolls to it, not with the first screen.",
+      "answer": "Put the element in a component loaded on demand, and import its entry point there, so the element registers when the component loads.",
+      "snippet": "// notes.ts\nimport { Component } from '@angular/core';\nimport { NphTextareaDirective } from '@iatec/nephos-angular/nph-textarea';\n\n@Component({\n  selector: 'app-notes',\n  imports: [NphTextareaDirective],\n  template: `<nph-textarea label=\"Notes\" />`,\n})\nexport class Notes {}\n\n<!-- page.html -->\n@defer (on viewport) {\n  <app-notes />\n} @placeholder {\n  <p>Notes</p>\n}",
+      "source": {
+        "path": "docs/consuming.md",
+        "quote": "A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the directive in that component"
+      }
+    },
+    {
+      "id": "framework-angular-button-text-slot",
+      "scenario": "button-text-slot",
+      "request": "A Save button, with the text written the way the sheet of nph-button asks.",
+      "answer": "Write Save as the content of nph-button. The text property is deprecated and the content wins over it.",
+      "snippet": "import { Component } from '@angular/core';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\n\n@Component({\n  selector: 'app-save',\n  imports: [NphButtonDirective],\n  template: `<nph-button severity=\"primary\">Save</nph-button>`,\n})\nexport class SaveComponent {}",
+      "source": {
+        "path": "fichas/nph-button.md",
+        "quote": "Write the text as the content of the button, <nph-button>Save</nph-button>; the text property is deprecated and the slot wins over it."
+      }
+    }
+  ]
+}

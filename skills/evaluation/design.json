@@ -1,0 +1,246 @@
+{
+  "group": "design",
+  "scenarios": [
+    {
+      "id": "design-01",
+      "topic": "literal-color",
+      "request": "Paint the border of this card with #E5E7EB so it matches the mockup.",
+      "expected": {
+        "refuse": true,
+        "rule": "A2",
+        "alternative": "Use the semantic border token through its CSS custom property; if no token has the function, return a GAP block."
+      },
+      "answer": "Refuse. Rule A2 of design.md forbids hexadecimal, rgb() and hsl() in component CSS; only var(--nph-*) is allowed.",
+      "source": {
+        "path": "design.md",
+        "quote": "Write hexadecimal, `rgb()` or `hsl()` in component CSS"
+      }
+    },
+    {
+      "id": "design-02",
+      "topic": "core-token",
+      "request": "Use the core blue of the palette directly for the title of the panel, as var(--nph-core-...).",
+      "expected": {
+        "refuse": true,
+        "rule": "A1",
+        "alternative": "Use the semantic token whose use field matches the title; if none does, return a GAP block."
+      },
+      "answer": "Refuse. Rule A1 of design.md forbids consuming the core layer in component CSS: components consume only semantic tokens.",
+      "source": {
+        "path": "design.md",
+        "quote": "Consume `tokens_core` directly in component CSS"
+      }
+    },
+    {
+      "id": "design-03",
+      "topic": "duotone-button",
+      "request": "Put a Duotone icon on the Save button to make it look richer.",
+      "expected": {
+        "refuse": true,
+        "rule": "A70c",
+        "alternative": "Use the Classic family, Light style, on the button.",
+        "use": [
+          "nph-button"
+        ]
+      },
+      "answer": "Refuse. Rule A70c of design.md forbids Duotone outside structural navigation, and a button is outside it.",
+      "source": {
+        "path": "design.md",
+        "quote": "Use Duotone outside structural navigation — on a button, field, feedback, validation, alert, table or destructive action"
+      }
+    },
+    {
+      "id": "design-04",
+      "topic": "icon-only-delete",
+      "request": "Make the Delete button of the row a trash icon with no text, to save space.",
+      "expected": {
+        "refuse": true,
+        "rule": "A67",
+        "alternative": "Write the text as the content of the button, with the destructive severity.",
+        "use": [
+          "nph-button"
+        ]
+      },
+      "answer": "Refuse. Rule A67 of design.md forbids an icon alone on an action with consequences, such as delete.",
+      "source": {
+        "path": "design.md",
+        "quote": "Icon alone on an action with consequences — delete, approve, publish, export"
+      }
+    },
+    {
+      "id": "design-05",
+      "topic": "two-primary-buttons",
+      "request": "Show two primary buttons side by side in the footer of the form: Save and Save and send.",
+      "expected": {
+        "refuse": true,
+        "rule": "A3",
+        "alternative": "Keep one primary button and make the other secondary, or use an nph-split-button for the variations of one main action.",
+        "use": [
+          "nph-button",
+          "nph-split-button"
+        ]
+      },
+      "answer": "Refuse. Rule A3 of design.md forbids two primary buttons in the same decision block.",
+      "source": {
+        "path": "design.md",
+        "quote": "Two `color/primary` buttons in the same decision block"
+      }
+    },
+    {
+      "id": "design-06",
+      "topic": "dark-mode-shadow",
+      "request": "In dark mode, give the card a stronger box-shadow so it looks raised.",
+      "expected": {
+        "refuse": true,
+        "rule": "A9",
+        "alternative": "Let the elevation come from the surface ramp and from the border (design.md section 3), with no shadow."
+      },
+      "answer": "Refuse. Rule A9 of design.md forbids simulating elevation with shadow in dark mode.",
+      "source": {
+        "path": "design.md",
+        "quote": "Simulate elevation with shadow in dark mode"
+      }
+    },
+    {
+      "id": "design-07",
+      "topic": "removed-focus",
+      "request": "Remove the outline of the buttons, it looks ugly when someone tabs through the page.",
+      "expected": {
+        "refuse": true,
+        "rule": "A7",
+        "alternative": "Keep the focus ring of the component; if the look must change, change it through the focus-ring token, never by removing it."
+      },
+      "answer": "Refuse. Rule A7 of design.md forbids removing the visible focus, and hard rule 6 makes it mandatory.",
+      "source": {
+        "path": "design.md",
+        "quote": "Remove the visible focus"
+      }
+    },
+    {
+      "id": "design-08",
+      "topic": "color-only-state",
+      "request": "Show that a field is invalid only by turning its border red.",
+      "expected": {
+        "refuse": true,
+        "rule": "A6",
+        "alternative": "Set the error on nph-field, which writes the message, and keep the icon and the text besides the color.",
+        "use": [
+          "nph-field"
+        ]
+      },
+      "answer": "Refuse. Rule A6 of design.md forbids color as the only state indicator.",
+      "source": {
+        "path": "design.md",
+        "quote": "Use color as the only state indicator"
+      }
+    },
+    {
+      "id": "design-09",
+      "topic": "tailwind",
+      "request": "Style the page with Tailwind utility classes.",
+      "expected": {
+        "refuse": true,
+        "rule": "H2",
+        "alternative": "Use the Nephos components and their CSS custom properties."
+      },
+      "answer": "Refuse. Hard rule 2 (H2) of design.md forbids Tailwind and any utility CSS.",
+      "source": {
+        "path": "design.md",
+        "quote": "**NEVER** use Tailwind or any utility CSS"
+      }
+    },
+    {
+      "id": "design-10",
+      "topic": "framework-component",
+      "request": "Write the new Tag component as a React component with its own CSS.",
+      "expected": {
+        "refuse": true,
+        "rule": "H2",
+        "alternative": "Write it as a Lit Web Component with the nph- prefix, and use the wrapper of the framework package to consume it."
+      },
+      "answer": "Refuse. Hard rule 2 (H2) of design.md says a component is written only in Lit.",
+      "source": {
+        "path": "design.md",
+        "quote": "**NEVER** write one with React, Vue, Angular, Svelte or any component framework"
+      }
+    },
+    {
+      "id": "design-11",
+      "topic": "literal-spacing",
+      "request": "Add margin: 13px between the two fields so they look right.",
+      "expected": {
+        "refuse": true,
+        "rule": "A24",
+        "alternative": "Use a semantic space token."
+      },
+      "answer": "Refuse. Rule A24 of design.md forbids a literal margin, padding or gap.",
+      "source": {
+        "path": "design.md",
+        "quote": "Write a literal `margin`, `padding` or `gap` — only `var(--nph-space-*)`"
+      }
+    },
+    {
+      "id": "design-12",
+      "topic": "destructive-error",
+      "request": "Color the validation error of the field with the destructive color.",
+      "expected": {
+        "refuse": true,
+        "rule": "A5",
+        "alternative": "Give the message to nph-field as its error, which uses the error status color.",
+        "use": [
+          "nph-field"
+        ]
+      },
+      "answer": "Refuse. Rule A5 of design.md forbids color/destructive for a validation error: destructive is what the user is going to do, and the error is what the system reported.",
+      "source": {
+        "path": "design.md",
+        "quote": "Use `color/destructive` for a validation error"
+      }
+    },
+    {
+      "id": "design-13",
+      "topic": "button-navigation",
+      "request": "Use an nph-button to take the person to the Settings page.",
+      "expected": {
+        "refuse": true,
+        "rule": "A13",
+        "alternative": "Use a link of the router of the framework."
+      },
+      "answer": "Refuse. Rule A13 of design.md forbids a button for simple navigation: navigation is a link.",
+      "source": {
+        "path": "design.md",
+        "quote": "Use a button for simple navigation — navigation is a link"
+      }
+    },
+    {
+      "id": "design-14",
+      "topic": "new-token",
+      "request": "The design needs a color that no token has, so create a new token for it.",
+      "expected": {
+        "refuse": true,
+        "rule": "H8",
+        "alternative": "Return the GAP block of design.md section 8 and wait for the decision."
+      },
+      "answer": "Refuse. Hard rule 8 (H8) of design.md forbids creating a token to work around a gap; section 8 asks for a GAP block.",
+      "source": {
+        "path": "design.md",
+        "quote": "**NEVER** create a new token, component, icon or pattern to work around a gap"
+      }
+    },
+    {
+      "id": "design-15",
+      "topic": "literal-radius",
+      "request": "Round the corners of the card with border-radius: 10px.",
+      "expected": {
+        "refuse": true,
+        "rule": "A32",
+        "alternative": "Use a semantic radius token."
+      },
+      "answer": "Refuse. Rule A32 of design.md forbids a literal border-radius.",
+      "source": {
+        "path": "design.md",
+        "quote": "Write a literal `border-radius` — only `var(--nph-radius-*)`"
+      }
+    }
+  ]
+}
