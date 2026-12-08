@@ -1,0 +1,26 @@
+{
+  "lines": [
+    "consumo_de_tema: \"Brand and color scheme are independent dimensions.\"",
+    "prefixo_componente: nph-",
+    "prefixo_css: --nph-",
+    "tokens_theme:",
+    "  modos: [Alpha, Beta]",
+    "icone_regras:",
+    "  familia_padrao_regra: \"Classic is the default family.\"",
+    "  duotone_navegacao: \"Duotone is allowed only in structural navigation.\"",
+    "  duotone_proibido_fora_da_navegacao: \"Outside navigation Duotone is forbidden.\"",
+    "  duotone_nao_mistura: \"Never mix Duotone and Classic in a group.\"",
+    "  estilos_proibidos: [thin, sharp]",
+    "  cor: \"Inherits the color of the context.\"",
+    "  pode_andar_sozinho: \"Close and search.\"",
+    "  nunca_anda_sozinho: \"Delete.\"",
+    "icone_acessibilidade:",
+    "  sem_texto_visivel: \"aria-label is required.\"",
+    "  com_texto_ao_lado: \"aria-hidden on the icon.\"",
+    "  alvo_de_toque: \"The control is the target.\"",
+    "icone_licenca:",
+    "  token: \"An environment variable.\"",
+    "  arquivos: \"Do not commit the package.\"",
+    "  build: \"Pulled at build time.\""
+  ]
+}

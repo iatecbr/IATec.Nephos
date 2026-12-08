@@ -1,0 +1,230 @@
+/**
+ * The design-contract reference of the skills (P152, DSA-184).
+ *
+ * Writes, next to the token reference, into `skills/nephos-design-contract/references/`:
+ *   - `hard-rules.md`                   section 1 of `design.md`;
+ *   - `selection-criteria.md`           sections 2 to 2i: the question that decides between two tokens of each foundation;
+ *   - `dark-mode-and-accessibility.md`  sections 3 and 4;
+ *   - `anti-patterns.md`                the rows of section 5, grouped by theme, each with its `A` code;
+ *   - `icons.md`                        section 2h, the icon rules and the license rules of the header, and A67 to A76;
+ *   - `theme-contract.md`               the `data-nph-brand` and `data-nph-color-scheme` contract, from the header;
+ *   - `gap-procedure.md`                section 8.
+ *
+ * Every text is copied from `design.md`; nothing here is a rule of its own. The only choice made here is the grouping of
+ * the anti-patterns, and it follows the order of the sections of `design.md` (A1 to A15 first, A16 to A23 typography,
+ * and so on); a row whose number falls outside every group fails the build.
+ *
+ * This file builds text from the repository. It writes nothing: `scripts/generate-skill-references.mjs` writes and
+ * checks what it returns.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { HeaderError, readHeader } from './design-header-lib.mjs';
+
+export const DESIGN_REFERENCES_DIR = 'skills/nephos-design-contract/references';
+const GENERATED_BY = 'scripts/skill-design-references.mjs';
+
+export class DesignReferenceError extends Error {}
+
+/** The foundations of section 2, in the order of the document. */
+const CRITERIA = ['2', '2b', '2c', '2d', '2e', '2f', '2g', '2h', '2i'];
+
+/** The groups of anti-patterns: the first and last number of the `A` codes, and the section that explains them. */
+const THEMES = [
+  { title: 'General rules and color', from: 1, to: 15, section: '2' },
+  { title: 'Typography', from: 16, to: 23, section: '2b' },
+  { title: 'Spacing', from: 24, to: 31, section: '2c' },
+  { title: 'Radius', from: 32, to: 39, section: '2d' },
+  { title: 'Elevation', from: 40, to: 48, section: '2e' },
+  { title: 'Grid and layout', from: 49, to: 56, section: '2f' },
+  { title: 'Motion', from: 57, to: 66, section: '2g' },
+  { title: 'Icons', from: 67, to: 76, section: '2h' },
+  { title: 'Chart color', from: 77, to: 86, section: '2i' },
+];
+
+/** The entries of the header that carry the icon and license rules, with the label each one gets here. */
+const ICON_RULES = [
+  ['icone_regras', 'familia_padrao_regra', 'Default family and style'],
+  ['icone_regras', 'duotone_navegacao', 'Duotone is allowed only in structural navigation'],
+  ['icone_regras', 'duotone_proibido_fora_da_navegacao', 'Duotone outside navigation'],
+  ['icone_regras', 'duotone_nao_mistura', 'Duotone and Classic never mix in a group'],
+  ['icone_regras', 'estilos_proibidos', 'Forbidden styles'],
+  ['icone_regras', 'cor', 'Color'],
+  ['icone_regras', 'pode_andar_sozinho', 'An icon that may stand alone'],
+  ['icone_regras', 'nunca_anda_sozinho', 'An icon that never stands alone'],
+  ['icone_acessibilidade', 'sem_texto_visivel', 'Without visible text'],
+  ['icone_acessibilidade', 'com_texto_ao_lado', 'With text next to it'],
+  ['icone_acessibilidade', 'alvo_de_toque', 'Touch target'],
+  ['icone_licenca', 'token', 'The license key'],
+  ['icone_licenca', 'arquivos', 'Files of the package'],
+  ['icone_licenca', 'build', 'Build'],
+];
+
+/** The entries of the header that carry the theme contract. */
+const THEME_RULES = [
+  ['consumo_de_tema', 'Brand and color scheme'],
+  ['prefixo_componente', 'Prefix of a component'],
+  ['prefixo_css', 'Prefix of a custom property'],
+];
+
+function table(header, rows) {
+  const line = (r) => `| ${r.join(' | ')} |`;
+  return [line(header), line(header.map(() => '---')), ...rows.map(line)].join('\n');
+}
+
+/** The sections of the body of `design.md` (`## 2b. Typography`), by number: heading and body, as the document states them. */
+export function sectionsOf(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const out = new Map();
+  lines.forEach((l, i) => {
+    const m = l.match(/^## (\d+[a-z]?)\. .+$/);
+    if (!m) return;
+    const end = lines.findIndex((x, j) => j > i && (x === '---' || x.startsWith('## ')));
+    out.set(m[1], { heading: l.slice(3), body: lines.slice(i + 1, end === -1 ? undefined : end).join('\n').trim() });
+  });
+  return out;
+}
+
+/** The rows of the table of section 5: `{ code, number, text }`. */
+export function antiPatternsOf(sections) {
+  const section = sections.get('5');
+  if (!section) return [];
+  const rows = [];
+  for (const line of section.body.split('\n')) {
+    const m = line.match(/^\| (A(\d+)([a-z]?)) \| (.+) \|$/);
+    if (m) rows.push({ code: m[1], number: Number(m[2]), text: m[4].trim() });
+  }
+  return rows;
+}
+
+function head(source) {
+  return [`<!-- Generated by ${GENERATED_BY} from ${source}. Do not edit by hand. -->`, ''];
+}
+
+/** A scalar or a list of the header, as one line of text. */
+function scalar(v) {
+  if (Array.isArray(v)) return v.map(String).join(', ');
+  return String(v).replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Builds the design reference. Returns `{ files, problems, codes, sections }`: the text of each file by path from the
+ * root, the problems found, the set of `A` codes and the set of section numbers of `design.md`.
+ */
+export function buildDesignReferences(root) {
+  const path = join(root, 'design.md');
+  if (!existsSync(path)) throw new DesignReferenceError('design.md does not exist');
+  const text = readFileSync(path, 'utf8');
+  const problems = [];
+  let header;
+  try {
+    header = readHeader(text);
+  } catch (e) {
+    if (e instanceof HeaderError) throw new DesignReferenceError(`design.md:${e.line}: ${e.message}`);
+    throw e;
+  }
+  if (header === null) throw new DesignReferenceError('design.md has no YAML header');
+  const sections = sectionsOf(text);
+  const need = (id) => {
+    const s = sections.get(id);
+    if (!s) problems.push(`design.md: the section ${id} does not exist`);
+    else if (s.body === '') problems.push(`design.md: the section ${id} is empty`);
+    return s ?? { heading: id, body: '' };
+  };
+  const files = new Map();
+  const file = (name, lines) => files.set(`${DESIGN_REFERENCES_DIR}/${name}`, lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n');
+
+  const rules = need('1');
+  file('hard-rules.md', [...head('section 1 of design.md'), '# Hard rules', '', 'They are absolute, not preferences. Cite a rule by its number (`design.md` section 1, rule N).', '', rules.body, '']);
+
+  const criteria = CRITERIA.map(need);
+  file('selection-criteria.md', [
+    ...head('sections 2 to 2i of design.md'),
+    '# Selection criteria',
+    '',
+    'When two tokens seem to fit, the question below decides. The sections are copied from `design.md`; the section number is the citation.',
+    '',
+    ...criteria.flatMap((s) => [`## ${s.heading}`, '', s.body, '']),
+  ]);
+
+  const dark = need('3');
+  const accessibility = need('4');
+  file('dark-mode-and-accessibility.md', [...head('sections 3 and 4 of design.md'), '# Dark mode and accessibility', '', `## ${dark.heading}`, '', dark.body, '', `## ${accessibility.heading}`, '', accessibility.body, '']);
+
+  const rows = antiPatternsOf(sections);
+  if (rows.length === 0) problems.push('design.md: the table of section 5 has no row');
+  const seen = new Set();
+  for (const r of rows) {
+    if (seen.has(r.code)) problems.push(`design.md: the anti-pattern ${r.code} is declared twice`);
+    seen.add(r.code);
+    if (!THEMES.some((t) => r.number >= t.from && r.number <= t.to)) problems.push(`design.md: the anti-pattern ${r.code} falls outside every group of ${GENERATED_BY}`);
+  }
+  const groups = THEMES.map((t) => {
+    const mine = rows.filter((r) => r.number >= t.from && r.number <= t.to);
+    return [
+      `## ${t.title} (section ${t.section})`,
+      '',
+      table(['Code', 'Never'], mine.map((r) => [r.code, r.text])),
+      '',
+    ];
+  });
+  file('anti-patterns.md', [
+    ...head('section 5 of design.md'),
+    '# Anti-patterns',
+    '',
+    `Never do these. There are ${rows.length} rows (${rows[0]?.code ?? ''} to ${rows[rows.length - 1]?.code ?? ''}; a letter after the number, such as A70b, is a row added to the one before it). Cite a refusal by its code. The section named in each heading explains the rule behind the group.`,
+    '',
+    ...groups.flat(),
+  ]);
+
+  const icons = need('2h');
+  const iconRows = [];
+  for (const [block, key, label] of ICON_RULES) {
+    const value = header.data[block]?.[key];
+    if (value === undefined) problems.push(`design.md: the header has no ${block}.${key}`);
+    else iconRows.push([label, scalar(value).replace(/\|/g, '\\|')]);
+  }
+  const iconAnti = rows.filter((r) => r.number >= 67 && r.number <= 76);
+  file('icons.md', [
+    ...head('section 2h and the icon rules of the header of design.md'),
+    '# Icons',
+    '',
+    `## ${icons.heading}`,
+    '',
+    icons.body,
+    '',
+    '## The icon and license rules of the header',
+    '',
+    table(['Rule', 'What design.md says'], iconRows),
+    '',
+    '## Anti-patterns of icons',
+    '',
+    table(['Code', 'Never'], iconAnti.map((r) => [r.code, r.text])),
+    '',
+  ]);
+
+  const themeRows = [];
+  for (const [key, label] of THEME_RULES) {
+    const value = header.data[key];
+    if (value === undefined) problems.push(`design.md: the header has no ${key}`);
+    else themeRows.push([label, scalar(value).replace(/\|/g, '\\|')]);
+  }
+  const modes = header.data.tokens_theme?.modos;
+  if (!Array.isArray(modes) || modes.length === 0) problems.push('design.md: the header has no tokens_theme.modos');
+  file('theme-contract.md', [
+    ...head('the header of design.md'),
+    '# Theme contract',
+    '',
+    'Brand and color scheme are two independent dimensions, set as two attributes on the root element. A component never reads the brand: it consumes the semantic tokens, and the `theme` collection changes them.',
+    '',
+    table(['Subject', 'What design.md says'], themeRows),
+    '',
+    `The brands of the \`theme\` collection are ${Array.isArray(modes) ? modes.join(', ') : ''}. The semantic tokens change by color scheme too: see dark-mode-and-accessibility.md.`,
+    '',
+  ]);
+
+  const gap = need('8');
+  file('gap-procedure.md', [...head('section 8 of design.md'), '# Procedure for gaps', '', gap.body, '']);
+
+  return { files, problems, codes: new Set(rows.map((r) => r.code)), sections: new Set(sections.keys()) };
+}

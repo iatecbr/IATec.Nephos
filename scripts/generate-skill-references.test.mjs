@@ -53,6 +53,8 @@ const ELEMENT = (tag) => ({
   events: [{ name: `${tag}-change`, type: { text: 'CustomEvent' }, description: 'Fired on change.' }],
 });
 
+/** The part of the header of design.md whose keys are Portuguese (contract), kept in a fixture. */
+const HEADER_EXTRA = JSON.parse(readFileSync(new URL('./fixtures/skills/design-header.json', import.meta.url), 'utf8')).lines.join('\n') + '\n';
 const DESIGN = `---
 sistema: Test
 tokens_semantic:
@@ -71,13 +73,65 @@ tokens_layout:
     css: '--nph-layout-gutter'
     valor: 24
     use: "Gutter between columns."
----
+${HEADER_EXTRA}---
 # design.md
-
+## 1. Hard rules
+1. Every component has the prefix nph-.
+---
+## 2. Color — selection criteria
+Question of color.
+---
+## 2b. Typography — selection criteria
+Question of typography.
+---
+## 2c. Spacing — selection criteria
+Question of spacing.
+---
+## 2d. Radius — selection criteria
+Question of radius.
+---
+## 2e. Elevation — selection criteria
+Question of elevation.
+---
 ## 2f. Grid and layout — selection criteria
 **12 columns at every breakpoint.**
 ---
+## 2g. Motion — selection criteria
+Question of motion.
+---
+## 2h. Icons — selection criteria
+Question of icons.
+---
+## 2i. Chart color — selection criteria
+Question of chart color.
+---
 ## 3. Dark mode
+Elevation lightens.
+---
+## 4. Accessibility
+Text 4.5:1.
+---
+## 5. Anti-patterns
+| # | Never |
+|---|---|
+| A1 | Consume the core layer in component CSS |
+| A2 | Write a literal color |
+| A16 | Write a literal size |
+| A70b | Use Sharp |
+---
+## 8. Procedure for gaps
+Inherit or ask.
+---
+## 9. Pointers
+`;
+
+/** What a SKILL.md needs to load. The seeded skills link to every reference the generator writes for them. */
+const SKILL_MD = (name, links = '') => `---
+name: ${name}
+description: Use when the fixture needs a skill.
+---
+# ${name}
+${links}
 `;
 
 let root;
@@ -88,6 +142,8 @@ const put = (path, text) => {
 const dir = (path) => mkdirSync(join(root, path), { recursive: true });
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const quiet = () => {};
+/** The links of the seeded SKILL.md of the design skill, so a test can rewrite the file and keep them. */
+const readLinks = () => read('skills/nephos-design-contract/SKILL.md').split('\n').filter((l) => l.startsWith('[')).join('\n');
 
 /** A repository with two components, a child piece, one block and a few tokens. */
 function seed() {
@@ -110,7 +166,26 @@ function seed() {
     text: { 'label-md': { size: { $value: '1rem' }, weight: { $value: 500 } } },
   }));
   put('design.md', DESIGN);
+  seedSkills();
 }
+
+/** The two skills of the fixture, each with a link to every reference the generator writes for it. */
+function seedSkills() {
+  const choose = [
+    ...['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload'].map((t) => `[${t}](references/components/${t}.md)`),
+    '[nph-page-header](references/blocks/page-header.md)',
+    '[blocks](references/blocks.md)',
+    '[evidence](references/usage-evidence.md)',
+    '[index](references/index.md)',
+  ].join('\n');
+  const design = [
+    ...['hard-rules', 'selection-criteria', 'dark-mode-and-accessibility', 'anti-patterns', 'icons', 'theme-contract', 'gap-procedure'].map((f) => `[${f}](references/${f}.md)`),
+    '[tokens](references/tokens/index.md)',
+  ].join('\n');
+  put('skills/nephos-choose-component/SKILL.md', SKILL_MD('nephos-choose-component', choose));
+  put('skills/nephos-design-contract/SKILL.md', SKILL_MD('nephos-design-contract', design));
+}
+
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'nph-skills-'));
@@ -272,11 +347,12 @@ describe('the token reference', () => {
 
   it('holds the text written by hand to the same rule: a skill never names a token that does not exist', () => {
     run(root, { log: quiet });
-    put('skills/nephos-design-contract/SKILL.md', 'Use color/background and never badge/ghost-background.\n');
+    const skill = (text) => put('skills/nephos-design-contract/SKILL.md', SKILL_MD('nephos-design-contract', `${text}\n${readLinks()}`));
+    skill('Use color/background and never badge/ghost-background.');
     const messages = [];
     assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
     assert.ok(messages.some((m) => m.includes('SKILL.md: names the token badge/ghost-background')), messages.join('\n'));
-    put('skills/nephos-design-contract/SKILL.md', 'Use color/background.\n');
+    skill('Use color/background.');
     assert.equal(run(root, { check: true, log: quiet }), 0);
   });
 });
@@ -365,5 +441,188 @@ describe('integrity', () => {
     const messages = [];
     assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
     assert.match(messages[0], /npm run build:lib/);
+  });
+});
+
+const DESIGN_REFS = REFERENCES_DIR.replace('nephos-choose-component', 'nephos-design-contract');
+
+describe('the design reference', () => {
+  it('writes the seven files from the sections and the header of design.md', () => {
+    assert.equal(run(root, { log: quiet }), 0);
+    for (const f of ['hard-rules', 'selection-criteria', 'dark-mode-and-accessibility', 'anti-patterns', 'icons', 'theme-contract', 'gap-procedure']) {
+      assert.ok(read(`${DESIGN_REFS}/${f}.md`).length > 0, f);
+    }
+    assert.match(read(`${DESIGN_REFS}/hard-rules.md`), /1\. Every component has the prefix nph-\./);
+    assert.match(read(`${DESIGN_REFS}/gap-procedure.md`), /Inherit or ask\./);
+  });
+
+  it('copies every foundation of section 2, in order, with its heading', () => {
+    run(root, { log: quiet });
+    const text = read(`${DESIGN_REFS}/selection-criteria.md`);
+    const headings = [...text.matchAll(/^## (\d+[a-z]?)\. /gm)].map((m) => m[1]);
+    assert.deepEqual(headings, ['2', '2b', '2c', '2d', '2e', '2f', '2g', '2h', '2i']);
+    assert.match(text, /Question of chart color\./);
+  });
+
+  it('groups the anti-patterns by theme and keeps the code of each row', () => {
+    run(root, { log: quiet });
+    const text = read(`${DESIGN_REFS}/anti-patterns.md`);
+    assert.match(text, /## General rules and color \(section 2\)[\s\S]*\| A1 \| Consume the core layer/);
+    assert.match(text, /## Typography \(section 2b\)[\s\S]*\| A16 \| Write a literal size/);
+    assert.match(text, /## Icons \(section 2h\)[\s\S]*\| A70b \| Use Sharp/);
+    assert.match(text, /There are 4 rows \(A1 to A70b/);
+  });
+
+  it('lists the icon and license rules and the brands from the header', () => {
+    run(root, { log: quiet });
+    assert.match(read(`${DESIGN_REFS}/icons.md`), /\| The license key \| An environment variable\. \|/);
+    assert.match(read(`${DESIGN_REFS}/icons.md`), /\| Forbidden styles \| thin, sharp \|/);
+    assert.match(read(`${DESIGN_REFS}/icons.md`), /\| A70b \| Use Sharp \|/);
+    assert.match(read(`${DESIGN_REFS}/theme-contract.md`), /The brands of the `theme` collection are Alpha, Beta\./);
+  });
+
+  it('--check fails when design.md changes without regenerating', () => {
+    run(root, { log: quiet });
+    put('design.md', DESIGN.replace('Elevation lightens.', 'Elevation darkens.'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('dark-mode-and-accessibility.md: stale')), messages.join('\n'));
+  });
+
+  it('fails when a section is missing', () => {
+    put('design.md', DESIGN.replace('## 4. Accessibility', '## 4x. Something else'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('the section 4 does not exist')), messages.join('\n'));
+  });
+
+  it('fails when an anti-pattern falls outside every group', () => {
+    put('design.md', DESIGN.replace('| A70b | Use Sharp |', '| A70b | Use Sharp |\n| A200 | Something new |'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('A200 falls outside every group')), messages.join('\n'));
+  });
+
+  it('fails when the header lacks a rule the reference copies', () => {
+    put('design.md', DESIGN.replace('  build: "Pulled at build time."\n', ''));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => /the header has no \w+\.build/.test(m)), messages.join('\n'));
+  });
+});
+
+describe('the blocks and the evidence of use', () => {
+  const BLOCK = (extra = '') => SHEET('page-header', 'block', extra).replace('combines_with: [nph-button]', 'combines_with: [nph-button]\n  requires: [nph-button]\n  layout_context: "A listing screen."');
+
+  it('lists each block with what it requires and where it lives', () => {
+    put('fichas/blocos/page-header.md', BLOCK());
+    run(root, { log: quiet });
+    const text = read(`${REFERENCES_DIR}/blocks.md`);
+    assert.match(text, /\| \[`nph-page-header`\]\(blocks\/page-header\.md\) \| nph-button \| A listing screen\. \|/);
+    assert.match(text, /not a recipe/);
+  });
+
+  it('says none when no piece uses it yet, and shows the text when one does', () => {
+    put('fichas/nph-badge.md', SHEET('nph-badge', 'component', 'sources:\n  usage_evidence: "none in code yet"\n'));
+    put('fichas/nph-button.md', SHEET('nph-button', 'component', 'sources:\n  usage_evidence: "pending — no approved screen consumes the button yet"\n'));
+    put('fichas/nph-accordion.md', SHEET('nph-accordion', 'component', 'sources:\n  usage_evidence: "the Examples section of its Docs page"\n') + 'The items are nph-accordion-item.\n');
+    run(root, { log: quiet });
+    const rows = read(`${REFERENCES_DIR}/usage-evidence.md`).split('\n');
+    assert.match(rows.find((l) => l.includes('`nph-badge`')), /\| none \| none in code yet \|/);
+    assert.match(rows.find((l) => l.includes('`nph-button`')), /\| none \| pending/);
+    assert.match(rows.find((l) => l.includes('`nph-accordion`')), /\| see text \| the Examples section of its Docs page \|/);
+    assert.match(rows.find((l) => l.includes('`nph-file-upload`')), /\| none \| \(not recorded\) \|/);
+  });
+});
+
+describe('the text written by hand', () => {
+  const fails = (match) => {
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => match.test(m)), messages.join('\n'));
+  };
+  const designSkill = (text, name = 'nephos-design-contract') => put('skills/nephos-design-contract/SKILL.md', SKILL_MD(name, `${text}\n${readLinks()}`));
+
+  it('passes with the seeded skills', () => {
+    run(root, { log: quiet });
+    assert.equal(run(root, { check: true, log: quiet }), 0);
+  });
+
+  it('fails when a skill has no SKILL.md', () => {
+    rmSync(join(root, 'skills/nephos-choose-component/SKILL.md'));
+    fails(/skills\/nephos-choose-component: has no SKILL\.md/);
+  });
+
+  it('fails when the front matter is missing, misnamed or has no description', () => {
+    put('skills/nephos-design-contract/SKILL.md', '# no front matter\n');
+    fails(/has no front matter on line 1/);
+    designSkill('x', 'other-name');
+    fails(/the front matter name is "other-name" and the folder is "nephos-design-contract"/);
+    put('skills/nephos-design-contract/SKILL.md', '---\nname: nephos-design-contract\n---\n');
+    fails(/the front matter has no description/);
+  });
+
+  it('fails when the description is longer than the format allows', () => {
+    const links = readLinks();
+    put('skills/nephos-design-contract/SKILL.md', `---\nname: nephos-design-contract\ndescription: ${'x'.repeat(1025)}\n---\n${links}\n`);
+    fails(/the description has 1025 characters/);
+  });
+
+  it('fails when a link does not resolve', () => {
+    run(root, { log: quiet });
+    designSkill('See [gone](references/gone.md).');
+    fails(/the link references\/gone\.md does not resolve/);
+  });
+
+  it('fails when the text names a piece that does not exist', () => {
+    designSkill('Use nph-ghost for that.');
+    fails(/names nph-ghost, which is not a piece/);
+  });
+
+  it('accepts a piece that does not exist but that the sheets cite as absent', () => {
+    designSkill('Never write nph-alert-dialog.');
+    assert.equal(run(root, { log: quiet }), 0);
+  });
+
+  it('fails when the text cites an anti-pattern that is not a row of section 5', () => {
+    designSkill('Refuse it (A99).');
+    fails(/cites the anti-pattern A99/);
+    designSkill('Refuse it (A70b and A2).');
+    assert.equal(run(root, { log: quiet }), 0);
+  });
+
+  it('fails when the text cites a section that design.md does not have', () => {
+    designSkill('See §7 for that.');
+    fails(/cites §7, which is not a section of design\.md/);
+    designSkill('See §2b and §8.');
+    assert.equal(run(root, { log: quiet }), 0);
+  });
+
+  it('fails when the choice skill leaves a piece out', () => {
+    const text = read('skills/nephos-choose-component/SKILL.md').replace('[nph-button](references/components/nph-button.md)\n', '');
+    put('skills/nephos-choose-component/SKILL.md', text);
+    fails(/does not link to the reference of nph-button/);
+  });
+
+  it('fails when the choice skill leaves out the blocks or the evidence', () => {
+    const text = read('skills/nephos-choose-component/SKILL.md').replace('[blocks](references/blocks.md)\n', '').replace('[evidence](references/usage-evidence.md)\n', '');
+    put('skills/nephos-choose-component/SKILL.md', text);
+    fails(/does not link to skills\/nephos-choose-component\/references\/blocks\.md/);
+    fails(/does not link to skills\/nephos-choose-component\/references\/usage-evidence\.md/);
+  });
+
+  it('fails when the design skill leaves a reference out', () => {
+    const text = read('skills/nephos-design-contract/SKILL.md').replace('[icons](references/icons.md)\n', '');
+    put('skills/nephos-design-contract/SKILL.md', text);
+    fails(/does not link to skills\/nephos-design-contract\/references\/icons\.md/);
+  });
+
+  it('does not hold skills/evaluation to the rules of a skill', () => {
+    run(root, { log: quiet });
+    put('skills/evaluation/README.md', '# Scenarios\nSee [x](nowhere.md) and nph-ghost and A99.\n');
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.every((m) => !m.includes('nph-ghost') && !m.includes('A99')), messages.join('\n'));
+    assert.ok(messages.some((m) => m.includes('the link nowhere.md does not resolve')), messages.join('\n'));
   });
 });

@@ -572,6 +572,30 @@
     ]
   },
   {
+    "file": "scripts/skill-design-references.mjs",
+    "class": "design-md",
+    "names": [
+      "alvo_de_toque",
+      "arquivos",
+      "com_texto_ao_lado",
+      "consumo_de_tema",
+      "cor",
+      "duotone_nao_mistura",
+      "duotone_navegacao",
+      "duotone_proibido_fora_da_navegacao",
+      "estilos_proibidos",
+      "familia_padrao_regra",
+      "icone_acessibilidade",
+      "icone_licenca",
+      "icone_regras",
+      "modos",
+      "nunca_anda_sozinho",
+      "pode_andar_sozinho",
+      "prefixo_componente",
+      "sem_texto_visivel"
+    ]
+  },
+  {
     "file": "scripts/skill-evaluation.mjs",
     "class": "contract-path",
     "names": [
