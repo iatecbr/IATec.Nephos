@@ -2297,6 +2297,8 @@
   --nph-event-rh-on-surface-hover: var(--nph-core-rh-800);
   --nph-event-rh-focus-border: var(--nph-core-rh-700);
   --nph-event-rh-focus-halo: var(--nph-core-rh-200);
+  --nph-list-participants-handle-foreground: var(--nph-core-slate-300);
+  --nph-list-participants-marker-foreground: var(--nph-core-slate-400);
   --nph-color-secondary-on-dialog: var(--nph-color-secondary);
   --nph-color-secondary-on-dialog-hover: var(--nph-color-secondary-hover);
   --nph-color-primary-foreground: var(--nph-theme-brand-on-600);
@@ -2536,6 +2538,8 @@
   --nph-event-rh-on-surface-hover: var(--nph-core-rh-100);
   --nph-event-rh-focus-border: var(--nph-core-rh-100);
   --nph-event-rh-focus-halo: var(--nph-core-rh-700);
+  --nph-list-participants-handle-foreground: var(--nph-core-slate-200);
+  --nph-list-participants-marker-foreground: var(--nph-core-slate-300);
   --nph-color-primary-foreground: var(--nph-theme-brand-on-400);
   --nph-color-primary: var(--nph-theme-brand-400);
   --nph-color-primary-surface: var(--nph-theme-brand-900);
