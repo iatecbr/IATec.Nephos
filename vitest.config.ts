@@ -23,6 +23,14 @@ import { defineConfig, type Plugin } from 'vitest/config';
  */
 const TEST_TIMEOUT = 30_000;
 
+/**
+ * Time a story may take (amendment of P131, 08/12/2026). A documentation story renders a whole reading page and
+ * runs the accessibility check on it: `nph-scheduler.docs.stories` takes 16.7 s at load 13 and passed 30 s at
+ * load 20 to 80 on the Azure agents. A story asserts no timing, so the longer budget hides no wrong result; a
+ * story that hangs still fails, after 60 s.
+ */
+const STORY_TIMEOUT = 60_000;
+
 /** A new object per project: Vitest writes the project name into each instance. */
 const browser = () => ({
   enabled: true,
@@ -105,7 +113,7 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: '.storybook' }), ...requestLog('storybook')],
         test: {
           name: 'storybook',
-          testTimeout: TEST_TIMEOUT,
+          testTimeout: STORY_TIMEOUT,
           browser: browser(),
         },
       },
