@@ -304,6 +304,8 @@ stages:
           # evaluation scenarios of the skills (DSA-183): a scenario fails when a tag, a quote or a framework snippet is wrong.
           - bash: |
               set -euo pipefail
+              # test:skills reads the manifest of build:lib (dist/custom-elements.json), which the old single job built in an earlier step.
+              npm run build:lib
               npm run test:skills
               npm run generate:skills:check
               npm run evaluate:skills
@@ -324,9 +326,13 @@ stages:
         strategy:
           matrix:
             shard1:
-              shard: '1/2'
+              shard: '1/4'
             shard2:
-              shard: '2/2'
+              shard: '2/4'
+            shard3:
+              shard: '3/4'
+            shard4:
+              shard: '4/4'
         steps:
           - task: UseNode@1
             displayName: Install Node.js
@@ -365,9 +371,11 @@ stages:
           # through sudo, which the agents do not allow (run 609156). The
           # system libraries Chromium needs must already be on the agent.
           #
-          # The tests run in two shards, as a matrix of two parallel jobs, so each
-          # Chromium process loads half the files (PR #142) and the job fits in
-          # its own time limit. Each job fails if its shard fails.
+          # The tests run in four shards, as a matrix of four parallel jobs, so each
+          # Chromium process loads a quarter of the files (PR #142) and the job fits
+          # in its own time limit. A full local run is CPU bound: about 2400 s of
+          # file time in 466 s of wall time, so more shards on more agents is what
+          # shortens it. Each job fails if its shard fails.
           #
           # A shard that fails is run again, up to twice, when the only
           # failures of its last attempt come from a network change (P106).
