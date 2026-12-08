@@ -216,6 +216,17 @@ overrides:
       - Enviando
       - isolado
       - Modelos
+  # The task DSA-201 names the Portuguese texts, frames and states of the Shell block as they are in the accepted board
+  # (P64: Figma is in Portuguese), and two tool names (skipnav, codelab) and a key of design.md (direto_por_decisao).
+  - filename: 'docs/operacao/tarefas/DSA-201.md'
+    words:
+      - assinatura
+      - codelab
+      - convite
+      - direto
+      - empilhada
+      - recolhido
+      - skipnav
   # A reason of the DSA-165 exception quotes the button label "Enviar para assinatura".
   - filename: 'scripts/language-exceptions.json'
     words:
