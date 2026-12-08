@@ -1054,5 +1054,39 @@
       "Voltar"
     ],
     "reason": "Figma names of the Footer action bar block (\"Barra de ações do rodapé\", the values botão and linha) and the interface texts of the origin screens the board draws (Voltar, \"Enviar para assinatura\", \"Mais ações\", \"Mais opções de envio\", the approval and settings screens), quoted as they are in the board (P64: Figma is in Portuguese)."
+  },
+  {
+    "file": "docs/operacao/evidencias/DSA-201/figma-docs-accepted-2026-12-08.md",
+    "class": "prose-text",
+    "names": [
+      "Telas"
+    ],
+    "reason": "Name of a Figma frame quoted in the evidence of the Shell block."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-201.md",
+    "class": "prose-text",
+    "names": [
+      "Fundo",
+      "Telas",
+      "Voltar",
+      "Enviar",
+      "para",
+      "Disposição",
+      "móvel",
+      "tela",
+      "média",
+      "larga"
+    ],
+    "reason": "Figma names and interface texts of the Shell block quoted in the task (property Fundo, the frames Telas, Disposição móvel, the buttons Voltar and Enviar para assinatura, the widths tela média and tela larga)."
+  },
+  {
+    "file": "docs/operacao/tarefas/DSA-201.md",
+    "class": "contract-term",
+    "names": [
+      "regras",
+      "decisao"
+    ],
+    "reason": "Keys of the design.md contract quoted in the task (the grid rules key and the direct-by-decision key)."
   }
 ]
