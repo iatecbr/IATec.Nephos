@@ -164,6 +164,13 @@ stages:
               npm run generate:check -w @iatec/nephos-react
             displayName: Check the React wrappers
             workingDirectory: $(Build.SourcesDirectory)
+          # The Vue wrappers (P151) follow the same rule: the same manifest and the same source of the components, and the v-model table of
+          # the package, so a component that arrives with no `npm run generate:wrappers` fails here, in the build.
+          - bash: |
+              set -euo pipefail
+              npm run generate:check -w @iatec/nephos-vue
+            displayName: Check the Vue wrappers
+            workingDirectory: $(Build.SourcesDirectory)
 
           # Version guard. On a tag build the tag must be `v<package.json version>`,
           # read from the package (`packages/web-components/package.json`): the root
@@ -398,6 +405,18 @@ stages:
               node scripts/in-private-netns.mjs npm run test:react
               npm run build -w @iatec/nephos-react-poc
             displayName: React package and proof app (build, test)
+            workingDirectory: $(Build.SourcesDirectory)
+          # The Vue package (P151) is private and is not packed or published yet, as the React one. It is generated from the manifest of
+          # build:lib, the source of the components and its v-model table, and it runs in a real browser. The proof app is type checked with its
+          # templates (vue-tsc) before it is built.
+          - bash: |
+              set -euo pipefail
+              npm run build:lib
+              npm run generate:check -w @iatec/nephos-vue
+              npm run build:vue
+              node scripts/in-private-netns.mjs npm run test:vue
+              npm run build -w @iatec/nephos-vue-poc
+            displayName: Vue package and proof app (build, test)
             workingDirectory: $(Build.SourcesDirectory)
 
           - task: CmdLine@2

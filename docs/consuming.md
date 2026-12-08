@@ -311,6 +311,33 @@ sets the property, `text="..."` sets the attribute. Both work.
 
 ## Vue 3
 
+**Typed wrappers (`@iatec/nephos-vue`).** The repository has a Vue package, `packages/vue` (P151), for Vue 3.5 and above. Each element has its own entry
+point and its own component: props are typed from the element, an `nph-` event is a listener (`@nph-tab-change`), and every form control takes `v-model`
+(`nph-input` and `nph-select` bind `value`, `nph-checkbox` and `nph-switch` bind `checked`, the radios of one `name` share one model). The plugin
+`createNephos` and the composables `useNphCompact()`, `useNphToast()` and `useNphDialog()` come from the primary entry point, and `<NphOverlayHost />` renders
+the content of the dialogs. The wrappers render the element for you, so do not set `isCustomElement`: a tag the compiler leaves alone gets neither types
+nor `v-model`. The package is private and is not published yet; until it is, use the tag as below.
+
+```vue
+<script setup lang="ts">
+import { NphInput } from '@iatec/nephos-vue/nph-input';
+import { NphTabs } from '@iatec/nephos-vue/nph-tabs';
+import { useNphCompact } from '@iatec/nephos-vue';
+import { ref } from 'vue';
+
+const name = ref('Ada');
+const compact = useNphCompact();
+</script>
+
+<template>
+  <NphInput v-model="name" label="Name" />
+  <NphTabs @nph-tab-change="console.log($event.detail)" />
+  <small v-if="compact">compact</small>
+</template>
+```
+
+The rest of this section is the way in with no package.
+
 Tell the template compiler that `nph-*` are custom elements, in `vite.config.ts`:
 
 ```ts

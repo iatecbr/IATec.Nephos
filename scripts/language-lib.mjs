@@ -76,7 +76,7 @@ export function createDetector(vocabulary) {
 
 /** Documentation in scope, by group. Translations (*.es.md, *.pt-BR.md, *.en.md) stay out. */
 export const DOC_GROUPS = {
-  docs: { files: ['README.md', 'AGENTS.md', 'CLAUDE.md', 'GOVERNANCA.md', 'contributing.md', 'design.md'], dirs: ['docs', 'packages/angular', 'packages/react', 'apps/angular-poc', 'apps/react-poc'] },
+  docs: { files: ['README.md', 'AGENTS.md', 'CLAUDE.md', 'GOVERNANCA.md', 'contributing.md', 'design.md'], dirs: ['docs', 'packages/angular', 'packages/react', 'packages/vue', 'apps/angular-poc', 'apps/react-poc', 'apps/vue-poc'] },
   specs: { files: [], dirs: ['fichas'] },
 };
 const TRANSLATION = /\.(?:es|pt-BR|en)\.md$/;

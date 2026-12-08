@@ -1,0 +1,106 @@
+{
+  "name": "@iatec/nephos-vue",
+  "version": "5.0.0-rc.4",
+  "description": "Nephos for Vue 3: the custom elements of @iatec/nephos, wrapped as typed components with v-model, and the plugin and composables that read the platform (P151).",
+  "license": "Unlicense",
+  "type": "module",
+  "private": true,
+  "sideEffects": [
+    "./dist/elements/**",
+    "./dist/blocs/**"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./nph-*": {
+      "types": "./dist/elements/nph-*/nph-*.d.ts",
+      "import": "./dist/elements/nph-*/nph-*.js"
+    },
+    "./nph-action-result": {
+      "types": "./dist/blocs/nph-action-result/nph-action-result.d.ts",
+      "import": "./dist/blocs/nph-action-result/nph-action-result.js"
+    },
+    "./nph-ai-panel": {
+      "types": "./dist/blocs/nph-ai-panel/nph-ai-panel.d.ts",
+      "import": "./dist/blocs/nph-ai-panel/nph-ai-panel.js"
+    },
+    "./nph-app-launcher": {
+      "types": "./dist/blocs/nph-app-launcher/nph-app-launcher.d.ts",
+      "import": "./dist/blocs/nph-app-launcher/nph-app-launcher.js"
+    },
+    "./nph-collapsible-option-group": {
+      "types": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.d.ts",
+      "import": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.js"
+    },
+    "./nph-document-upload": {
+      "types": "./dist/blocs/nph-document-upload/nph-document-upload.d.ts",
+      "import": "./dist/blocs/nph-document-upload/nph-document-upload.js"
+    },
+    "./nph-document-viewer": {
+      "types": "./dist/blocs/nph-document-viewer/nph-document-viewer.d.ts",
+      "import": "./dist/blocs/nph-document-viewer/nph-document-viewer.js"
+    },
+    "./nph-draggable-item-palette": {
+      "types": "./dist/blocs/nph-draggable-item-palette/nph-draggable-item-palette.d.ts",
+      "import": "./dist/blocs/nph-draggable-item-palette/nph-draggable-item-palette.js"
+    },
+    "./nph-edit-panel": {
+      "types": "./dist/blocs/nph-edit-panel/nph-edit-panel.d.ts",
+      "import": "./dist/blocs/nph-edit-panel/nph-edit-panel.js"
+    },
+    "./nph-empty-and-loading-states": {
+      "types": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.d.ts",
+      "import": "./dist/blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.js"
+    },
+    "./nph-filter-bar": {
+      "types": "./dist/blocs/nph-filter-bar/nph-filter-bar.d.ts",
+      "import": "./dist/blocs/nph-filter-bar/nph-filter-bar.js"
+    },
+    "./nph-footer-action-bar": {
+      "types": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.d.ts",
+      "import": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.js"
+    },
+    "./nph-form-section": {
+      "types": "./dist/blocs/nph-form-section/nph-form-section.d.ts",
+      "import": "./dist/blocs/nph-form-section/nph-form-section.js"
+    },
+    "./nph-page-header": {
+      "types": "./dist/blocs/nph-page-header/nph-page-header.d.ts",
+      "import": "./dist/blocs/nph-page-header/nph-page-header.js"
+    },
+    "./nph-page-thumbnails": {
+      "types": "./dist/blocs/nph-page-thumbnails/nph-page-thumbnails.d.ts",
+      "import": "./dist/blocs/nph-page-thumbnails/nph-page-thumbnails.js"
+    },
+    "./nph-paginated-table": {
+      "types": "./dist/blocs/nph-paginated-table/nph-paginated-table.d.ts",
+      "import": "./dist/blocs/nph-paginated-table/nph-paginated-table.js"
+    },
+    "./nph-summary-row-with-action": {
+      "types": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.d.ts",
+      "import": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.js"
+    },
+    "./nph-validation-checklist": {
+      "types": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.d.ts",
+      "import": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "test": "node --test scripts/generate.test.mjs scripts/parity.test.mjs && tsc --noEmit --project tsconfig.json && vitest run"
+  },
+  "peerDependencies": {
+    "@iatec/nephos": "5.0.0-rc.4",
+    "vue": "^3.5.0"
+  }
+}

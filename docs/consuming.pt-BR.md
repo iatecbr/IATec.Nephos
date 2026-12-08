@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=a649d85009e7b63dcdc5800ab088060a5ef2921884e4998c2cc5da89506ebb2e | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=a5a19c2b04729f054c50691a163ece608539578fc91a23b234e0345821eefd3c | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -313,6 +313,33 @@ Defina uma propriedade no template com `[prop]`: `<nph-togglebutton [text]="labe
 define a propriedade, `text="..."` define o atributo. Os dois funcionam.
 
 ## Vue 3
+
+**Wrappers tipados (`@iatec/nephos-vue`).** O repositório tem um pacote Vue, `packages/vue` (P151), para Vue 3.5 ou superior. Cada elemento tem o seu
+entry point e o seu componente: as props são tipadas a partir do elemento, um evento `nph-` é um listener (`@nph-tab-change`), e todo controle de
+formulário aceita `v-model` (`nph-input` e `nph-select` ligam `value`, `nph-checkbox` e `nph-switch` ligam `checked`, os radios de um mesmo `name`
+compartilham um modelo). O plugin `createNephos` e os composables `useNphCompact()`, `useNphToast()` e `useNphDialog()` vêm do entry point principal, e o
+`<NphOverlayHost />` renderiza o conteúdo dos diálogos. Os wrappers renderizam o elemento por você, então não configure `isCustomElement`: uma tag que o
+compilador deixa passar não ganha tipos nem `v-model`. O pacote é privado e ainda não é publicado; até lá, use a tag como abaixo.
+
+```vue
+<script setup lang="ts">
+import { NphInput } from '@iatec/nephos-vue/nph-input';
+import { NphTabs } from '@iatec/nephos-vue/nph-tabs';
+import { useNphCompact } from '@iatec/nephos-vue';
+import { ref } from 'vue';
+
+const name = ref('Ada');
+const compact = useNphCompact();
+</script>
+
+<template>
+  <NphInput v-model="name" label="Nome" />
+  <NphTabs @nph-tab-change="console.log($event.detail)" />
+  <small v-if="compact">compacto</small>
+</template>
+```
+
+O restante desta seção é o caminho sem o pacote.
 
 Avise o compilador de template que `nph-*` são custom elements, no `vite.config.ts`:
 

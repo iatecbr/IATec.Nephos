@@ -6343,5 +6343,46 @@
     "catches": [
       "botaoSalvar"
     ]
+  },
+  {
+    "label": "arquivo vue: script, expressoes, template e estilo",
+    "files": {
+      "src/a.vue": "<script setup lang=\"ts\">\nconst pedido: string = 'x';\nconst ok = 1;\n</script>\n\n<template>\n  <BotaoNph :valor=\"clienteAtual\" @click=\"salvarTudo()\" />\n  <p>{{ resumoTotal }}</p>\n  <li v-for=\"item in listaPedidos\" />\n</template>\n\n<style scoped>\n.barra-lateral { color: red; }\n</style>\n"
+    },
+    "catches": [
+      {
+        "name": "pedido",
+        "line": 2,
+        "role": "identifier"
+      },
+      {
+        "name": "clienteAtual",
+        "line": 7
+      },
+      {
+        "name": "salvarTudo",
+        "line": 7
+      },
+      {
+        "name": "resumoTotal",
+        "line": 8
+      },
+      {
+        "name": "listaPedidos",
+        "line": 9
+      },
+      {
+        "name": ".barra-lateral",
+        "line": 13
+      }
+    ]
+  },
+  {
+    "label": "arquivo vue em ingles passa limpo",
+    "files": {
+      "src/a.vue": "<script setup lang=\"ts\">\nimport { NphButton } from '@iatec/nephos-vue/nph-button';\nconst order: string = 'x';\nfunction save(): void {}\n</script>\n\n<template>\n  <!-- the button saves -->\n  <NphButton :label=\"order\" severity=\"primary\" @click=\"save()\">{{ order }}</NphButton>\n  <li v-for=\"item in [order]\" :key=\"item\" />\n</template>\n\n<style scoped>\n.side-bar { color: red; }\n</style>\n"
+    },
+    "catches": [],
+    "clean": true
   }
 ]
