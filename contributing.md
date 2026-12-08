@@ -45,3 +45,19 @@ Whoever executes prepares the branch, the commits and the pull request.
 Copilot reviews and Elvys or Helielton merges, under the pull request rules
 in `AGENTS.md`; neither the review nor the merge transfers the drafting of the
 content or product decisions.
+
+## Generated files
+A change to a component, a block, a sheet in `fichas/`, `design.md` or a token
+source regenerates what is derived from it, and the generated files are committed
+with the change that caused them:
+- `npm run generate:wrappers` writes the Angular, React and Vue wrappers
+  (`packages/angular`, `packages/react`, `packages/vue`);
+- `npm run generate:skills` writes the references of the agent skills
+  (`skills/*/references/`).
+
+`npm run generate:wrappers:check` and `npm run generate:skills:check` prove
+nothing is left to generate; the pull request is not ready while either fails.
+The agent hook `generate-wrappers` in `.kiro/hooks` runs both when such a file
+changes. Never edit a generated file by hand. The skills are in `skills/` at the
+root of the repository and are not in the published package; a consumer takes
+them from a clone, as `docs/consuming.md` explains.
