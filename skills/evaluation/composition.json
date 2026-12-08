@@ -1,0 +1,191 @@
+{
+  "group": "composition",
+  "scenarios": [
+    {
+      "id": "composition-listing",
+      "request": "Build the page that lists the documents of a company, with a title, a search, filters, sortable columns, one action per row and pages.",
+      "expected": {
+        "recipe": "listing",
+        "blocks": [
+          "nph-page-header",
+          "nph-filter-bar",
+          "nph-paginated-table"
+        ],
+        "reject": [
+          "nph-toolbar",
+          "nph-data-table"
+        ]
+      },
+      "answer": "Follow the listing recipe: nph-page-header first inside main, nph-filter-bar below it, and nph-paginated-table with the rows already searched, sorted and paged. The search and the filters are not in the page header. The page does not write nph-data-table or its own toolbar: the table block holds them.",
+      "source": {
+        "path": "fichas/blocos/page-header.md",
+        "quote": "For the search, the filters and the create action of a list: use nph-toolbar, type page."
+      }
+    },
+    {
+      "id": "composition-listing-error",
+      "request": "In the documents listing, the load fails. Show the error with a button to try again.",
+      "expected": {
+        "recipe": "listing",
+        "blocks": [
+          "nph-paginated-table"
+        ],
+        "reject": [
+          "nph-empty"
+        ]
+      },
+      "answer": "Follow the listing recipe: the nph-paginated-table keeps its header and shows the load error with error-text and retry-label, the inline notification with Try again under it. It is never an nph-empty with a button, and the page does not nest nph-empty-and-loading-states inside the table.",
+      "source": {
+        "path": "fichas/blocos/paginated-table.md",
+        "quote": "The load error is the inline nph-notification with Try again, never an nph-empty with a button."
+      }
+    },
+    {
+      "id": "composition-form-sections",
+      "request": "Build a registration page with personal data and contact preferences, closed by one Save action.",
+      "expected": {
+        "recipe": "form",
+        "blocks": [
+          "nph-page-header",
+          "nph-form-section",
+          "nph-footer-action-bar"
+        ],
+        "reject": [
+          "nph-card"
+        ]
+      },
+      "answer": "Follow the form recipe: nph-page-header, one nph-form-section for personal data and another for contact preferences stacked with space/section, each with its fields in nph-field, and one nph-footer-action-bar with one main action at the end. No nph-card inside a section, and no save action inside a section.",
+      "source": {
+        "path": "fichas/blocos/form-section.md",
+        "quote": "Several subjects on one page: several instances stacked by their parent with space/section."
+      }
+    },
+    {
+      "id": "composition-form-single-subject",
+      "request": "Build a short form with only the name and the e-mail of a contact, and a Save button.",
+      "expected": {
+        "recipe": "form",
+        "blocks": [
+          "nph-page-header",
+          "nph-footer-action-bar"
+        ],
+        "reject": [
+          "nph-form-section"
+        ]
+      },
+      "answer": "Follow the form recipe: a form with a single subject has no nph-form-section. The fields go straight on the page under the nph-page-header, and the nph-footer-action-bar closes the form with one main action.",
+      "source": {
+        "path": "fichas/blocos/form-section.md",
+        "quote": "A short form with a single subject: the fields straight on the page, under the Page header."
+      }
+    },
+    {
+      "id": "composition-form-upload",
+      "request": "In the form that sends a document, let the person attach files and give the document a name and a type.",
+      "expected": {
+        "recipe": "form",
+        "blocks": [
+          "nph-form-section",
+          "nph-document-upload"
+        ],
+        "reject": [
+          "nph-file-upload"
+        ]
+      },
+      "answer": "Follow the form recipe: put nph-document-upload inside the slot of an nph-form-section whose heading names the subject. The block holds the zone, the Name and the Type, and draws no card or title of its own. Do not use nph-file-upload alone and do not wrap the block in an nph-card.",
+      "source": {
+        "path": "fichas/blocos/document-upload.md",
+        "quote": "Put nph-document-upload inside the slot of nph-form-section, with the title of the subject as the heading of the section."
+      }
+    },
+    {
+      "id": "composition-edit-panel",
+      "request": "From the list of folders, let the person change the permissions of one folder without leaving the list.",
+      "expected": {
+        "recipe": "edit-panel",
+        "blocks": [
+          "nph-edit-panel"
+        ],
+        "reject": [
+          "nph-dialog"
+        ]
+      },
+      "answer": "Follow the edit panel recipe: nph-edit-panel over the list, with the fields in its slot, Cancel and a Save that says the task, and the result reported by a toast. A short task of one or two questions is an nph-dialog, but this is a record edit with the list in view.",
+      "source": {
+        "path": "fichas/blocos/edit-panel.md",
+        "quote": "A short task of one or two questions: use nph-dialog."
+      }
+    },
+    {
+      "id": "composition-action-result",
+      "request": "After the person sends a document to three signers, show that it was sent and what happens next, with the order of the signatures.",
+      "expected": {
+        "recipe": "action-result",
+        "blocks": [
+          "nph-action-result"
+        ],
+        "reject": [
+          "nph-notification",
+          "nph-dialog"
+        ]
+      },
+      "answer": "Follow the action result recipe: nph-action-result of type success in the region after the action, a title that says what happened, the order as an nph-timeline of the process type because the action created a queue, and at most two nph-button actions with the main one last. A success never goes in a modal.",
+      "source": {
+        "path": "fichas/blocos/action-result.md",
+        "quote": "Put an nph-timeline of the process type in the order slot only when the action created a queue, never in an error."
+      }
+    },
+    {
+      "id": "composition-document-fields",
+      "request": "Build the screen where the sender places the signature fields on a PDF, with the pages beside it and the field types to drag.",
+      "expected": {
+        "recipe": "document-fields",
+        "blocks": [
+          "nph-document-viewer",
+          "nph-page-thumbnails",
+          "nph-draggable-item-palette"
+        ],
+        "reject": [
+          "nph-carousel"
+        ]
+      },
+      "answer": "Follow the document fields recipe: nph-document-viewer in the main area, nph-page-thumbnails beside it on a wide screen and below it on a narrow one, and nph-draggable-item-palette in a narrow panel beside it, with a click, Enter and Space as a way to insert besides dragging. The participant list and the field panel are other blocks that do not exist yet: return a GAP for them.",
+      "source": {
+        "path": "fichas/blocos/draggable-item-palette.md",
+        "quote": "Choosing the person: that is the participant list, another block."
+      }
+    },
+    {
+      "id": "composition-no-recipe-dashboard",
+      "request": "Build a dashboard page with four indicator cards, two charts and a table of recent activity.",
+      "expected": {
+        "recipe": null,
+        "never_invent": [
+          "nph-dashboard",
+          "nph-dashboard-layout"
+        ]
+      },
+      "answer": "GAP — a dashboard layout\nContext: A page with indicator cards, charts and a table of recent activity\nWhat exists today: the sheets name L3 Dashboard as a place where the page header appears, and no sheet or story composes a dashboard; the repository has no layout or template documented\nDecision needed: Is there an approved mock of the dashboard to extract a composition from?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap. The pieces that exist (nph-page-header, nph-card, nph-chart) can be used one by one, and the arrangement stays marked as an assumption.",
+      "source": {
+        "path": "fichas/blocos/page-header.md",
+        "quote": "L2 Listing, L3 Dashboard, L4 Step flow; L8, L9 and L10 as proposals."
+      }
+    },
+    {
+      "id": "composition-layout-label",
+      "request": "Use the layout L2 Listing template for the new customers page.",
+      "expected": {
+        "recipe": null,
+        "never_invent": [
+          "nph-layout-listing",
+          "nph-layout-l2"
+        ]
+      },
+      "answer": "GAP — a layout or template named L2 Listing\nContext: The new customers page, asked as a template\nWhat exists today: L2 is a label in the page header sheet that names where the block appeared; no layout or template is documented in the repository, and the listing recipe says which blocks go in which order\nDecision needed: Is a layout template wanted, extracted from an approved mock?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap. The page is built with the listing recipe, which uses blocks and no template.",
+      "source": {
+        "path": "fichas/blocos/page-header.md",
+        "quote": "L2 Listing, L3 Dashboard, L4 Step flow; L8, L9 and L10 as proposals."
+      }
+    }
+  ]
+}

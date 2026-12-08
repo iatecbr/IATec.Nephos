@@ -603,5 +603,14 @@
       "^fichas\\/blocos\\/([a-z0-9-]+)\\.md$",
       "^fichas\\/(nph-[a-z0-9-]+)\\.md$"
     ]
+  },
+  {
+    "file": "scripts/skill-recipes.test.mjs",
+    "class": "contract-path",
+    "names": [
+      "fichas",
+      "fichas/blocos",
+      "`((?:fichas|packages|docs|skills|scripts)\\/[A-Za-z0-9_./-]+\\.[a-z]+)`"
+    ]
   }
 ]

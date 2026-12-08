@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { DESIGN_TOPICS, EVALUATION_DIR, FRAMEWORKS, FRAMEWORK_SCENARIOS, MIN_CHOICE, checkEvaluation, designRules, readImports, scanTags } from './skill-evaluation.mjs';
+import { DESIGN_TOPICS, EVALUATION_DIR, FRAMEWORKS, FRAMEWORK_SCENARIOS, MIN_CHOICE, MIN_COMPOSITION, checkEvaluation, designRules, readImports, scanTags } from './skill-evaluation.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNNER = join(ROOT, 'scripts/skill-evaluation.mjs');
@@ -68,6 +68,47 @@ describe('the runner as a command', () => {
   });
 });
 
+describe('composition scenarios', () => {
+  it('have the minimum and one scenario with no recipe', () => {
+    const data = read('composition.json');
+    assert.ok(data.scenarios.length >= MIN_COMPOSITION);
+    assert.ok(data.scenarios.some((s) => s.expected.recipe === null));
+  });
+  it('reject a recipe that is not a file of the skill', () => {
+    const problems = change('composition.json', (d) => (scenario(d, 'composition-listing').expected.recipe = 'dashboard'));
+    assert.ok(mentions(problems, 'composition-listing: expected.recipe dashboard is not a file'));
+  });
+  it('reject a block that is not in the package', () => {
+    const problems = change('composition.json', (d) => scenario(d, 'composition-listing').expected.blocks.push('nph-does-not-exist'));
+    assert.ok(mentions(problems, 'composition-listing: expected tag nph-does-not-exist'));
+  });
+  it('reject a block that the recipe does not name', () => {
+    const problems = change('composition.json', (d) => {
+      const s = scenario(d, 'composition-listing');
+      s.expected.blocks.push('nph-document-viewer');
+      s.answer += ' nph-document-viewer';
+    });
+    assert.ok(mentions(problems, 'the recipe listing does not name nph-document-viewer'));
+  });
+  it('reject an answer that leaves a block out', () => {
+    const problems = change('composition.json', (d) => (scenario(d, 'composition-listing').answer = 'Follow the listing recipe.'));
+    assert.ok(mentions(problems, 'the answer does not name nph-page-header'));
+  });
+  it('reject a no-recipe scenario that is not a GAP block, or that invents what exists', () => {
+    const notGap = change('composition.json', (d) => (scenario(d, 'composition-no-recipe-dashboard').answer = 'Build it.'));
+    assert.ok(mentions(notGap, 'composition-no-recipe-dashboard: the answer must start with "GAP — "'));
+    const exists = change('composition.json', (d) => (scenario(d, 'composition-no-recipe-dashboard').expected.never_invent = ['nph-card']));
+    assert.ok(mentions(exists, 'never_invent nph-card exists'));
+  });
+  it('reject a quote that is not in its sheet', () => {
+    const problems = change('composition.json', (d) => (scenario(d, 'composition-edit-panel').source.quote = 'A sentence the sheet does not hold.'));
+    assert.ok(mentions(problems, 'composition-edit-panel: the quote is not in fichas/blocos/edit-panel.md'));
+  });
+  it('reject a recipe that no scenario asks for', () => {
+    const problems = change('composition.json', (d) => (d.scenarios = d.scenarios.filter((s) => s.expected.recipe !== 'action-result')));
+    assert.ok(mentions(problems, 'the recipe action-result is asked for by no scenario'));
+  });
+});
 describe('choice scenarios', () => {
   it('reject an expected tag that is not in the package', () => {
     const problems = change('choice.json', (d) => d.scenarios[0].expected.choose.push('nph-does-not-exist'));
