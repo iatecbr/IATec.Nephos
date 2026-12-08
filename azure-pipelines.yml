@@ -251,7 +251,10 @@ stages:
         displayName: Test Job
         pool:
           name: IATec-Builds-Agents-Linux
-        timeoutInMinutes: 30
+        # One job, so the stage takes one agent of the shared pool. Its steps run in series: on an agent at load 13 to
+        # 80 on 8 cores (P131) they passed 30 minutes, and the job was cancelled before its last step (run of
+        # 08/12/2026). The limit is raised and no step is removed; a step that hangs still fails the job.
+        timeoutInMinutes: 60
         steps:
           - task: UseNode@1
             displayName: Install Node.js

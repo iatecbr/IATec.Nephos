@@ -33,12 +33,18 @@ afterEach(() => {
 const region = (): NphToastRegion | null => document.querySelector('nph-toast-region');
 const toasts = (): NphNotification[] => Array.from(document.querySelectorAll('nph-toast-region > nph-notification'));
 
+/*
+ * The region is mounted after the element is loaded on demand. The first test of the file loads it cold, and on a loaded Azure agent that
+ * took longer than the 1 s `vi.waitFor` waits by default (build 654666, P131). A region that never mounts still fails, after 10 s.
+ */
+const MOUNT_TIMEOUT_MS = 10_000;
+
 async function setup(defaults?: NphToastDefaults, labels: { closeLabel?: string } = { closeLabel: 'Close' }) {
   TestBed.configureTestingModule({
     providers: [provideNephos(withLabels({ ...labels, toastRegionLabel: 'Notifications' }), withToasts(defaults))],
   });
   const controller = TestBed.inject(NphToastController);
-  await vi.waitFor(() => expect(region()).not.toBeNull());
+  await vi.waitFor(() => expect(region()).not.toBeNull(), { timeout: MOUNT_TIMEOUT_MS });
   return controller;
 }
 
