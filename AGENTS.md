@@ -348,12 +348,14 @@ overlay host, the toast and dialog services and the composables of the platform.
 The technical tokens live in `packages/web-components/src/tokens/source/*.tokens.json`, in the layers
 `core`, `theme` and `semantic`, with the generated CSS in
 `packages/web-components/src/tokens/generated/tokens.css`: **never edit the generated CSS**. The
-implemented components, with stories and tests, are `nph-icon` (PR #6),
+first components merged, with stories and tests, were `nph-icon` (PR #6),
 `nph-label` (PR #10), `nph-tooltip` (PR #51), `nph-spinner`, `nph-separator`
 and `nph-kbd` (PR #54), `nph-badge` and `nph-button` (PR #56),
 `nph-skeleton` (PR #85), `nph-togglebutton` (PR #87), `nph-avatar`
-(PR #90) and `nph-toggle-group` (PR #92); the source
-is `packages/web-components/src/components/` on `v/5.0.0`. The component
+(PR #90) and `nph-toggle-group` (PR #92). That is history, not the current
+list: the source of what is implemented is `packages/web-components/src/components/`
+for the components and `packages/web-components/src/blocs/` for the blocks, on
+`v/5.0.0`, and a piece with no directory there is not implemented. The component
 sheets are canonical at `fichas/<name>.md`, with the template at
 `fichas/_modelo.md`, since PR #13. **Public publishing remains out of
 scope**: the Azure Pipelines publish the packages only to a private feed (P75)
