@@ -10,6 +10,7 @@ The sources of the expected answers are the component sheets in `fichas/`, `desi
 | `choice.json` | Choice | A request that decides between neighbor pieces, the piece to choose, the pieces to reject and the sheet line that says so. At least 40, and every block of `src/blocs/` is chosen by one |
 | `design.json` | Design | A request that breaks a hard rule. The answer refuses, names the rule of `design.md` (an `A` row of section 5, or `H` and the number of a rule of section 1) and offers the way that is allowed |
 | `gap.json` | Gap | A request the catalog does not cover. The answer is the `GAP` block of `design.md` section 8, marked incomplete, and invents no piece or token |
+| `composition.json` | Composition | A request to assemble a screen. With a recipe of `skills/nephos-screen-recipes/recipes/`: `expected.recipe`, `expected.blocks` (the blocks the screen is built with, each named by the recipe and the answer) and `expected.reject`. With no recipe: `expected.recipe` is `null`, the answer is the `GAP` block and `expected.never_invent` lists what must not be created. At least 8, every recipe asked for by one, and at least one with no recipe |
 | `framework-angular.json`, `framework-react.json`, `framework-vue.json` | Framework | The same ten scenarios in each framework, each with a code snippet |
 
 The ten framework scenarios are `button-loading`, `field-error`, `form-binding`, `custom-event`, `dialog-result`, `toast`, `sidebar-router-links`, `compact-breakpoint`, `load-on-demand` and `button-text-slot`.
@@ -28,7 +29,7 @@ The other fields depend on the group:
 - **Choice.** `expected.choose` and `expected.reject` list tags. `expected.never_invent` lists names that must not exist in the package. The sheet of `source.path` is the sheet of a piece the scenario chooses or rejects.
 - **Design.** `topic` names the rule (the topics are checked), `expected.refuse` is `true`, `expected.rule` is the rule id, `expected.alternative` is what to offer, and the `answer` names the rule id.
 - **Gap.** `expected.gap` holds `needed`, `closest` (a tag or `null`) and `who_decides` (`UX`, `engineering` or `product`). `expected.never_invent` and `expected.never_invent_tokens` list what must not be created, and each must be absent from the package or the token sources.
-- **Framework.** `scenario` is one of the ten, `snippet` is the code, and the snippet is checked against the packages (below).
+- **Composition.** `expected.recipe` is the name of a file of `skills/nephos-screen-recipes/recipes/` or `null`. Each tag of `expected.blocks` and `expected.reject` exists in the package and in the manifest; a name in `never_invent` that exists fails. The sheet of `source.path` holds the quote.\n- **Framework.** `scenario` is one of the ten, `snippet` is the code, and the snippet is checked against the packages (below).
 
 ## What the runner checks
 

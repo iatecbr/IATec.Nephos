@@ -6,6 +6,8 @@
  *   - `choice.json`            a request that decides between neighbors, with the expected piece and the sheet line that says so;
  *   - `design.json`            a request that breaks a hard rule, which must be refused with the rule named;
  *   - `gap.json`               a request the catalog does not cover, which must produce the `GAP` block of design.md section 8;
+ *   - `composition.json`       a request to assemble a screen, with the recipe of `skills/nephos-screen-recipes/recipes/` and the blocks
+ *                              it must use, or, with no recipe, the `GAP` block and what must not be invented (DSA-189);
  *   - `framework-<name>.json`  the same ten scenarios for Angular, React and Vue, each with a code snippet.
  *
  * This runner checks the files, not an agent: grading an agent run against the answers is a manual step that each skill
@@ -36,6 +38,9 @@ const TOKEN_SOURCES = ['core', 'theme', 'semantic'].map((n) => `packages/web-com
 
 /** The minimum of choice scenarios. */
 export const MIN_CHOICE = 40;
+/** The minimum of composition scenarios, and where the recipes they name live. */
+export const MIN_COMPOSITION = 8;
+export const RECIPES_DIR = 'skills/nephos-screen-recipes/recipes';
 /** The design rules the group must refuse, by `topic`. */
 export const DESIGN_TOPICS = ['literal-color', 'core-token', 'duotone-button', 'icon-only-delete', 'two-primary-buttons', 'dark-mode-shadow', 'removed-focus'];
 /** The ten scenarios every framework must have, in the order of the task. */
@@ -594,6 +599,59 @@ function checkGap(root, file, data, catalog, cache) {
   return problems;
 }
 
+function checkComposition(root, file, data, catalog, cache) {
+  const problems = [];
+  const ids = new Set();
+  const scenarios = Array.isArray(data.scenarios) ? data.scenarios : [];
+  const used = new Set();
+  let withoutRecipe = 0;
+  scenarios.forEach((s, i) => {
+    const where = `${file}: ${s?.id ?? `#${i + 1}`}`;
+    problems.push(...checkCommon(s, where, 'composition-', ids));
+    if (!isObject(s) || !isObject(s.expected)) {
+      problems.push(`${where}: expected is missing`);
+      return;
+    }
+    const e = s.expected;
+    const never = tagList(e.never_invent, where, 'never_invent', problems);
+    for (const tag of never) if (catalog.tags.has(tag)) problems.push(`${where}: never_invent ${tag} exists in the package`);
+    if (e.recipe === null) {
+      withoutRecipe += 1;
+      if (never.length === 0) problems.push(`${where}: a request with no recipe names what must not be invented (never_invent)`);
+      if (isText(s.answer)) {
+        if (!s.answer.startsWith('GAP — ')) problems.push(`${where}: the answer must start with "GAP — "`);
+        for (const label of GAP_LABELS) if (!s.answer.includes(label)) problems.push(`${where}: the answer has no "${label}" line of design.md section 8`);
+        if (!/incomplete/i.test(s.answer)) problems.push(`${where}: the answer does not mark the output as incomplete (design.md section 8, step 5)`);
+      }
+    } else {
+      if (!isText(e.recipe) || !/^[a-z][a-z0-9-]*$/.test(e.recipe) || !existsSync(join(root, RECIPES_DIR, `${e.recipe}.md`))) {
+        problems.push(`${where}: expected.recipe ${e.recipe} is not a file of ${RECIPES_DIR}`);
+      } else {
+        used.add(e.recipe);
+      }
+      const blocks = tagList(e.blocks, where, 'blocks', problems);
+      const reject = tagList(e.reject, where, 'reject', problems);
+      if (blocks.length === 0) problems.push(`${where}: expected.blocks lists the pieces the screen is built with`);
+      const recipeText = isText(e.recipe) && existsSync(join(root, RECIPES_DIR, `${e.recipe}.md`)) ? readFileSync(join(root, RECIPES_DIR, `${e.recipe}.md`), 'utf8') : '';
+      for (const tag of [...blocks, ...reject]) {
+        if (!catalog.tags.has(tag)) problems.push(`${where}: expected tag ${tag} is not in ${COMPONENTS_DIR} or ${BLOCKS_DIR}`);
+        else if (!catalog.elements.has(tag)) problems.push(`${where}: expected tag ${tag} is not in the manifest`);
+      }
+      for (const tag of blocks) {
+        if (recipeText && !recipeText.includes(tag)) problems.push(`${where}: the recipe ${e.recipe} does not name ${tag}`);
+        if (isText(s.answer) && !s.answer.includes(tag)) problems.push(`${where}: the answer does not name ${tag}`);
+      }
+      if (isText(s.answer) && isText(e.recipe) && !s.answer.includes(`${e.recipe.replace(/-/g, ' ')} recipe`)) problems.push(`${where}: the answer does not name the ${e.recipe} recipe`);
+    }
+    problems.push(...checkSource(root, s.source, where, cache));
+  });
+  if (scenarios.length < MIN_COMPOSITION) problems.push(`${file}: ${scenarios.length} scenarios, at least ${MIN_COMPOSITION} are required`);
+  if (withoutRecipe === 0) problems.push(`${file}: no scenario asks for a screen that has no recipe`);
+  const recipes = existsSync(join(root, RECIPES_DIR)) ? readdirSync(join(root, RECIPES_DIR)).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+  for (const recipe of recipes) if (!used.has(recipe)) problems.push(`${file}: the recipe ${recipe} is asked for by no scenario`);
+  return problems;
+}
+
 function checkFramework(root, file, data, framework, ctx, cache) {
   const problems = [];
   const ids = new Set();
@@ -659,6 +717,8 @@ export function checkEvaluation({ root, dir = join(root, EVALUATION_DIR) }) {
   if (design) problems.push(...checkDesign(root, 'design.json', design, catalog, cache));
   const gap = readScenarioFile(dir, 'gap.json', problems);
   if (gap) problems.push(...checkGap(root, 'gap.json', gap, catalog, cache));
+  const composition = readScenarioFile(dir, 'composition.json', problems);
+  if (composition) problems.push(...checkComposition(root, 'composition.json', composition, catalog, cache));
   for (const framework of FRAMEWORKS) {
     const data = readScenarioFile(dir, `framework-${framework}.json`, problems);
     if (data) problems.push(...checkFramework(root, `framework-${framework}.json`, data, framework, ctx, cache));
