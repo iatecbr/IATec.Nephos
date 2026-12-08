@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=a5a19c2b04729f054c50691a163ece608539578fc91a23b234e0345821eefd3c | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=96ee969b1acc0701aa2d49ab79549c78b33332e23c86a10bf18be0cb6c766df8 | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -560,6 +560,31 @@ compilação.
      },
    };
    ```
+
+## Skills de agente
+O repositório tem skills de agente em `skills/` (P152): `nephos-choose-component`,
+`nephos-design-contract`, `nephos-screen-recipes` e, para cada framework,
+`nephos-angular`, `nephos-react` e `nephos-vue`. Elas ficam na raiz do
+repositório e **não** estão no `@iatec/nephos`: o pacote não traz pasta
+`skills/`, então não a procure em `node_modules/@iatec/nephos`. Nada as instala
+por você e nenhum script escreve fora do repositório.
+
+Para usá-las, pegue `skills/<name>/` de um clone do repositório **na tag da
+versão do `@iatec/nephos` que você usa** (para `5.0.0-rc.4`, a tag
+`v5.0.0-rc.4`), para que as skills descrevam os componentes que você instalou.
+Depois faça link ou copie cada pasta que quiser para o diretório de skills do
+seu agente:
+
+```bash
+git clone --branch v5.0.0-rc.4 --depth 1 <repository-url> nephos
+ln -s "$PWD/nephos/skills/nephos-choose-component" <skills-directory-of-your-agent>/
+```
+
+Um link acompanha o clone quando você muda para uma tag mais nova; uma cópia não,
+então copie de novo depois de atualizar o pacote. Quem altera um componente, um
+bloco ou uma ficha no repositório regenera as referências das skills
+(`npm run generate:skills`) no mesmo pull request. Hoje, quem não pode clonar o
+repositório não tem outro jeito de obter as skills.
 
 ## Verificando o pacote
 

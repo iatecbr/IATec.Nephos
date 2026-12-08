@@ -559,6 +559,30 @@ step turns them into one ES module, once, at build time.
    };
    ```
 
+## Agent skills
+The repository has agent skills in `skills/` (P152): `nephos-choose-component`,
+`nephos-design-contract`, `nephos-screen-recipes` and, for each framework,
+`nephos-angular`, `nephos-react` and `nephos-vue`. They stay at the root of the
+repository and are **not** in `@iatec/nephos`: the package carries no `skills/`
+folder, so do not look for one in `node_modules/@iatec/nephos`. Nothing installs
+them for you and no script writes outside the repository.
+
+To use them, take `skills/<name>/` from a clone of the repository **at the tag of
+the version of `@iatec/nephos` you use** (for `5.0.0-rc.4`, the tag
+`v5.0.0-rc.4`), so the skills describe the components you have installed. Then
+link or copy each folder you want into the skills directory of your agent:
+
+```bash
+git clone --branch v5.0.0-rc.4 --depth 1 <repository-url> nephos
+ln -s "$PWD/nephos/skills/nephos-choose-component" <skills-directory-of-your-agent>/
+```
+
+A link follows the clone when you move to a newer tag; a copy does not, so copy
+again after you update the package. Whoever changes a component, a block or a
+sheet in the repository regenerates the references of the skills
+(`npm run generate:skills`) in the same pull request. A consumer that cannot
+clone the repository has no other way to get the skills today.
+
 ## Checking the package
 
 From a clone of the repository, `npm run build:lib` writes

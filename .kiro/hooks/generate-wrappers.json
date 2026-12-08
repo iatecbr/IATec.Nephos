@@ -4,11 +4,11 @@
     {
       "name": "Generate the Angular, React and Vue wrappers",
       "trigger": "Stop",
-      "description": "When a file of packages/web-components/src/components or src/blocs changed, build the library and run the three wrapper generators, so the directives, the React components and the Vue components are never left behind.",
+      "description": "When a file of packages/web-components/src/components or src/blocs changed, build the library and run the three wrapper generators, so the directives, the React components and the Vue components are never left behind. When a component, a block, a sheet in fichas/, design.md or a token source changed, regenerate the references of the agent skills.",
       "action": {
         "type": "command",
-        "command": "if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs | grep -qE '\\.ts$'; then npm run generate:wrappers; fi",
-        "timeout": 600
+        "command": "if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs | grep -qE '\\.ts$'; then npm run generate:wrappers; fi; if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs packages/web-components/src/tokens/source fichas design.md | grep -qE '\\.(ts|md|json)$'; then npm run generate:skills; fi",
+        "timeout": 1200
       }
     }
   ]
