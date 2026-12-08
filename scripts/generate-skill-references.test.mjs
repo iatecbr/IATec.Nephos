@@ -53,6 +53,33 @@ const ELEMENT = (tag) => ({
   events: [{ name: `${tag}-change`, type: { text: 'CustomEvent' }, description: 'Fired on change.' }],
 });
 
+const DESIGN = `---
+sistema: Test
+tokens_semantic:
+  color/background:
+    css: '--nph-color-background'
+    use: "Page background."
+    nao_use: "On a card."
+tokens_typography:
+  text/label-md:
+    css: '--nph-text-label-md'
+    use: "Labels."
+tokens_breakpoint:
+  md:  { valor: 768,  css: '--nph-breakpoint-md',  use: "Tablet. Build value." }
+tokens_layout:
+  layout/gutter:
+    css: '--nph-layout-gutter'
+    valor: 24
+    use: "Gutter between columns."
+---
+# design.md
+
+## 2f. Grid and layout — selection criteria
+**12 columns at every breakpoint.**
+---
+## 3. Dark mode
+`;
+
 let root;
 const put = (path, text) => {
   mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -76,7 +103,13 @@ function seed() {
   put('packages/web-components/dist/custom-elements.json', JSON.stringify({ modules }));
   put('packages/web-components/src/tokens/source/core.tokens.json', JSON.stringify({ color: { red: { $value: '#f00', $type: 'color' } } }));
   put('packages/web-components/src/tokens/source/theme.tokens.json', '{}');
-  put('packages/web-components/src/tokens/source/semantic.tokens.json', JSON.stringify({ badge: { 'primary-solid-background': { $value: '{color.red}', $type: 'color' } }, text: { 'label-md': { size: { $value: '1rem' } } } }));
+  put('packages/web-components/src/tokens/source/semantic.tokens.json', JSON.stringify({
+    badge: { 'primary-solid-background': { $value: '{color.red}', $type: 'color' } },
+    color: { background: { $type: 'color', $value: '{core.color.red}', $extensions: { 'com.iatec.nephos': { modes: { light: '{core.color.red}', dark: '{core.color.blue}' } } } } },
+    layout: { gutter: { $type: 'dimension', $value: '{core.space.600}' } },
+    text: { 'label-md': { size: { $value: '1rem' }, weight: { $value: 500 } } },
+  }));
+  put('design.md', DESIGN);
 }
 
 beforeEach(() => {
@@ -161,6 +194,90 @@ describe('--check', () => {
     put(`${REFERENCES_DIR}/components/nph-gone.md`, 'x\n');
     run(root, { log: quiet });
     assert.throws(() => read(`${REFERENCES_DIR}/components/nph-gone.md`));
+  });
+});
+
+const TOKENS = `${REFERENCES_DIR.replace('nephos-choose-component', 'nephos-design-contract')}/tokens`;
+
+describe('the token reference', () => {
+  it('writes a file per group, the tokens a component never consumes and an index', () => {
+    assert.equal(run(root, { log: quiet }), 0);
+    for (const f of ['color.md', 'layout.md', 'text.md', 'badge.md', 'not-consumable.md', 'index.md']) assert.ok(read(`${TOKENS}/${f}`).length > 0, f);
+  });
+
+  it('joins a token to its guidance by the CSS name and shows the value in each mode', () => {
+    run(root, { log: quiet });
+    const row = read(`${TOKENS}/color.md`).split('\n').find((l) => l.startsWith('| `color/background`'));
+    assert.match(row, /`--nph-color-background`/);
+    assert.match(row, /light: `core\/color\/red`; dark: `core\/color\/blue`/);
+    assert.match(row, /Page background\./);
+    assert.match(row, /On a card\./);
+  });
+
+  it('keeps a token with no guidance visible as a gap', () => {
+    run(root, { log: quiet });
+    assert.match(read(`${TOKENS}/badge.md`), /`badge\/primary-solid-background`.*\(no guidance in design\.md\)/);
+  });
+
+  it('describes a text style once, by its prefix', () => {
+    run(root, { log: quiet });
+    const row = read(`${TOKENS}/text.md`).split('\n').find((l) => l.startsWith('| `text/label-md`'));
+    assert.match(row, /`--nph-text-label-md-\*`/);
+    assert.match(row, /Labels\./);
+  });
+
+  it('reproduces section 2f of design.md and lists the breakpoints', () => {
+    run(root, { log: quiet });
+    const text = read(`${TOKENS}/layout.md`);
+    assert.match(text, /\*\*12 columns at every breakpoint\.\*\*/);
+    assert.match(text, /\| `md` \| `--nph-breakpoint-md` \| 768 \|/);
+    assert.doesNotMatch(text, /Dark mode/);
+  });
+
+  it('lists core and theme as not consumable', () => {
+    run(root, { log: quiet });
+    assert.match(read(`${TOKENS}/not-consumable.md`), /## Core \(\d+\)/);
+  });
+
+  it('--check fails when a token is renamed in the sources', () => {
+    run(root, { log: quiet });
+    const path = 'packages/web-components/src/tokens/source/semantic.tokens.json';
+    put(path, read(path).replace('"gutter"', '"gutter-renamed"'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('layout.md')), messages.join('\n'));
+    assert.ok(messages.some((m) => m.includes('matches no token of the sources')), messages.join('\n'));
+  });
+
+  it('fails when an entry of the header describes no token', () => {
+    put('design.md', DESIGN.replace('tokens_layout:', 'tokens_layout:\n  layout/ghost:\n    css: \'--nph-layout-ghost\'\n    use: "Nothing."'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('--nph-layout-ghost matches no token')), messages.join('\n'));
+  });
+
+  it('fails with the line when the header cannot be read', () => {
+    put('design.md', DESIGN.replace('sistema: Test', 'sistema: Test\n\tbad: 1'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.match(messages[0], /design\.md:\d+: a tab is not accepted/);
+  });
+
+  it('fails when the section 2f is missing', () => {
+    put('design.md', DESIGN.replace('## 2f. Grid and layout', '## 2x. Something else'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('section "2f. Grid and layout" does not exist')), messages.join('\n'));
+  });
+
+  it('holds the text written by hand to the same rule: a skill never names a token that does not exist', () => {
+    run(root, { log: quiet });
+    put('skills/nephos-design-contract/SKILL.md', 'Use color/background and never badge/ghost-background.\n');
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('SKILL.md: names the token badge/ghost-background')), messages.join('\n'));
+    put('skills/nephos-design-contract/SKILL.md', 'Use color/background.\n');
+    assert.equal(run(root, { check: true, log: quiet }), 0);
   });
 });
 

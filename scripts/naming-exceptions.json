@@ -556,5 +556,19 @@
       "fichas\\/nph-badge\\.md:\\d+: backslash inside quotes",
       "level is \"component\" and the sheet is in fichas\\/blocos"
     ]
+  },
+  {
+    "file": "scripts/skill-token-references.mjs",
+    "class": "contract-path",
+    "names": [
+      "fichas/nph-${}.md"
+    ]
+  },
+  {
+    "file": "scripts/skill-token-references.mjs",
+    "class": "design-md",
+    "names": [
+      "nao_use"
+    ]
   }
 ]

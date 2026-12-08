@@ -22,12 +22,17 @@
  *     are documented through the sheet of their parent;
  *   - every sheet has its directory and its entry in the manifest;
  *   - every relative link of a generated file resolves;
- *   - no generated text names a token that is missing from `packages/web-components/src/tokens/source/*.tokens.json`.
+ *   - no generated text and no text written by hand under `skills/` names a token that is missing from
+ *     `packages/web-components/src/tokens/source/*.tokens.json`.
+ *
+ * It also writes the token and foundation reference of the skill `nephos-design-contract` (`scripts/skill-token-references.mjs`,
+ * DSA-182): one file per group of semantic tokens, the tokens a component never consumes, and an index.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SpecError, readSpec } from './spec-lib.mjs';
+import { TOKENS_DIR, TokenReferenceError, buildTokenReferences } from './skill-token-references.mjs';
 import { leaves } from './tokens-lib.mjs';
 
 /** The skill that owns these references. */
@@ -38,6 +43,8 @@ const BLOCKS_DIR = 'packages/web-components/src/blocs';
 const MANIFEST = 'packages/web-components/dist/custom-elements.json';
 const TOKEN_SOURCES = ['core', 'theme', 'semantic'].map((n) => `packages/web-components/src/tokens/source/${n}.tokens.json`);
 const GENERATED_BY = 'scripts/generate-skill-references.mjs';
+/** The folders whose every file is generated: a file there that is not expected is stale. */
+const MANAGED_DIRS = [REFERENCES_DIR, TOKENS_DIR];
 
 /**
  * Child pieces that have no sheet of their own: each is documented through the sheet of its parent, which must cite it.
@@ -58,6 +65,15 @@ export const NOT_IMPLEMENTED = {
   'nph-link': 'does not exist; an action that navigates uses nph-button (fichas/blocos/action-result.md)',
   'nph-input-file': 'does not exist yet (DP-DU7 in fichas/blocos/document-upload.md); use nph-file-upload',
   'nph-panel-menu': 'is not a piece of the package; fichas/nph-sidebar-item.md names it for navigation inside the content, and only `--nph-panel-menu-*` tokens exist',
+};
+
+/**
+ * Token names that design.md cites only to say they do not exist, so a generated text may contain them. A name enters
+ * here with the place that says it is absent; a token that is merely missing from the sources is a failure.
+ */
+export const ABSENT_TOKENS = {
+  'status/pending': 'design.md, color/muted: "there is no status/pending"',
+  'space/page-margin': 'design.md, section 2f: removed for duplicating the value without responding to the breakpoint',
 };
 
 export class GenerateError extends Error {}
@@ -370,7 +386,7 @@ function missingTokens(text, tokens, groups) {
   const missing = new Set();
   for (const [, group, rest, star] of text.matchAll(FIRST_GROUPS_OF_TOKEN)) {
     const whole = `${group}/${rest}`;
-    if (!groups.has(group) || MEDIA_TYPE.test(whole)) continue;
+    if (!groups.has(group) || MEDIA_TYPE.test(whole) || whole in ABSENT_TOKENS) continue;
     /* `dialog/highlight-*` or `dialog/highlight-` names a family: some token must start with it. */
     if (star || whole.endsWith('-')) {
       if (![...tokens].some((t) => t.startsWith(whole))) missing.add(whole + (star ?? ''));
@@ -388,6 +404,21 @@ function brokenLinks(root, file, text) {
     if (!existsSync(path)) broken.push(target);
   }
   return broken;
+}
+
+/** Every markdown file under `skills/` that the generator does not write: the text a person writes. */
+function handWritten(root, files) {
+  const out = [];
+  const walk = (dir) => {
+    if (!existsSync(join(root, dir))) return;
+    for (const e of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const path = `${dir}/${e.name}`;
+      if (e.isDirectory()) walk(path);
+      else if (e.name.endsWith('.md') && !files.has(path)) out.push(path);
+    }
+  };
+  walk('skills');
+  return out.sort();
 }
 
 /* ---------- build ---------- */
@@ -419,14 +450,27 @@ export function build(root) {
   }
   const indexFile = `${REFERENCES_DIR}/index.md`;
   files.set(indexFile, renderIndex(entries, CHILD_PIECES, indexFile));
+  let tokenReferences;
+  try {
+    tokenReferences = buildTokenReferences(root);
+  } catch (e) {
+    if (!(e instanceof TokenReferenceError)) throw e;
+    throw new GenerateError(e.message);
+  }
+  for (const [file, text] of tokenReferences.files) files.set(file, text);
+  problems.push(...tokenReferences.problems);
   const groups = new Set([...ctx.tokens].map((t) => t.split('/')[0]));
   for (const [file, text] of files) {
     for (const t of missingTokens(text, ctx.tokens, groups)) problems.push(`${file}: names the token ${t}, which is not in the token sources`);
   }
-  return { files, problems, entries };
+  /* The text written by hand is held to the same rule: a skill never names a token that does not exist. */
+  for (const file of handWritten(root, files)) {
+    for (const t of missingTokens(readFileSync(join(root, file), 'utf8'), ctx.tokens, groups)) problems.push(`${file}: names the token ${t}, which is not in the token sources`);
+  }
+  return { files, problems, entries, tokens: ctx.tokens, groups };
 }
 
-/** Files that exist under the references folder. */
+/** Files that exist under the generated folders. */
 function existing(root) {
   const out = [];
   const walk = (dir) => {
@@ -437,7 +481,7 @@ function existing(root) {
       else out.push(path);
     }
   };
-  walk(REFERENCES_DIR);
+  for (const managed of MANAGED_DIRS) walk(managed);
   return out.sort();
 }
 
@@ -492,7 +536,7 @@ export function run(root, { check = false, log = console.error } = {}) {
     log(`FAILED: ${problems.length} problem(s)${check ? '; run npm run generate:skills and commit what it writes' : ''}.`);
     return 1;
   }
-  log(`${check ? 'OK' : 'Written'}: ${result.files.size} file(s) under ${REFERENCES_DIR}.`);
+  log(`${check ? 'OK' : 'Written'}: ${result.files.size} file(s) under skills/.`);
   return 0;
 }
 
