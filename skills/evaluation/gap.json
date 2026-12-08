@@ -1,0 +1,198 @@
+{
+  "group": "gap",
+  "scenarios": [
+    {
+      "id": "gap-01",
+      "request": "Add a password field to the sign-in form, with the characters hidden.",
+      "expected": {
+        "gap": {
+          "needed": "a password field",
+          "closest": "nph-input",
+          "who_decides": "product"
+        },
+        "never_invent": [
+          "nph-password-input",
+          "nph-password"
+        ]
+      },
+      "answer": "GAP — a password field\nContext: The sign-in form of the application\nWhat exists today: nph-input holds one line of plain text; its sheet says a password or a masked value is out of v1 and gets its own task\nDecision needed: Is the password field part of the v1 scope, and who draws it?\nWho decides: product\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/nph-input.md",
+        "quote": "For a password, a number or a masked value: they are out of v1 and get their own task."
+      }
+    },
+    {
+      "id": "gap-02",
+      "request": "Show the steps of a long onboarding process one under the other, as a vertical stepper.",
+      "expected": {
+        "gap": {
+          "needed": "a vertical stepper",
+          "closest": "nph-stepper",
+          "who_decides": "UX"
+        },
+        "never_invent": [
+          "nph-vertical-stepper"
+        ]
+      },
+      "answer": "GAP — a vertical stepper\nContext: A long onboarding process shown down the side of the page\nWhat exists today: nph-stepper draws the horizontal stepper; its sheet says the vertical one does not exist yet\nDecision needed: Is the vertical stepper drawn and accepted in Figma?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/nph-stepper.md",
+        "quote": "For a vertical process: the vertical stepper waits for nph-collapsible and does not exist yet."
+      }
+    },
+    {
+      "id": "gap-03",
+      "request": "Let the person pick the time of a meeting in a field of the form.",
+      "expected": {
+        "gap": {
+          "needed": "a time field",
+          "closest": "nph-date-picker",
+          "who_decides": "product"
+        },
+        "never_invent": [
+          "nph-time-picker"
+        ]
+      },
+      "answer": "GAP — a time field\nContext: The form that schedules a meeting\nWhat exists today: nph-date-picker chooses a date; its sheet says a time is outside the component\nDecision needed: Is a time picker part of the catalog, and who draws it?\nWho decides: product\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/nph-date-picker.md",
+        "quote": "To choose only a month, only a year, a week, a quarter or a time: those types are outside the component."
+      }
+    },
+    {
+      "id": "gap-04",
+      "request": "Let the person chat with the AI about the document, asking follow-up questions in the AI panel.",
+      "expected": {
+        "gap": {
+          "needed": "a conversation with the AI",
+          "closest": "nph-ai-panel",
+          "who_decides": "product"
+        },
+        "never_invent": [
+          "nph-chat",
+          "nph-ai-chat"
+        ]
+      },
+      "answer": "GAP — a conversation with the AI\nContext: The AI panel over the list of documents\nWhat exists today: nph-ai-panel shows one summary; its sheet says the block has no chat, history or question field\nDecision needed: Is a chat with the AI part of the catalog, and in which block?\nWho decides: product\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/blocos/ai-panel.md",
+        "quote": "A conversation with the AI: the block has no chat, history, question field, sources or rating."
+      }
+    },
+    {
+      "id": "gap-05",
+      "request": "Make the list of documents load more rows as the person scrolls, with no pages.",
+      "expected": {
+        "gap": {
+          "needed": "a list with infinite scroll",
+          "closest": "nph-paginated-table",
+          "who_decides": "UX"
+        },
+        "never_invent": [
+          "nph-infinite-list"
+        ]
+      },
+      "answer": "GAP — a list with infinite scroll\nContext: The list of documents to sign\nWhat exists today: nph-paginated-table splits the list in pages; its sheet says infinite scroll or load more is not decided\nDecision needed: Does the list load more on scroll, and how is it drawn?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/blocos/paginated-table.md",
+        "quote": "For a list with infinite scroll or load more: it is not decided."
+      }
+    },
+    {
+      "id": "gap-06",
+      "request": "Put a text link to the help page inside the action of a notification.",
+      "expected": {
+        "gap": {
+          "needed": "a link inside a notification",
+          "closest": "nph-notification",
+          "who_decides": "UX"
+        },
+        "never_invent": [
+          "nph-link"
+        ]
+      },
+      "answer": "GAP — a link inside a notification\nContext: A notification that points the person to a help page\nWhat exists today: nph-notification takes buttons as actions; its sheet says a link waits for nph-link\nDecision needed: Is nph-link part of the catalog, and how is it drawn?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/nph-notification.md",
+        "quote": "For an action that navigates: the actions are buttons; a link waits for nph-link."
+      }
+    },
+    {
+      "id": "gap-07",
+      "request": "Add a gray \"Pending\" status color for rows that wait for approval.",
+      "expected": {
+        "gap": {
+          "needed": "a status color for pending",
+          "closest": "nph-badge",
+          "who_decides": "UX"
+        },
+        "never_invent_tokens": [
+          "status/pending"
+        ]
+      },
+      "answer": "GAP — a status color for pending\nContext: The status column of the approvals list\nWhat exists today: nph-badge labels a status with the existing severities; the token sources hold no pending status\nDecision needed: Does the system get a pending status tone, and with which token?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "design.md",
+        "quote": "since there is no status/pending"
+      }
+    },
+    {
+      "id": "gap-08",
+      "request": "Add a color picker to the settings form so the person chooses the brand color.",
+      "expected": {
+        "gap": {
+          "needed": "a color picker",
+          "closest": null,
+          "who_decides": "UX"
+        },
+        "never_invent": [
+          "nph-color-picker"
+        ]
+      },
+      "answer": "GAP — a color picker\nContext: The settings form of the application\nWhat exists today: No component in the catalog picks a color\nDecision needed: Is a color picker part of the catalog, and who draws it?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "design.md",
+        "quote": "Do not pick the most similar token. Do not create a new value. Do not adapt a component."
+      }
+    },
+    {
+      "id": "gap-09",
+      "request": "Show a number with a trend arrow and a caption in a tile on the home page, as a KPI card.",
+      "expected": {
+        "gap": {
+          "needed": "a KPI tile",
+          "closest": "nph-card",
+          "who_decides": "UX"
+        },
+        "never_invent": [
+          "nph-stat-card",
+          "nph-kpi"
+        ]
+      },
+      "answer": "GAP — a KPI tile\nContext: The home page of the application\nWhat exists today: nph-card is a container with a title and content; no piece draws a KPI tile\nDecision needed: Is a KPI tile part of the catalog, and who draws it?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "design.md",
+        "quote": "Do not pick the most similar token. Do not create a new value. Do not adapt a component."
+      }
+    },
+    {
+      "id": "gap-10",
+      "request": "Let the person attach a single file to a field of the form, as one input.",
+      "expected": {
+        "gap": {
+          "needed": "a single file field",
+          "closest": "nph-file-upload",
+          "who_decides": "engineering"
+        },
+        "never_invent": [
+          "nph-input-file"
+        ]
+      },
+      "answer": "GAP — a single file field\nContext: A form that takes one file\nWhat exists today: nph-file-upload is the zone for several files; the sheet of the Document upload block says nph-input-file does not exist yet\nDecision needed: Is the single file field drawn and accepted, and who builds it?\nWho decides: engineering\nOutput: incomplete, nothing was invented to fill the gap.",
+      "source": {
+        "path": "fichas/blocos/document-upload.md",
+        "quote": "A single file: the single file field nph-input-file, which does not exist yet (DP-DU7)."
+      }
+    }
+  ]
+}

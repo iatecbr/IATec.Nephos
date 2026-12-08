@@ -1,0 +1,1062 @@
+{
+  "group": "choice",
+  "scenarios": [
+    {
+      "id": "choice-01",
+      "request": "A table row has a Delete button. The row goes to the trash and can be restored. Ask the person to confirm without leaving the page.",
+      "expected": {
+        "choose": [
+          "nph-popconfirm"
+        ],
+        "reject": [
+          "nph-popover",
+          "nph-dialog"
+        ]
+      },
+      "answer": "Use nph-popconfirm anchored to the Delete button, with the destructive type, Cancel and the verb of the result.",
+      "source": {
+        "path": "fichas/nph-popconfirm.md",
+        "quote": "When the action comes from an item of the page, fits a short question and can be undone, even with effort, or loses little"
+      }
+    },
+    {
+      "id": "choice-02",
+      "request": "Let the person rename an item from a small floating form next to the button that opens it, without leaving the page.",
+      "expected": {
+        "choose": [
+          "nph-popover"
+        ],
+        "reject": [
+          "nph-popconfirm"
+        ]
+      },
+      "answer": "Use nph-popover: a form or a setting is its case, and nph-popconfirm only asks a short question.",
+      "source": {
+        "path": "fichas/nph-popconfirm.md",
+        "quote": "For a form or a setting: use nph-popover."
+      }
+    },
+    {
+      "id": "choice-03",
+      "request": "Confirm the permanent deletion of an account. It cannot be undone and the person needs a paragraph that explains the consequence.",
+      "expected": {
+        "choose": [
+          "nph-dialog"
+        ],
+        "reject": [
+          "nph-popconfirm"
+        ],
+        "never_invent": [
+          "nph-alert-dialog"
+        ]
+      },
+      "answer": "Use nph-dialog with a danger button. Do not write nph-alert-dialog: it is deferred and not in the package.",
+      "source": {
+        "path": "fichas/nph-popconfirm.md",
+        "quote": "For a serious or irreversible action, or one that needs a long explanation: use nph-dialog, with a danger button."
+      }
+    },
+    {
+      "id": "choice-04",
+      "request": "A form field where the person picks the country from a closed list of 12 countries.",
+      "expected": {
+        "choose": [
+          "nph-select"
+        ],
+        "reject": [
+          "nph-combobox"
+        ]
+      },
+      "answer": "Use nph-select inside nph-field: one choice among 6 to 15 options.",
+      "source": {
+        "path": "fichas/nph-select.md",
+        "quote": "When the person picks a single option from a closed list of 6 to 15 items."
+      }
+    },
+    {
+      "id": "choice-05",
+      "request": "A form field where the person picks one of three plans, and all three must be visible at once.",
+      "expected": {
+        "choose": [
+          "nph-radio"
+        ],
+        "reject": [
+          "nph-select"
+        ]
+      },
+      "answer": "Use nph-radio: with 2 to 5 options the person sees them all without opening a list.",
+      "source": {
+        "path": "fichas/nph-select.md",
+        "quote": "For 2 to 5 options: use nph-radio, so the person sees all of them without opening anything."
+      }
+    },
+    {
+      "id": "choice-06",
+      "request": "A form field where the person picks a customer from a list of 400 names and types to find one.",
+      "expected": {
+        "choose": [
+          "nph-combobox"
+        ],
+        "reject": [
+          "nph-select"
+        ]
+      },
+      "answer": "Use nph-combobox inside nph-field: the list is long and the person searches by name.",
+      "source": {
+        "path": "fichas/nph-select.md",
+        "quote": "For more than 15 options, or when the person needs to search: use nph-combobox."
+      }
+    },
+    {
+      "id": "choice-07",
+      "request": "A form field where the person adds several tags from a list of options.",
+      "expected": {
+        "choose": [
+          "nph-multi-combobox"
+        ],
+        "reject": [
+          "nph-select"
+        ]
+      },
+      "answer": "Use nph-multi-combobox: nph-select takes a single option.",
+      "source": {
+        "path": "fichas/nph-select.md",
+        "quote": "To pick several options: use nph-multi-combobox."
+      }
+    },
+    {
+      "id": "choice-08",
+      "request": "Show a monthly statement in rows and columns. The person only reads and compares the figures.",
+      "expected": {
+        "choose": [
+          "nph-table"
+        ],
+        "reject": [
+          "nph-data-table"
+        ]
+      },
+      "answer": "Use nph-table: the data is only read, so sorting, selection and pagination are not needed.",
+      "source": {
+        "path": "fichas/nph-data-table.md",
+        "quote": "To only read and compare data, without searching, sorting or selecting: use nph-table."
+      }
+    },
+    {
+      "id": "choice-09",
+      "request": "Show a list of people by unit that the person searches, sorts and filters.",
+      "expected": {
+        "choose": [
+          "nph-data-table"
+        ],
+        "reject": [
+          "nph-table"
+        ]
+      },
+      "answer": "Use nph-data-table: the person searches, sorts and filters records.",
+      "source": {
+        "path": "fichas/nph-data-table.md",
+        "quote": "For lists of records that the person searches, sorts or filters, such as people by unit."
+      }
+    },
+    {
+      "id": "choice-10",
+      "request": "Show organizational units and their sub-units as records with the same columns at every level, and let the person sort them.",
+      "expected": {
+        "choose": [
+          "nph-tree-table"
+        ],
+        "reject": [
+          "nph-data-table"
+        ]
+      },
+      "answer": "Use nph-tree-table: the records have a parent and child hierarchy with the same columns.",
+      "source": {
+        "path": "fichas/nph-data-table.md",
+        "quote": "For records with a parent and child hierarchy and the same columns at every level: use nph-tree-table, which builds on this table."
+      }
+    },
+    {
+      "id": "choice-11",
+      "request": "Tell the person that the report was exported, without taking them away from what they are doing.",
+      "expected": {
+        "choose": [
+          "nph-notification",
+          "nph-toast-region"
+        ],
+        "reject": [
+          "nph-dialog"
+        ]
+      },
+      "answer": "Use an nph-notification with placement toast inside the nph-toast-region.",
+      "source": {
+        "path": "fichas/nph-notification.md",
+        "quote": "Toast: to confirm an action or to report the end of a background task, without taking the person away from what they are doing."
+      }
+    },
+    {
+      "id": "choice-12",
+      "request": "Show the message \"Invalid e-mail\" under the e-mail field after a failed validation.",
+      "expected": {
+        "choose": [
+          "nph-field"
+        ],
+        "reject": [
+          "nph-notification"
+        ]
+      },
+      "answer": "Give the message to nph-field as its error. A notification is not used for the error of a field.",
+      "source": {
+        "path": "fichas/nph-notification.md",
+        "quote": "For the error of a field: it stays in nph-field."
+      }
+    },
+    {
+      "id": "choice-13",
+      "request": "Stop the person before going on and ask them to answer yes or no.",
+      "expected": {
+        "choose": [
+          "nph-dialog"
+        ],
+        "reject": [
+          "nph-notification"
+        ],
+        "never_invent": [
+          "nph-alert-dialog"
+        ]
+      },
+      "answer": "Use nph-dialog. nph-alert-dialog is deferred, so it is not written.",
+      "source": {
+        "path": "fichas/nph-notification.md",
+        "quote": "For what needs an answer before going on: use nph-dialog, while the nph-alert-dialog is deferred."
+      }
+    },
+    {
+      "id": "choice-14",
+      "request": "A control that takes the person to another page of the application.",
+      "expected": {
+        "choose": [],
+        "reject": [
+          "nph-button"
+        ],
+        "never_invent": [
+          "nph-link"
+        ]
+      },
+      "answer": "Do not use nph-button: navigation is a link (design.md, A13). Use a link of the framework router; nph-link does not exist.",
+      "source": {
+        "path": "fichas/nph-button.md",
+        "quote": "To navigate to another destination."
+      }
+    },
+    {
+      "id": "choice-15",
+      "request": "Label an item in a list with its status, Draft. The label takes no click.",
+      "expected": {
+        "choose": [
+          "nph-badge"
+        ],
+        "reject": [
+          "nph-chip"
+        ]
+      },
+      "answer": "Use nph-badge: a status with no action.",
+      "source": {
+        "path": "fichas/nph-chip.md",
+        "quote": "For a system status with no action: use nph-badge."
+      }
+    },
+    {
+      "id": "choice-16",
+      "request": "Show the filters already applied to a list, each one with a way to take it away.",
+      "expected": {
+        "choose": [
+          "nph-chip"
+        ],
+        "reject": [
+          "nph-badge"
+        ]
+      },
+      "answer": "Use nph-chip with type removable.",
+      "source": {
+        "path": "fichas/nph-chip.md",
+        "quote": "With type removable, for a filter already applied or a value chosen that the person can take away."
+      }
+    },
+    {
+      "id": "choice-17",
+      "request": "Ask one or two short questions before an action, in a window over the page.",
+      "expected": {
+        "choose": [
+          "nph-dialog"
+        ],
+        "reject": [
+          "nph-edit-panel"
+        ]
+      },
+      "answer": "Use nph-dialog: the Edit panel block is for changing a record, not for a short task.",
+      "source": {
+        "path": "fichas/blocos/edit-panel.md",
+        "quote": "A short task of one or two questions: use nph-dialog."
+      }
+    },
+    {
+      "id": "choice-18",
+      "request": "Change the permissions of one folder in a short form, keeping the list of folders in view.",
+      "expected": {
+        "choose": [
+          "nph-edit-panel"
+        ],
+        "reject": [
+          "nph-dialog"
+        ]
+      },
+      "answer": "Use the Edit panel block, nph-edit-panel: a side panel with Cancel and the save action.",
+      "source": {
+        "path": "fichas/blocos/edit-panel.md",
+        "quote": "To change the data of an item of a list or of a management screen without losing the list from view."
+      }
+    },
+    {
+      "id": "choice-19",
+      "request": "Guide the person through five ordered steps with Next and Back.",
+      "expected": {
+        "choose": [
+          "nph-stepper"
+        ],
+        "reject": [
+          "nph-tabs"
+        ]
+      },
+      "answer": "Use nph-stepper: the steps have an order. nph-tabs is for views with no order.",
+      "source": {
+        "path": "fichas/nph-tabs.md",
+        "quote": "For steps in sequence, with next and back: use nph-stepper."
+      }
+    },
+    {
+      "id": "choice-20",
+      "request": "Show the sections of a profile, Data, Security and Notifications, with no order between them.",
+      "expected": {
+        "choose": [
+          "nph-tabs"
+        ],
+        "reject": [
+          "nph-stepper"
+        ]
+      },
+      "answer": "Use nph-tabs: the views have no order.",
+      "source": {
+        "path": "fichas/nph-stepper.md",
+        "quote": "For views with no order, such as the tabs of a profile: use nph-tabs."
+      }
+    },
+    {
+      "id": "choice-21",
+      "request": "Hide and show one section of a page, with a title, by a click on the title.",
+      "expected": {
+        "choose": [
+          "nph-collapsible"
+        ],
+        "reject": [
+          "nph-accordion"
+        ]
+      },
+      "answer": "Use nph-collapsible: nph-accordion is for a group of sections.",
+      "source": {
+        "path": "fichas/nph-accordion.md",
+        "quote": "For a single section: use nph-collapsible."
+      }
+    },
+    {
+      "id": "choice-22",
+      "request": "A \"I accept the terms\" choice in a form, which counts when the form is submitted.",
+      "expected": {
+        "choose": [
+          "nph-checkbox"
+        ],
+        "reject": [
+          "nph-switch"
+        ]
+      },
+      "answer": "Use nph-checkbox: the choice counts on submission.",
+      "source": {
+        "path": "fichas/nph-switch.md",
+        "quote": "In a form, when the choice only counts on submission: use nph-checkbox."
+      }
+    },
+    {
+      "id": "choice-23",
+      "request": "A group of options where choosing one must exclude the others.",
+      "expected": {
+        "choose": [
+          "nph-radio"
+        ],
+        "reject": [
+          "nph-checkbox"
+        ]
+      },
+      "answer": "Use nph-radio: the options exclude each other.",
+      "source": {
+        "path": "fichas/nph-checkbox.md",
+        "quote": "When the options exclude each other: use nph-radio."
+      }
+    },
+    {
+      "id": "choice-24",
+      "request": "A menu of secondary actions that opens from a visible button on a screen.",
+      "expected": {
+        "choose": [
+          "nph-dropdown-menu"
+        ],
+        "reject": [
+          "nph-context-menu"
+        ]
+      },
+      "answer": "Use nph-dropdown-menu on an nph-button. nph-context-menu is for the right button.",
+      "source": {
+        "path": "fichas/nph-context-menu.md",
+        "quote": "For actions that open from a visible button: use nph-dropdown-menu."
+      }
+    },
+    {
+      "id": "choice-25",
+      "request": "A floating balloon that holds a link and a button, opened by a click.",
+      "expected": {
+        "choose": [
+          "nph-popover"
+        ],
+        "reject": [
+          "nph-tooltip"
+        ]
+      },
+      "answer": "Use nph-popover: nph-tooltip holds no action.",
+      "source": {
+        "path": "fichas/nph-tooltip.md",
+        "quote": "To put an action, a link or a field inside the balloon: use nph-popover."
+      }
+    },
+    {
+      "id": "choice-26",
+      "request": "A short text that explains what an element is, shown when the pointer is over it.",
+      "expected": {
+        "choose": [
+          "nph-tooltip"
+        ],
+        "reject": [
+          "nph-hover-card"
+        ]
+      },
+      "answer": "Use nph-tooltip: the text is short and has no action.",
+      "source": {
+        "path": "fichas/nph-hover-card.md",
+        "quote": "For a short text about an element: use nph-tooltip."
+      }
+    },
+    {
+      "id": "choice-27",
+      "request": "Show that a save is running. It lasts a second or two and the percentage is not known.",
+      "expected": {
+        "choose": [
+          "nph-spinner"
+        ],
+        "reject": [
+          "nph-progress"
+        ]
+      },
+      "answer": "Use nph-spinner: a short wait with no value. nph-progress needs a value.",
+      "source": {
+        "path": "fichas/nph-progress.md",
+        "quote": "For a short wait with no value: use nph-spinner."
+      }
+    },
+    {
+      "id": "choice-28",
+      "request": "Show that content is loading when the shape of the content is not known.",
+      "expected": {
+        "choose": [
+          "nph-spinner"
+        ],
+        "reject": [
+          "nph-skeleton"
+        ]
+      },
+      "answer": "Use nph-spinner: nph-skeleton needs a known shape.",
+      "source": {
+        "path": "fichas/nph-skeleton.md",
+        "quote": "When the shape of the content is not known: use nph-spinner."
+      }
+    },
+    {
+      "id": "choice-29",
+      "request": "A list that has no records yet. Tell the person there is nothing here.",
+      "expected": {
+        "choose": [
+          "nph-empty"
+        ],
+        "reject": [
+          "nph-skeleton"
+        ]
+      },
+      "answer": "Use nph-empty: nph-skeleton is for content that is loading.",
+      "source": {
+        "path": "fichas/nph-skeleton.md",
+        "quote": "When there is no content, or as an empty state: use nph-empty."
+      }
+    },
+    {
+      "id": "choice-30",
+      "request": "The main navigation of the product, listing the sections the person can go to.",
+      "expected": {
+        "choose": [
+          "nph-navigation-menu"
+        ],
+        "reject": [
+          "nph-breadcrumb"
+        ]
+      },
+      "answer": "Use nph-navigation-menu (or nph-sidebar for the side navigation). nph-breadcrumb only shows where the page is.",
+      "source": {
+        "path": "fichas/nph-breadcrumb.md",
+        "quote": "As the navigation menu of the product: the trail shows where the page is, not where the person can go; use the navigation menu."
+      }
+    },
+    {
+      "id": "choice-31",
+      "request": "Tabs inside one page that switch between two panels.",
+      "expected": {
+        "choose": [
+          "nph-tabs"
+        ],
+        "reject": [
+          "nph-sidebar"
+        ]
+      },
+      "answer": "Use nph-tabs: nph-sidebar is navigation between pages.",
+      "source": {
+        "path": "fichas/nph-sidebar.md",
+        "quote": "For the tabs inside a page: use nph-tabs."
+      }
+    },
+    {
+      "id": "choice-32",
+      "request": "Let the person switch the view of the same list between table and cards.",
+      "expected": {
+        "choose": [
+          "nph-toggle-group"
+        ],
+        "reject": [
+          "nph-tabs"
+        ]
+      },
+      "answer": "Use nph-toggle-group: it switches the view of the same list.",
+      "source": {
+        "path": "fichas/nph-tabs.md",
+        "quote": "To switch the view of the same list: use nph-toggle-group."
+      }
+    },
+    {
+      "id": "choice-33",
+      "request": "A form field for a long comment of several lines.",
+      "expected": {
+        "choose": [
+          "nph-textarea"
+        ],
+        "reject": [
+          "nph-input"
+        ]
+      },
+      "answer": "Use nph-textarea inside nph-field: nph-input holds one line.",
+      "source": {
+        "path": "fichas/nph-input.md",
+        "quote": "For multi-line text: the field holds one line."
+      }
+    },
+    {
+      "id": "choice-34",
+      "request": "A month grid that stays on the page with no field and no panel, and lets the person pick a day.",
+      "expected": {
+        "choose": [
+          "nph-calendar"
+        ],
+        "reject": [
+          "nph-date-picker"
+        ]
+      },
+      "answer": "Use nph-calendar.",
+      "source": {
+        "path": "fichas/nph-date-picker.md",
+        "quote": "For a date grid that stays on the page with no field and no panel: use nph-calendar."
+      }
+    },
+    {
+      "id": "choice-35",
+      "request": "A form field where the person types or picks a date.",
+      "expected": {
+        "choose": [
+          "nph-date-picker"
+        ],
+        "reject": [
+          "nph-calendar"
+        ]
+      },
+      "answer": "Use nph-date-picker inside nph-field.",
+      "source": {
+        "path": "fichas/nph-calendar.md",
+        "quote": "For a date field the person types in, in a form: use nph-date-picker, which composes this grid with the field, the panel and the form."
+      }
+    },
+    {
+      "id": "choice-36",
+      "request": "The main navigation menu of the product, on the side, with several levels.",
+      "expected": {
+        "choose": [
+          "nph-sidebar"
+        ],
+        "reject": [
+          "nph-tree"
+        ]
+      },
+      "answer": "Use nph-sidebar: nph-tree is not the navigation menu of the product.",
+      "source": {
+        "path": "fichas/nph-tree.md",
+        "quote": "For the main navigation menu of the product: use nph-sidebar."
+      }
+    },
+    {
+      "id": "choice-37",
+      "request": "A single Save action with no variation next to it.",
+      "expected": {
+        "choose": [
+          "nph-button"
+        ],
+        "reject": [
+          "nph-split-button"
+        ]
+      },
+      "answer": "Use nph-button alone.",
+      "source": {
+        "path": "fichas/nph-split-button.md",
+        "quote": "When there is no variation: use nph-button alone."
+      }
+    },
+    {
+      "id": "choice-38",
+      "request": "The actions of one row of a screen, opened from a button.",
+      "expected": {
+        "choose": [
+          "nph-dropdown-menu"
+        ],
+        "reject": [
+          "nph-command"
+        ]
+      },
+      "answer": "Use nph-dropdown-menu: nph-command is the command palette.",
+      "source": {
+        "path": "fichas/nph-command.md",
+        "quote": "For the actions of a button or of a row of the screen: use nph-dropdown-menu."
+      }
+    },
+    {
+      "id": "choice-39",
+      "request": "Let the person choose one among several large cards, each with a title and a description.",
+      "expected": {
+        "choose": [
+          "nph-rich-option"
+        ],
+        "reject": [
+          "nph-card"
+        ]
+      },
+      "answer": "Use nph-rich-option, the selectable card.",
+      "source": {
+        "path": "fichas/nph-card.md",
+        "quote": "To choose one among several: use nph-rich-option, which is the selectable card."
+      }
+    },
+    {
+      "id": "choice-40",
+      "request": "A control the person drags to set a value between a minimum and a maximum.",
+      "expected": {
+        "choose": [
+          "nph-slider"
+        ],
+        "reject": [
+          "nph-progress"
+        ]
+      },
+      "answer": "Use nph-slider: nph-progress is not operated.",
+      "source": {
+        "path": "fichas/nph-progress.md",
+        "quote": "As an adjustment control: the person does not drag or choose the value; use nph-slider."
+      }
+    },
+    {
+      "id": "choice-41",
+      "request": "A setting in a page that turns on or off with an immediate effect, with no toolbar around it.",
+      "expected": {
+        "choose": [
+          "nph-switch"
+        ],
+        "reject": [
+          "nph-toggle-group"
+        ]
+      },
+      "answer": "Use nph-switch.",
+      "source": {
+        "path": "fichas/nph-toggle-group.md",
+        "quote": "Outside a toolbar, in a setting that turns on or off with an immediate effect: use nph-switch."
+      }
+    },
+    {
+      "id": "choice-42",
+      "request": "Hold the value of a form field, such as the status of a record, and let the person change it.",
+      "expected": {
+        "choose": [
+          "nph-select"
+        ],
+        "reject": [
+          "nph-dropdown-menu"
+        ]
+      },
+      "answer": "Use nph-select (or nph-checkbox, or nph-switch) in the form: nph-dropdown-menu holds no form value.",
+      "source": {
+        "path": "fichas/nph-dropdown-menu.md",
+        "quote": "To hold a form value: use nph-select, nph-checkbox or nph-switch in the form."
+      }
+    },
+    {
+      "id": "choice-43",
+      "request": "A card that appears on hover over a link and holds a button the person can press.",
+      "expected": {
+        "choose": [
+          "nph-popover"
+        ],
+        "reject": [
+          "nph-hover-card"
+        ]
+      },
+      "answer": "Use nph-popover: nph-hover-card holds nothing the person acts on.",
+      "source": {
+        "path": "fichas/nph-hover-card.md",
+        "quote": "To put a button, a link or a field in the card, or anything the person must act on: use nph-popover, which opens on click and accepts actions."
+      }
+    },
+    {
+      "id": "choice-44",
+      "request": "A search and a filter above a list of records, with a strip that shows each applied filter and a panel for the filters.",
+      "expected": {
+        "choose": [
+          "nph-filter-bar"
+        ],
+        "reject": [
+          "nph-popover"
+        ]
+      },
+      "answer": "Use the Filter bar block, nph-filter-bar.",
+      "source": {
+        "path": "fichas/blocos/filter-bar.md",
+        "quote": "At the top of a list or table of records, to search and filter."
+      }
+    },
+    {
+      "id": "choice-45",
+      "request": "A filter of two fields that opens next to a button.",
+      "expected": {
+        "choose": [
+          "nph-popover"
+        ],
+        "reject": [
+          "nph-filter-bar"
+        ]
+      },
+      "answer": "Use nph-popover: a short filter of few fields does not need the Filter bar block.",
+      "source": {
+        "path": "fichas/blocos/filter-bar.md",
+        "quote": "A short filter of few fields: use nph-popover."
+      }
+    },
+    {
+      "id": "choice-46",
+      "request": "A list of documents to sign, with search, sortable columns, one status and one action per row, and pages.",
+      "expected": {
+        "choose": [
+          "nph-paginated-table"
+        ],
+        "reject": [
+          "nph-table"
+        ]
+      },
+      "answer": "Use the Paginated table block, nph-paginated-table.",
+      "source": {
+        "path": "fichas/blocos/paginated-table.md",
+        "quote": "A list of records that the person searches, sorts or acts on by row, such as documents to sign."
+      }
+    },
+    {
+      "id": "choice-47",
+      "request": "A list that is only read and compared, with no search, no sort and no action.",
+      "expected": {
+        "choose": [
+          "nph-table"
+        ],
+        "reject": [
+          "nph-paginated-table"
+        ]
+      },
+      "answer": "Use nph-table.",
+      "source": {
+        "path": "fichas/blocos/paginated-table.md",
+        "quote": "To only read and compare data: use nph-table."
+      }
+    },
+    {
+      "id": "choice-48",
+      "request": "A message that appears after sending and goes away while the person stays on the same screen.",
+      "expected": {
+        "choose": [
+          "nph-notification"
+        ],
+        "reject": [
+          "nph-action-result"
+        ]
+      },
+      "answer": "Use nph-notification: the Action result block is not for a message that goes away.",
+      "source": {
+        "path": "fichas/blocos/action-result.md",
+        "quote": "For a short message that goes away while the person stays on the same screen: use nph-notification."
+      }
+    },
+    {
+      "id": "choice-49",
+      "request": "After sending a document for signature, tell the person that it worked and show the order of the signers.",
+      "expected": {
+        "choose": [
+          "nph-action-result"
+        ],
+        "reject": [
+          "nph-notification"
+        ]
+      },
+      "answer": "Use the Action result block, nph-action-result, with the order.",
+      "source": {
+        "path": "fichas/blocos/action-result.md",
+        "quote": "With the order, when the action creates a queue of people or steps, such as signatures and approvals."
+      }
+    },
+    {
+      "id": "choice-50",
+      "request": "Show an AI summary of a document inside the screen, so the person checks it before sending.",
+      "expected": {
+        "choose": [
+          "nph-ai-panel"
+        ]
+      },
+      "answer": "Use the AI panel block, nph-ai-panel. It has no chat.",
+      "source": {
+        "path": "fichas/blocos/ai-panel.md",
+        "quote": "To let the person check the summary of a document made by an AI, before sending or while managing."
+      }
+    },
+    {
+      "id": "choice-51",
+      "request": "The panel that opens from the apps button of the top bar and lists the apps of the suite by area.",
+      "expected": {
+        "choose": [
+          "nph-app-launcher"
+        ],
+        "reject": [
+          "nph-dropdown-menu"
+        ]
+      },
+      "answer": "Use the App launcher block, nph-app-launcher.",
+      "source": {
+        "path": "fichas/blocos/app-launcher.md",
+        "quote": "The panel that opens from the apps button of the top bar and lists the person's apps by area."
+      }
+    },
+    {
+      "id": "choice-52",
+      "request": "In a step of a form, put the options most people leave as they are, such as scheduling the sending, out of the way.",
+      "expected": {
+        "choose": [
+          "nph-collapsible-option-group"
+        ],
+        "reject": [
+          "nph-accordion"
+        ]
+      },
+      "answer": "Use the Collapsible option group block, nph-collapsible-option-group.",
+      "source": {
+        "path": "fichas/blocos/collapsible-option-group.md",
+        "quote": "In a step with options most people leave as they are, such as scheduling the sending or setting a deadline."
+      }
+    },
+    {
+      "id": "choice-53",
+      "request": "A section of a form where the person attaches several files to a document and gives it a name and a type.",
+      "expected": {
+        "choose": [
+          "nph-document-upload"
+        ],
+        "reject": [
+          "nph-file-upload"
+        ]
+      },
+      "answer": "Use the Document upload block, nph-document-upload.",
+      "source": {
+        "path": "fichas/blocos/document-upload.md",
+        "quote": "A form section whose subject is a document: the person sends the file and then gives its name and type."
+      }
+    },
+    {
+      "id": "choice-54",
+      "request": "Show the pages of a PDF inside the screen, with a page counter and zoom.",
+      "expected": {
+        "choose": [
+          "nph-document-viewer"
+        ]
+      },
+      "answer": "Use the Document viewer block, nph-document-viewer.",
+      "source": {
+        "path": "fichas/blocos/document-viewer.md",
+        "quote": "A person reads a PDF document inside the screen, without leaving the product."
+      }
+    },
+    {
+      "id": "choice-55",
+      "request": "A narrow panel beside the document with the field types the person drags onto the page to place signature fields.",
+      "expected": {
+        "choose": [
+          "nph-draggable-item-palette"
+        ],
+        "reject": [
+          "nph-command"
+        ]
+      },
+      "answer": "Use the Draggable item palette block, nph-draggable-item-palette.",
+      "source": {
+        "path": "fichas/blocos/draggable-item-palette.md",
+        "quote": "The step where the person places signature and data fields on a document, after choosing the participant the fields belong to."
+      }
+    },
+    {
+      "id": "choice-56",
+      "request": "A list shows no row because the search found nothing, and the person needs a way to clear the filters.",
+      "expected": {
+        "choose": [
+          "nph-empty-and-loading-states"
+        ],
+        "reject": [
+          "nph-empty"
+        ]
+      },
+      "answer": "Use the Empty and loading states block, nph-empty-and-loading-states, in the no results state.",
+      "source": {
+        "path": "fichas/blocos/empty-and-loading-states.md",
+        "quote": "No results: the search or the filter returned nothing, with Clear filters to undo it."
+      }
+    },
+    {
+      "id": "choice-57",
+      "request": "The bar at the end of each step of a multi-step flow, with Back at the start and one main action.",
+      "expected": {
+        "choose": [
+          "nph-footer-action-bar"
+        ],
+        "reject": [
+          "nph-toolbar"
+        ]
+      },
+      "answer": "Use the Footer action bar block, nph-footer-action-bar.",
+      "source": {
+        "path": "fichas/blocos/footer-action-bar.md",
+        "quote": "At the end of each step of a multi-step flow, with Back isolated at the start."
+      }
+    },
+    {
+      "id": "choice-58",
+      "request": "A page of a form with more than one subject, where each group of fields needs a header that names it.",
+      "expected": {
+        "choose": [
+          "nph-form-section"
+        ],
+        "reject": [
+          "nph-card"
+        ]
+      },
+      "answer": "Use the Form section block, nph-form-section, once for each subject.",
+      "source": {
+        "path": "fichas/blocos/form-section.md",
+        "quote": "A page or a step of a form with more than one subject: each subject gets a section, with its header."
+      }
+    },
+    {
+      "id": "choice-59",
+      "request": "The top of a work page: the title with two actions that apply to the whole page, Save draft and Cancel.",
+      "expected": {
+        "choose": [
+          "nph-page-header"
+        ],
+        "reject": [
+          "nph-toolbar"
+        ]
+      },
+      "answer": "Use the Page header block, nph-page-header.",
+      "source": {
+        "path": "fichas/blocos/page-header.md",
+        "quote": "With two actions, when the page has actions that apply to all of it, such as Save draft and Cancel."
+      }
+    },
+    {
+      "id": "choice-60",
+      "request": "A vertical strip beside a document viewer with the thumbnail of each page, to jump to another page.",
+      "expected": {
+        "choose": [
+          "nph-page-thumbnails"
+        ],
+        "reject": [
+          "nph-pagination"
+        ]
+      },
+      "answer": "Use the Page thumbnails block, nph-page-thumbnails.",
+      "source": {
+        "path": "fichas/blocos/page-thumbnails.md",
+        "quote": "A wide screen, beside the viewer: the vertical strip, a panel with the title."
+      }
+    },
+    {
+      "id": "choice-61",
+      "request": "A step with several settings, each showing its current value with a way to change it in place.",
+      "expected": {
+        "choose": [
+          "nph-summary-row-with-action"
+        ],
+        "reject": [
+          "nph-form-section"
+        ]
+      },
+      "answer": "Use the Summary row with action block, nph-summary-row-with-action, one row for each setting.",
+      "source": {
+        "path": "fichas/blocos/summary-row-with-action.md",
+        "quote": "A step with settings that most people keep and some change, each one showing its current value."
+      }
+    },
+    {
+      "id": "choice-62",
+      "request": "Before approving a review, the person confirms each item of a checklist one by one.",
+      "expected": {
+        "choose": [
+          "nph-validation-checklist"
+        ],
+        "reject": [
+          "nph-checkbox"
+        ]
+      },
+      "answer": "Use the Validation checklist block, nph-validation-checklist, as an attestation.",
+      "source": {
+        "path": "fichas/blocos/validation-checklist.md",
+        "quote": "The person confirms each item of a review before deciding, such as the review of a template: the attestation."
+      }
+    }
+  ]
+}

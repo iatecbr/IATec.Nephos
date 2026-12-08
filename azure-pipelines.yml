@@ -419,11 +419,13 @@ stages:
             displayName: Vue package and proof app (build, test)
             workingDirectory: $(Build.SourcesDirectory)
           # The references of the agent skills (P152) are generated from the sheets and the manifest of build:lib. The step fails
-          # when a reference is stale, a link is broken, or a sheet cites a tag or a token that does not exist.
+          # when a reference is stale, a link is broken, or a sheet cites a tag or a token that does not exist. It also runs the
+          # evaluation scenarios of the skills (DSA-183): a scenario fails when a tag, a quote or a framework snippet is wrong.
           - bash: |
               set -euo pipefail
               npm run test:skills
               npm run generate:skills:check
+              npm run evaluate:skills
             displayName: Agent skill references (check)
             workingDirectory: $(Build.SourcesDirectory)
 

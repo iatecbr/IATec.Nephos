@@ -1,0 +1,116 @@
+{
+  "group": "framework",
+  "framework": "react",
+  "scenarios": [
+    {
+      "id": "framework-react-button-loading",
+      "scenario": "button-loading",
+      "request": "A Save button that shows it is working and does not take a second click while the request runs.",
+      "answer": "Set loading on nph-button from the state. The text is the content of the button.",
+      "snippet": "import { useState } from 'react';\nimport { NphButton } from '@iatec/nephos-react/nph-button';\n\nexport function Save() {\n  const [saving, setSaving] = useState(false);\n  return (\n    <NphButton severity=\"primary\" loading={saving} onClick={() => setSaving(true)}>\n      Save\n    </NphButton>\n  );\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "A prop is set as a **property** of the element, typed from its class."
+      }
+    },
+    {
+      "id": "framework-react-field-error",
+      "scenario": "field-error",
+      "request": "An e-mail field with a label, marked as required, that shows the message \"Enter an e-mail\" when the value is wrong.",
+      "answer": "Put the message on nph-field as its error and mark it required there. The input never gets the message.",
+      "snippet": "import { useState } from 'react';\nimport { NphField } from '@iatec/nephos-react/nph-field';\nimport { NphInput, type NphInputElement } from '@iatec/nephos-react/nph-input';\n\nexport function Email() {\n  const [email, setEmail] = useState('');\n  return (\n    <NphField label=\"E-mail\" required error=\"Enter an e-mail\">\n      <NphInput type=\"email\" value={email} onInput={(event) => setEmail((event.target as NphInputElement).value)} />\n    </NphField>\n  );\n}",
+      "source": {
+        "path": "fichas/nph-input.md",
+        "quote": "To show the error message or the help: they belong to nph-field."
+      }
+    },
+    {
+      "id": "framework-react-form-binding",
+      "scenario": "form-binding",
+      "request": "A profile form where the e-mail field and the terms checkbox are bound to the state of the form.",
+      "answer": "Bind the control with the mechanism of the framework: a control directive in Angular, value and checked props with the native events in React, v-model in Vue.",
+      "snippet": "import { useState } from 'react';\nimport { NphCheckbox, type NphCheckboxElement } from '@iatec/nephos-react/nph-checkbox';\nimport { NphField } from '@iatec/nephos-react/nph-field';\nimport { NphInput, type NphInputElement } from '@iatec/nephos-react/nph-input';\n\nexport function Profile() {\n  const [email, setEmail] = useState('');\n  const [terms, setTerms] = useState(false);\n  return (\n    <form onSubmit={(event) => event.preventDefault()}>\n      <NphField label=\"E-mail\" required>\n        <NphInput type=\"email\" name=\"email\" value={email} onInput={(event) => setEmail((event.target as NphInputElement).value)} />\n      </NphField>\n      <NphCheckbox text=\"I accept the terms\" checked={terms} onChange={(event) => setTerms((event.target as NphCheckboxElement).checked)} />\n    </form>\n  );\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "A form control takes `value` or `checked` as a prop and reads what the person typed from `event.target.value`."
+      }
+    },
+    {
+      "id": "framework-react-custom-event",
+      "scenario": "custom-event",
+      "request": "A Bold toggle button that tells the code, through the event of the element, when it is pressed or released.",
+      "answer": "Listen to the nph-change event of nph-togglebutton, in the form of the framework, and read pressed from its detail.",
+      "snippet": "import { useState } from 'react';\nimport { NphTogglebutton } from '@iatec/nephos-react/nph-togglebutton';\n\nexport function Bold() {\n  const [bold, setBold] = useState(false);\n  return <NphTogglebutton text=\"Bold\" pressed={bold} onNphChange={(event) => setBold(event.detail.pressed)} />;\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "An `nph-` event is a prop named `on` and the PascalCase of the event: `nph-tab-change` is `onNphTabChange`"
+      }
+    },
+    {
+      "id": "framework-react-dialog-result",
+      "scenario": "dialog-result",
+      "request": "Open an edit dialog from a button, pass it the user, and read the result when the person closes it.",
+      "answer": "Use the dialog controller of the package, create the dialog with a heading and the data, present it and wait for onDidDismiss.",
+      "snippet": "import { useNphDialog } from '@iatec/nephos-react';\nimport { NphButton } from '@iatec/nephos-react/nph-button';\n\nexport function Users({ user }: { user: User }) {\n  const dialogs = useNphDialog();\n  async function edit() {\n    const dialog = await dialogs.create<User, User>({\n      heading: 'Edit user',\n      data: user,\n      render: () => <EditUser />,\n    });\n    await dialog.present();\n    const { data, role } = await dialog.onDidDismiss();\n  }\n  return <NphButton onClick={edit}>Edit user</NphButton>;\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "The dialog controller: `create({ heading, data, render })`, then `present()`, `dismiss(result, role)` and `onDidDismiss()`"
+      }
+    },
+    {
+      "id": "framework-react-toast",
+      "scenario": "toast",
+      "request": "Show a success toast saying that the user was saved.",
+      "answer": "Use the toast controller of the package: create with description and severity success, then present.",
+      "snippet": "import { useNphToast } from '@iatec/nephos-react';\nimport { NphButton } from '@iatec/nephos-react/nph-button';\n\nexport function SaveUser() {\n  const toasts = useNphToast();\n  async function saved() {\n    const toast = await toasts.create({ description: 'User saved', severity: 'success' });\n    await toast.present();\n  }\n  return (\n    <NphButton severity=\"primary\" onClick={saved}>\n      Save\n    </NphButton>\n  );\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "The toast controller: `create({ description, severity })`, then `present()`, `dismiss()`, `update()` and `onDidDismiss()`"
+      }
+    },
+    {
+      "id": "framework-react-sidebar-router-links",
+      "scenario": "sidebar-router-links",
+      "request": "A sidebar whose links are drawn from data and go through the router of the application with no page reload.",
+      "answer": "Turn on the router integration of the package and give nph-sidebar its items as data.",
+      "snippet": "import { NphProvider } from '@iatec/nephos-react';\nimport { NphSidebar } from '@iatec/nephos-react/nph-sidebar';\n\nexport function Shell() {\n  return (\n    <NphProvider labels={{ closeLabel: 'Close', toastRegionLabel: 'Notifications' }} navigate={(to) => router.navigate(to)}>\n      <NphSidebar label=\"Main\" items={NAVIGATION_ITEMS} />\n    </NphProvider>\n  );\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "A click on a link an element draws from data (`nph-sidebar`, `nph-breadcrumb`, `nph-navigation-menu`, or any element with `data-nph-router-links`) goes to `navigate`"
+      }
+    },
+    {
+      "id": "framework-react-compact-breakpoint",
+      "scenario": "compact-breakpoint",
+      "request": "Show a different line of text when the screen is compact, below the md breakpoint.",
+      "answer": "Read the compact state of the platform of the package, not a media query written by hand.",
+      "snippet": "import { useNphCompact } from '@iatec/nephos-react';\n\nexport function Bar() {\n  const compact = useNphCompact();\n  return compact ? <small>compact</small> : <small>wide</small>;\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "`true` below `md`, where the components switch to their compact layout"
+      }
+    },
+    {
+      "id": "framework-react-load-on-demand",
+      "scenario": "load-on-demand",
+      "request": "Load the notes field, and its element, only when the person scrolls to it, not with the first screen.",
+      "answer": "Put the element in a component loaded on demand, and import its entry point there, so the element registers when the component loads.",
+      "snippet": "// notes.tsx\nimport { NphTextarea } from '@iatec/nephos-react/nph-textarea';\n\nexport default function Notes() {\n  return <NphTextarea label=\"Notes\" />;\n}\n\n// page.tsx\nimport { Suspense, lazy } from 'react';\n\nconst Notes = lazy(() => import('./notes'));\n\nexport function Page() {\n  return (\n    <Suspense fallback={<p>Notes</p>}>\n      <Notes />\n    </Suspense>\n  );\n}",
+      "source": {
+        "path": "packages/react/README.md",
+        "quote": "import the component of each element from its own entry point. Importing it registers the element."
+      }
+    },
+    {
+      "id": "framework-react-button-text-slot",
+      "scenario": "button-text-slot",
+      "request": "A Save button, with the text written the way the sheet of nph-button asks.",
+      "answer": "Write Save as the content of nph-button. The text property is deprecated and the content wins over it.",
+      "snippet": "import { NphButton } from '@iatec/nephos-react/nph-button';\n\nexport function Save() {\n  return <NphButton severity=\"primary\">Save</NphButton>;\n}",
+      "source": {
+        "path": "fichas/nph-button.md",
+        "quote": "Write the text as the content of the button, <nph-button>Save</nph-button>; the text property is deprecated and the slot wins over it."
+      }
+    }
+  ]
+}
