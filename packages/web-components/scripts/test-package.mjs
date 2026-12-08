@@ -16,7 +16,9 @@
  *     `?inline`, imports nothing but `lit`, `@fortawesome/*` and itself,
  *     names nothing of the private `@iatec/nephos-behaviors` (P145) and
  *     defines each custom element once;
- *   - the tokens in `dist/tokens.css` are byte for byte the generated ones.
+ *   - the tokens in `dist/tokens.css` are byte for byte the generated ones;
+ *   - the agent skills stay at the root of the repository: `files`, `prepack` and `postpack` do not name them and the files
+ *     `npm pack` would send hold no path under `skills/` (DSA-190).
  *
  * When these checks pass, a real Chromium imports each component through the package,
  * `import '@iatec/nephos/nph-<name>'`, and finds it registered with its CSS, `nph-label`
@@ -350,6 +352,25 @@ for (const name of components) {
   }
 }
 
+/*
+ * 5b. The agent skills stay at the root of the repository and out of the package (P152, amended by DSA-190). Neither `files`
+ * nor the pack scripts name `skills`, and the files an `npm pack` would send hold no path under `skills/`.
+ */
+check(!(pkg.files ?? []).some((entry) => /^\.?\/?skills(\/|$)/.test(entry)), 'package.json: files lists skills/, which stays at the root of the repository');
+for (const script of ['prepack', 'postpack']) {
+  check(!/skills/.test(pkg.scripts?.[script] ?? ''), `package.json: ${script} touches skills/, which stays at the root of the repository`);
+}
+const packed = JSON.parse(
+  execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: PACKAGE_ROOT, encoding: 'utf8', shell: process.platform === 'win32' }),
+);
+/* npm 10 prints a list and npm 11 an object keyed by the package name. */
+const packedEntry = Array.isArray(packed) ? packed[0] : packed[pkg.name];
+const packedPaths = (packedEntry?.files ?? []).map((file) => file.path);
+check(packedPaths.length > 0, 'npm pack --dry-run listed no file');
+check(
+  !packedPaths.some((path) => path === 'skills' || path.startsWith('skills/')),
+  `the tarball holds a path under skills/: ${packedPaths.filter((path) => path.startsWith('skills/')).slice(0, 3).join(', ')}`,
+);
 if (failures.length > 0) {
   console.error(`test:package FAILED (${failures.length} of ${checks} checks)`);
   for (const failure of failures) console.error(`- ${failure}`);

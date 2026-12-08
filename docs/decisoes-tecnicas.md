@@ -11531,12 +11531,12 @@ for a directory of skills, and a new top-level directory is invented structure (
 1. **Source location.** The source of every skill is `skills/<name>/` at the repository root, tracked by Git, one directory per skill with a `SKILL.md`
    (front matter `name` and `description`) and its files. The name starts with `nephos-`. `.claude/`, `.agents/` and `.kiro/` hold local tools and cannot
    hold the source.
-2. **Delivery to a consumer.** The skills ship inside `@iatec/nephos`, the package every consumer already installs: `@iatec/nephos-angular`,
+2. **Delivery to a consumer.** *Superseded by the amendment of DSA-190, at the end of this decision.* The skills ship inside `@iatec/nephos`, the package every consumer already installs: `@iatec/nephos-angular`,
    `@iatec/nephos-react` and `@iatec/nephos-vue` each declare it as an exact peer dependency. No package is created for the skills and no package needs a new
    dependency. The `prepack` of `packages/web-components` copies `skills/` into the package and the `postpack` removes the copy, the pattern it already uses
    for the README files and `LICENSE`; `files` lists the copied directory and `.gitignore` ignores it. The check of the package (`test:package`) proves the
    skills are in the tarball. The change of the package is DSA-190, not this decision.
-3. **How a consumer uses them.** The consumer links or copies `node_modules/@iatec/nephos/skills/<name>` into the skills directory of its agent. The package
+3. **How a consumer uses them.** *Superseded by the amendment of DSA-190, at the end of this decision.* The consumer links or copies `node_modules/@iatec/nephos/skills/<name>` into the skills directory of its agent. The package
    writes nothing outside its own folder: no `postinstall`, no installer. `docs/consuming.md` says it (DSA-191).
 4. **Language.** Decided by the requester on 07/12/2026. The text of every skill is English, and each skill tells the agent to answer in the language of the
    person it is talking to. The rest of the repository keeps P64.
@@ -11564,6 +11564,13 @@ check (DSA-190). The contribution guide, the hook and the translated documentati
 this repository.
 **Open item.** `AGENTS.md` and `GOVERNANCA.md` listed only the first twelve components as implemented; DSA-192 corrects it.
 **Status.** Brought by `DSA-180` on 08/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Amendment of 08/12/2026 (DSA-190), items 2 and 3.** Decided by the requester: the skills stay in `skills/` at the root of the repository and do not go inside
+`@iatec/nephos`. `files`, `prepack` and `postpack` of `packages/web-components` do not name `skills/`, and the package check `test:package` fails when `files`
+or a pack script names it or when the files an `npm pack` would send hold a path under `skills/`. The framework packages gain nothing. A consumer outside the
+repository takes `skills/<name>/` from a clone or a checkout of the repository, at the tag that matches the version of `@iatec/nephos` it uses, and links or
+copies the folder into the skills directory of its agent; nothing is installed and no script writes outside the repository. No package, artifact or installer
+is created for the skills. The text of `docs/consuming.md` that says this is DSA-191. Open item: a consumer that cannot clone the repository has no way to
+get the skills; a separate artifact of the pipeline would be a new decision.
 ---
 ## How to change one of these decisions
 
