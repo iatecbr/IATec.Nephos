@@ -29,6 +29,7 @@ import { NphDataTableDirective } from '../nph-data-table/nph-data-table.directiv
 import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.directive';
 import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
 import { NphDocumentUploadDirective } from '../blocs/nph-document-upload/nph-document-upload.directive';
+import { NphDocumentViewerDirective } from '../blocs/nph-document-viewer/nph-document-viewer.directive';
 import { NphDraggableItemPaletteDirective } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.directive';
 import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
 import { NphEditPanelDirective } from '../blocs/nph-edit-panel/nph-edit-panel.directive';
@@ -289,6 +290,14 @@ class NphDialogHost {
   template: `<nph-document-upload />`,
 })
 class NphDocumentUploadHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphDocumentViewerDirective],
+  template: `<nph-document-viewer [mode]="undefined" [navigation]="undefined" [state]="undefined" [loadingShape]="undefined" [fileName]="undefined" [total]="undefined" [current]="undefined" [zoom]="undefined" [fit]="undefined" [pageWidth]="undefined" [pageHeight]="undefined" [fields]="undefined" [texts]="undefined" [announcement]="undefined" [areaSize]="undefined" [dropPoint]="undefined" (nphViewerPageChange)="record($event)" (nphViewerZoomChange)="record($event)" (nphViewerDownload)="record($event)" (nphViewerFieldActivate)="record($event)" (nphViewerFieldDrop)="record($event)" />`,
+})
+class NphDocumentViewerHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -806,6 +815,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-date-picker', NphDatePickerHost, NphDatePickerDirective],
   ['nph-dialog', NphDialogHost, NphDialogDirective],
   ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadDirective],
+  ['nph-document-viewer', NphDocumentViewerHost, NphDocumentViewerDirective],
   ['nph-draggable-item-palette', NphDraggableItemPaletteHost, NphDraggableItemPaletteDirective],
   ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
   ['nph-edit-panel', NphEditPanelHost, NphEditPanelDirective],

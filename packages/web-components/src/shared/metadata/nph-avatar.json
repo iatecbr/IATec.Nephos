@@ -131,7 +131,9 @@
     "children": [
       "nph-icon"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "document-viewer"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

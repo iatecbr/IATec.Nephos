@@ -422,5 +422,14 @@
     "names": [
       "Campos"
     ]
+  },
+  {
+    "file": "packages/web-components/src/blocs/nph-document-viewer/nph-document-viewer.ts",
+    "class": "ui-text",
+    "names": [
+      "Mais",
+      "Obrigatório",
+      "Más"
+    ]
   }
 ]

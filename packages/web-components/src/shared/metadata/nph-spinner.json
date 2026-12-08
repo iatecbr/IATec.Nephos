@@ -98,7 +98,8 @@
       "nph-icon"
     ],
     "complements_block": [
-      "empty-and-loading-states"
+      "empty-and-loading-states",
+      "document-viewer"
     ],
     "appears_in": []
   },

@@ -129,7 +129,8 @@
       "summary-row-with-action",
       "document-upload",
       "page-thumbnails",
-      "draggable-item-palette"
+      "draggable-item-palette",
+      "document-viewer"
     ],
     "appears_in": [
       "pending"

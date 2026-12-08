@@ -82,7 +82,7 @@ relations:
   combines_with: [nph-combobox]
   parents: [nph-combobox, list, search, area]
   children: []
-  complements_block: [empty-and-loading-states, app-launcher]
+  complements_block: [empty-and-loading-states, app-launcher, document-viewer]
   appears_in: []
 anti_patterns:
   - "Writing a vague heading, such as Empty, instead of saying what is missing."
@@ -178,7 +178,7 @@ gives the background and the position.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** `empty-and-loading-states`, for the fully empty and the no results states of a list, table or area, and `app-launcher`, for its empty body.
+**Which block this piece complements:** `empty-and-loading-states`, for the fully empty and the no results states of a list, table or area, and `app-launcher`, for its empty body. It is also used by `document-viewer`, for the empty and no-permission states.
 
 **Appears in layouts:** none.
 

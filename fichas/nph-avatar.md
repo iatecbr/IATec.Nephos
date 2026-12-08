@@ -96,7 +96,7 @@ relations:
   combines_with: [nph-icon, nph-skeleton, nph-select, nph-avatar-stack]
   parents: ["list", "header", "card", "table row", "profile"]
   children: [nph-icon]
-  complements_block: []
+  complements_block: [document-viewer]
   appears_in: []
 anti_patterns:
   - "Using the avatar as a button."
@@ -219,7 +219,7 @@ person's name, set apart by `space/inline`.
 
 **What is the child:** `nph-icon`, the person icon. The piece has no slot.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** none yet. It is also used by `document-viewer`, for the avatar md beside a field box.
 
 **Appears in layouts:** none yet.
 
