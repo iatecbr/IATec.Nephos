@@ -529,5 +529,32 @@
       "Obrigatório",
       "Más"
     ]
+  },
+  {
+    "file": "scripts/generate-skill-references.mjs",
+    "class": "contract-path",
+    "names": [
+      "fichas",
+      "fichas/${}",
+      "fichas/${}.md",
+      "fichas/blocos",
+      "fichas/blocos/${}",
+      "fichas/blocos/${}.md"
+    ]
+  },
+  {
+    "file": "scripts/generate-skill-references.test.mjs",
+    "class": "contract-path",
+    "names": [
+      "\\]\\(\\.\\.\\/\\.\\.\\/\\.\\.\\/\\.\\.\\/fichas\\/nph-badge\\.md\\)",
+      "fichas/blocos/README.md",
+      "fichas/blocos/page-header.md",
+      "fichas/nph-accordion.md",
+      "fichas/nph-badge.md",
+      "fichas/nph-button.md",
+      "fichas/nph-file-upload.md",
+      "fichas\\/nph-badge\\.md:\\d+: backslash inside quotes",
+      "level is \"component\" and the sheet is in fichas\\/blocos"
+    ]
   }
 ]
