@@ -245,6 +245,19 @@ describe('framework snippets', () => {
 });
 
 describe('the reading helpers', () => {
+  it('accept the input of an attribute directive of the package only when its class is imported', () => {
+    const base = "import { NphDialogClose } from '@iatec/nephos-angular/dialog';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\n";
+    const template = '<nph-button [nphDialogClose]="user">Save</nph-button>';
+    const withImport = change('framework-angular.json', (d) => {
+      scenario(d, 'framework-angular-button-loading').snippet = `${base}const t = \`${template}\`;`;
+    });
+    assert.ok(!mentions(withImport, 'nphDialogClose'), withImport.join('\n'));
+    const without = change('framework-angular.json', (d) => {
+      scenario(d, 'framework-angular-button-loading').snippet = `${base.replace('NphDialogClose', 'NphDialogController')}const t = \`${template}\`;`;
+    });
+    assert.ok(mentions(without, 'has no input [nphDialogClose]'), without.join('\n'));
+  });
+
   it('scanTags keeps an arrow function in a prop inside its tag', () => {
     const tags = scanTags('<NphInput onInput={(event) => set(event.target.value)} value={v} />', /Nph[A-Z]\w*/);
     assert.deepEqual(tags.map((t) => [t.name, t.attrs]), [['NphInput', ['onInput', 'value']]]);

@@ -626,3 +626,96 @@ describe('the text written by hand', () => {
     assert.ok(messages.some((m) => m.includes('the link nowhere.md does not resolve')), messages.join('\n'));
   });
 });
+
+describe('the framework references', () => {
+  const ROW = (tag, component, extra = '') => `
+  {
+    tag: '${tag}',
+    Component: ${component},
+    inputs: ['value' as const satisfies keyof PropsOf<typeof ${component}>],
+    events: [{ prop: 'onNphChange' as const satisfies keyof PropsOf<typeof ${component}>, name: 'nph-change' }],
+    native: [{ prop: 'onChange' as const, name: 'change' }, { prop: 'onInput' as const, name: 'input' }, { prop: 'onCancel' as const, name: 'cancel' }],
+    models: [${extra}],
+  },`;
+  const TABLE = (extra) => `export const ELEMENTS = [${ROW('nph-badge', 'NphBadge')}${ROW('nph-button', 'NphButton', extra)}\n];\n`;
+  const exportsOf = (extra = {}) => JSON.stringify({ name: 'pkg', exports: { '.': './x', './nph-*': './y', ...extra } });
+  const FW = (name) => `skills/nephos-${name}`;
+  const skill = (name, body) => put(`${FW(name)}/SKILL.md`, SKILL_MD(`nephos-${name}`, `[elements](references/elements.md)\n${body}`));
+
+  beforeEach(() => {
+    put('packages/react/src/testing/elements-table.ts', TABLE(''));
+    put('packages/react/package.json', exportsOf());
+    put('packages/vue/src/testing/elements-table.ts', TABLE("{ name: 'modelValue' as const, prop: 'value', event: 'input', kind: 'value' }"));
+    put('packages/vue/package.json', exportsOf());
+    put('packages/angular/package.json', JSON.stringify({ exports: { '.': './src/public-api.ts', './nph-button': './nph-button/nph-button.directive.ts', './toast': './toast/toast.ts' } }));
+    put('packages/angular/src/public-api.ts', 'export class NphPlatform {}\n');
+    put('packages/angular/toast/toast.ts', 'export class NphToastController {}\n');
+    put('packages/angular/nph-button/nph-button.directive.ts', 'export class NphButtonDirective {\n  readonly nphChange: OutputEmitterRef<CustomEvent> = output();\n}\nexport class NphButtonControlDirective {\n  readonly touch: OutputEmitterRef<void> = output();\n}\n');
+    put('packages/angular/scripts/form-controls.json', JSON.stringify({ controls: { 'nph-button': { kind: 'value', properties: ['value'] } } }));
+    for (const name of ['react', 'vue', 'angular']) skill(name, '');
+  });
+
+  it('writes a table for each framework whose package is in the repository', () => {
+    assert.equal(run(root, { log: quiet }), 0);
+    assert.match(read(`${FW('react')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-react\/nph-button` \| `NphButton` \| `onNphChange` \| `value` \| `onCancel` \|/);
+    assert.match(read(`${FW('vue')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-vue\/nph-button` \| `NphButton` \| `@nph-change` \| v-model \(value, on input\) \| `@cancel` \|/);
+    assert.match(read(`${FW('angular')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-angular\/nph-button` \| `NphButtonDirective` \| `nphChange` \| `NphButtonControlDirective` \| value: value \|/);
+  });
+
+  it('leaves the touch output of a control out of the outputs', () => {
+    run(root, { log: quiet });
+    assert.doesNotMatch(read(`${FW('angular')}/references/elements.md`), /`touch`/);
+  });
+
+  it('skips a framework with no package, and then asks nothing of its skill', () => {
+    rmSync(join(root, 'packages/vue'), { recursive: true });
+    rmSync(join(root, `${FW('vue')}`), { recursive: true });
+    assert.equal(run(root, { log: quiet }), 0);
+    assert.throws(() => read(`${FW('vue')}/references/elements.md`));
+  });
+
+  it('--check fails when the table of a package changes without regenerating', () => {
+    run(root, { log: quiet });
+    put('packages/react/src/testing/elements-table.ts', TABLE('').replace('onNphChange', 'onNphPick').replace("'nph-change'", "'nph-pick'"));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('nephos-react/references/elements.md: stale')), messages.join('\n'));
+  });
+
+  it('fails when the skill does not link to its table', () => {
+    put(`${FW('react')}/SKILL.md`, SKILL_MD('nephos-react', 'No link.'));
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('nephos-react/SKILL.md: does not link to skills/nephos-react/references/elements.md')), messages.join('\n'));
+  });
+
+  it('fails when the text imports a path the package does not export', () => {
+    skill('angular', "Use `@iatec/nephos-angular/dialog` and `@iatec/nephos-angular/toast`.");
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('imports @iatec/nephos-angular/dialog, which the package does not export')), messages.join('\n'));
+    assert.ok(messages.every((m) => !m.includes('angular/toast,')), messages.join('\n'));
+  });
+
+  it('accepts the entry point of a piece through the pattern, and rejects a name that is not a piece', () => {
+    skill('react', 'Use `@iatec/nephos-react/nph-button` and `@iatec/nephos-react`.');
+    run(root, { log: quiet });
+    assert.equal(run(root, { check: true, log: quiet }), 0);
+    skill('react', 'Use `@iatec/nephos-react/nph-ghost`.');
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('imports @iatec/nephos-react/nph-ghost')), messages.join('\n'));
+  });
+
+  it('fails when the text names an event that no wrapper holds', () => {
+    skill('react', 'Use onNphChange and onNphGhost.');
+    skill('vue', 'Use @nph-change and @nph-ghost.');
+    skill('angular', 'Use (nphChange) and (nphGhost).');
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('the event prop onNphGhost')), messages.join('\n'));
+    assert.ok(messages.some((m) => m.includes('the listener @nph-ghost')), messages.join('\n'));
+    assert.ok(messages.some((m) => m.includes('the output nphGhost')), messages.join('\n'));
+    assert.ok(messages.every((m) => !/onNphChange,|@nph-change,|output nphChange/.test(m)), messages.join('\n'));
+  });
+});
