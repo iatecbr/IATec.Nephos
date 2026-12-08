@@ -11522,6 +11522,48 @@ rendering and Nuxt (the composables answer `false` on the server). Vue 2 and Vue
 FormKit). A named slot written with `v-slot`: an element takes `slot="..."` on the child, as in Angular and React. A package shared by the overlays of
 the three packages. The command palette, the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-179` on 07/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+## P152 — The agent skills: where they live, how they reach a consumer, their language and the source of each statement (extends P75, P144 and P151)
+**Technical conflict.** An agent that builds a screen with Nephos reads `design.md`, the sheets and `docs/consuming.md`, which are written for the
+contributors of this repository. It has no short, loadable guide that says which component to pick, which token to use, how the three framework packages
+differ, or what the library does not do. Two ways fail: a skill written by hand repeats a rule of a sheet and goes stale at the next change, and a skill kept
+in `.claude/` or `.agents/` is ignored by Git (`.gitignore`) and never reaches a person who installs the package. The repository also has no recorded place
+for a directory of skills, and a new top-level directory is invented structure (`AGENTS.md`, "Where the agent may write").
+1. **Source location.** The source of every skill is `skills/<name>/` at the repository root, tracked by Git, one directory per skill with a `SKILL.md`
+   (front matter `name` and `description`) and its files. The name starts with `nephos-`. `.claude/`, `.agents/` and `.kiro/` hold local tools and cannot
+   hold the source.
+2. **Delivery to a consumer.** The skills ship inside `@iatec/nephos`, the package every consumer already installs: `@iatec/nephos-angular`,
+   `@iatec/nephos-react` and `@iatec/nephos-vue` each declare it as an exact peer dependency. No package is created for the skills and no package needs a new
+   dependency. The `prepack` of `packages/web-components` copies `skills/` into the package and the `postpack` removes the copy, the pattern it already uses
+   for the README files and `LICENSE`; `files` lists the copied directory and `.gitignore` ignores it. The check of the package (`test:package`) proves the
+   skills are in the tarball. The change of the package is DSA-190, not this decision.
+3. **How a consumer uses them.** The consumer links or copies `node_modules/@iatec/nephos/skills/<name>` into the skills directory of its agent. The package
+   writes nothing outside its own folder: no `postinstall`, no installer. `docs/consuming.md` says it (DSA-191).
+4. **Language.** Decided by the requester on 07/12/2026. The text of every skill is English, and each skill tells the agent to answer in the language of the
+   person it is talking to. The rest of the repository keeps P64.
+5. **Source of each statement.** A skill holds no copy of a component rule written by hand. The per-component and per-block content, and the tokens, are
+   generated into `skills/<name>/references/` from `fichas/**/*.md`, `custom-elements.json` and `packages/web-components/src/tokens/source/*.tokens.json`
+   (DSA-181 and DSA-182). By hand go only the process, the decision trees and the framework binding, and each of those cites the section of `design.md`,
+   the sheet or the decision it comes from. A skill never names a token, component, property or event that the sources do not hold.
+6. **Maintenance.** A new or changed component or block regenerates its reference in the same pull request. A `--check` command fails when a reference is
+   stale, a link is broken or a name does not exist (DSA-181); the pipeline runs it, as it runs `generate:check` for the wrappers (P146, P147, P151).
+7. **Scope.** As many skills as needed, covering the design contract, the choice of component, every component and block, the use in Angular, React and Vue,
+   and the composition of a screen. Layout and composition use only what this repository holds: `design.md` section 2f, the shell, the grid and the documented
+   blocks. No layout template is invented. A skill is accepted against a versioned set of evaluation scenarios written before the skill (DSA-183).
+8. **React and Vue.** `@iatec/nephos-react` and `@iatec/nephos-vue` are private and not published (P147, P151). Each framework skill says so and keeps the
+   no-package path of `docs/consuming.md`.
+9. **The rules of the repository.** `AGENTS.md` lists `skills/<name>/` among the places the agent may write, and `skills/*/references/` among those it never
+   writes by hand. The naming, language and spelling proofs read `skills/` when DSA-181 adds the generator.
+**Alternatives considered.** (a) A package only for the skills: rejected, the requester asked not to install a package for them and `@iatec/nephos` already
+reaches every consumer. (b) The source in `.claude/skills/`: rejected, it is ignored by Git and tied to one agent. (c) Skills written only by hand:
+rejected, they would repeat the sheets and go stale. (d) Skills only in the repository, with no delivery: rejected, a consumer outside the repository would
+get nothing.
+**Reason.** One source in Git, one copy in the package every consumer has, and generated content for everything that already has a canonical source. It is
+the model of the wrappers (P146, P147, P151) applied to documentation: a single truth per statement and a command that fails when it drifts.
+**Out of scope.** Writing any skill, the generator, the check and the evaluation runner (DSA-181 to DSA-189). The change of `prepack`, `files` and the package
+check (DSA-190). The contribution guide, the hook and the translated documentation (DSA-191). An installer or a `postinstall`. A skill for the contributors of
+this repository.
+**Open item.** `AGENTS.md` and `GOVERNANCA.md` listed only the first twelve components as implemented; DSA-192 corrects it.
+**Status.** Brought by `DSA-180` on 08/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 
