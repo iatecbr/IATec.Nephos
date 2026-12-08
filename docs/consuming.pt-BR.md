@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=96ee969b1acc0701aa2d49ab79549c78b33332e23c86a10bf18be0cb6c766df8 | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=16bb1bf7da69753e851d2d48416bae56635ba346a6b8ff49b310af615ff7aa1e | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -19,10 +19,11 @@ existe apenas em inglês.
 
 ## O que o pacote é
 
-Custom elements, escritos em Lit, com o prefixo `nph-`. React, Vue e Blazor usam
-o elemento diretamente. O Angular tem um pacote próprio, o `@iatec/nephos-angular`,
-que adapta os elementos ao Angular (inputs e outputs tipados, formulários, rotas,
-toasts e diálogos) e não tem markup nem CSS próprios; veja [Angular](#angular).
+Custom elements, escritos em Lit, com o prefixo `nph-`. O Blazor usa o elemento
+diretamente. Angular, React e Vue têm pacotes próprios, `@iatec/nephos-angular`,
+`@iatec/nephos-react` e `@iatec/nephos-vue`, que adaptam os elementos ao framework
+(props, eventos, formulários, rotas, toasts e diálogos tipados) e não têm markup nem
+CSS próprios; veja [Angular](#angular), [React](#react) e [Vue 3](#vue-3).
 O pacote traz o JavaScript de cada componente, as declarações TypeScript, um Custom Elements Manifest
 (`custom-elements.json`), a folha de estilo dos tokens e a da barra de rolagem nativa.
 
@@ -42,7 +43,8 @@ exporta. A lista de componentes, com suas propriedades, está em
 
 O pacote e seus peers vêm de dois registries, e cada um exige um token:
 
-- `@iatec/nephos` e `@iatec/nephos-angular` estão no feed `IATec.Community` do
+- `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` e
+  `@iatec/nephos-vue` estão no feed `IATec.Community` do
   Azure DevOps Artifacts. Peça acesso ao feed ao time.
 - `@fortawesome/pro-*` é o **Font Awesome Pro**. **Todo consumidor, e toda CI que
   instala o pacote, precisa de um token npm do Font Awesome Pro.** A licença fica com
@@ -319,7 +321,8 @@ entry point e o seu componente: as props são tipadas a partir do elemento, um e
 formulário aceita `v-model` (`nph-input` e `nph-select` ligam `value`, `nph-checkbox` e `nph-switch` ligam `checked`, os radios de um mesmo `name`
 compartilham um modelo). O plugin `createNephos` e os composables `useNphCompact()`, `useNphToast()` e `useNphDialog()` vêm do entry point principal, e o
 `<NphOverlayHost />` renderiza o conteúdo dos diálogos. Os wrappers renderizam o elemento por você, então não configure `isCustomElement`: uma tag que o
-compilador deixa passar não ganha tipos nem `v-model`. O pacote é privado e ainda não é publicado; até lá, use a tag como abaixo.
+compilador deixa passar não ganha tipos nem `v-model`. O pacote é publicado no mesmo feed, sob a mesma tag `rc` e em lockstep com `@iatec/nephos` (a mesma versão e uma
+dependência peer exata). Configure os registros como em [Instalação](#instalação) e execute `npm install @iatec/nephos-vue@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
 
 ```vue
 <script setup lang="ts">
@@ -375,7 +378,8 @@ import '@iatec/nephos/nph-togglebutton';
 **Wrappers tipados (`@iatec/nephos-react`).** O repositório tem um pacote React, `packages/react` (P147), que envolve cada elemento com
 `@lit/react`: as props são tipadas a partir do componente, e um evento `nph-` é uma prop (`nph-tab-change` é `onNphTabChange`). Cada elemento
 tem o seu entry point, um evento nativo como `input` ou `change` também é uma prop (`onInput`, `onChange`), e os hooks `useNphCompact()` e `useNphAtLeast('md')` leem a viewport.
-O pacote é privado e ainda não é publicado; até lá, use a tag como abaixo.
+O pacote é publicado no mesmo feed, sob a mesma tag `rc` e em lockstep com `@iatec/nephos` (a mesma versão e uma dependência peer exata).
+Configure os registros como em [Instalação](#instalação) e execute `npm install @iatec/nephos-react@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
 
 ```tsx
 import { NphTabs } from '@iatec/nephos-react/nph-tabs';

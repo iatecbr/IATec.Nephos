@@ -2,7 +2,7 @@
 
 # Elements in React
 
-Every element and block of `@iatec/nephos-react` (private, not published yet). Import the component from the entry point of the element; importing it registers the element. An event prop is `on` plus the PascalCase of the `nph-` event. Every element also takes `onInput` and `onChange`, bound by the wrapper; the last column lists any other native event prop. A form control takes the props of the form column and reads what the person typed from `event.target.value`.
+Every element and block of `@iatec/nephos-react` (release candidate, private feed). Import the component from the entry point of the element; importing it registers the element. An event prop is `on` plus the PascalCase of the `nph-` event. Every element also takes `onInput` and `onChange`, bound by the wrapper; the last column lists any other native event prop. A form control takes the props of the form column and reads what the person typed from `event.target.value`.
 
 | Tag | Entry point | Component | Event props | Form props | Other native event props |
 | --- | --- | --- | --- | --- | --- |

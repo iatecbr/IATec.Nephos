@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=96ee969b1acc0701aa2d49ab79549c78b33332e23c86a10bf18be0cb6c766df8 | status=rascunho -->
+<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=16bb1bf7da69753e851d2d48416bae56635ba346a6b8ff49b310af615ff7aa1e | status=rascunho -->
 
 # Consumir Nephos
 
@@ -20,10 +20,11 @@ existe solo en inglés.
 
 ## Qué es el paquete
 
-Custom elements, escritos en Lit, con el prefijo `nph-`. React, Vue y Blazor usan
-el elemento directamente. Angular tiene un paquete propio, `@iatec/nephos-angular`,
-que adapta los elementos a Angular (inputs y outputs tipados, formularios, rutas,
-toasts y diálogos) y no tiene markup ni CSS propios; vea [Angular](#angular).
+Custom elements, escritos en Lit, con el prefijo `nph-`. Blazor usa el elemento
+directamente. Angular, React y Vue tienen paquetes propios, `@iatec/nephos-angular`,
+`@iatec/nephos-react` y `@iatec/nephos-vue`, que adaptan los elementos al framework
+(props, eventos, formularios, rutas, toasts y diálogos tipados) y no tienen markup ni
+CSS propios; vea [Angular](#angular), [React](#react) y [Vue 3](#vue-3).
 El paquete trae el JavaScript de cada componente, las declaraciones de TypeScript, un Custom Elements
 Manifest (`custom-elements.json`), la hoja de estilos de los tokens y la de la barra de
 desplazamiento nativa.
@@ -44,7 +45,8 @@ paquete. La lista de componentes, con sus propiedades, está en
 
 El paquete y sus peers vienen de dos registries, y cada uno exige un token:
 
-- `@iatec/nephos` y `@iatec/nephos-angular` están en el feed `IATec.Community` de
+- `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` y
+  `@iatec/nephos-vue` están en el feed `IATec.Community` de
   Azure DevOps Artifacts. Pida acceso al feed al equipo.
 - `@fortawesome/pro-*` es **Font Awesome Pro**. **Todo consumidor, y toda CI que
   instala el paquete, necesita un token npm de Font Awesome Pro.** La licencia queda
@@ -322,7 +324,8 @@ entry point y su propio componente: las props se tipan a partir del elemento, un
 formulario acepta `v-model` (`nph-input` y `nph-select` enlazan `value`, `nph-checkbox` y `nph-switch` enlazan `checked`, los radios de un mismo `name`
 comparten un modelo). El plugin `createNephos` y los composables `useNphCompact()`, `useNphToast()` y `useNphDialog()` vienen del entry point principal, y
 `<NphOverlayHost />` renderiza el contenido de los diálogos. Los wrappers renderizan el elemento por usted, así que no configure `isCustomElement`: una
-etiqueta que el compilador deja pasar no recibe tipos ni `v-model`. El paquete es privado y todavía no se publica; hasta entonces, use la etiqueta como abajo.
+etiqueta que el compilador deja pasar no recibe tipos ni `v-model`. El paquete se publica en el mismo feed, bajo la misma etiqueta `rc` y en lockstep con `@iatec/nephos` (la misma versión y una
+dependencia peer exacta). Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-vue@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
 
 ```vue
 <script setup lang="ts">
@@ -378,7 +381,8 @@ import '@iatec/nephos/nph-togglebutton';
 **Wrappers tipados (`@iatec/nephos-react`).** El repositorio tiene un paquete React, `packages/react` (P147), que envuelve cada elemento con
 `@lit/react`: las props se tipan a partir del componente, y un evento `nph-` es una prop (`nph-tab-change` es `onNphTabChange`). Cada elemento
 tiene su propio entry point, un evento nativo como `input` o `change` también es una prop (`onInput`, `onChange`), y los hooks `useNphCompact()` y `useNphAtLeast('md')` leen el viewport.
-El paquete es privado y todavía no se publica; hasta entonces, use la etiqueta como abajo.
+El paquete se publica en el mismo feed, bajo la misma etiqueta `rc` y en lockstep con `@iatec/nephos` (la misma versión y una dependencia peer exacta).
+Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-react@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
 
 ```tsx
 import { NphTabs } from '@iatec/nephos-react/nph-tabs';

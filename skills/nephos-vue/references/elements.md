@@ -2,7 +2,7 @@
 
 # Elements in Vue
 
-Every element and block of `@iatec/nephos-vue` (private, not published yet). Import the component from the entry point of the element; importing it registers the element. An `nph-` event is a listener with the name of the event. Every element also takes `@input` and `@change`; the last column lists any other native listener. The v-model column says which property each model holds and which event updates it.
+Every element and block of `@iatec/nephos-vue` (release candidate, private feed). Import the component from the entry point of the element; importing it registers the element. An `nph-` event is a listener with the name of the event. Every element also takes `@input` and `@change`; the last column lists any other native listener. The v-model column says which property each model holds and which event updates it.
 
 | Tag | Entry point | Component | Listeners | v-model | Other native listeners |
 | --- | --- | --- | --- | --- | --- |
