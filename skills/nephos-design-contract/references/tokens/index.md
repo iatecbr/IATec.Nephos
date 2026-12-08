@@ -2,7 +2,7 @@
 
 # Index of the semantic tokens
 
-Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1863 semantic tokens in 85 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
+Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1865 semantic tokens in 86 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
 
 | Group | Tokens | With guidance |
 | --- | --- | --- |
@@ -47,6 +47,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`kbd`](kbd.md) | 3 | 0 |
 | [`label`](label.md) | 3 | 0 |
 | [`layout`](layout.md) | 31 | 31 |
+| [`list-participants`](list-participants.md) | 2 | 0 |
 | [`menubar`](menubar.md) | 8 | 0 |
 | [`motion`](motion.md) | 19 | 19 |
 | [`multi-combobox`](multi-combobox.md) | 15 | 0 |
