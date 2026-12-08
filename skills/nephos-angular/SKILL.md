@@ -175,7 +175,6 @@ A component in a `@defer` block, or behind `loadComponent`, brings its elements 
 - No alert controller. A destructive confirmation is not a dialog: use `nph-popconfirm` for a light one, and `nph-dialog` with a danger button for a serious one, because `nph-alert-dialog` does not exist yet.
 - The dialog controller keeps no stack, and the toast controller builds no queue or position; the region does.
 - With `addEventListener`, only the events a component declares in `HTMLElementEventMap` are typed. Prefer the output.
-- `nph-switch`, `nph-toggle-group` and `nph-togglebutton` are not form controls.
 
 ## Without the package
 

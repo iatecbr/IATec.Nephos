@@ -4,10 +4,10 @@
     {
       "name": "Generate the Angular, React and Vue wrappers",
       "trigger": "Stop",
-      "description": "When a file of packages/web-components/src/components or src/blocs changed, build the library and run the three wrapper generators, so the directives, the React components and the Vue components are never left behind. When a component, a block, a sheet in fichas/, design.md or a token source changed, regenerate the references of the agent skills.",
+      "description": "When the source of a component or block changed, build the library and run the three wrapper generators, so the directives, the React components and the Vue components are never left behind. When a component, a block, a sheet in fichas/, design.md or a token source changed, regenerate the references of the agent skills (reusing the build the wrappers just made).",
       "action": {
         "type": "command",
-        "command": "if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs | grep -qE '\\.ts$'; then npm run generate:wrappers; fi; if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs packages/web-components/src/tokens/source fichas design.md | grep -qE '\\.(ts|md|json)$'; then npm run generate:skills; fi",
+        "command": "built=0; if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs | grep -qE '\\.ts$'; then npm run generate:wrappers && built=1; fi; if git status --porcelain -- packages/web-components/src/components packages/web-components/src/blocs packages/web-components/src/tokens/source fichas design.md | grep -qE '\\.(ts|md|json)$'; then if [ \"$built\" = 1 ]; then node scripts/generate-skill-references.mjs; else npm run generate:skills; fi; fi",
         "timeout": 1200
       }
     }
