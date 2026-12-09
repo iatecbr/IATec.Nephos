@@ -2,7 +2,7 @@
 
 # Where each piece is used already
 
-The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 85 pieces are marked `none`.
+The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 86 pieces are marked `none`.
 
 A piece is marked `none` when the field is empty, starts with `none` or `pending`, starts with `no screen consumes it yet`, or says no approved screen consumes it. For `see text`, read what the sheet says: an Examples story or a Docs page of the piece is documentation, not an approved screen, and a planned consumer is not a consumer.
 
@@ -92,4 +92,5 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-page-thumbnails`](blocks/page-thumbnails.md) | see text | The approved mock is the drawing accepted on page 7:18 of the blocks file; the screen E4a (937:5216) of the Signature prototype is a reference of function |
 | [`nph-paginated-table`](blocks/paginated-table.md) | see text | A list of documents to sign, with search, sort, row action and pages; the same list with no result for the search and with the load error |
 | [`nph-summary-row-with-action`](blocks/summary-row-with-action.md) | see text | The approved mock is the drawing accepted on page 7:11 of the blocks file; the Signature screens E1a, E3b, E2a, E1c and the options screen are a reference of use; the Collapsible option group declares this row in requires (fichas/blocos/collapsible-option-group.md) |
+| [`nph-top-bar`](blocks/top-bar.md) | see text | Signature prototype ZvznRQvsmolyCbpKvi1VPs: screens E1b, G0, E5c and CF1 draw the top bar |
 | [`nph-validation-checklist`](blocks/validation-checklist.md) | see text | The approved mock is the drawing accepted on page 7:14 of the blocks file; the Signature screens E2a (937:4115) and M4 (1144:6736) are a reference of use |

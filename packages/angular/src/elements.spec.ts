@@ -87,6 +87,7 @@ import { NphToggleGroupDirective } from '../nph-toggle-group/nph-toggle-group.di
 import { NphTogglebuttonDirective } from '../nph-togglebutton/nph-togglebutton.directive';
 import { NphToolbarDirective } from '../nph-toolbar/nph-toolbar.directive';
 import { NphTooltipDirective } from '../nph-tooltip/nph-tooltip.directive';
+import { NphTopBarDirective } from '../blocs/nph-top-bar/nph-top-bar.directive';
 import { NphTreeDirective } from '../nph-tree/nph-tree.directive';
 import { NphTreeSelectDirective } from '../nph-tree-select/nph-tree-select.directive';
 import { NphTreeTableDirective } from '../nph-tree-table/nph-tree-table.directive';
@@ -758,6 +759,14 @@ class NphTooltipHost {
 }
 
 @Component({
+  imports: [NphTopBarDirective],
+  template: `<nph-top-bar [phone]="undefined" [pageTitle]="undefined" [menuLabel]="undefined" [menuOpen]="undefined" (nphTopBarMenu)="record($event)" />`,
+})
+class NphTopBarHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphTreeDirective],
   template: `<nph-tree [items]="undefined" [selection]="undefined" [selected]="undefined" [checked]="undefined" [expanded]="undefined" [icons]="undefined" [checkStrictly]="undefined" [loading]="undefined" [label]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [errorText]="undefined" [retryText]="undefined" [hostName]="undefined" (nphTreeToggle)="record($event)" (nphTreeSelect)="record($event)" (nphTreeCheck)="record($event)" (nphTreeLoad)="record($event)" />`,
 })
@@ -873,6 +882,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-togglebutton', NphTogglebuttonHost, NphTogglebuttonDirective],
   ['nph-toolbar', NphToolbarHost, NphToolbarDirective],
   ['nph-tooltip', NphTooltipHost, NphTooltipDirective],
+  ['nph-top-bar', NphTopBarHost, NphTopBarDirective],
   ['nph-tree', NphTreeHost, NphTreeDirective],
   ['nph-tree-select', NphTreeSelectHost, NphTreeSelectDirective],
   ['nph-tree-table', NphTreeTableHost, NphTreeTableDirective],

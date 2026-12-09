@@ -85,6 +85,7 @@ import { NphToggleGroup } from '../elements/nph-toggle-group/nph-toggle-group.js
 import { NphTogglebutton } from '../elements/nph-togglebutton/nph-togglebutton.js';
 import { NphToolbar } from '../elements/nph-toolbar/nph-toolbar.js';
 import { NphTooltip } from '../elements/nph-tooltip/nph-tooltip.js';
+import { NphTopBar } from '../blocs/nph-top-bar/nph-top-bar.js';
 import { NphTree } from '../elements/nph-tree/nph-tree.js';
 import { NphTreeSelect } from '../elements/nph-tree-select/nph-tree-select.js';
 import { NphTreeTable } from '../elements/nph-tree-table/nph-tree-table.js';
@@ -769,6 +770,14 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['text' as const satisfies keyof PropsOf<typeof NphTooltip>, 'for' as const satisfies keyof PropsOf<typeof NphTooltip>, 'side' as const satisfies keyof PropsOf<typeof NphTooltip>, 'open' as const satisfies keyof PropsOf<typeof NphTooltip>, 'relation' as const satisfies keyof PropsOf<typeof NphTooltip>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphTooltip>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphTooltip>, name: 'input' }],
+    models: [],
+  },
+  {
+    tag: 'nph-top-bar',
+    Component: NphTopBar,
+    inputs: ['phone' as const satisfies keyof PropsOf<typeof NphTopBar>, 'pageTitle' as const satisfies keyof PropsOf<typeof NphTopBar>, 'menuLabel' as const satisfies keyof PropsOf<typeof NphTopBar>, 'menuOpen' as const satisfies keyof PropsOf<typeof NphTopBar>],
+    events: [{ prop: 'onNphTopBarMenu' as const satisfies keyof PropsOf<typeof NphTopBar>, name: 'nph-top-bar-menu' }],
+    native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphTopBar>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphTopBar>, name: 'input' }],
     models: [],
   },
   {

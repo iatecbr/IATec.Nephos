@@ -58,6 +58,7 @@ Shows the path to the current page and leads back to each level above, so the pe
 - combines_with: nph-icon, nph-dropdown-menu
 - parents: the top of the page content, above the title
 - children: nph-icon, nph-dropdown-menu
+- complements_block: top-bar
 
 ## Accessibility
 

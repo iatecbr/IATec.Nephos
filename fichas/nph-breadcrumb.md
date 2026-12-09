@@ -163,7 +163,7 @@ relations:
   combines_with: [nph-icon, nph-dropdown-menu]
   parents: ["the top of the page content, above the title"]
   children: [nph-icon, nph-dropdown-menu]
-  complements_block: []
+  complements_block: [top-bar]
   appears_in: []
 anti_patterns:
   - "Using the trail as the navigation menu, as tabs or as a back button."
@@ -301,7 +301,7 @@ navigation menu, the tabs or the back button.
 piece. The link is an inner piece of the breadcrumb, not a tag of its own, until an `nph-link`
 exists.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `top-bar`, which owns the breadcrumb of the page in its breadcrumb slot.
 
 **Appears in layouts:** none yet.
 

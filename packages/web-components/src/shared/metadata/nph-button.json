@@ -394,7 +394,8 @@
       "edit-panel",
       "ai-panel",
       "draggable-item-palette",
-      "document-viewer"
+      "document-viewer",
+      "top-bar"
     ],
     "appears_in": []
   },

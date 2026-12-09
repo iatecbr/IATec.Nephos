@@ -89,6 +89,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-togglebutton` | `@iatec/nephos-vue/nph-togglebutton` | `NphTogglebutton` | `@nph-change` |  |  |
 | `nph-toolbar` | `@iatec/nephos-vue/nph-toolbar` | `NphToolbar` |  |  |  |
 | `nph-tooltip` | `@iatec/nephos-vue/nph-tooltip` | `NphTooltip` |  |  |  |
+| `nph-top-bar` | `@iatec/nephos-vue/nph-top-bar` | `NphTopBar` | `@nph-top-bar-menu` |  |  |
 | `nph-tree` | `@iatec/nephos-vue/nph-tree` | `NphTree` | `@nph-tree-check`, `@nph-tree-load`, `@nph-tree-select`, `@nph-tree-toggle` |  |  |
 | `nph-tree-select` | `@iatec/nephos-vue/nph-tree-select` | `NphTreeSelect` | `@nph-tree-load`, `@nph-tree-toggle` | v-model (value, on change); v-model:values (values, on change) |  |
 | `nph-tree-table` | `@iatec/nephos-vue/nph-tree-table` | `NphTreeTable` | `@nph-filter-clear`, `@nph-page-change`, `@nph-row-action`, `@nph-row-load`, `@nph-row-switch`, `@nph-row-toggle`, `@nph-selection-change`, `@nph-sort-change` |  |  |

@@ -179,7 +179,9 @@
       "nph-icon",
       "nph-dropdown-menu"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "top-bar"
+    ],
     "appears_in": []
   },
   "anti_patterns": [
