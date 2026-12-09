@@ -14123,7 +14123,7 @@
       ],
       [
         "4. Search",
-        "nph-input on sidebar/search-background and sidebar/search-border on top and sides, and input/border-bottom on the bottom line. Only in the expanded and mobile modes."
+        "nph-input compact, on sidebar/panel-background (sidebar/panel-background-brand on the brand background), with input/border on top and sides and input/border-bottom on the bottom line. Only in the expanded and mobile modes."
       ],
       [
         "5. Separator",
@@ -14176,7 +14176,7 @@
       ],
       [
         "Target size",
-        "Item and rail button at sidebar/item-height and sidebar/rail-button-size; subitem, option, collapse button and corner button at control/height-default; the search at input/height (38)."
+        "Item and rail button at sidebar/item-height and sidebar/rail-button-size; subitem, option, collapse button and corner button at control/height-default; the search at input/height-compact (28)."
       ]
     ],
     "examplesTitle": "Required examples",

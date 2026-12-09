@@ -14123,7 +14123,7 @@
       ],
       [
         "4. Busca",
-        "nph-input em sidebar/search-background e sidebar/search-border em cima e nas laterais, e input/border-bottom na linha de baixo. Só nos modos expandido e móvel."
+        "nph-input compacto, sobre sidebar/panel-background (sidebar/panel-background-brand no fundo da marca), com input/border em cima e nas laterais e input/border-bottom na linha de baixo. Só nos modos expandido e móvel."
       ],
       [
         "5. Separador",
@@ -14176,7 +14176,7 @@
       ],
       [
         "Área de toque",
-        "Item e botão do trilho em sidebar/item-height e sidebar/rail-button-size; subitem, opção, botão de recolher e botão do canto em control/height-default; a busca em input/height (38)."
+        "Item e botão do trilho em sidebar/item-height e sidebar/rail-button-size; subitem, opção, botão de recolher e botão do canto em control/height-default; a busca em input/height-compact (28)."
       ]
     ],
     "examplesTitle": "Exemplos obrigatórios",

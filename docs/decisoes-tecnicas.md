@@ -7476,7 +7476,10 @@ names follow P64.
     `--nph-color-input` takes `sidebar/search-border` and `--nph-color-background` takes
     `sidebar/search-background`. It is the cascade of custom properties of P02, which
     `tokens-cascade.test.ts` already exercises; no token is created or changed, and the hover and focus
-    colors of the field stay its own. The search is drawn, in the expanded and mobile modes, only with
+    colors of the field stay its own. **Amended by DSA-193 (2026-12-08):** the search is compact
+    (`size="compact"`, `input/height-compact`), keeps the default border of the field (`input/border`) and
+    takes `sidebar/panel-background` as its background; the menu no longer redefines `--nph-input-border`,
+    and `sidebar/search-background` and `sidebar/search-border` leave the repository. The search is drawn, in the expanded and mobile modes, only with
     `search-label`, its accessible name; `search-placeholder` and `search-value` complete it, and
     `nph-search-change` with `detail: { value }` follows the typing.
 
