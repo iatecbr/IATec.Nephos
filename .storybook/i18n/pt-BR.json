@@ -803,7 +803,12 @@
     "blocs-nph-app-grid-validation--flat": "Plana",
     "blocs-nph-app-grid-validation--states": "Estados",
     "blocs-nph-app-grid-validation--limits": "Limites",
-    "blocs-nph-app-grid-validation--required-examples": "Exemplos obrigatórios"
+    "blocs-nph-app-grid-validation--required-examples": "Exemplos obrigatórios",
+    "blocs-nph-dashboard-with-cards-and-charts-validation": "Validação",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "Telas",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Casos",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "Limites",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9276,7 +9281,11 @@
       "blocs-nph-app-grid-validation--flat": "O conteúdo plano nas três telas: uma grade sem área, cards elevados e as mesmas colunas por largura.",
       "blocs-nph-app-grid-validation--states": "Os quatro estados do bloco Empty and loading states no lugar da grade: carregando, vazio, sem resultado e erro, com o erro também na tela de celular.",
       "blocs-nph-app-grid-validation--limits": "O mínimo do celular, quatro colunas a partir de 1280 px, texto longo, muitas aplicações e o ícone no início de todos os cards.",
-      "blocs-nph-app-grid-validation--required-examples": "Os quatro exemplos obrigatórios: agrupada em tela larga, plana com três cards, agrupada em tela de celular e os quatro estados."
+      "blocs-nph-app-grid-validation--required-examples": "Os quatro exemplos obrigatórios: agrupada em tela larga, plana com três cards, agrupada em tela de celular e os quatro estados.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "As telas larga, média e celular, cada uma em modo claro e escuro: os indicadores e os gráficos seguem a largura do layout, e o celular termina após os gráficos.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Os casos da matriz: carregando, vazio no período, sem resultado, erro em um card de gráfico e erro em um indicador, cada card por conta própria, com o cabeçalho do card de gráfico visível.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "O mínimo, seis indicadores, mais de seis séries e títulos longos.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Os três exemplos obrigatórios: o relatório de consumo na tela larga, na média e no celular."
     }
   },
   "multiComboboxDocs": {
@@ -19717,5 +19726,140 @@
     "example2": "Exemplo 2: plana, três cards, como os favoritos.",
     "example3": "Exemplo 3: agrupada, tela de celular.",
     "example4": "Exemplo 4: os quatro estados: carregando, vazio, sem resultado e erro."
+  },
+  "dashboardValidation": {
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "title": "Relatório de consumo",
+    "description": "Os números do período, como mudaram e de onde vêm.",
+    "export": "Exportar",
+    "periodLabel": "Período",
+    "periods": [
+      "Este mês",
+      "Este trimestre",
+      "Este ano"
+    ],
+    "updated": "Atualizado hoje, 08:00",
+    "updatedAfter": "Atualizado hoje, 09:15",
+    "indicatorsLabel": "Indicadores do período",
+    "chartsLabel": "Gráficos do período",
+    "loadingLabel": "Carregando o indicador",
+    "errorText": "Não foi possível carregar",
+    "retryLabel": "Tentar de novo",
+    "indicatorTitles": [
+      "Pacotes enviados",
+      "Assinaturas pendentes",
+      "Tempo médio para assinar",
+      "Armazenamento usado",
+      "Pessoas ativas"
+    ],
+    "indicatorDescriptions": [
+      "Pacotes criados no período",
+      "Aguardando alguém assinar",
+      "Do envio à última assinatura",
+      "Do limite do plano",
+      "Entraram no período"
+    ],
+    "indicatorValues": [
+      "342",
+      "28",
+      "1,8 dia",
+      "102 GB",
+      "57"
+    ],
+    "indicatorChanges": [
+      "12%",
+      "8%",
+      "0%",
+      "5%",
+      "3%"
+    ],
+    "indicatorChangeLabels": [
+      "subiu 12% vs mês anterior",
+      "caiu 8% vs mês anterior",
+      "estável vs mês anterior",
+      "subiu 5% vs mês anterior",
+      "subiu 3% vs mês anterior"
+    ],
+    "comparison": "vs mês anterior",
+    "longIndicatorTitle": "Pacotes enviados por toda a equipe comercial no período",
+    "months": [
+      "Jan",
+      "Fev",
+      "Mar",
+      "Abr",
+      "Mai",
+      "Jun"
+    ],
+    "packagesTitle": "Pacotes por mês",
+    "packagesDescription": "Assinados, pendentes e cancelados",
+    "packagesSummary": "Pacotes por mês, de janeiro a junho: os assinados crescem de 42 para 66 e os pendentes ficam entre 7 e 14.",
+    "packagesViewTable": "Ver pacotes por mês como tabela",
+    "longChartTitle": "Pacotes enviados, assinados, pendentes e cancelados por mês por toda a equipe comercial",
+    "signed": "Assinados",
+    "pending": "Pendentes",
+    "canceled": "Cancelados",
+    "extraSeries": [
+      "Expirados",
+      "Recusados",
+      "Rascunho",
+      "Arquivados"
+    ],
+    "storageTitle": "Armazenamento por pasta",
+    "storageDescription": "Gigabytes usados",
+    "storageSummary": "Armazenamento por pasta: Contratos usa 38 GB, o maior, e Arquivo usa 6 GB, o menor.",
+    "storageViewTable": "Ver armazenamento por pasta como tabela",
+    "folders": [
+      "Contratos",
+      "Notas fiscais",
+      "Recursos Humanos",
+      "Propostas",
+      "Arquivo"
+    ],
+    "unitPackages": "pacotes",
+    "unitGigabytes": "GB",
+    "typeStacked": "Gráfico de colunas empilhadas",
+    "typeBar": "Gráfico de barras horizontais",
+    "chart": {
+      "othersLabel": "Outros",
+      "seriesLabel": "Séries",
+      "totalLabel": "pacotes",
+      "noDataLabel": "Sem dado",
+      "noValueLabel": "Sem valor",
+      "categoryLabel": "Mês",
+      "valueLabel": "Valor",
+      "differenceLabel": "Diferença",
+      "viewTableLabel": "Ver como tabela",
+      "viewChartLabel": "Ver como gráfico",
+      "retryLabel": "Tentar de novo",
+      "errorMessage": "Não foi possível carregar o gráfico.",
+      "loadingLabel": "Carregando o gráfico.",
+      "emptyHeading": "Sem dados no período",
+      "emptyDescription": "Escolha outro período para ver os dados.",
+      "noResultHeading": "Nenhum dado para este filtro",
+      "noResultDescription": "Mude ou limpe o filtro para ver os dados.",
+      "noSeriesHeading": "Nenhuma série selecionada",
+      "noSeriesDescription": "Ative uma série na legenda para ver os dados."
+    },
+    "tableTitle": "Pacotes do período",
+    "tableDescription": "Todos os pacotes enviados no período, com os signatários e a situação.",
+    "wideCaption": "Tela larga, 1280 px: cinco indicadores em uma linha e os dois gráficos meio a meio.",
+    "mediumCaption": "Tela média, 768 px: dois indicadores por linha, o último em largura total, e os gráficos um abaixo do outro.",
+    "phoneCaption": "Celular, abaixo de 768 px: o primeiro indicador em largura total, os outros dois por linha, e a página termina após os gráficos.",
+    "loadingCaption": "Carregando: cada card com seu skeleton e o cabeçalho de cada card de gráfico visível.",
+    "emptyCaption": "Vazio no período: indicadores em zero e sem variação, e gráficos com o estado vazio.",
+    "noResultCaption": "Sem resultado: os gráficos dizem que não há dados para o filtro e os indicadores mantêm o período.",
+    "chartErrorCaption": "Erro em um card de gráfico: só esse card mostra o erro e Tentar de novo; o resto da página segue.",
+    "indicatorErrorCaption": "Erro em um indicador: o título e a descrição ficam, e o valor dá lugar à frase e a Tentar de novo.",
+    "phoneLoadingCaption": "Carregando na tela de celular.",
+    "minimumCaption": "O mínimo na tela larga: um indicador e um card de gráfico, sem tabela.",
+    "minimumMediumCaption": "O mínimo na tela média: o indicador e o card de gráfico ocupam a largura total.",
+    "sixCaption": "Seis indicadores: cinco na primeira linha e o sexto esticado pela segunda.",
+    "sevenCaption": "Mais de seis séries: a partir da sétima, o gráfico as agrupa em Outros.",
+    "longCaption": "Títulos longos: cortados com reticências em uma linha, com o título completo no nome acessível.",
+    "longPhoneCaption": "Títulos longos no celular: quebram de linha.",
+    "example1": "Recomendado: o relatório de consumo na tela larga. Um período para a página, os indicadores em uma linha, pacotes por mês ao lado do armazenamento por pasta e a tabela do período.",
+    "example2": "Alternativo: a mesma página na tela média. Indicadores dois por linha e os gráficos um abaixo do outro, sem rolagem lateral.",
+    "example3": "Celular: o indicador principal em largura total, os outros dois por linha, período e gráficos em largura total; a página termina após os gráficos."
   }
 }
