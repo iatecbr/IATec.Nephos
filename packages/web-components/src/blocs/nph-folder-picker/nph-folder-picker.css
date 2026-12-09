@@ -1,0 +1,59 @@
+/**
+ * Internal style of `nph-folder-picker`.
+ *
+ * Classes and selectors here are NOT public API (P02). The block exposes no `::part` and declares no
+ * custom property of its own: it has no token layer (DSA-196). The window, the lines, the header and
+ * the footer belong to `nph-dialog`, the fields to `nph-input` and `nph-select`, the rows to
+ * `nph-tree`. Its own CSS only lays the body out: `space/stack` between the entity, the search, the
+ * tree, the caption and the notice; `space/inline` in the creation row; the caption in `text/caption`
+ * and `color/muted-foreground`; the width of the content of the `md` dialog. The 768 px breakpoint is
+ * read by the element, which sets the large size of the fields and the buttons.
+ */
+:host {
+  display: contents;
+}
+:host([hidden]) {
+  display: none;
+}
+.body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack);
+  inline-size: var(--nph-layout-dialog-content-md);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.body > * {
+  min-inline-size: 0;
+}
+.create-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+}
+.create {
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+}
+.new-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.create-button {
+  flex: none;
+}
+.caption {
+  margin: 0;
+  color: var(--nph-color-muted-foreground);
+  font-family: var(--nph-text-caption-font-family);
+  font-size: var(--nph-text-caption-font-size);
+  font-weight: var(--nph-text-caption-font-weight);
+  line-height: var(--nph-text-caption-line-height);
+  letter-spacing: var(--nph-text-caption-letter-spacing);
+}
+/* On the wide and medium screens `Nova pasta aqui` sits at the start and the pair of actions at the end. */
+.new-folder.wide {
+  margin-inline-end: auto;
+}

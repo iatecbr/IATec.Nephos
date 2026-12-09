@@ -2,7 +2,7 @@
 
 # Where each piece is used already
 
-The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 87 pieces are marked `none`.
+The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 88 pieces are marked `none`.
 
 A piece is marked `none` when the field is empty, starts with `none` or `pending`, starts with `no screen consumes it yet`, or says no approved screen consumes it. For `see text`, read what the sheet says: an Examples story or a Docs page of the piece is documentation, not an approved screen, and a planned consumer is not a consumer.
 
@@ -87,6 +87,7 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-edit-panel`](blocks/edit-panel.md) | see text | The screens of the first delivery of the Signature prototype, where a folder, a document type and its rules are edited in a side panel over the list |
 | [`nph-empty-and-loading-states`](blocks/empty-and-loading-states.md) | see text | A list of documents that fails to load, with and without the nph-data-table; a list that finds nothing for the filter |
 | [`nph-filter-bar`](blocks/filter-bar.md) | see text | The Signature `Gerenciar` screen proves the bar with the search and Filter; the panel, the strip and the states come from the approved mock |
+| [`nph-folder-picker`](blocks/folder-picker.md) | see text | Signature prototype: the send and manage screens (reference of use and function only) |
 | [`nph-footer-action-bar`](blocks/footer-action-bar.md) | see text | `Envio` flow steps, `Modelos` and `Configurações` forms (origin evidence 336:5152) |
 | [`nph-form-section`](blocks/form-section.md) | see text | The approved mock is the drawing accepted on page 2:7 of the blocks file (Pend. 7); the Signature screens E1a, E2a, C4, M1 and M5 are a reference of use |
 | [`nph-page-header`](blocks/page-header.md) | see text | Signature: Home and Manage use the title with no actions, Send document uses two |

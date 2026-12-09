@@ -255,7 +255,8 @@
     ],
     "complements_block": [
       "document-upload",
-      "top-bar"
+      "top-bar",
+      "folder-picker"
     ],
     "appears_in": []
   },

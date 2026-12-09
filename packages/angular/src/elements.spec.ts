@@ -40,6 +40,7 @@ import { NphFieldDirective } from '../nph-field/nph-field.directive';
 import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.directive';
 import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
 import { NphFilterBarDirective } from '../blocs/nph-filter-bar/nph-filter-bar.directive';
+import { NphFolderPickerDirective } from '../blocs/nph-folder-picker/nph-folder-picker.directive';
 import { NphFooterActionBarDirective } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.directive';
 import { NphFormSectionDirective } from '../blocs/nph-form-section/nph-form-section.directive';
 import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
@@ -380,6 +381,14 @@ class NphFileUploadItemHost {
   template: `<nph-filter-bar [label]="undefined" [searchLabel]="undefined" [placeholder]="undefined" [value]="undefined" [filterLabel]="undefined" [count]="undefined" [open]="undefined" [panelTitle]="undefined" [panelDescription]="undefined" [closeLabel]="undefined" [clearLabel]="undefined" [cancelLabel]="undefined" [applyLabel]="undefined" [appliedLabel]="undefined" [removeLabel]="undefined" [removedText]="undefined" [clearedText]="undefined" [resultText]="undefined" [filters]="undefined" (nphFilterOpenChange)="record($event)" (nphFilterCancel)="record($event)" (nphFilterApply)="record($event)" (nphFilterSearch)="record($event)" (nphFilterRemove)="record($event)" (nphFilterClear)="record($event)" />`,
 })
 class NphFilterBarHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphFolderPickerDirective],
+  template: `<nph-folder-picker [open]="undefined" [use]="undefined" [heading]="undefined" [description]="undefined" [texts]="undefined" [entities]="undefined" [entity]="undefined" [folders]="undefined" [results]="undefined" [selected]="undefined" [expanded]="undefined" [initialFolder]="undefined" [query]="undefined" [loading]="undefined" [loadError]="undefined" [searching]="undefined" [accessNotice]="undefined" [canCreate]="undefined" [creating]="undefined" [createError]="undefined" [createBusy]="undefined" (nphFolderPickerClose)="record($event)" (nphFolderPickerConfirm)="record($event)" (nphFolderPickerChoose)="record($event)" (nphFolderPickerLoad)="record($event)" (nphFolderPickerEntity)="record($event)" (nphFolderPickerSearch)="record($event)" (nphFolderPickerCreate)="record($event)" (nphFolderPickerRetry)="record($event)" />`,
+})
+class NphFolderPickerHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -844,6 +853,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-file-upload', NphFileUploadHost, NphFileUploadDirective],
   ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemDirective],
   ['nph-filter-bar', NphFilterBarHost, NphFilterBarDirective],
+  ['nph-folder-picker', NphFolderPickerHost, NphFolderPickerDirective],
   ['nph-footer-action-bar', NphFooterActionBarHost, NphFooterActionBarDirective],
   ['nph-form-section', NphFormSectionHost, NphFormSectionDirective],
   ['nph-hover-card', NphHoverCardHost, NphHoverCardDirective],

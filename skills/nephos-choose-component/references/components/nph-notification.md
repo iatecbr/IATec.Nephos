@@ -81,7 +81,7 @@ Reports a result, a risk or a piece of guidance as a system message, inside the 
 - combines_with: nph-button, nph-icon, nph-spinner, nph-skeleton
 - parents: a form area or any area of the page, for inline, the nph-toast-region, for toast
 - children: nph-icon, nph-spinner, nph-button, nph-skeleton
-- complements_block: empty-and-loading-states, app-launcher, footer-action-bar, edit-panel, ai-panel, document-viewer
+- complements_block: empty-and-loading-states, app-launcher, footer-action-bar, edit-panel, ai-panel, document-viewer, folder-picker
 
 ## Accessibility
 

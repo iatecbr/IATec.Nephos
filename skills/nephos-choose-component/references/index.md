@@ -77,7 +77,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-tree-table`](components/nph-tree-table.md) | Lets the person read, search, sort and select records that have a parent and child hierarchy with the same columns at every level, such as unit and sub-unit, opening each branch in place and loading its children on demand, with the error of a branch shown in its own row. |
 | [`nph-tree`](components/nph-tree.md) | Shows items organized in levels, such as folders and files, so the person opens and closes each branch and chooses one item or several. |
 
-## Blocks (19)
+## Blocks (20)
 
 | Piece | What it solves |
 | --- | --- |
@@ -92,6 +92,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-edit-panel`](blocks/edit-panel.md) | Lets the person change one record without losing the list: a modal side panel on the right, over the list and its scrim, with a header, a free body that is the only part that scrolls and a footer with Cancel and the save action. Nothing changes until the person saves, and Cancel is the safe way out. |
 | [`nph-empty-and-loading-states`](blocks/empty-and-loading-states.md) | Stands in place of the data of a list, table or area that has nothing to show yet, and tells the person what is happening: wait, nothing here yet, nothing found for the search, or the load failed. It shows that state and the one action that helps. |
 | [`nph-filter-bar`](blocks/filter-bar.md) | Lets the person search and filter a list of records: a search and a Filter button on one line above the list, a strip of removable chips for each applied filter, and a filter panel that opens on demand. It shows what is applied and takes filters away one by one or all at once. |
+| [`nph-folder-picker`](blocks/folder-picker.md) | Lets the person choose the folder of a document in a folder tree, in a modal dialog over the screen, when sending a document (main action Use folder) or when moving it in the manage screen (main action Move), with the entity, the search and the tree, and with the loading, empty, error, access notice and new folder cases. The block lays the dialog out and asks the screen for data; the screen owns the folders, the results and the permissions. |
 | [`nph-footer-action-bar`](blocks/footer-action-bar.md) | Closes the task of a step or a form with one main action that moves on, Back and at most one secondary action, always in reach, in a row or stacked below the minimum width. |
 | [`nph-form-section`](blocks/form-section.md) | Shows where each group of fields of a form starts and ends: a container with a header that names the subject and an open slot with the fields of that subject. |
 | [`nph-page-header`](blocks/page-header.md) | Names the page the person is on, with one h1, and gathers the actions that apply to the whole page: none, two, or the primary plus a More actions menu. With a subtitle and a status it is the header of an item. |

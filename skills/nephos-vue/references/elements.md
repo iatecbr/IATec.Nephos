@@ -42,6 +42,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-file-upload` | `@iatec/nephos-vue/nph-file-upload` | `NphFileUpload` | `@nph-file-upload-add` |  |  |
 | `nph-file-upload-item` | `@iatec/nephos-vue/nph-file-upload-item` | `NphFileUploadItem` | `@nph-file-upload-remove`, `@nph-file-upload-retry` |  |  |
 | `nph-filter-bar` | `@iatec/nephos-vue/nph-filter-bar` | `NphFilterBar` | `@nph-filter-apply`, `@nph-filter-cancel`, `@nph-filter-clear`, `@nph-filter-open-change`, `@nph-filter-remove`, `@nph-filter-search` |  |  |
+| `nph-folder-picker` | `@iatec/nephos-vue/nph-folder-picker` | `NphFolderPicker` | `@nph-folder-picker-choose`, `@nph-folder-picker-close`, `@nph-folder-picker-confirm`, `@nph-folder-picker-create`, `@nph-folder-picker-entity`, `@nph-folder-picker-load`, `@nph-folder-picker-retry`, `@nph-folder-picker-search` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-vue/nph-footer-action-bar` | `NphFooterActionBar` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-vue/nph-form-section` | `NphFormSection` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-vue/nph-hover-card` | `NphHoverCard` |  |  |  |

@@ -72,7 +72,7 @@ Blocks the page with a modal window, over the overlay/scrim veil, until the pers
 
 - combines_with: nph-button, nph-separator, nph-icon
 - children: nph-button, nph-separator
-- complements_block: action-result
+- complements_block: action-result, folder-picker
 
 ## Accessibility
 

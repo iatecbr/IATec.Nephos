@@ -395,7 +395,8 @@
       "ai-panel",
       "draggable-item-palette",
       "document-viewer",
-      "top-bar"
+      "top-bar",
+      "folder-picker"
     ],
     "appears_in": []
   },

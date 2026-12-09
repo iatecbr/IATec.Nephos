@@ -1091,6 +1091,23 @@
         "path": "fichas/blocos/app-grid.md",
         "quote": "The body of the apps page, to show the apps of the person and let the person open one."
       }
+    },
+    {
+      "id": "choice-65",
+      "request": "A window where the person chooses the folder of a document in a folder tree when sending it or moving it, with the entity, the search and a new folder.",
+      "expected": {
+        "choose": [
+          "nph-folder-picker"
+        ],
+        "reject": [
+          "nph-tree-select"
+        ]
+      },
+      "answer": "Use the Folder picker block, nph-folder-picker.",
+      "source": {
+        "path": "fichas/blocos/folder-picker.md",
+        "quote": "To choose a target folder among many, three levels deep or more, without leaving the screen: the tree shows where each folder lives."
+      }
     }
   ]
 }

@@ -81,7 +81,8 @@
       "app-launcher",
       "footer-action-bar",
       "summary-row-with-action",
-      "edit-panel"
+      "edit-panel",
+      "folder-picker"
     ],
     "appears_in": []
   },

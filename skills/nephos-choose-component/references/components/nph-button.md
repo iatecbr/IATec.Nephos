@@ -77,7 +77,7 @@ Gives the person a clear target to start an action on the screen they are on, an
 - combines_with: nph-icon, nph-spinner, nph-tooltip, nph-input, nph-field
 - parents: form, action bar, dialog footer
 - children: nph-icon, nph-spinner, nph-tooltip
-- complements_block: page-header, empty-and-loading-states, filter-bar, footer-action-bar, action-result, summary-row-with-action, document-upload, edit-panel, ai-panel, draggable-item-palette, document-viewer, top-bar
+- complements_block: page-header, empty-and-loading-states, filter-bar, footer-action-bar, action-result, summary-row-with-action, document-upload, edit-panel, ai-panel, draggable-item-palette, document-viewer, top-bar, folder-picker
 
 ## Accessibility
 

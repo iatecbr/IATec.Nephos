@@ -65,7 +65,7 @@ Gives the person a field that opens a closed list of options to pick one, and ta
 - combines_with: nph-field, nph-option, nph-icon, nph-avatar, nph-button
 - parents: nph-field, form
 - children: nph-option, nph-icon, nph-avatar
-- complements_block: document-upload, top-bar
+- complements_block: document-upload, top-bar, folder-picker
 
 ## Accessibility
 
