@@ -77,7 +77,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-tree-table`](components/nph-tree-table.md) | Lets the person read, search, sort and select records that have a parent and child hierarchy with the same columns at every level, such as unit and sub-unit, opening each branch in place and loading its children on demand, with the error of a branch shown in its own row. |
 | [`nph-tree`](components/nph-tree.md) | Shows items organized in levels, such as folders and files, so the person opens and closes each branch and chooses one item or several. |
 
-## Blocks (20)
+## Blocks (21)
 
 | Piece | What it solves |
 | --- | --- |
@@ -86,6 +86,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-app-grid`](blocks/app-grid.md) | Shows, as the body of the apps page, the apps the person can open as clickable nph-card cards, so the person finds an app by its area and opens it in one click. The cards are grouped by area, each in an outlined container, or in one flat grid, and the number of columns follows the width of the block. Loading, empty, no result and error are the Empty and loading states block in place of the grid. The search, the filter and the total count belong to the page. |
 | [`nph-app-launcher`](blocks/app-launcher.md) | Takes the person from the current app to another app of the suite: the panel that opens from the apps button of the top bar and lists the apps the person can open, grouped by area, each app a native link, with the footer link to see all of them. |
 | [`nph-collapsible-option-group`](blocks/collapsible-option-group.md) | Keeps the options few people change in a form or a flow step out of the way: a group that starts closed, says what is inside, and, open, shows one summary row per option. |
+| [`nph-dashboard-with-cards-and-charts`](blocks/dashboard-with-cards-and-charts.md) | Sums up one period on one report page: the main numbers in indicator cards, how they changed and how they compare in chart cards, and below them the items of the period in a table. One period selector for the whole page, with the time of the last update, and each card loads, stays empty and fails on its own. It is the first layout of the repository and keeps the block piece path for now (PC-PD8). |
 | [`nph-document-upload`](blocks/document-upload.md) | Lets the person attach one or more files to a document and give the document a name and a type without leaving the step: the file field with the drop zone and its list, then the fields Name and Type, inside a section of a form. |
 | [`nph-document-viewer`](blocks/document-viewer.md) | Shows the pages of a PDF inside the product: a frame with a bar at the top (file name, page counter with Previous and Next, zoom, Download PDF) and the sheet area that scrolls below it. In the signature flow it draws the field boxes over the page, and it shows its own states: loading, error, empty and no permission. |
 | [`nph-draggable-item-palette`](blocks/draggable-item-palette.md) | Lets a person place fields on a document: a narrow panel beside the document viewer with the field types, in groups with a title, for one person at a time. Each item is dragged to the sheet or inserted with a click, Enter or Space, so dragging is never the only way. |

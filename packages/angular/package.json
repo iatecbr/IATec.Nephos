@@ -33,6 +33,7 @@
     "./nph-combobox": "./nph-combobox/nph-combobox.directive.ts",
     "./nph-command": "./nph-command/nph-command.directive.ts",
     "./nph-context-menu": "./nph-context-menu/nph-context-menu.directive.ts",
+    "./nph-dashboard-with-cards-and-charts": "./blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.directive.ts",
     "./nph-data-table": "./nph-data-table/nph-data-table.directive.ts",
     "./nph-date-picker": "./nph-date-picker/nph-date-picker.directive.ts",
     "./nph-dialog": "./nph-dialog/nph-dialog.directive.ts",
