@@ -11,8 +11,8 @@
 | `layout/gutter` | `--nph-layout-gutter` | `core/space/600` | Gutter between columns, equal at every breakpoint. DO NOT USE as space between items of a list - that is space/stack. |  |
 | `layout/header-height` | `--nph-layout-header-height` | `core/layout-height/header` | Height of the top bar. Fits a control/height-default (36) with breathing room. |  |
 | `layout/margin-compact` | `--nph-layout-margin-compact` | `core/space/400` | Side margin of the page below 768px. |  |
-| `layout/margin-default` | `--nph-layout-margin-default` | `core/space/600` | Side margin of the page from 768 to 1279px. It is the default margin. |  |
-| `layout/margin-wide` | `--nph-layout-margin-wide` | `core/space/900` | Side margin of the page from 1280px. Gives breathing room on a large screen without stretching the content. |  |
+| `layout/margin-default` | `--nph-layout-margin-default` | `core/space/600` | Side margin of the page from 768 to 1279px, and from 768px when the page has a sidebar. It is the default margin. |  |
+| `layout/margin-wide` | `--nph-layout-margin-wide` | `core/space/900` | Side margin of the page from 1280px, only on a page without a sidebar. Gives breathing room on a large screen without stretching the content. |  |
 | `layout/max-app` | `--nph-layout-max-app` | `core/layout-width/app` | Maximum width of the application area: panel, table, form - what is OPERATED. Above that the content centers instead of stretching. |  |
 | `layout/max-reading` | `--nph-layout-max-reading` | `core/layout-width/reading` | Maximum width of running text - what is READ end to end. With text/body-lg it delivers about 74 characters per line, inside the 50 to 75 range. DO NOT USE on a table or data panel. |  |
 | `layout/sidebar-collapsed` | `--nph-layout-sidebar-collapsed` | `core/layout-width/sidebar-collapsed` | Width of the collapsed sidebar, icon only. |  |
