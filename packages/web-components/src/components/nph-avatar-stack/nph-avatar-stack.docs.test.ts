@@ -36,14 +36,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -158,12 +150,6 @@ describe('nph-avatar-stack Documentation', () => {
       ]);
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').avatarStackDocs);
-    expect(shape(translations('pt-BR').avatarStackDocs)).toEqual(source);
-    expect(shape(translations('es').avatarStackDocs)).toEqual(source);
-  });
 
   it('en shows no text that only pt-BR or es carry', () => {
     const page = renderInLocale('en').textContent ?? '';
@@ -333,12 +319,6 @@ describe('nph-avatar-stack Validation: text only from the dictionary', () => {
         expect(avatar.hasAttribute('label')).toBe(false);
       }
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').avatarStackValidation);
-    expect(shape(translations('pt-BR').avatarStackValidation)).toEqual(source);
-    expect(shape(translations('es').avatarStackValidation)).toEqual(source);
   });
 });
 

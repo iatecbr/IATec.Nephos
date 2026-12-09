@@ -26,14 +26,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 describe('nph-badge Documentation', () => {
   for (const locale of LOCALES) {
@@ -69,12 +61,6 @@ describe('nph-badge Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').badgeDocs);
-    expect(shape(translations('pt-BR').badgeDocs)).toEqual(source);
-    expect(shape(translations('es').badgeDocs)).toEqual(source);
-  });
 });
 
 describe('nph-badge Validation: text only from the dictionary', () => {
@@ -115,12 +101,6 @@ describe('nph-badge Validation: text only from the dictionary', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').badgeValidation);
-    expect(shape(translations('pt-BR').badgeValidation)).toEqual(source);
-    expect(shape(translations('es').badgeValidation)).toEqual(source);
-  });
 });
 
 describe('nph-badge documentation — order of the Figma frame', () => {

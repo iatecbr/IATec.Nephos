@@ -39,14 +39,6 @@ function draw(story: Renderable, locale: string): HTMLElement {
 
 const renderInLocale = (locale: string): HTMLElement => draw(Documentation as unknown as Renderable, locale);
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -194,14 +186,6 @@ describe('nph-data-table Documentation', () => {
       expect(empty?.clearLabel).toBe(translations(locale).dataTableDocs.clearFilter);
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    for (const key of ['dataTableDocs', 'dataTableValidation'] as const) {
-      const source = shape(translations('en')[key]);
-      expect(shape(translations('pt-BR')[key]), key).toEqual(source);
-      expect(shape(translations('es')[key]), key).toEqual(source);
-    }
-  });
 
   it('en shows no text that only pt-BR or es carry', async () => {
     const target = renderInLocale('en');

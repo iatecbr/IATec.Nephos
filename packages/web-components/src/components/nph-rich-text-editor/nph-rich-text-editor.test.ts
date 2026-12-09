@@ -815,8 +815,7 @@ describe('nph-rich-text-editor: the link surface', () => {
     document.body.focus();
     (document.activeElement as HTMLElement | null)?.blur();
     await userEvent.keyboard('{Control>}k{/Control}');
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(command.open).toBe(true);
+    await vi.waitFor(() => expect(command.open).toBe(true));
   });
 
   it('Esc, and Apply, give the focus back to the text when it was opened by Ctrl+K, and to the button when opened by it', async () => {

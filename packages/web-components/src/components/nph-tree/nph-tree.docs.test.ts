@@ -33,14 +33,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 describe('nph-tree Documentation', () => {
   for (const locale of LOCALES) {
@@ -98,14 +90,6 @@ describe('nph-tree Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    for (const key of ['treeDocs', 'treeValidation'] as const) {
-      const source = shape(translations('en')[key]);
-      expect(shape(translations('pt-BR')[key])).toEqual(source);
-      expect(shape(translations('es')[key])).toEqual(source);
-    }
-  });
 
   it('every story of the Validation page has a claim and a sidebar label in the three languages', () => {
     const stories = Object.keys(validation).filter((name) => name !== 'default');

@@ -44,14 +44,6 @@ function draw(story: Renderable, locale: string, args: unknown = {}, scheme = 'l
 const renderInLocale = (locale: string, scheme = 'light'): HTMLElement =>
   draw(Documentation as unknown as Renderable, locale, {}, scheme);
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -221,14 +213,6 @@ describe('nph-command Documentation', () => {
     });
   }
 
-  it('pt-BR and es have the same shape as en', () => {
-    for (const key of ['commandDocs', 'commandValidation'] as const) {
-      const source = shape(translations('en')[key]);
-      expect(shape(translations('pt-BR')[key]), key).toEqual(source);
-      expect(shape(translations('es')[key]), key).toEqual(source);
-    }
-  });
-
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = renderInLocale('en').textContent ?? '';
     const english = leaves(translations('en').commandDocs);
@@ -257,13 +241,6 @@ describe('nph-command Documentation: the lists of the page are the lists of the 
     const text = renderInLocale('en').textContent ?? '';
     for (const item of [...metadata.use_when, ...metadata.do_not_use_when]) {
       expect(text, item).toContain(item);
-    }
-  });
-
-  it('the translated lists keep the same number of items', () => {
-    for (const locale of ['pt-BR', 'es'] as const) {
-      expect(translations(locale).commandDocs.whenToUse).toHaveLength(metadata.use_when.length);
-      expect(translations(locale).commandDocs.whenNotToUse).toHaveLength(metadata.do_not_use_when.length);
     }
   });
 });

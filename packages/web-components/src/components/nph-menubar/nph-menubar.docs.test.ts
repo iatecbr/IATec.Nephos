@@ -37,14 +37,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -262,12 +254,6 @@ describe('nph-menubar Documentation', () => {
     expect(hidden).toBeGreaterThan(0);
   });
 
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(docs('en'));
-    expect(shape(docs('pt-BR'))).toEqual(source);
-    expect(shape(docs('es'))).toEqual(source);
-  });
-
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = renderInLocale('en').textContent ?? '';
     const english = leaves(docs('en'));
@@ -313,13 +299,6 @@ describe('nph-menubar Documentation: the lists of the page are the lists of the 
     const text = renderInLocale('en').textContent ?? '';
     for (const item of [...metadata.use_when, ...metadata.do_not_use_when]) {
       expect(text, item).toContain(item);
-    }
-  });
-
-  it('the translated lists keep the same number of items', () => {
-    for (const locale of ['pt-BR', 'es'] as const) {
-      expect(docs(locale).whenToUse).toHaveLength(metadata.use_when.length);
-      expect(docs(locale).whenNotToUse).toHaveLength(metadata.do_not_use_when.length);
     }
   });
 });
@@ -657,12 +636,6 @@ describe('nph-menubar Validation: text only from the dictionary', () => {
       }
       target.remove();
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(texts('en'));
-    expect(shape(texts('pt-BR'))).toEqual(source);
-    expect(shape(texts('es'))).toEqual(source);
   });
 });
 

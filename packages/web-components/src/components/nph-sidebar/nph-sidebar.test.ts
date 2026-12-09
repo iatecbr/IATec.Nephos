@@ -1897,20 +1897,21 @@ describe('the panel menu: the block grows in place', () => {
     const arrowOf = (path: number): HTMLElement => item(sidebar, path).shadowRoot?.querySelector('.arrow') as HTMLElement;
     const arrow = arrowOf(4);
     expect(arrow.getAnimations()).toHaveLength(0);
+    /* The call is recorded, not read back from `getAnimations()`: on a loaded machine the click takes longer than the turn, which is over before the next line runs. */
+    const turn = vi.spyOn(arrow, 'animate');
     await userEvent.click(innerControl(item(sidebar, 4)));
     await sidebar.updateComplete;
-    expect(arrow.getAnimations().length).toBeGreaterThan(0);
-    const animation = arrow.getAnimations()[0] as Animation;
-    const keyframes = (animation.effect as KeyframeEffect).getKeyframes();
-    expect(keyframes.map((frame) => frame['transform'])).toEqual(['rotate(180deg)', 'rotate(0deg)']);
-    expect(Number(animation.effect?.getTiming().duration)).toBeCloseTo(Number.parseFloat(resolved('transition-duration', '--nph-collapsible-expand-duration')) * 1000, 0);
+    expect(turn).toHaveBeenCalledTimes(1);
+    const [frames, options] = turn.mock.calls[0] as [Keyframe[], KeyframeAnimationOptions];
+    expect(frames.map((frame) => frame['transform'])).toEqual(['rotate(180deg)', 'rotate(0deg)']);
+    expect(Number(options.duration)).toBeCloseTo(Number.parseFloat(resolved('transition-duration', '--nph-collapsible-expand-duration')) * 1000, 0);
     await steady(sidebar);
+    const second = vi.spyOn(arrowOf(4), 'animate');
     await userEvent.click(innerControl(item(sidebar, 4)));
     await sidebar.updateComplete;
-    expect(arrowOf(4).getAnimations().length).toBeGreaterThan(0);
+    expect(second).toHaveBeenCalled();
     await steady(sidebar);
   });
-
   it('with reduced motion nothing moves: the block opens and closes at once, with no phase and no turn', async () => {
     await withReducedMotion(async () => {
       const sidebar = await mountMenu();

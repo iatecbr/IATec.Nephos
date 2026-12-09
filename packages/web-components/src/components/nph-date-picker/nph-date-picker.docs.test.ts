@@ -33,14 +33,6 @@ function draw(story: Renderable, locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 function leaves(value: unknown): string[] {
   if (typeof value === 'string') return [value];
@@ -119,18 +111,6 @@ describe('nph-date-picker Documentation', () => {
     });
   }
 
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').datePickerDocs);
-    expect(shape(translations('pt-BR').datePickerDocs)).toEqual(source);
-    expect(shape(translations('es').datePickerDocs)).toEqual(source);
-    const validationShape = shape(translations('en').datePickerValidation);
-    expect(shape(translations('pt-BR').datePickerValidation)).toEqual(validationShape);
-    expect(shape(translations('es').datePickerValidation)).toEqual(validationShape);
-    const calendarShape = shape(translations('en').calendarValidation);
-    expect(shape(translations('pt-BR').calendarValidation)).toEqual(calendarShape);
-    expect(shape(translations('es').calendarValidation)).toEqual(calendarShape);
-  });
-
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = draw(Documentation as unknown as Renderable, 'en').textContent ?? '';
     const english = leaves(translations('en').datePickerDocs);
@@ -158,13 +138,6 @@ describe('nph-date-picker Documentation: the lists of the page are the lists of 
   it('the page renders every item of both lists', () => {
     const text = draw(Documentation as unknown as Renderable, 'en').textContent ?? '';
     for (const item of [...metadata.use_when, ...metadata.do_not_use_when]) expect(text, item).toContain(item);
-  });
-
-  it('the translated lists keep the same number of items', () => {
-    for (const locale of ['pt-BR', 'es'] as const) {
-      expect(translations(locale).datePickerDocs.whenToUse).toHaveLength(metadata.use_when.length);
-      expect(translations(locale).datePickerDocs.whenNotToUse).toHaveLength(metadata.do_not_use_when.length);
-    }
   });
 });
 

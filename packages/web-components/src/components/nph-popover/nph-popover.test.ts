@@ -1054,8 +1054,7 @@ describe('placement: the four sides and three alignments', () => {
     await open(setup);
     setup.trigger.style.top = '-400px';
     window.dispatchEvent(new Event('resize'));
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(surface(setup.popover).style.visibility).toBe('hidden');
+    await vi.waitFor(() => expect(surface(setup.popover).style.visibility).toBe('hidden'));
   });
 
   it('a change of side while open moves the surface', async () => {

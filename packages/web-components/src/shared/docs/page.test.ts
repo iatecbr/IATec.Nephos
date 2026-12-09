@@ -197,13 +197,13 @@ describe('page texts in the three languages', () => {
 });
 
 /* The Storybook language contract (P64, amendment of 06/10/2026): English is the source and the default. */
-/** Every key path of a dictionary, with the length of each list. */
+/** Every key path of a dictionary, with the length of each list and the type of each value. */
 function shape(value: unknown, prefix = ''): string[] {
   if (Array.isArray(value)) return [`${prefix}[${value.length}]`, ...value.flatMap((v, i) => shape(v, `${prefix}[${i}]`))];
   if (value && typeof value === 'object') {
     return Object.entries(value as Record<string, unknown>).flatMap(([k, v]) => [`${prefix}.${k}`, ...shape(v, `${prefix}.${k}`)]);
   }
-  return [];
+  return [`${prefix}: ${typeof value}`];
 }
 
 describe('Storybook languages', () => {

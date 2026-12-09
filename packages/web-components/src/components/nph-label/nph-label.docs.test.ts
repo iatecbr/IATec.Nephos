@@ -28,14 +28,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 describe('nph-label Documentation', () => {
   for (const locale of LOCALES) {
@@ -84,14 +76,6 @@ describe('nph-label Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    for (const key of ['labelDocs', 'labelValidation'] as const) {
-      const source = shape(translations('en')[key]);
-      expect(shape(translations('pt-BR')[key]), key).toEqual(source);
-      expect(shape(translations('es')[key]), key).toEqual(source);
-    }
-  });
 });
 
 describe('nph-label Validation: text only from the dictionary', () => {

@@ -33,14 +33,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -178,12 +170,6 @@ describe('nph-input-otp Documentation', () => {
     });
   }
 
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').inputOtpDocs);
-    expect(shape(translations('pt-BR').inputOtpDocs)).toEqual(source);
-    expect(shape(translations('es').inputOtpDocs)).toEqual(source);
-  });
-
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = renderInLocale('en').textContent ?? '';
     const english = leaves(translations('en').inputOtpDocs);
@@ -221,13 +207,6 @@ describe('nph-input-otp Documentation: the lists of the page are the lists of th
     const text = renderInLocale('en').textContent ?? '';
     for (const item of [...metadata.use_when, ...metadata.do_not_use_when]) {
       expect(text, item).toContain(item);
-    }
-  });
-
-  it('the translated lists keep the same number of items', () => {
-    for (const locale of ['pt-BR', 'es'] as const) {
-      expect(translations(locale).inputOtpDocs.whenToUse).toHaveLength(metadata.use_when.length);
-      expect(translations(locale).inputOtpDocs.whenNotToUse).toHaveLength(metadata.do_not_use_when.length);
     }
   });
 });
@@ -382,12 +361,6 @@ describe('nph-input-otp Validation: text only from the dictionary', () => {
     const inError = fields.filter((piece) => piece.closest('nph-field')?.getAttribute('error') === v.wrongError);
     expect(inError.map((piece) => piece.invalid)).toEqual([true, true]);
     expect(fields.filter((piece) => piece.size === 'large')).toHaveLength(2);
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').inputOtpValidation);
-    expect(shape(translations('pt-BR').inputOtpValidation)).toEqual(source);
-    expect(shape(translations('es').inputOtpValidation)).toEqual(source);
   });
 });
 

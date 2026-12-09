@@ -41,14 +41,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 describe('nph-hover-card Documentation', () => {
   for (const locale of LOCALES) {
@@ -103,12 +95,6 @@ describe('nph-hover-card Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').hoverCardDocs);
-    expect(shape(translations('pt-BR').hoverCardDocs)).toEqual(source);
-    expect(shape(translations('es').hoverCardDocs)).toEqual(source);
-  });
 });
 
 describe('nph-hover-card Documentation: the lists of the page are the lists of the sheet', () => {
@@ -187,12 +173,6 @@ describe('nph-hover-card Validation: text only from the dictionary', () => {
       await Promise.all(cards.map((card) => card.updateComplete));
       target.remove();
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').hoverCardValidation);
-    expect(shape(translations('pt-BR').hoverCardValidation)).toEqual(source);
-    expect(shape(translations('es').hoverCardValidation)).toEqual(source);
   });
 });
 

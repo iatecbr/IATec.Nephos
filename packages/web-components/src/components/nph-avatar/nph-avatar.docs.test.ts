@@ -36,14 +36,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -146,12 +138,6 @@ describe('nph-avatar Documentation', () => {
       expect(pieces.map((piece) => piece.hasAttribute('src'))).toEqual([true, false, true]);
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').avatarDocs);
-    expect(shape(translations('pt-BR').avatarDocs)).toEqual(source);
-    expect(shape(translations('es').avatarDocs)).toEqual(source);
-  });
 
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = renderInLocale('en').textContent ?? '';
@@ -308,12 +294,6 @@ describe('nph-avatar Validation: text only from the dictionary', () => {
     expect(overlapped.length).toBeGreaterThan(0);
     expect(target.innerHTML).not.toContain('--nph-avatar-overlap');
     expect(target.querySelector('nph-avatar-stack')).toBeNull();
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').avatarValidation);
-    expect(shape(translations('pt-BR').avatarValidation)).toEqual(source);
-    expect(shape(translations('es').avatarValidation)).toEqual(source);
   });
 });
 
