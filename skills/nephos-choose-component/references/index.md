@@ -77,12 +77,13 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-tree-table`](components/nph-tree-table.md) | Lets the person read, search, sort and select records that have a parent and child hierarchy with the same columns at every level, such as unit and sub-unit, opening each branch in place and loading its children on demand, with the error of a branch shown in its own row. |
 | [`nph-tree`](components/nph-tree.md) | Shows items organized in levels, such as folders and files, so the person opens and closes each branch and chooses one item or several. |
 
-## Blocks (18)
+## Blocks (19)
 
 | Piece | What it solves |
 | --- | --- |
 | [`nph-action-result`](blocks/action-result.md) | Shows the result of an action the person made on the screen: that it worked, what was left pending or what failed, and the next step, with the order of the queue the action created when there is one. |
 | [`nph-ai-panel`](blocks/ai-panel.md) | Shows the summary of one document made by an AI, inside the screen and with no chat, so the person checks what the document is about without leaving it: a card in the send form, below the tool row, or a window over the list of documents. It shows the result, the wait and the error, with the badge "IA" and a notice in every result, copy and generate again. |
+| [`nph-app-grid`](blocks/app-grid.md) | Shows, as the body of the apps page, the apps the person can open as clickable nph-card cards, so the person finds an app by its area and opens it in one click. The cards are grouped by area, each in an outlined container, or in one flat grid, and the number of columns follows the width of the block. Loading, empty, no result and error are the Empty and loading states block in place of the grid. The search, the filter and the total count belong to the page. |
 | [`nph-app-launcher`](blocks/app-launcher.md) | Takes the person from the current app to another app of the suite: the panel that opens from the apps button of the top bar and lists the apps the person can open, grouped by area, each app a native link, with the footer link to see all of them. |
 | [`nph-collapsible-option-group`](blocks/collapsible-option-group.md) | Keeps the options few people change in a form or a flow step out of the way: a group that starts closed, says what is inside, and, open, shows one summary row per option. |
 | [`nph-document-upload`](blocks/document-upload.md) | Lets the person attach one or more files to a document and give the document a name and a type without leaving the step: the file field with the drop zone and its list, then the fields Name and Type, inside a section of a form. |

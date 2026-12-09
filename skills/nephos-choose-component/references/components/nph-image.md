@@ -56,7 +56,7 @@ Shows the image of a product, file or content in an area of fixed size, with the
 - combines_with: nph-spinner, nph-icon, nph-avatar, nph-button, nph-table
 - parents: table, list, card, gallery, cover, upload
 - children: nph-spinner, nph-icon
-- complements_block: page-thumbnails
+- complements_block: page-thumbnails, app-grid
 
 ## Accessibility
 

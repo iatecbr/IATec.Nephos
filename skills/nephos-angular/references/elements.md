@@ -10,6 +10,7 @@ Every element and block of `@iatec/nephos-angular`. Import the directive from th
 | `nph-accordion-item` | `@iatec/nephos-angular/nph-accordion-item` | `NphAccordionItemDirective` | `nphToggle` |  |  |
 | `nph-action-result` | `@iatec/nephos-angular/nph-action-result` | `NphActionResultDirective` |  |  |  |
 | `nph-ai-panel` | `@iatec/nephos-angular/nph-ai-panel` | `NphAiPanelDirective` | `nphClose`, `nphCopy`, `nphRegenerate`, `nphRetry` |  |  |
+| `nph-app-grid` | `@iatec/nephos-angular/nph-app-grid` | `NphAppGridDirective` | `nphFilterClear` |  |  |
 | `nph-app-launcher` | `@iatec/nephos-angular/nph-app-launcher` | `NphAppLauncherDirective` |  |  |  |
 | `nph-avatar` | `@iatec/nephos-angular/nph-avatar` | `NphAvatarDirective` |  |  |  |
 | `nph-avatar-stack` | `@iatec/nephos-angular/nph-avatar-stack` | `NphAvatarStackDirective` |  |  |  |

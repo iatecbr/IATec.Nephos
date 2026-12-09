@@ -790,7 +790,13 @@
     "blocs-nph-top-bar-validation--side-menu": "Side menu",
     "blocs-nph-top-bar-validation--breadcrumb": "Breadcrumb",
     "blocs-nph-top-bar-validation--account-menu": "Account menu",
-    "blocs-nph-top-bar-validation--required-examples": "Required examples"
+    "blocs-nph-top-bar-validation--required-examples": "Required examples",
+    "blocs-nph-app-grid-validation": "Validation",
+    "blocs-nph-app-grid-validation--grouped": "Grouped",
+    "blocs-nph-app-grid-validation--flat": "Flat",
+    "blocs-nph-app-grid-validation--states": "States",
+    "blocs-nph-app-grid-validation--limits": "Limits",
+    "blocs-nph-app-grid-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9254,7 +9260,12 @@
       "blocs-nph-top-bar-validation--side-menu": "The side menu open (strip 1072) and closed (strip 1252): only the flexible space changes, and the controls keep their size and order.",
       "blocs-nph-top-bar-validation--breadcrumb": "The full, the short and the collapsed breadcrumb on the wide screen; the breadcrumb never wraps.",
       "blocs-nph-top-bar-validation--account-menu": "The account menu open from its trigger, aligned to the end, in the same root as the trigger.",
-      "blocs-nph-top-bar-validation--required-examples": "The five required examples: full breadcrumb and selector, accessible names, collapsed breadcrumb, short breadcrumb and the phone screen."
+      "blocs-nph-top-bar-validation--required-examples": "The five required examples: full breadcrumb and selector, accessible names, collapsed breadcrumb, short breadcrumb and the phone screen.",
+      "blocs-nph-app-grid-validation--grouped": "The grouped content on the wide, medium and phone screens, each in light and dark mode: the columns follow the width of the block, and the phone screen has compact cards.",
+      "blocs-nph-app-grid-validation--flat": "The flat content on the three screens: one grid with no area, elevated cards, and the same columns by width.",
+      "blocs-nph-app-grid-validation--states": "The four states of the Empty and loading states block in place of the grid: loading, empty, no result and error, with the error also on the phone screen.",
+      "blocs-nph-app-grid-validation--limits": "The phone minimum, four columns from 1280 px, long text, many apps and the icon at the start of every card.",
+      "blocs-nph-app-grid-validation--required-examples": "The four required examples: grouped on the wide screen, flat with three cards, grouped on the phone screen and the four states."
     }
   },
   "multiComboboxDocs": {
@@ -19510,5 +19521,121 @@
     "example5": "Example 5: phone screen with Open menu, the page title and the avatar.",
     "wideCaption": "Wide screen: the full breadcrumb, the flexible space and the controls.",
     "mediumCaption": "Medium screen: the last two levels, the selector takes the space left."
+  },
+  "appGridValidation": {
+    "areas": [
+      {
+        "label": "Administrative",
+        "description": "Documents and internal processes"
+      },
+      {
+        "label": "Commercial",
+        "description": "Sales and customers"
+      },
+      {
+        "label": "Finance",
+        "description": "Billing and payments"
+      },
+      {
+        "label": "Management",
+        "description": "Indicators and reports"
+      },
+      {
+        "label": "Churches",
+        "description": "Records of the congregations"
+      },
+      {
+        "label": "Human Resources",
+        "description": "People and payroll"
+      }
+    ],
+    "apps": [
+      {
+        "label": "Documents",
+        "description": "Store and find your documents."
+      },
+      {
+        "label": "Signatures",
+        "description": "Send documents for signature."
+      },
+      {
+        "label": "Finance",
+        "description": "Follow billing and payments."
+      },
+      {
+        "label": "Proposals",
+        "description": "Create and follow proposals."
+      },
+      {
+        "label": "Customers",
+        "description": "Records and history of the customers."
+      },
+      {
+        "label": "Reports",
+        "description": "Indicators of the whole operation."
+      },
+      {
+        "label": "Dashboards",
+        "description": "The numbers of the month in one place."
+      },
+      {
+        "label": "Congregations",
+        "description": "Records of the congregations."
+      },
+      {
+        "label": "Events",
+        "description": "Plan and register events."
+      },
+      {
+        "label": "Payroll",
+        "description": "Payslips and payment dates."
+      },
+      {
+        "label": "Vacations",
+        "description": "Request and approve vacations."
+      },
+      {
+        "label": "Recruitment",
+        "description": "Open positions and candidates."
+      }
+    ],
+    "countOne": "{n} app",
+    "countMany": "{n} apps",
+    "newBadge": "New",
+    "detail": "12 documents wait for your signature.",
+    "meta": "Last access today, 09:42",
+    "listLabel": "Favorites",
+    "loadingLabel": "Loading apps",
+    "emptyHeading": "No apps here",
+    "emptyDescription": "When an app is released for you, it shows up here.",
+    "noResultsHeading": "No results",
+    "noResultsDescription": "Try other terms or clear the filters.",
+    "clearLabel": "Clear filters",
+    "errorText": "The apps could not be loaded. Try again.",
+    "retryLabel": "Try again",
+    "longTitle": "Management of documents, contracts and signatures of the whole group",
+    "longDescription": "A long sentence that describes the app in more words than a card should carry, to show where the description is cut on the phone screen.",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "groupedWideCaption": "Grouped, wide screen: six areas in outlined containers, three columns of cards.",
+    "groupedMediumCaption": "Grouped, medium screen: the same areas in two columns.",
+    "groupedPhoneCaption": "Grouped, phone screen: no outline and no padding on the area, one column of compact cards, the description cut at 2 lines and no card body.",
+    "flatWideCaption": "Flat, wide screen: one grid with no area and elevated cards.",
+    "flatMediumCaption": "Flat, medium screen: two columns.",
+    "flatPhoneCaption": "Flat, phone screen: one column of compact cards.",
+    "loadingCaption": "Loading, known shape, in place of the grid.",
+    "emptyCaption": "Empty: the person has no app yet.",
+    "noResultsCaption": "No result: Clear filters leads the focus to the search of the page.",
+    "errorCaption": "Error: Try again leads the focus to the block.",
+    "errorPhoneCaption": "Error on the phone screen: the notification stacks below 768 px.",
+    "limitMinimumCaption": "Minimum: the phone screen with one card.",
+    "limitMaximumCaption": "Maximum: four columns from 1280 px of block width.",
+    "limitLongCaption": "Long text: the title is cut with an ellipsis and the description at 2 lines.",
+    "limitManyCaption": "Many apps: the grid wraps and the page scrolls.",
+    "limitIconCaption": "The icon at the start of every card, with no logo, one kind for the whole grid.",
+    "example1": "Example 1: grouped, wide screen, six areas.",
+    "example2": "Example 2: flat, three cards, such as the favorites.",
+    "example3": "Example 3: grouped, phone screen.",
+    "example4": "Example 4: the four states: loading, empty, no result and error."
   }
 }

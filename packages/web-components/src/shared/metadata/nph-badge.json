@@ -177,7 +177,8 @@
       "page-header",
       "collapsible-option-group",
       "edit-panel",
-      "ai-panel"
+      "ai-panel",
+      "app-grid"
     ],
     "appears_in": []
   },

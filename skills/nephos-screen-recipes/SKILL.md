@@ -38,7 +38,7 @@ The reference [layout tokens](../nephos-design-contract/references/tokens/layout
 | [Action result](recipes/action-result.md) | Telling the person what an action did and what comes next | `nph-action-result` |
 | [Place fields on a document](recipes/document-fields.md) | A screen that shows a PDF with its page strip and the field types to place on it | `nph-document-viewer`, `nph-page-thumbnails`, `nph-draggable-item-palette` |
 
-Two blocks have no recipe of their own. `nph-app-launcher` lives in the top bar, opened by its apps trigger, and `nph-top-bar` is the strip of the top area of the shell, with a place for that trigger. `nph-ai-panel` sits inside the send form of a document, below the tool row, or over the list of documents as a modal opened from a menu item; both placements are in its sheet, and neither is a screen. For both, read the block reference and place it where the sheet says.
+Three blocks have no recipe of their own. `nph-app-launcher` lives in the top bar, opened by its apps trigger, and `nph-top-bar` is the strip of the top area of the shell, with a place for that trigger. `nph-ai-panel` sits inside the send form of a document, below the tool row, or over the list of documents as a modal opened from a menu item; both placements are in its sheet, and neither is a screen. `nph-app-grid` is the body of the apps page, below the page header and the search of the page, in the Shell; the page gives it the apps and listens to its events. For the three, read the block reference and place each where its sheet says.
 
 ## The L1 to L10 labels are proposals, not templates
 

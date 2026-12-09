@@ -53,7 +53,7 @@ Provides an icon from the Nephos core with consistent size, family and accessibi
 
 - combines_with: nph-button, nph-spinner, nph-input
 - parents: nph-button, the controls that contain it
-- complements_block: app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar
+- complements_block: app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar, app-grid
 - appears_in: pending
 
 ## Accessibility

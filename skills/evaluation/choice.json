@@ -1074,6 +1074,23 @@
         "path": "fichas/blocos/top-bar.md",
         "quote": "At the top of the content of every signed-in screen, above the page header, so the person knows where the page is."
       }
+    },
+    {
+      "id": "choice-64",
+      "request": "The body of the apps page: every app the person can open as a clickable card, grouped by area, with the loading, empty and error states.",
+      "expected": {
+        "choose": [
+          "nph-app-grid"
+        ],
+        "reject": [
+          "nph-app-launcher"
+        ]
+      },
+      "answer": "Use the App grid block, nph-app-grid.",
+      "source": {
+        "path": "fichas/blocos/app-grid.md",
+        "quote": "The body of the apps page, to show the apps of the person and let the person open one."
+      }
     }
   ]
 }

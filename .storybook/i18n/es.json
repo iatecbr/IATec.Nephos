@@ -790,7 +790,13 @@
     "blocs-nph-top-bar-validation--side-menu": "Menú lateral",
     "blocs-nph-top-bar-validation--breadcrumb": "Ruta de navegación",
     "blocs-nph-top-bar-validation--account-menu": "Menú de la cuenta",
-    "blocs-nph-top-bar-validation--required-examples": "Ejemplos obligatorios"
+    "blocs-nph-top-bar-validation--required-examples": "Ejemplos obligatorios",
+    "blocs-nph-app-grid-validation": "Validación",
+    "blocs-nph-app-grid-validation--grouped": "Agrupada",
+    "blocs-nph-app-grid-validation--flat": "Plana",
+    "blocs-nph-app-grid-validation--states": "Estados",
+    "blocs-nph-app-grid-validation--limits": "Límites",
+    "blocs-nph-app-grid-validation--required-examples": "Ejemplos obligatorios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9254,7 +9260,12 @@
       "blocs-nph-top-bar-validation--side-menu": "El menú lateral abierto (franja de 1072) y cerrado (franja de 1252): solo cambia el espacio flexible, y los controles mantienen tamaño y orden.",
       "blocs-nph-top-bar-validation--breadcrumb": "La ruta completa, la corta y la colapsada en la pantalla ancha; la ruta nunca se parte en líneas.",
       "blocs-nph-top-bar-validation--account-menu": "El menú de la cuenta abierto desde su disparador, alineado al final, en la misma raíz que el disparador.",
-      "blocs-nph-top-bar-validation--required-examples": "Los cinco ejemplos obligatorios: ruta completa y selector, nombres accesibles, ruta colapsada, ruta corta y la pantalla del celular."
+      "blocs-nph-top-bar-validation--required-examples": "Los cinco ejemplos obligatorios: ruta completa y selector, nombres accesibles, ruta colapsada, ruta corta y la pantalla del celular.",
+      "blocs-nph-app-grid-validation--grouped": "El contenido agrupado en las pantallas ancha, media y de celular, cada una en modo claro y oscuro: las columnas siguen el ancho del bloque, y la pantalla de celular tiene tarjetas compactas.",
+      "blocs-nph-app-grid-validation--flat": "El contenido plano en las tres pantallas: una cuadrícula sin área, tarjetas elevadas y las mismas columnas por ancho.",
+      "blocs-nph-app-grid-validation--states": "Los cuatro estados del bloque Empty and loading states en lugar de la cuadrícula: cargando, vacío, sin resultado y error, con el error también en la pantalla de celular.",
+      "blocs-nph-app-grid-validation--limits": "El mínimo del celular, cuatro columnas desde 1280 px, texto largo, muchas aplicaciones y el ícono al inicio de todas las tarjetas.",
+      "blocs-nph-app-grid-validation--required-examples": "Los cuatro ejemplos obligatorios: agrupada en pantalla ancha, plana con tres tarjetas, agrupada en pantalla de celular y los cuatro estados."
     }
   },
   "multiComboboxDocs": {
@@ -19510,5 +19521,121 @@
     "example5": "Ejemplo 5: pantalla del celular con Abrir menú, el título de la página y el avatar.",
     "wideCaption": "Pantalla ancha: la ruta completa, el espacio flexible y los controles.",
     "mediumCaption": "Pantalla media: los dos últimos niveles, el selector toma el espacio que queda."
+  },
+  "appGridValidation": {
+    "areas": [
+      {
+        "label": "Administrativa",
+        "description": "Documentos y procesos internos"
+      },
+      {
+        "label": "Comercial",
+        "description": "Ventas y clientes"
+      },
+      {
+        "label": "Finanzas",
+        "description": "Cobranza y pagos"
+      },
+      {
+        "label": "Gerencial",
+        "description": "Indicadores e informes"
+      },
+      {
+        "label": "Iglesias",
+        "description": "Registro de las congregaciones"
+      },
+      {
+        "label": "Recursos Humanos",
+        "description": "Personas y nómina"
+      }
+    ],
+    "apps": [
+      {
+        "label": "Documentos",
+        "description": "Guarde y encuentre sus documentos."
+      },
+      {
+        "label": "Firmas",
+        "description": "Envíe documentos para firma."
+      },
+      {
+        "label": "Finanzas",
+        "description": "Siga cobranzas y pagos."
+      },
+      {
+        "label": "Propuestas",
+        "description": "Cree y siga propuestas."
+      },
+      {
+        "label": "Clientes",
+        "description": "Registro e historial de los clientes."
+      },
+      {
+        "label": "Informes",
+        "description": "Indicadores de toda la operación."
+      },
+      {
+        "label": "Paneles",
+        "description": "Las cifras del mes en un solo lugar."
+      },
+      {
+        "label": "Congregaciones",
+        "description": "Registro de las congregaciones."
+      },
+      {
+        "label": "Eventos",
+        "description": "Planifique y registre eventos."
+      },
+      {
+        "label": "Nómina",
+        "description": "Recibos y fechas de pago."
+      },
+      {
+        "label": "Vacaciones",
+        "description": "Solicite y apruebe vacaciones."
+      },
+      {
+        "label": "Reclutamiento",
+        "description": "Vacantes abiertas y candidatos."
+      }
+    ],
+    "countOne": "{n} aplicación",
+    "countMany": "{n} aplicaciones",
+    "newBadge": "Nuevo",
+    "detail": "12 documentos esperan su firma.",
+    "meta": "Último acceso hoy, 09:42",
+    "listLabel": "Favoritos",
+    "loadingLabel": "Cargando aplicaciones",
+    "emptyHeading": "Ninguna aplicación por aquí",
+    "emptyDescription": "Cuando le habiliten una aplicación, aparece aquí.",
+    "noResultsHeading": "Ningún resultado",
+    "noResultsDescription": "Pruebe otros términos o limpie los filtros.",
+    "clearLabel": "Limpiar filtros",
+    "errorText": "No se pudieron cargar las aplicaciones. Intente de nuevo.",
+    "retryLabel": "Intentar de nuevo",
+    "longTitle": "Gestión de documentos, contratos y firmas de todo el grupo",
+    "longDescription": "Una frase larga que describe la aplicación con más palabras de las que una tarjeta debería llevar, para mostrar dónde se corta la descripción en la pantalla de celular.",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo oscuro",
+    "groupedWideCaption": "Agrupada, pantalla ancha: seis áreas en contenedores con contorno, tres columnas de tarjetas.",
+    "groupedMediumCaption": "Agrupada, pantalla media: las mismas áreas en dos columnas.",
+    "groupedPhoneCaption": "Agrupada, pantalla de celular: área sin contorno y sin relleno, una columna de tarjetas compactas, la descripción cortada en 2 líneas y sin el cuerpo de la tarjeta.",
+    "flatWideCaption": "Plana, pantalla ancha: una cuadrícula sin área y con tarjetas elevadas.",
+    "flatMediumCaption": "Plana, pantalla media: dos columnas.",
+    "flatPhoneCaption": "Plana, pantalla de celular: una columna de tarjetas compactas.",
+    "loadingCaption": "Cargando, forma conocida, en lugar de la cuadrícula.",
+    "emptyCaption": "Vacío: la persona aún no tiene aplicación.",
+    "noResultsCaption": "Sin resultado: Limpiar filtros lleva el foco a la búsqueda de la página.",
+    "errorCaption": "Error: Intentar de nuevo lleva el foco al bloque.",
+    "errorPhoneCaption": "Error en la pantalla de celular: la notificación se apila por debajo de 768 px.",
+    "limitMinimumCaption": "Mínimo: la pantalla de celular con una tarjeta.",
+    "limitMaximumCaption": "Máximo: cuatro columnas desde 1280 px de ancho del bloque.",
+    "limitLongCaption": "Texto largo: el título se corta con puntos suspensivos y la descripción en 2 líneas.",
+    "limitManyCaption": "Muchas aplicaciones: la cuadrícula salta de línea y la página se desplaza.",
+    "limitIconCaption": "El ícono al inicio de todas las tarjetas, sin logo, un solo tipo para toda la cuadrícula.",
+    "example1": "Ejemplo 1: agrupada, pantalla ancha, seis áreas.",
+    "example2": "Ejemplo 2: plana, tres tarjetas, como los favoritos.",
+    "example3": "Ejemplo 3: agrupada, pantalla de celular.",
+    "example4": "Ejemplo 4: los cuatro estados: cargando, vacío, sin resultado y error."
   }
 }

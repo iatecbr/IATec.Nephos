@@ -292,6 +292,13 @@
   overflow-wrap: anywhere;
 }
 
+/* The description cut at N lines (DSA-195, GC-PD11); the number is the `-webkit-line-clamp` the card writes on the paragraph. */
+.description[data-clamped] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
 /*
  * The menu action of the base card is 28 px (`control/height-compact`) and 36 px on a touch screen
  * (`control/height-default`). The button reads `control/height-compact` on its own host, and the value written

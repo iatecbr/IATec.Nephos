@@ -131,7 +131,8 @@
       "page-thumbnails",
       "draggable-item-palette",
       "document-viewer",
-      "top-bar"
+      "top-bar",
+      "app-grid"
     ],
     "appears_in": [
       "pending"
