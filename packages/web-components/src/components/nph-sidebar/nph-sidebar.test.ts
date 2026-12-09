@@ -412,15 +412,17 @@ describe('the expanded menu', () => {
     expect(panel.getBoundingClientRect().height).toBeCloseTo(640, 0);
   });
 
-  it('the search is an nph-input on the sidebar/search-* tokens, with one separator after it, and fires nph-search-change', async () => {
+  it('the search is a compact nph-input on the panel background with the field border, with one separator after it, and fires nph-search-change', async () => {
     const sidebar = await mount();
     const search = one(sidebar, 'nph-search, nph-input.search') as HTMLElement & { value: string; label: string; type: string };
     expect(search.label).toBe('Search');
     expect(search.type).toBe('search');
     const field = (search.shadowRoot as ShadowRoot).querySelector('.control') as HTMLElement;
-    expect(getComputedStyle(field).borderTopColor).toBe(resolved('color', '--nph-sidebar-search-border'));
+    expect(search.getAttribute('size')).toBe('compact');
+    expect(getComputedStyle(field).borderTopColor).toBe(resolved('color', '--nph-input-border'));
     expect(getComputedStyle(field).borderBottomColor).toBe(resolved('color', '--nph-input-border-bottom'));
-    expect(getComputedStyle(field).backgroundColor).toBe(resolved('background-color', '--nph-sidebar-search-background'));
+    expect(getComputedStyle(field).backgroundColor).toBe(resolved('background-color', '--nph-sidebar-panel-background'));
+    expect(field.getBoundingClientRect().height).toBeCloseTo(px('--nph-input-height-compact'), 0);
     expect(search.getBoundingClientRect().width).toBeCloseTo((one(sidebar, '.nav') as HTMLElement).getBoundingClientRect().width, 0);
     const separators = all(sidebar, '.separator');
     expect(separators).toHaveLength(1);
@@ -2072,6 +2074,12 @@ describe('the background: neutral (default) or brand (DSA-121)', () => {
     const brand = await mount({ mode: 'collapsed', background: 'brand', items: [{ label: 'Inbox', icon: 'inbox', href: '#inbox', active: true, counter: 3 }] });
     expect(outline(brand)).toBe(resolved('color', '--nph-sidebar-panel-background-brand'));
   });
+  it('the search paints the panel color on the brand background too (DSA-193)', async () => {
+    const brand = await mount({ background: 'brand' });
+    const search = one(brand, 'nph-input.search') as HTMLElement;
+    const field = (search.shadowRoot as ShadowRoot).querySelector('.control') as HTMLElement;
+    expect(getComputedStyle(field).backgroundColor).toBe(resolved('background-color', '--nph-sidebar-panel-background-brand'));
+  });
   it('an unknown value does not render and emits one console.error in development', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const sidebar = await mount({ background: 'rainbow' as never });
@@ -2119,8 +2127,6 @@ describe('token contract', () => {
       '--nph-layout-sidebar-collapsed',
       '--nph-sidebar-section-gap',
       '--nph-sidebar-separator',
-      '--nph-sidebar-search-background',
-      '--nph-sidebar-search-border',
       '--nph-sidebar-logo-max-height',
       '--nph-sidebar-logo-mark-size',
       '--nph-sidebar-group-label',
@@ -2171,7 +2177,6 @@ describe('token contract', () => {
       '--nph-button-primary-tinted-foreground',
       '--nph-icon-button-primary-tinted-foreground',
       '--nph-input-background',
-      '--nph-input-border',
       '--nph-separator-border',
       '--nph-sidebar-panel-background',
       '--nph-sidebar-panel-border',

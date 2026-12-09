@@ -1244,6 +1244,7 @@ export class NphSidebar extends LitElement {
     return html`<nph-input
         class="search"
         type="search"
+        size="compact"
         icon-start="magnifying-glass"
         label=${label}
         placeholder=${trimmed(this.searchPlaceholder)}
