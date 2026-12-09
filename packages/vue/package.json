@@ -1,6 +1,6 @@
 {
   "name": "@iatec/nephos-vue",
-  "version": "5.0.0-rc.5",
+  "version": "5.0.0-rc.6",
   "description": "Nephos for Vue 3: the custom elements of @iatec/nephos, wrapped as typed components with v-model, and the plugin and composables that read the platform (P151).",
   "license": "Unlicense",
   "type": "module",
@@ -106,7 +106,7 @@
     "postpack": "node -e \"require('node:fs').rmSync('LICENSE', { force: true })\""
   },
   "peerDependencies": {
-    "@iatec/nephos": "5.0.0-rc.5",
+    "@iatec/nephos": "5.0.0-rc.6",
     "vue": "^3.5.0"
   }
 }

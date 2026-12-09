@@ -1,6 +1,6 @@
 {
   "name": "@iatec/nephos-react",
-  "version": "5.0.0-rc.5",
+  "version": "5.0.0-rc.6",
   "description": "Nephos for React: the custom elements of @iatec/nephos, wrapped with @lit/react, and the hooks that read the platform (P147).",
   "license": "Unlicense",
   "type": "module",
@@ -109,7 +109,7 @@
     "@lit/react": "^1.0.8"
   },
   "peerDependencies": {
-    "@iatec/nephos": "5.0.0-rc.5",
+    "@iatec/nephos": "5.0.0-rc.6",
     "react": "^19.0.0"
   }
 }
