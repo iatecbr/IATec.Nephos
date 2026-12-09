@@ -2,7 +2,7 @@
 
 # Index of the semantic tokens
 
-Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1866 semantic tokens in 86 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
+Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1864 semantic tokens in 86 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
 
 | Group | Tokens | With guidance |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`select`](select.md) | 37 | 1 |
 | [`separator`](separator.md) | 1 | 1 |
 | [`shadow`](shadow.md) | 3 | 3 |
-| [`sidebar`](sidebar.md) | 52 | 11 |
+| [`sidebar`](sidebar.md) | 50 | 11 |
 | [`skeleton`](skeleton.md) | 3 | 3 |
 | [`slider`](slider.md) | 7 | 0 |
 | [`space`](space.md) | 11 | 11 |

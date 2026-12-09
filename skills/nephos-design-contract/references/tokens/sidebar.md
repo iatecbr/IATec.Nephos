@@ -2,7 +2,7 @@
 
 # Tokens: sidebar
 
-- Tokens: 52 in 52 row(s); 11 row(s) have guidance in the header of `design.md`.
+- Tokens: 50 in 50 row(s); 11 row(s) have guidance in the header of `design.md`.
 - A row without guidance is a gap in the header, not a permission: ask, never invent a use.
 - Sheet: [fichas/nph-sidebar.md](../../../../fichas/nph-sidebar.md); it lists the tokens the component consumes.
 
@@ -53,8 +53,6 @@
 | `sidebar/section-gap` | `--nph-sidebar-section-gap` | `space/stack` | (no guidance in design.md) |  |
 | `sidebar/logo-max-height` | `--nph-sidebar-logo-max-height` | `core/layout-height/sidebar-logo` | (no guidance in design.md) |  |
 | `sidebar/logo-mark-size` | `--nph-sidebar-logo-mark-size` | `core/layout-height/sidebar-logo-mark` | (no guidance in design.md) |  |
-| `sidebar/search-background` | `--nph-sidebar-search-background` | `color/primary-surface` | (no guidance in design.md) |  |
-| `sidebar/search-border` | `--nph-sidebar-search-border` | light: `theme/brand-200`; dark: `theme/brand-700` | (no guidance in design.md) |  |
 | `sidebar/mobile-offset` | `--nph-sidebar-mobile-offset` | `core/space/200` | (no guidance in design.md) |  |
 | `sidebar/scrim` | `--nph-sidebar-scrim` | `overlay/scrim` | (no guidance in design.md) |  |
 | `sidebar/flyout-item-radius` | `--nph-sidebar-flyout-item-radius` | `radius/inset` | Corner of the option of the nph-sidebar floating panel (2nd level when collapsed and 3rd level): 8, the same as the panel (sidebar/flyout-radius). Declared exception to the nested radius rule, by decision of the design owner. | Not on the item and subitem of the fixed menu, which keep sidebar/item-radius (12). |

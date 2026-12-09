@@ -1923,7 +1923,6 @@
   --nph-sidebar-panel-background-brand: var(--nph-color-primary-surface-hover);
   --nph-sidebar-toggle-foreground-brand: var(--nph-color-primary-on-surface);
   --nph-sidebar-separator: var(--nph-color-primary-surface);
-  --nph-sidebar-search-background: var(--nph-color-primary-surface);
   --nph-switch-track-background-checked: var(--nph-color-primary);
   --nph-switch-track-background-checked-hover: var(--nph-color-primary-hover);
   --nph-switch-thumb-background-checked: var(--nph-color-primary-foreground);
@@ -2317,7 +2316,6 @@
   --nph-focus-halo: var(--nph-theme-brand-halo);
   --nph-focus-halo-error: var(--nph-focus-halo-danger);
   --nph-sidebar-panel-border-brand: var(--nph-theme-brand-200);
-  --nph-sidebar-search-border: var(--nph-theme-brand-200);
   --nph-status-on-solid: var(--nph-color-background);
   --nph-chip-counter-background: var(--nph-theme-brand-200);
   --nph-chip-counter-background-hover: var(--nph-theme-brand-300);
@@ -2557,7 +2555,6 @@
   --nph-focus-halo: var(--nph-theme-brand-halo-dark);
   --nph-sidebar-panel-border: var(--nph-color-border-subtle);
   --nph-sidebar-panel-border-brand: var(--nph-theme-brand-700);
-  --nph-sidebar-search-border: var(--nph-theme-brand-700);
   --nph-table-header-background: var(--nph-color-muted);
   --nph-chip-counter-background: var(--nph-theme-brand-700);
   --nph-chip-counter-background-hover: var(--nph-theme-brand-900);
