@@ -156,7 +156,8 @@ describe('the orders page', () => {
       footerButtons(dialog).save.click();
       await dialogGone();
       expect(attempts).toBe(2);
-      expect(toasts().at(-1)).toEqual({ severity: 'success', description: fillMessage(texts.toasts.created, { number: '#1028' }) });
+      /* The toast controller loads its element on demand: the success toast comes after the dialog left. */
+      await vi.waitFor(() => expect(toasts().at(-1)).toEqual({ severity: 'success', description: fillMessage(texts.toasts.created, { number: '#1028' }) }));
     });
   });
 
@@ -180,6 +181,8 @@ describe('the orders page', () => {
       answer.resolve();
       await dialogGone();
       await vi.waitFor(() => expect(table(fixture).totalItems).toBe(28));
+      /* The toast controller loads its element on demand: the test waits for the toast it caused, so it does not reach the next test. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.created, { number: '#1028' }) }]));
     });
 
     it('lets the person close it with Escape when nothing is being saved', async () => {
@@ -303,6 +306,8 @@ describe('the orders page', () => {
       answer.resolve();
       await vi.waitFor(() => expect(popconfirm(fixture).open).toBe(false));
       expect(popconfirm(fixture).loading).toBe(false);
+      /* The toast controller loads its element on demand: the test waits for the toast it caused, so it does not reach the next test. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.trashedMany, { count: '2' }) }]));
     });
 
     it('returns the focus to the button that opened the confirmation when the person gives up, and changes nothing', async () => {
@@ -344,6 +349,8 @@ describe('the orders page', () => {
       await fixture.whenStable();
       expect(table(fixture).page).toBe(2);
       expect(table(fixture).rows.length).toBe(10);
+      /* The toast controller loads its element on demand: the test waits for the toast it caused, so it does not reach the next test. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.trashedMany, { count: '7' }) }]));
     });
   });
 

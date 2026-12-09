@@ -30,7 +30,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-nph-color-scheme');
   vi.restoreAllMocks();
@@ -441,11 +441,8 @@ describe('single', () => {
     await press(element, 'a');
     expect(activeKey(element)).toBe('a1');
     await wait(600);
-    await press(element, 's');
-    await press(element, 'k');
-    await press(element, 'y');
-    await press(element, ' ');
-    await press(element, 'r');
+    /* One keyboard call: two calls are two round trips to the browser, and on a loaded machine the gap passes the typeahead timeout. */
+    await press(element, 'sky r');
     expect(activeKey(element)).toBe('sa');
     expect(element.value).toBe('');
   });

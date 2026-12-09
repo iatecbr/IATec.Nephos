@@ -41,7 +41,7 @@ beforeAll(async () => {
 let listeners = new AbortController();
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   listeners.abort();
   listeners = new AbortController();
   document.body.replaceChildren();
@@ -1184,7 +1184,7 @@ describe('the cut label and its balloon', () => {
     expect(tooltips(tabs)[0]?.open).toBe(true);
     expect(tab(tabs, 0).tabIndex).toBe(-1);
     await userEvent.unhover(bubble);
-    await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+    await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
     await vi.waitFor(() => expect(tooltips(tabs)[0]?.open).toBe(false), { timeout: 2000 });
     expect(spy).not.toHaveBeenCalled();
   });
@@ -1201,7 +1201,7 @@ describe('the cut label and its balloon', () => {
     await settle(tabs);
     expect(buttons(tabs).filter((button) => button.tabIndex === 0)).toHaveLength(1);
     expect(tab(tabs, 1).tabIndex).toBe(0);
-    await userEvent.unhover(document.body);
+    await userEvent.unhover(document.body, { force: true });
   });
 
   it('the arrows move the focus to a cut tab that is not the Tab stop and its balloon opens, with one Tab stop all along', async () => {

@@ -30,7 +30,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-nph-color-scheme');
   vi.restoreAllMocks();
@@ -888,7 +888,7 @@ describe('the closed card takes no room and no pointer', () => {
     await gone(card);
     expect(getComputedStyle(surfaceOf(card)).display).toBe('none');
     expect(surfaceOf(card).getBoundingClientRect().width).toBe(0);
-    await userEvent.hover(document.body, { position: { x: Math.round(where.left + 20), y: Math.round(where.top + 20) } });
+    await userEvent.hover(document.body, { force: true, position: { x: Math.round(where.left + 20), y: Math.round(where.top + 20) } });
     await pause(250);
     expect(card.open).toBe(false);
   });

@@ -54,7 +54,7 @@ async function clearPage(): Promise<void> {
 }
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   listeners.abort();
   listeners = new AbortController();
   await clearPage();
@@ -840,7 +840,7 @@ describe('colors, type and measures', () => {
     const trail = await mountCollapsed();
     await openMenu(trail);
     await userEvent.unhover(ellipsis(trail));
-    await userEvent.hover(document.body);
+    await userEvent.hover(document.body, { force: true });
     expect(ellipsis(trail).getAttribute('aria-expanded')).toBe('true');
     const style = getComputedStyle(ellipsis(trail));
     expect(style.backgroundColor).toBe(resolved('background-color', '--nph-breadcrumb-ellipsis-background-hover'));

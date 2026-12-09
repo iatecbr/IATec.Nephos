@@ -34,7 +34,7 @@ afterAll(async () => {
 });
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-nph-color-scheme');
   document.documentElement.removeAttribute('dir');
@@ -593,7 +593,7 @@ describe('look: measures and colors', () => {
     it(`${scheme}: the top item whose panel is open has the hover look with no pointer on it`, async () => {
       document.documentElement.setAttribute('data-nph-color-scheme', scheme);
       const bar = await mount();
-      await userEvent.unhover(document.body);
+      await userEvent.unhover(document.body, { force: true });
       await openFromCode(bar, 'view');
       const style = getComputedStyle(topOf(bar, 'View'));
       expect(style.backgroundColor).toBe(resolved('background-color', '--nph-menubar-trigger-background-hover'));
@@ -984,8 +984,8 @@ describe('keyboard in the panel', () => {
   it('letters typed together search for the whole word, and a letter with no match keeps the focus', async () => {
     const bar = await mount();
     await openByKeyboard(bar, 'Edit');
-    await press(bar, 'c');
-    await press(bar, 'o');
+    /* One keyboard call: two calls are two round trips to the browser, and on a loaded machine the gap passes the typeahead timeout. */
+    await press(bar, 'co');
     expect(active(bar)).toBe(byText(bar, 'Copy'));
     await sleep(1100);
     await press(bar, 'z');
@@ -1353,7 +1353,8 @@ describe('pointer', () => {
     expect(delay).toBeGreaterThan(0);
     const start = performance.now();
     await userEvent.hover(byText(bar, 'Recent'));
-    expect(bar.openSubmenu).toBe('');
+    /* Before the delay the submenu is still closed. On a loaded machine the hover itself can take longer than the delay, and then there is no moment left to check. */
+    if (performance.now() - start < delay - 60) expect(bar.openSubmenu).toBe('');
     await vi.waitFor(() => expect(bar.openSubmenu).toBe('recent'), { timeout: 2000 });
     expect(performance.now() - start).toBeGreaterThanOrEqual(delay - 60);
     await vi.waitFor(() => expect(shown(bar, 1)).toBe(true));

@@ -36,7 +36,7 @@ let listeners = new AbortController();
 
 afterEach(async () => {
   vi.useRealTimers();
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   listeners.abort();
   listeners = new AbortController();
   document.body.replaceChildren();
@@ -869,7 +869,7 @@ describe('the pointer', () => {
     menu.style.setProperty('--nph-navigation-menu-close-delay', '40ms');
     await userEvent.hover(trigger(menu, 0));
     await vi.waitFor(() => expect(shownPanels(menu)).toEqual(['panel-0']), { timeout: 5000 });
-    await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+    await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
     await vi.waitFor(() => expect(shownPanels(menu)).toEqual([]), { timeout: 5000 });
     expect(menu.open).toBe(false);
   });
@@ -1137,7 +1137,7 @@ describe('the narrow width', () => {
     await userEvent.hover(menuButton(menu));
     expect(getComputedStyle(menuButton(menu)).backgroundColor).toBe(resolved('background-color', '--nph-icon-button-secondary-ghost-background-hover'));
     await userEvent.click(menuButton(menu));
-    await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+    await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
     expect(getComputedStyle(menuButton(menu)).backgroundColor).toBe(resolved('background-color', '--nph-icon-button-secondary-ghost-background-hover'));
   });
 
@@ -1253,7 +1253,7 @@ describe('the narrow width', () => {
     await userEvent.click(menuButton(menu));
     expect(getComputedStyle(menuButton(menu), '::before').content).toBe('none');
     await userEvent.keyboard('{Tab}');
-    await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+    await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
     menuButton(menu).blur();
     await userEvent.keyboard('{Tab}');
     expect(root(menu).activeElement).toBe(menuButton(menu));
@@ -1636,7 +1636,7 @@ describe('colors and states of the top item', () => {
   it('the open trigger keeps the hover look with the pointer away', async () => {
     const menu = await mount();
     await openByClick(menu, 0);
-    await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+    await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
     const style = getComputedStyle(trigger(menu, 0));
     expect(style.backgroundColor).toBe(resolved('background-color', '--nph-navigation-menu-trigger-background-hover'));
     expect(style.color).toBe(resolved('color', '--nph-navigation-menu-trigger-foreground-hover'));

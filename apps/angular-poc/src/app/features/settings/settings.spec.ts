@@ -272,6 +272,8 @@ describe('the settings page', () => {
       answer.resolve();
       await vi.waitFor(() => expect((buttons(fixture)[1] as unknown as { loading: boolean }).loading).toBe(false));
       expect(save).toHaveBeenCalledTimes(1);
+      /* The toast controller loads its element on demand: the test waits for the toast it caused, so it does not reach the next test. */
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: texts.toasts.saved }]));
     });
 
     it('tells a failure in an error toast, keeps what the person typed and leaves them to try again', async () => {
