@@ -77,7 +77,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-tree-table`](components/nph-tree-table.md) | Lets the person read, search, sort and select records that have a parent and child hierarchy with the same columns at every level, such as unit and sub-unit, opening each branch in place and loading its children on demand, with the error of a branch shown in its own row. |
 | [`nph-tree`](components/nph-tree.md) | Shows items organized in levels, such as folders and files, so the person opens and closes each branch and chooses one item or several. |
 
-## Blocks (20)
+## Blocks (21)
 
 | Piece | What it solves |
 | --- | --- |
@@ -98,6 +98,7 @@ Find the intent in the second column, then open the reference of the piece. The 
 | [`nph-page-header`](blocks/page-header.md) | Names the page the person is on, with one h1, and gathers the actions that apply to the whole page: none, two, or the primary plus a More actions menu. With a subtitle and a status it is the header of an item. |
 | [`nph-page-thumbnails`](blocks/page-thumbnails.md) | Shows the person where they are in a document of several pages and takes them to another page: a strip with the thumbnail of each page, beside the document viewer (vertical) or below it (horizontal), with the current page marked. |
 | [`nph-paginated-table`](blocks/paginated-table.md) | Gives the person one list of records to find a record, read its status and act on it without leaving the list: search, sortable columns, one status and one action per row, and pages. It is a set-up of the nph-data-table, with the load error added under the header. |
+| [`nph-shell`](blocks/shell.md) | Gives every working screen of the product the same frame: a floating side menu, the Top bar in an area of layout/header-height, a content area that scrolls on its own and the Footer action bar at the bottom of the column, over the page background color/background-sunken. The menu has four modes (open, collapsed, mobile drawer, top only), the frame two states (ready, loading) and three screens (wide, medium, phone). The frame stays the same between screens; the content is a slot. |
 | [`nph-summary-row-with-action`](blocks/summary-row-with-action.md) | Shows one setting of a step with its label and its current value, and lets the person change that value in place: an action opens a small editor inside the row, which pushes down what comes after it. |
 | [`nph-top-bar`](blocks/top-bar.md) | Puts, in one strip at the top of the content of a signed-in screen, the breadcrumb of the page and the global controls: the entity selector, the notifications button, the apps button and the account trigger. On the phone screen it holds the menu button, the page title and the account trigger. The bar only lays out and triggers; each panel belongs to another block. |
 | [`nph-validation-checklist`](blocks/validation-checklist.md) | Shows the person, before an action such as approving a review or moving to the next step, whether each requirement is met, in one of two roles that never mix: a read-only list of results, or a group of boxes the person checks one by one. |
