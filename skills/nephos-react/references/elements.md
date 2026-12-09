@@ -89,6 +89,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-togglebutton` | `@iatec/nephos-react/nph-togglebutton` | `NphTogglebutton` | `onNphChange` |  |  |
 | `nph-toolbar` | `@iatec/nephos-react/nph-toolbar` | `NphToolbar` |  |  |  |
 | `nph-tooltip` | `@iatec/nephos-react/nph-tooltip` | `NphTooltip` |  |  |  |
+| `nph-top-bar` | `@iatec/nephos-react/nph-top-bar` | `NphTopBar` | `onNphTopBarMenu` |  |  |
 | `nph-tree` | `@iatec/nephos-react/nph-tree` | `NphTree` | `onNphTreeCheck`, `onNphTreeLoad`, `onNphTreeSelect`, `onNphTreeToggle` |  |  |
 | `nph-tree-select` | `@iatec/nephos-react/nph-tree-select` | `NphTreeSelect` | `onNphTreeLoad`, `onNphTreeToggle` | `value`, `values` |  |
 | `nph-tree-table` | `@iatec/nephos-react/nph-tree-table` | `NphTreeTable` | `onNphFilterClear`, `onNphPageChange`, `onNphRowAction`, `onNphRowLoad`, `onNphRowSwitch`, `onNphRowToggle`, `onNphSelectionChange`, `onNphSortChange` |  |  |

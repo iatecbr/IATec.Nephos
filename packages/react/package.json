@@ -81,6 +81,10 @@
       "types": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.d.ts",
       "import": "./dist/blocs/nph-summary-row-with-action/nph-summary-row-with-action.js"
     },
+    "./nph-top-bar": {
+      "types": "./dist/blocs/nph-top-bar/nph-top-bar.d.ts",
+      "import": "./dist/blocs/nph-top-bar/nph-top-bar.js"
+    },
     "./nph-validation-checklist": {
       "types": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.d.ts",
       "import": "./dist/blocs/nph-validation-checklist/nph-validation-checklist.js"

@@ -784,7 +784,13 @@
     "blocs-nph-document-viewer-validation--block-states": "Estados do bloco",
     "blocs-nph-document-viewer-validation--required-examples": "Exemplos obrigatórios",
     "blocs-nph-document-viewer-validation--limits": "Limites",
-    "blocs-nph-document-viewer-validation--interaction": "Interação"
+    "blocs-nph-document-viewer-validation--interaction": "Interação",
+    "blocs-nph-top-bar-validation": "Validação",
+    "blocs-nph-top-bar-validation--screens": "Telas",
+    "blocs-nph-top-bar-validation--side-menu": "Menu lateral",
+    "blocs-nph-top-bar-validation--breadcrumb": "Trilha de navegação",
+    "blocs-nph-top-bar-validation--account-menu": "Menu da conta",
+    "blocs-nph-top-bar-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9243,7 +9249,12 @@
       "blocs-nph-document-viewer-validation--block-states": "Os cinco estados do bloco: carregando com forma conhecida e desconhecida, erro, vazio e sem permissão, cada um com a sua barra.",
       "blocs-nph-document-viewer-validation--required-examples": "Os quatro exemplos obrigatórios: assinar, montar, abrir o documento, e sem acesso ou sem páginas.",
       "blocs-nph-document-viewer-validation--limits": "Uma página no modo leitura, um documento longo a 400%, um nome de arquivo longo, muitas páginas, uma janela baixa e a barra estreita com Mais.",
-      "blocs-nph-document-viewer-validation--interaction": "Uma parada de Tab na barra com as setas, a área das folhas como a parada seguinte, e um campo da paleta solto sobre uma folha no ponteiro, em porcentagem da página."
+      "blocs-nph-document-viewer-validation--interaction": "Uma parada de Tab na barra com as setas, a área das folhas como a parada seguinte, e um campo da paleta solto sobre uma folha no ponteiro, em porcentagem da página.",
+      "blocs-nph-top-bar-validation--screens": "As três telas do conjunto: a larga, a média e a de celular, cada uma em modo claro e escuro, com as partes na mesma ordem.",
+      "blocs-nph-top-bar-validation--side-menu": "O menu lateral aberto (faixa de 1072) e fechado (faixa de 1252): só o espaço flexível muda, e os controles mantêm tamanho e ordem.",
+      "blocs-nph-top-bar-validation--breadcrumb": "A trilha completa, a curta e a recolhida na tela larga; a trilha nunca quebra em linhas.",
+      "blocs-nph-top-bar-validation--account-menu": "O menu da conta aberto a partir do seu gatilho, alinhado ao fim, na mesma raiz do gatilho.",
+      "blocs-nph-top-bar-validation--required-examples": "Os cinco exemplos obrigatórios: trilha completa e seletor, nomes acessíveis, trilha recolhida, trilha curta e a tela de celular."
     }
   },
   "multiComboboxDocs": {
@@ -19464,5 +19475,40 @@
     "interactionCaption": "Aperte Tab para entrar na barra, Esquerda e Direita para mover entre os botões, e Tab de novo para chegar à área das folhas e às caixas. Arraste um campo da paleta até uma folha para soltá-lo onde o ponteiro for solto.",
     "dropLogEmpty": "Nenhum campo solto ainda.",
     "dropLog": "Solto {type} de {person} na página {page}, em {x}% e {y}% da página."
+  },
+  "topBarValidation": {
+    "home": "Início",
+    "signatures": "Assinaturas",
+    "folders": "Pastas",
+    "manage": "Gerenciar",
+    "track": "Acompanhar documento",
+    "send": "Enviar documento",
+    "entity": "União Central Brasileira",
+    "entityOther": "União Sul Brasileira",
+    "entityLabel": "Entidade",
+    "notificationsLabel": "Notificações",
+    "appsLabel": "Aplicativos",
+    "accountLabel": "Conta de Maria Silva",
+    "menuLabel": "Abrir menu",
+    "breadcrumbLabel": "Trilha de navegação",
+    "ellipsisLabel": "Mostrar níveis ocultos",
+    "menuProfile": "Meu perfil",
+    "menuSignOut": "Sair",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "phoneCaption": "o botão de menu, o título e o gatilho da conta; o seletor vai para a gaveta do Shell.",
+    "openMenuCaption": "Menu lateral aberto: faixa de 1072 px.",
+    "closedMenuCaption": "Menu lateral fechado: faixa de 1252 px.",
+    "fullCaption": "Trilha completa: três níveis.",
+    "shortCaption": "Trilha curta: dois níveis, o espaço flexível cresce.",
+    "collapsedCaption": "Trilha recolhida em um caminho longo: as reticências abrem os níveis ocultos.",
+    "menuCaption": "O menu da conta aberto a partir do avatar.",
+    "example1": "Exemplo 1: trilha completa e seletor de entidade.",
+    "example2": "Exemplo 2: Notificações e Aplicativos na dica de ferramenta, e um rótulo no seletor lido só pelo leitor de tela.",
+    "example3": "Exemplo 3: trilha recolhida em um caminho longo.",
+    "example4": "Exemplo 4: trilha curta.",
+    "example5": "Exemplo 5: tela de celular com Abrir menu, o título da página e o avatar.",
+    "wideCaption": "Tela larga: a trilha completa, o espaço flexível e os controles.",
+    "mediumCaption": "Tela média: os dois últimos níveis, o seletor ocupa o espaço que sobra."
   }
 }

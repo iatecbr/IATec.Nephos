@@ -50,7 +50,7 @@ Shows who the person is, by the photo or, without a photo, by the person icon, i
 - combines_with: nph-icon, nph-skeleton, nph-select, nph-avatar-stack
 - parents: list, header, card, table row, profile
 - children: nph-icon
-- complements_block: document-viewer
+- complements_block: document-viewer, top-bar
 
 ## Accessibility
 

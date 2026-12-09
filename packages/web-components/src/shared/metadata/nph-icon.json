@@ -130,7 +130,8 @@
       "document-upload",
       "page-thumbnails",
       "draggable-item-palette",
-      "document-viewer"
+      "document-viewer",
+      "top-bar"
     ],
     "appears_in": [
       "pending"

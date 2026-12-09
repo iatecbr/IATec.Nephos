@@ -94,6 +94,7 @@
     "./nph-togglebutton": "./nph-togglebutton/nph-togglebutton.directive.ts",
     "./nph-toolbar": "./nph-toolbar/nph-toolbar.directive.ts",
     "./nph-tooltip": "./nph-tooltip/nph-tooltip.directive.ts",
+    "./nph-top-bar": "./blocs/nph-top-bar/nph-top-bar.directive.ts",
     "./nph-tree": "./nph-tree/nph-tree.directive.ts",
     "./nph-tree-select": "./nph-tree-select/nph-tree-select.directive.ts",
     "./nph-tree-table": "./nph-tree-table/nph-tree-table.directive.ts",

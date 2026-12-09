@@ -12,5 +12,5 @@ Absolute imperative. They are not preferences.
 4. Components consume **only** `tokens_semantic`. **NEVER** consume `tokens_core` directly.
 5. Color is **NEVER** the only indicator. Every state carries an icon and text besides the color.
 6. Visible focus is mandatory on every focusable element and is **NEVER** removed. It is the `focus/ring` ring, through a `focus-ring/*` style, or, where the accepted Figma draws border and halo — as on the `nph-button` and on the `info` trigger of the `nph-label` —, the focus border of `border/width`, flush, with the halo of `focus/ring-width` outside (see `focus-ring/default`). There, the focus border meets **3:1** against the halo, its outside neighbor; the inside of the control does not count (see `focus/border`).
-7. Every surface that carries text meets **4,5:1**; every control boundary meets **3:1** (WCAG 2.1 AA).
+7. Every surface that carries text meets **4,5:1**; every control boundary meets **3:1** (WCAG 2.2 AA).
 8. **NEVER** create a new token, component, icon or pattern to work around a gap. See §8.

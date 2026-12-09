@@ -89,6 +89,7 @@ Every element and block of `@iatec/nephos-angular`. Import the directive from th
 | `nph-togglebutton` | `@iatec/nephos-angular/nph-togglebutton` | `NphTogglebuttonDirective` | `nphChange` |  | not a form control |
 | `nph-toolbar` | `@iatec/nephos-angular/nph-toolbar` | `NphToolbarDirective` |  |  |  |
 | `nph-tooltip` | `@iatec/nephos-angular/nph-tooltip` | `NphTooltipDirective` |  |  |  |
+| `nph-top-bar` | `@iatec/nephos-angular/nph-top-bar` | `NphTopBarDirective` | `nphTopBarMenu` |  |  |
 | `nph-tree` | `@iatec/nephos-angular/nph-tree` | `NphTreeDirective` | `nphTreeCheck`, `nphTreeLoad`, `nphTreeSelect`, `nphTreeToggle` |  |  |
 | `nph-tree-select` | `@iatec/nephos-angular/nph-tree-select` | `NphTreeSelectDirective` | `nphTreeLoad`, `nphTreeToggle` | `NphTreeSelectControlDirective` | value: value, values |
 | `nph-tree-table` | `@iatec/nephos-angular/nph-tree-table` | `NphTreeTableDirective` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowLoad`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |

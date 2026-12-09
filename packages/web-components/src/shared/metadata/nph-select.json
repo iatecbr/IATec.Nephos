@@ -254,7 +254,8 @@
       "nph-avatar"
     ],
     "complements_block": [
-      "document-upload"
+      "document-upload",
+      "top-bar"
     ],
     "appears_in": []
   },

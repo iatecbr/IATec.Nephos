@@ -1057,6 +1057,23 @@
         "path": "fichas/blocos/validation-checklist.md",
         "quote": "The person confirms each item of a review before deciding, such as the review of a template: the attestation."
       }
+    },
+    {
+      "id": "choice-63",
+      "request": "The strip at the top of the content of every signed-in screen, with the breadcrumb of the page, the entity selector, the notifications and apps buttons and the account avatar.",
+      "expected": {
+        "choose": [
+          "nph-top-bar"
+        ],
+        "reject": [
+          "nph-page-header"
+        ]
+      },
+      "answer": "Use the Top bar block, nph-top-bar.",
+      "source": {
+        "path": "fichas/blocos/top-bar.md",
+        "quote": "At the top of the content of every signed-in screen, above the page header, so the person knows where the page is."
+      }
     }
   ]
 }

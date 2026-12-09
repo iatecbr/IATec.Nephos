@@ -784,7 +784,13 @@
     "blocs-nph-document-viewer-validation--block-states": "Block states",
     "blocs-nph-document-viewer-validation--required-examples": "Required examples",
     "blocs-nph-document-viewer-validation--limits": "Limits",
-    "blocs-nph-document-viewer-validation--interaction": "Interaction"
+    "blocs-nph-document-viewer-validation--interaction": "Interaction",
+    "blocs-nph-top-bar-validation": "Validation",
+    "blocs-nph-top-bar-validation--screens": "Screens",
+    "blocs-nph-top-bar-validation--side-menu": "Side menu",
+    "blocs-nph-top-bar-validation--breadcrumb": "Breadcrumb",
+    "blocs-nph-top-bar-validation--account-menu": "Account menu",
+    "blocs-nph-top-bar-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9243,7 +9249,12 @@
       "blocs-nph-document-viewer-validation--block-states": "The five states of the block: loading with a known and an unknown shape, error, empty and no permission, each with its own bar.",
       "blocs-nph-document-viewer-validation--required-examples": "The four required examples: sign, set up, open the document, and no access or no pages.",
       "blocs-nph-document-viewer-validation--limits": "One page in reading mode, a long document at 400%, a long file name, many pages, a short window and the narrow bar with More.",
-      "blocs-nph-document-viewer-validation--interaction": "One Tab stop in the bar with the arrows, the sheet area as the next stop, and a field of the palette dropped on a sheet at the pointer, in percent of the page."
+      "blocs-nph-document-viewer-validation--interaction": "One Tab stop in the bar with the arrows, the sheet area as the next stop, and a field of the palette dropped on a sheet at the pointer, in percent of the page.",
+      "blocs-nph-top-bar-validation--screens": "The three screens of the set: the wide one, the medium one and the phone one, each in light and dark mode, with the parts in the same order.",
+      "blocs-nph-top-bar-validation--side-menu": "The side menu open (strip 1072) and closed (strip 1252): only the flexible space changes, and the controls keep their size and order.",
+      "blocs-nph-top-bar-validation--breadcrumb": "The full, the short and the collapsed breadcrumb on the wide screen; the breadcrumb never wraps.",
+      "blocs-nph-top-bar-validation--account-menu": "The account menu open from its trigger, aligned to the end, in the same root as the trigger.",
+      "blocs-nph-top-bar-validation--required-examples": "The five required examples: full breadcrumb and selector, accessible names, collapsed breadcrumb, short breadcrumb and the phone screen."
     }
   },
   "multiComboboxDocs": {
@@ -19464,5 +19475,40 @@
     "interactionCaption": "Press Tab to enter the bar, Left and Right to move between the buttons, and Tab again to reach the sheet area and the boxes. Drag a field of the palette to a sheet to drop it where the pointer is released.",
     "dropLogEmpty": "No field dropped yet.",
     "dropLog": "Dropped {type} of {person} on page {page}, at {x}% and {y}% of the page."
+  },
+  "topBarValidation": {
+    "home": "Home",
+    "signatures": "Signatures",
+    "folders": "Folders",
+    "manage": "Manage",
+    "track": "Track document",
+    "send": "Send document",
+    "entity": "Central Union",
+    "entityOther": "Southern Union",
+    "entityLabel": "Entity",
+    "notificationsLabel": "Notifications",
+    "appsLabel": "Apps",
+    "accountLabel": "Account of Maria Silva",
+    "menuLabel": "Open menu",
+    "breadcrumbLabel": "Breadcrumb",
+    "ellipsisLabel": "Show hidden levels",
+    "menuProfile": "My profile",
+    "menuSignOut": "Sign out",
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "phoneCaption": "the menu button, the title and the account trigger; the selector goes to the Shell drawer.",
+    "openMenuCaption": "Side menu open: strip of 1072 px.",
+    "closedMenuCaption": "Side menu closed: strip of 1252 px.",
+    "fullCaption": "Full breadcrumb: three levels.",
+    "shortCaption": "Short breadcrumb: two levels, the flexible space grows.",
+    "collapsedCaption": "Collapsed breadcrumb on a long path: the ellipsis opens the hidden levels.",
+    "menuCaption": "The account menu open from the avatar.",
+    "example1": "Example 1: full breadcrumb and entity selector.",
+    "example2": "Example 2: Notifications and Apps in the tooltip, and a label on the selector read only by the screen reader.",
+    "example3": "Example 3: collapsed breadcrumb on a long path.",
+    "example4": "Example 4: short breadcrumb.",
+    "example5": "Example 5: phone screen with Open menu, the page title and the avatar.",
+    "wideCaption": "Wide screen: the full breadcrumb, the flexible space and the controls.",
+    "mediumCaption": "Medium screen: the last two levels, the selector takes the space left."
   }
 }

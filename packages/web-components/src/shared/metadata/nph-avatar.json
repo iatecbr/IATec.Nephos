@@ -132,7 +132,8 @@
       "nph-icon"
     ],
     "complements_block": [
-      "document-viewer"
+      "document-viewer",
+      "top-bar"
     ],
     "appears_in": []
   },

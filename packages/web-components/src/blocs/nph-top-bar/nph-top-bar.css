@@ -1,0 +1,145 @@
+/**
+ * Internal style of `nph-top-bar`.
+ *
+ * Classes and selectors here are NOT public API (P02). The block exposes no `::part` and
+ * declares no custom property of its own: it has no token layer (DSA-194). It has no
+ * background and no outline: it sits on the background of the top area of the Shell.
+ *
+ * Its own CSS sets only `space/inline` between the parts, and, on the phone screen,
+ * `control/height-large`, `text/heading-xs` and `color/foreground`, plus the `focus/*` ring of
+ * the account trigger (DP-TB12). No literal design value goes in here: the written quantities
+ * are box relations (`0`, `1`, `auto`). The 768 px breakpoint of `design.md` belongs to the
+ * Shell, which sets the `phone` attribute; the block never reads the window.
+ */
+:host {
+  display: block;
+}
+:host([hidden]) {
+  display: none;
+}
+/* The bar is one line, centered on the cross axis; its height comes from its controls. */
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+  min-inline-size: 0;
+}
+[hidden] {
+  display: none;
+}
+/* The phone parts are not drawn on the wide and the medium screens. */
+.menu-area,
+.title {
+  display: none;
+}
+/*
+ * The breadcrumb keeps its width and never wraps. The free space is the flexible space: it
+ * grows between the breadcrumb and the entity selector, and it is the only part that grows.
+ */
+.breadcrumb {
+  flex: 1 0 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+}
+/*
+ * The entity selector keeps its own width, `layout/input-width`, and takes the space left on
+ * the medium screen, where the name is cut by the select.
+ */
+.entity {
+  flex: 0 1 var(--nph-layout-input-width);
+  min-inline-size: 0;
+}
+.entity ::slotted(*) {
+  inline-size: 100%;
+}
+.controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline);
+}
+.account {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+/*
+ * The account trigger is a native button around the avatar. The bar takes away the look of
+ * the button and draws the ring of `nph-button` on a box of `radius/control`, keyboard only:
+ * a border of `border/width` in `focus/border` and a halo of `focus/ring-width` in
+ * `focus/halo` (DP-TB12). It has no hover look and no open look of its own.
+ */
+.account ::slotted(button) {
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--nph-radius-control);
+}
+.account ::slotted(button:focus-visible) {
+  outline: none;
+}
+.account ::slotted(button:focus-visible)::before,
+.account ::slotted(button:focus-visible)::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.account ::slotted(button:focus-visible)::before {
+  inset: calc(-1 * var(--nph-border-width));
+  border: var(--nph-border-width) solid var(--nph-focus-border);
+  border-radius: var(--nph-focus-border-radius-control);
+}
+.account ::slotted(button:focus-visible)::after {
+  inset: calc(-1 * (var(--nph-border-width) + var(--nph-focus-ring-width)));
+  border: var(--nph-focus-ring-width) solid var(--nph-focus-halo);
+  border-radius: var(--nph-focus-radius-control-with-border);
+}
+/*
+ * Phone screen, `phone` set by the Shell below 768 px of window: the menu button, the title and the account trigger.
+ * The selector, the notifications and the apps are not drawn, so they leave the Tab order too.
+ */
+:host([phone]) .menu-area {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+:host([phone]) .title {
+  display: block;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-heading-xs-font-family);
+  font-size: var(--nph-text-heading-xs-font-size);
+  font-weight: var(--nph-text-heading-xs-font-weight);
+  line-height: var(--nph-text-heading-xs-line-height);
+  letter-spacing: var(--nph-text-heading-xs-letter-spacing);
+}
+:host([phone]) .title[hidden] {
+  display: none;
+}
+:host([phone]) .breadcrumb,
+:host([phone]) .entity,
+:host([phone]) .controls {
+  display: none;
+}
+/* The avatar has a touch area of 44 px on the phone. */
+:host([phone]) .account ::slotted(button) {
+  min-inline-size: var(--nph-control-height-large);
+  min-block-size: var(--nph-control-height-large);
+}
