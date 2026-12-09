@@ -22,6 +22,7 @@ export class NphCardDirective {
   readonly disabled: InputSignalWithTransform<NphCard['disabled'] | undefined, unknown> = input<NphCard['disabled'] | undefined, unknown>(undefined, { transform: booleanAttribute });
   readonly loading: InputSignalWithTransform<NphCard['loading'] | undefined, unknown> = input<NphCard['loading'] | undefined, unknown>(undefined, { transform: booleanAttribute });
   readonly wrapHeading: InputSignalWithTransform<NphCard['wrapHeading'] | undefined, unknown> = input<NphCard['wrapHeading'] | undefined, unknown>(undefined, { transform: booleanAttribute });
+  readonly descriptionLines: InputSignal<NphCard['descriptionLines'] | undefined> = input<NphCard['descriptionLines']>();
   readonly iconTone: InputSignal<NphCard['iconTone'] | undefined> = input<NphCard['iconTone']>();
   readonly heading: InputSignal<NphCard['heading'] | undefined> = input<NphCard['heading']>();
   readonly headingLevel: InputSignal<NphCard['headingLevel'] | undefined> = input<NphCard['headingLevel']>();
@@ -74,6 +75,12 @@ export class NphCardDirective {
       const value = this.wrapHeading();
       if (value !== undefined) {
         element.wrapHeading = value;
+      }
+    });
+    effect(() => {
+      const value = this.descriptionLines();
+      if (value !== undefined) {
+        element.descriptionLines = value;
       }
     });
     effect(() => {

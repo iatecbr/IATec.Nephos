@@ -170,6 +170,8 @@ export interface SampleOptions {
   disabled?: boolean;
   loading?: boolean;
   headingLevel?: NphCard['headingLevel'];
+  /** The line limit of the description (`description-lines`); 0 is no limit. */
+  descriptionLines?: number;
 }
 
 /** One card with the parts asked for. The defaults are those of the Figma default variant: start and description on. */
@@ -192,6 +194,7 @@ export function sample(d: CardText, options: SampleOptions = {}): TemplateResult
     disabled = false,
     loading = false,
     headingLevel = 3,
+    descriptionLines = 0,
   } = options;
   const clickable = type === 'clickable';
   const isSection = type === 'section';
@@ -211,6 +214,7 @@ export function sample(d: CardText, options: SampleOptions = {}): TemplateResult
       media=${mediaOption}
       heading=${isSection ? d.sectionHeading : clickable ? d.linkHeading : d.heading}
       heading-level=${String(headingLevel)}
+      description-lines=${descriptionLines > 0 ? String(descriptionLines) : nothing}
       description=${description ? (isSection ? d.sectionDescription : clickable ? d.linkDescription : d.description) : nothing}
       icon=${start === undefined && icon !== '' ? icon : nothing}
       href=${clickable ? '#' : nothing}

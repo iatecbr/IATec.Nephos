@@ -10,6 +10,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-accordion-item` | `@iatec/nephos-react/nph-accordion-item` | `NphAccordionItem` | `onNphToggle` |  |  |
 | `nph-action-result` | `@iatec/nephos-react/nph-action-result` | `NphActionResult` |  |  |  |
 | `nph-ai-panel` | `@iatec/nephos-react/nph-ai-panel` | `NphAiPanel` | `onNphClose`, `onNphCopy`, `onNphRegenerate`, `onNphRetry` |  |  |
+| `nph-app-grid` | `@iatec/nephos-react/nph-app-grid` | `NphAppGrid` | `onNphFilterClear` |  |  |
 | `nph-app-launcher` | `@iatec/nephos-react/nph-app-launcher` | `NphAppLauncher` |  |  |  |
 | `nph-avatar` | `@iatec/nephos-react/nph-avatar` | `NphAvatar` |  |  |  |
 | `nph-avatar-stack` | `@iatec/nephos-react/nph-avatar-stack` | `NphAvatarStack` |  |  |  |

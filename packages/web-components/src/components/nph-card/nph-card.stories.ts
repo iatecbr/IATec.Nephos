@@ -213,6 +213,7 @@ export const Parts: Story = {
           { label: 'default: start and description', content: sample(v, { footer: false }) },
           { label: 'maximum: every part on', content: sample(v, { status: true, content: true, section: true, action: true }) },
           { label: 'hide-divider: footer without the line', content: sample(v, { hideDivider: true }) },
+          { label: 'description-lines: 1 · the description cut with an ellipsis', content: sample(v, { footer: false, width: 'narrow', descriptionLines: 1 }) },
         ]),
       ),
     );

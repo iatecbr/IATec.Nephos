@@ -44,6 +44,7 @@ Groups on one surface the content and the actions of one subject, for the person
 | `loading` | boolean |  | false | false | true | Any type. The surface, its outline and its padding stay; the content becomes nph-skeleton pieces hidden from assistive technology, aria-busy is true and the hidden word of loading-label is written outside the hidden node. The title, the description, the start, the media, the status, the action, the content and the footer are not drawn; no heading is required. The start skeleton stays when the card has a start, and, on the base and section types, the divider (unless hide-divider is set) and one action skeleton stay when the card has a footer: the skeleton does not invent a part. The clickable type has no footer and is not a link while it loads. Reflects because the internal CSS selects the look by it. |
 | `heading` | string |  | true | empty | false | The title of the card, already localized, one line with an ellipsis when it does not fit; it truncates before the status, which never hides. With wrap-heading it wraps on as many lines as it needs and is never cut. It is the accessible name of the clickable card and of the section region. A card that is not loading and has no heading draws nothing and emits console.error in development; while it loads the heading is not required. In the clickable type write the destination, not a generic word. |
 | `wrap-heading` | boolean |  | false | false | true | The title wraps on as many lines as it needs and is never cut (WCAG 1.4.10 Reflow). Off by default: the title keeps one line with an ellipsis. The property is wrapHeading. Added by DSA-167 for the Action result block, whose result title is never cut. |
+| `description-lines` | number |  | false | 0 | false | The description is cut at this many lines with an ellipsis. A whole number from 1; 0 is no limit and the description wraps on as many lines as it needs. The property is descriptionLines. A negative or non-whole value draws nothing and emits console.error in development. Added by DSA-195 (GC-PD11) for the App grid block, which sets 2 on the phone screen only; it has no effect without a description. |
 | `heading-level` | enum | `2`, `3`, `4`, `5`, `6` | false | 3 | false | The level of the title, which is drawn as role heading with aria-level, so a collection of cards keeps the outline of the page. The property is headingLevel. A value outside the list, or a text that is not a number, draws nothing and emits console.error in development. |
 | `description` | string |  | false | empty | false | The short text below the title, already localized, in card/description-foreground. Empty draws none; the part is on when there is text. |
 | `icon` | string |  | false | empty | false | The start icon, a core name of nph-icon in the light weight, drawn in the tonal box and chosen by the kind of subject. Empty draws none. The start takes one piece at a time: with content in the leading slot the icon is ignored and warned once in development. A name outside the core draws nothing and emits console.error in development. |
@@ -88,7 +89,7 @@ Groups on one surface the content and the actions of one subject, for the person
 - combines_with: nph-button, nph-icon-button, an nph-button with no text, nph-badge, nph-image, nph-avatar, nph-separator, nph-skeleton, nph-icon, nph-dropdown-menu
 - parents: a page, a panel, a grid or a list: the container gives the width, an li of a ul, for a collection of cards
 - children: nph-icon, nph-separator and nph-skeleton, drawn by the card, nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included, free content in the default slot
-- complements_block: action-result, ai-panel, draggable-item-palette
+- complements_block: action-result, ai-panel, app-grid, draggable-item-palette
 - appears_in: a summary of a record with actions, in the base type, a navigable collection, in the clickable type with media at the top, a detail block in a panel, in the section type, outlined, a profile, with an avatar at the start, a file, with a thumbnail at the start and the menu action
 
 ## Accessibility
@@ -127,6 +128,7 @@ Groups on one surface the content and the actions of one subject, for the person
 | `disabled` | boolean | false |  |
 | `loading` | boolean | false |  |
 | `wrap-heading` | boolean | false | The title wraps on several lines and is never cut. Off by default. |
+| `description-lines` | number | 0 | The description is cut at this many lines with an ellipsis. `0`, the default, is no limit. |
 | `icon-tone` | NphCardIconTone | 'default' | The tone of the start icon: `default` or a status. |
 | `heading` | string | '' | The title, already localized. Required unless the card is loading. |
 | `heading-level` | NphCardHeadingLevel | 3 | The level of the title: 2 to 6, 3 by default. |
@@ -148,6 +150,7 @@ Groups on one surface the content and the actions of one subject, for the person
 | `disabled` | boolean | attribute `disabled` |  |
 | `loading` | boolean | attribute `loading` |  |
 | `wrapHeading` | boolean | attribute `wrap-heading` | The title wraps on several lines and is never cut. Off by default. |
+| `descriptionLines` | number | attribute `description-lines` | The description is cut at this many lines with an ellipsis. `0`, the default, is no limit. |
 | `iconTone` | NphCardIconTone | attribute `icon-tone` | The tone of the start icon: `default` or a status. |
 | `heading` | string | attribute `heading` | The title, already localized. Required unless the card is loading. |
 | `headingLevel` | NphCardHeadingLevel | attribute `heading-level` | The level of the title: 2 to 6, 3 by default. |

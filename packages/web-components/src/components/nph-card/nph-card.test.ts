@@ -138,6 +138,7 @@ describe('registration and API', () => {
         'disabled',
         'loading',
         'wrapHeading',
+        'descriptionLines',
         'iconTone',
         'heading',
         'headingLevel',
@@ -209,6 +210,8 @@ describe('invalid input draws nothing and says why, once per cause, in developme
     ['a density outside the list', { density: 'dense' as never }, 'density "dense"'],
     ['a heading level outside the list', { headingLevel: 1 as never }, 'heading-level "1"'],
     ['an icon that is not a core name', { icon: 'not-an-icon' }, 'icon "not-an-icon"'],
+    ['a description-lines that is negative', { descriptionLines: -1 }, 'description-lines "-1"'],
+    ['a description-lines that is not whole', { descriptionLines: 1.5 }, 'description-lines "1.5"'],
     ['an empty heading', { heading: '   ' }, '"heading" is required'],
     ['a clickable card with no href', { type: 'clickable' }, 'needs an `href`'],
     ['a clickable card with an unsafe href', { type: 'clickable', href: 'javascript:alert(1)' }, 'unsafe'],
@@ -1074,6 +1077,34 @@ describe('the wrapping title and the start tone (DSA-167)', () => {
   });
 });
 
+describe('the description line limit (DSA-195, GC-PD11)', () => {
+  const LONG_DESCRIPTION = 'The document was sent for signature to every person of the list and the order was created on the first day';
+  it('wraps the description with no limit by default', async () => {
+    const card = await mount({ props: { description: LONG_DESCRIPTION }, width: '12rem' });
+    const description = part(card, '.description');
+    expect(style(description).overflow).toBe('visible');
+    expect(description.hasAttribute('data-clamped')).toBe(false);
+    expect(rect(description).height).toBeGreaterThan(px(style(description).lineHeight) * 3.5);
+  });
+  it('treats 0 as no limit', async () => {
+    const card = await mount({ props: { description: LONG_DESCRIPTION, descriptionLines: 0 }, width: '12rem' });
+    expect(part(card, '.description').hasAttribute('data-clamped')).toBe(false);
+  });
+  it('cuts the description at the number of lines with an ellipsis, and the height is that many lines', async () => {
+    const card = await mount({ props: { description: LONG_DESCRIPTION, descriptionLines: 2 }, width: '12rem' });
+    const description = part(card, '.description');
+    expect(description.hasAttribute('data-clamped')).toBe(true);
+    expect(style(description).overflow).toBe('hidden');
+    expect(rect(description).height).toBeCloseTo(px(style(description).lineHeight) * 2, 0);
+    expect(description.scrollHeight).toBeGreaterThan(description.clientHeight);
+  });
+  it('reads the attribute and leaves a short description whole', async () => {
+    const card = await mount({ attrs: { 'description-lines': '2' }, props: { description: 'Short' }, width: '12rem' });
+    const description = part(card, '.description');
+    expect(card.descriptionLines).toBe(2);
+    expect(rect(description).height).toBeCloseTo(px(style(description).lineHeight), 0);
+  });
+});
 describe('the token contract', () => {
   const CARD_TOKENS = [
     'background',

@@ -17,7 +17,7 @@ export const NphCard = defineNphElement<NphCardElement, NphCardEvents>()({
   name: 'NphCard',
   tag: 'nph-card',
   elementClass: NphCardElement,
-  inputs: ['type', 'surface', 'media', 'density', 'disabled', 'loading', 'wrapHeading', 'iconTone', 'heading', 'headingLevel', 'description', 'icon', 'href', 'loadingLabel', 'hideDivider', 'items'],
+  inputs: ['type', 'surface', 'media', 'density', 'disabled', 'loading', 'wrapHeading', 'descriptionLines', 'iconTone', 'heading', 'headingLevel', 'description', 'icon', 'href', 'loadingLabel', 'hideDivider', 'items'],
   booleans: ['disabled', 'loading', 'wrapHeading', 'hideDivider'],
   events: [],
   native: ['change', 'input'],

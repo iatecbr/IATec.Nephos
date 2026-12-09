@@ -6,6 +6,7 @@ import { NphAccordion } from '../elements/nph-accordion/nph-accordion.js';
 import { NphAccordionItem } from '../elements/nph-accordion-item/nph-accordion-item.js';
 import { NphActionResult } from '../blocs/nph-action-result/nph-action-result.js';
 import { NphAiPanel } from '../blocs/nph-ai-panel/nph-ai-panel.js';
+import { NphAppGrid } from '../blocs/nph-app-grid/nph-app-grid.js';
 import { NphAppLauncher } from '../blocs/nph-app-launcher/nph-app-launcher.js';
 import { NphAvatar } from '../elements/nph-avatar/nph-avatar.js';
 import { NphAvatarStack } from '../elements/nph-avatar-stack/nph-avatar-stack.js';
@@ -141,6 +142,14 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     models: [],
   },
   {
+    tag: 'nph-app-grid',
+    Component: NphAppGrid,
+    inputs: ['state' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'areas' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'apps' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'headingLevel' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'listLabel' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'searchFor' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'loadingLabel' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'emptyHeading' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'emptyDescription' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'noResultsHeading' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'noResultsDescription' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'clearLabel' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'errorText' as const satisfies keyof PropsOf<typeof NphAppGrid>, 'retryLabel' as const satisfies keyof PropsOf<typeof NphAppGrid>],
+    events: [{ prop: 'onNphFilterClear' as const satisfies keyof PropsOf<typeof NphAppGrid>, name: 'nph-filter-clear' }],
+    native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphAppGrid>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphAppGrid>, name: 'input' }],
+    models: [],
+  },
+  {
     tag: 'nph-app-launcher',
     Component: NphAppLauncher,
     inputs: ['for' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'open' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'heading' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'areas' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'state' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'footerLabel' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'footerHref' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'emptyHeading' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'emptyDescription' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'errorText' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'retryLabel' as const satisfies keyof PropsOf<typeof NphAppLauncher>, 'loadingLabel' as const satisfies keyof PropsOf<typeof NphAppLauncher>],
@@ -199,7 +208,7 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
   {
     tag: 'nph-card',
     Component: NphCard,
-    inputs: ['type' as const satisfies keyof PropsOf<typeof NphCard>, 'surface' as const satisfies keyof PropsOf<typeof NphCard>, 'media' as const satisfies keyof PropsOf<typeof NphCard>, 'density' as const satisfies keyof PropsOf<typeof NphCard>, 'disabled' as const satisfies keyof PropsOf<typeof NphCard>, 'loading' as const satisfies keyof PropsOf<typeof NphCard>, 'wrapHeading' as const satisfies keyof PropsOf<typeof NphCard>, 'iconTone' as const satisfies keyof PropsOf<typeof NphCard>, 'heading' as const satisfies keyof PropsOf<typeof NphCard>, 'headingLevel' as const satisfies keyof PropsOf<typeof NphCard>, 'description' as const satisfies keyof PropsOf<typeof NphCard>, 'icon' as const satisfies keyof PropsOf<typeof NphCard>, 'href' as const satisfies keyof PropsOf<typeof NphCard>, 'loadingLabel' as const satisfies keyof PropsOf<typeof NphCard>, 'hideDivider' as const satisfies keyof PropsOf<typeof NphCard>, 'items' as const satisfies keyof PropsOf<typeof NphCard>],
+    inputs: ['type' as const satisfies keyof PropsOf<typeof NphCard>, 'surface' as const satisfies keyof PropsOf<typeof NphCard>, 'media' as const satisfies keyof PropsOf<typeof NphCard>, 'density' as const satisfies keyof PropsOf<typeof NphCard>, 'disabled' as const satisfies keyof PropsOf<typeof NphCard>, 'loading' as const satisfies keyof PropsOf<typeof NphCard>, 'wrapHeading' as const satisfies keyof PropsOf<typeof NphCard>, 'descriptionLines' as const satisfies keyof PropsOf<typeof NphCard>, 'iconTone' as const satisfies keyof PropsOf<typeof NphCard>, 'heading' as const satisfies keyof PropsOf<typeof NphCard>, 'headingLevel' as const satisfies keyof PropsOf<typeof NphCard>, 'description' as const satisfies keyof PropsOf<typeof NphCard>, 'icon' as const satisfies keyof PropsOf<typeof NphCard>, 'href' as const satisfies keyof PropsOf<typeof NphCard>, 'loadingLabel' as const satisfies keyof PropsOf<typeof NphCard>, 'hideDivider' as const satisfies keyof PropsOf<typeof NphCard>, 'items' as const satisfies keyof PropsOf<typeof NphCard>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof PropsOf<typeof NphCard>, name: 'change' }, { prop: 'onInput' as const satisfies keyof PropsOf<typeof NphCard>, name: 'input' }],
     models: [],
