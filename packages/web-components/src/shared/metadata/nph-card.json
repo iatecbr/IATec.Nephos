@@ -98,6 +98,13 @@
       "reflects": true,
       "constraint": "The title wraps on as many lines as it needs and is never cut (WCAG 1.4.10 Reflow). Off by default: the title keeps one line with an ellipsis. The property is wrapHeading. Added by DSA-167 for the Action result block, whose result title is never cut."
     },
+    "description-lines": {
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "reflects": false,
+      "constraint": "The description is cut at this many lines with an ellipsis. A whole number from 1; 0 is no limit and the description wraps on as many lines as it needs. The property is descriptionLines. A negative or non-whole value draws nothing and emits console.error in development. Added by DSA-195 (GC-PD11) for the App grid block, which sets 2 on the phone screen only; it has no effect without a description."
+    },
     "heading-level": {
       "type": "enum",
       "values": [
@@ -376,6 +383,7 @@
     "complements_block": [
       "action-result",
       "ai-panel",
+      "app-grid",
       "draggable-item-palette"
     ],
     "appears_in": [

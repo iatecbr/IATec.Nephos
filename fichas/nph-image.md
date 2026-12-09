@@ -151,7 +151,7 @@ relations:
   combines_with: [nph-spinner, nph-icon, nph-avatar, nph-button, nph-table]
   parents: ["table", "list", "card", "gallery", "cover", "upload"]
   children: [nph-spinner, nph-icon]
-  complements_block: [page-thumbnails]
+  complements_block: [page-thumbnails, app-grid]
   appears_in: []
 anti_patterns:
   - "Using the image for a person."
@@ -283,7 +283,7 @@ text, the space is `image/gap`, given by the container.
 
 **What is the child:** `nph-spinner` and `nph-icon`. The piece has no slot.
 
-**Which block this piece complements:** `page-thumbnails`, for the photo of each page, size `lg`, not interactive.
+**Which block this piece complements:** `page-thumbnails`, for the photo of each page, size `lg`, not interactive, and `app-grid`, for the logo of each app in the start of the card, size `md` (`sm` in the compact card), square and decorative, with an empty alternative text.
 
 **Appears in layouts:** none yet.
 

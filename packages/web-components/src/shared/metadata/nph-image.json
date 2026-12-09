@@ -217,7 +217,8 @@
       "nph-icon"
     ],
     "complements_block": [
-      "page-thumbnails"
+      "page-thumbnails",
+      "app-grid"
     ],
     "appears_in": []
   },

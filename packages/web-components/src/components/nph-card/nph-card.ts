@@ -15,6 +15,8 @@
  *   slot instead: one piece at a time;
  * - `wrap-heading` (DSA-167, Pend. 26): the title wraps on as many lines as it needs and is never cut. Off by default: the
  *   title keeps one line with an ellipsis. Reflects, because the internal CSS selects the title by it;
+ * - `description-lines` (DSA-195, GC-PD11): the description is cut at this many lines with an ellipsis. A whole number from 1;
+ *   `0`, the default, is no limit and the description wraps on as many lines as it needs. The App grid block sets it on the phone screen only;
  * - `icon-tone` (DSA-167): `default` (default), `success`, `warning` or `error`. With a status the start icon is solid, in
  *   `status/<tone>` on the box `status/<tone>-surface`, with no border (DSA-44 D3). It changes only the `icon` of the
  *   tonal box, never the piece of the `leading` slot. Reflects;
@@ -51,6 +53,7 @@
  * Ignored with a development `console.warn`: what the type does not have.
  */
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
+import { styleMap } from 'lit/directives/style-map.js';
 import type { PropertyValues, TemplateResult } from 'lit';
 
 import '../nph-icon/nph-icon';
@@ -168,6 +171,7 @@ export class NphCard extends LitElement {
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
     wrapHeading: { type: Boolean, attribute: 'wrap-heading', reflect: true },
+    descriptionLines: { type: Number, attribute: 'description-lines' },
     iconTone: { type: String, attribute: 'icon-tone', reflect: true },
     heading: { type: String },
     headingLevel: { type: Number, attribute: 'heading-level' },
@@ -189,6 +193,8 @@ export class NphCard extends LitElement {
   declare loading: boolean;
   /** The title wraps on several lines and is never cut. Off by default. */
   declare wrapHeading: boolean;
+  /** The description is cut at this many lines with an ellipsis. `0`, the default, is no limit. */
+  declare descriptionLines: number;
   /** The tone of the start icon: `default` or a status. */
   declare iconTone: NphCardIconTone;
   /** The title, already localized. Required unless the card is loading. */
@@ -221,6 +227,7 @@ export class NphCard extends LitElement {
     this.disabled = false;
     this.loading = false;
     this.wrapHeading = false;
+    this.descriptionLines = 0;
     this.iconTone = 'default';
     this.heading = '';
     this.headingLevel = 3;
@@ -312,6 +319,7 @@ export class NphCard extends LitElement {
     const density = this.density ?? '';
     const level: unknown = this.headingLevel;
     const tone = this.iconTone ?? '';
+    const lines: unknown = this.descriptionLines;
     const icon = text(this.icon);
     const href = text(this.href);
     let valid = true;
@@ -338,6 +346,10 @@ export class NphCard extends LitElement {
     }
     if (!oneOf(NPH_CARD_ICON_TONES, tone)) {
       this.report('error', `icon-tone "${tone}" does not exist. Use ${NPH_CARD_ICON_TONES.join(', ')}.`);
+      valid = false;
+    }
+    if (typeof lines !== 'number' || !Number.isInteger(lines) || lines < 0) {
+      this.report('error', `description-lines "${String(lines)}" is not a whole number from 0. Use 0 for no limit, or 1 or more lines.`);
       valid = false;
     }
     if (icon !== '' && !isCoreName(icon)) {
@@ -531,7 +543,12 @@ export class NphCard extends LitElement {
                 ${this.renderTitle()}
                 <div class="status" data-slot="status" ?hidden=${!this.present.status}><slot name="status"></slot></div>
               </div>
-              ${description === '' ? nothing : html`<p class="description" data-slot="description">${description}</p>`}
+              ${description === '' ? nothing : html`<p
+                    class="description"
+                    data-slot="description"
+                    ?data-clamped=${this.descriptionLines > 0}
+                    style=${styleMap(this.descriptionLines > 0 ? { '-webkit-line-clamp': String(this.descriptionLines) } : {})}
+                  >${description}</p>`}
             </div>
             ${clickable
               ? html`<span class="indicator" aria-hidden="true"><nph-icon name="chevron-right" size="sm"></nph-icon></span>`

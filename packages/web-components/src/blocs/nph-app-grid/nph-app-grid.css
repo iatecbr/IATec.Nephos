@@ -1,0 +1,117 @@
+/**
+ * Internal style of `nph-app-grid`.
+ *
+ * Classes and selectors here are NOT public API (P02). The contract is the token custom
+ * properties this file consumes. The block exposes no `::part` and declares no custom property of
+ * its own: it has no token layer (DSA-195). The cards bring their own `card/*` tokens by
+ * instance, and the states come from the Empty and loading states block.
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1`,
+ * `minmax(0, 1fr)`, `100%`), the number of columns of each screen, and the three breakpoints of
+ * `design.md` (`md` 768, `lg` 1024 and `xl` 1280 px), which a container query cannot take from a
+ * custom property, so they are written as `48rem`, `64rem` and `80rem` as the other blocks do (P87).
+ */
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+/*
+ * The block measures its own width, not the window's: the columns and the phone screen follow the
+ * width of the host. The room of the focus ring of a card is taken back with a negative margin, so
+ * the ring is not cut by an ancestor that clips and the cards stay where the page puts them.
+ */
+:host([data-nph-rendered]:not([hidden])) {
+  --_ring-room: calc(var(--nph-card-border-width) + var(--nph-border-width) + var(--nph-focus-ring-width));
+  display: block;
+  container-type: inline-size;
+}
+/* Between the areas of the grouped content; the flat grid has one list only. */
+.areas {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-section);
+  margin: calc(-1 * var(--_ring-room));
+  padding: var(--_ring-room);
+}
+/* The outlined container of an area, with no background: a common region (wide and medium screens). */
+.area {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-snug);
+  padding: var(--nph-space-container-padding);
+  border: var(--nph-border-width) solid var(--nph-color-border-subtle);
+  border-radius: var(--nph-radius-surface);
+}
+.area-header {
+  display: flex;
+  align-items: center;
+  gap: var(--nph-space-inline-tight);
+}
+.area-icon {
+  flex: none;
+  color: var(--nph-color-muted-foreground);
+}
+.area-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nph-space-stack-tight);
+  min-inline-size: 0;
+}
+.area-title {
+  margin: 0;
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-heading-sm-font-family);
+  font-size: var(--nph-text-heading-sm-font-size);
+  font-weight: var(--nph-text-heading-sm-font-weight);
+  line-height: var(--nph-text-heading-sm-line-height);
+  letter-spacing: var(--nph-text-heading-sm-letter-spacing);
+}
+.area-meta {
+  margin: 0;
+  color: var(--nph-color-muted-foreground);
+  font-family: var(--nph-text-body-md-font-family);
+  font-size: var(--nph-text-body-md-font-size);
+  font-weight: var(--nph-text-body-md-font-weight);
+  line-height: var(--nph-text-body-md-line-height);
+  letter-spacing: var(--nph-text-body-md-letter-spacing);
+}
+/* The grid: the cards of a row are the same height, the columns come from the width of the block. */
+.cards {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--nph-space-stack);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards > li {
+  display: grid;
+  min-inline-size: 0;
+}
+@container (width >= 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (width >= 64rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (width >= 80rem) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* The phone screen: the area has no outline and no padding (GC-PD8). */
+@container (width < 48rem) {
+  .area {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

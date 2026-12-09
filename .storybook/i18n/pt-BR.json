@@ -797,7 +797,13 @@
     "blocs-nph-folder-picker-validation--limits": "Limites",
     "blocs-nph-folder-picker-validation--required-examples": "Exemplos obrigatórios",
     "blocs-nph-folder-picker-fixtures": "Fixtures",
-    "blocs-nph-folder-picker-fixtures--example": "Example"
+    "blocs-nph-folder-picker-fixtures--example": "Example",
+    "blocs-nph-app-grid-validation": "Validação",
+    "blocs-nph-app-grid-validation--grouped": "Agrupada",
+    "blocs-nph-app-grid-validation--flat": "Plana",
+    "blocs-nph-app-grid-validation--states": "Estados",
+    "blocs-nph-app-grid-validation--limits": "Limites",
+    "blocs-nph-app-grid-validation--required-examples": "Exemplos obrigatórios"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9265,7 +9271,12 @@
       "blocs-nph-folder-picker-validation--screens": "O envio e o mover nas três telas do conjunto, cada um em modo claro e escuro.",
       "blocs-nph-folder-picker-validation--cases": "Os casos do conjunto: busca com e sem resultado, primeira carga, vazio, erro de galho, erro da primeira carga, acesso muda, uma entidade só e criando pasta.",
       "blocs-nph-folder-picker-validation--limits": "Rótulo longo, profundidade sem limite e muitos itens, com a árvore rolando dentro do corpo.",
-      "blocs-nph-folder-picker-validation--required-examples": "Os três exemplos obrigatórios: envio na tela larga, mover com a linha de criação e a tela de celular."
+      "blocs-nph-folder-picker-validation--required-examples": "Os três exemplos obrigatórios: envio na tela larga, mover com a linha de criação e a tela de celular.",
+      "blocs-nph-app-grid-validation--grouped": "O conteúdo agrupado nas telas larga, média e de celular, cada uma em modo claro e escuro: as colunas seguem a largura do bloco, e a tela de celular tem cards compactos.",
+      "blocs-nph-app-grid-validation--flat": "O conteúdo plano nas três telas: uma grade sem área, cards elevados e as mesmas colunas por largura.",
+      "blocs-nph-app-grid-validation--states": "Os quatro estados do bloco Empty and loading states no lugar da grade: carregando, vazio, sem resultado e erro, com o erro também na tela de celular.",
+      "blocs-nph-app-grid-validation--limits": "O mínimo do celular, quatro colunas a partir de 1280 px, texto longo, muitas aplicações e o ícone no início de todos os cards.",
+      "blocs-nph-app-grid-validation--required-examples": "Os quatro exemplos obrigatórios: agrupada em tela larga, plana com três cards, agrupada em tela de celular e os quatro estados."
     }
   },
   "multiComboboxDocs": {
@@ -19590,5 +19601,121 @@
     "example1": "Exemplo 1, recomendado: envio na tela larga.",
     "example2": "Exemplo 2, alternativa: mover com a linha de criação aberta por Nova pasta aqui.",
     "example3": "Exemplo 3, alternativa: celular, campos e botões grandes, botões em largura total."
+  },
+  "appGridValidation": {
+    "areas": [
+      {
+        "label": "Administrativa",
+        "description": "Documentos e processos internos"
+      },
+      {
+        "label": "Comercial",
+        "description": "Vendas e clientes"
+      },
+      {
+        "label": "Financeiro",
+        "description": "Cobrança e pagamentos"
+      },
+      {
+        "label": "Gerencial",
+        "description": "Indicadores e relatórios"
+      },
+      {
+        "label": "Igrejas",
+        "description": "Cadastro das congregações"
+      },
+      {
+        "label": "Recursos Humanos",
+        "description": "Pessoas e folha"
+      }
+    ],
+    "apps": [
+      {
+        "label": "Documentos",
+        "description": "Guarde e encontre seus documentos."
+      },
+      {
+        "label": "Assinaturas",
+        "description": "Envie documentos para assinatura."
+      },
+      {
+        "label": "Financeiro",
+        "description": "Acompanhe cobranças e pagamentos."
+      },
+      {
+        "label": "Propostas",
+        "description": "Crie e acompanhe propostas."
+      },
+      {
+        "label": "Clientes",
+        "description": "Cadastro e histórico dos clientes."
+      },
+      {
+        "label": "Relatórios",
+        "description": "Indicadores de toda a operação."
+      },
+      {
+        "label": "Painéis",
+        "description": "Os números do mês em um só lugar."
+      },
+      {
+        "label": "Congregações",
+        "description": "Cadastro das congregações."
+      },
+      {
+        "label": "Eventos",
+        "description": "Planeje e registre eventos."
+      },
+      {
+        "label": "Folha",
+        "description": "Holerites e datas de pagamento."
+      },
+      {
+        "label": "Férias",
+        "description": "Solicite e aprove férias."
+      },
+      {
+        "label": "Recrutamento",
+        "description": "Vagas abertas e candidatos."
+      }
+    ],
+    "countOne": "{n} aplicação",
+    "countMany": "{n} aplicações",
+    "newBadge": "Novo",
+    "detail": "12 documentos aguardam sua assinatura.",
+    "meta": "Último acesso hoje, 09:42",
+    "listLabel": "Favoritos",
+    "loadingLabel": "Carregando aplicações",
+    "emptyHeading": "Nenhuma aplicação por aqui",
+    "emptyDescription": "Quando liberarem uma aplicação para você, ela aparece aqui.",
+    "noResultsHeading": "Nenhum resultado",
+    "noResultsDescription": "Tente outros termos ou limpe os filtros.",
+    "clearLabel": "Limpar filtros",
+    "errorText": "Não foi possível carregar as aplicações. Tente de novo.",
+    "retryLabel": "Tentar de novo",
+    "longTitle": "Gestão de documentos, contratos e assinaturas de todo o grupo",
+    "longDescription": "Uma frase longa que descreve a aplicação com mais palavras do que um card deveria levar, para mostrar onde a descrição é cortada na tela de celular.",
+    "lightCaption": "Modo claro",
+    "darkCaption": "Modo escuro",
+    "groupedWideCaption": "Agrupada, tela larga: seis áreas em contêineres com contorno, três colunas de cards.",
+    "groupedMediumCaption": "Agrupada, tela média: as mesmas áreas em duas colunas.",
+    "groupedPhoneCaption": "Agrupada, tela de celular: área sem contorno e sem preenchimento, uma coluna de cards compactos, a descrição cortada em 2 linhas e sem o corpo do card.",
+    "flatWideCaption": "Plana, tela larga: uma grade sem área e com cards elevados.",
+    "flatMediumCaption": "Plana, tela média: duas colunas.",
+    "flatPhoneCaption": "Plana, tela de celular: uma coluna de cards compactos.",
+    "loadingCaption": "Carregando, forma conhecida, no lugar da grade.",
+    "emptyCaption": "Vazio: a pessoa ainda não tem aplicação.",
+    "noResultsCaption": "Sem resultado: Limpar filtros leva o foco à busca da página.",
+    "errorCaption": "Erro: Tentar de novo leva o foco ao bloco.",
+    "errorPhoneCaption": "Erro na tela de celular: a notificação empilha abaixo de 768 px.",
+    "limitMinimumCaption": "Mínimo: a tela de celular com um card.",
+    "limitMaximumCaption": "Máximo: quatro colunas a partir de 1280 px de largura do bloco.",
+    "limitLongCaption": "Texto longo: o título é cortado com reticências e a descrição em 2 linhas.",
+    "limitManyCaption": "Muitas aplicações: a grade quebra linha e a página rola.",
+    "limitIconCaption": "O ícone no início de todos os cards, sem logo, um só tipo para a grade inteira.",
+    "example1": "Exemplo 1: agrupada, tela larga, seis áreas.",
+    "example2": "Exemplo 2: plana, três cards, como os favoritos.",
+    "example3": "Exemplo 3: agrupada, tela de celular.",
+    "example4": "Exemplo 4: os quatro estados: carregando, vazio, sem resultado e erro."
   }
 }

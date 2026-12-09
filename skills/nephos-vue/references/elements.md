@@ -10,6 +10,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-accordion-item` | `@iatec/nephos-vue/nph-accordion-item` | `NphAccordionItem` | `@nph-toggle` |  |  |
 | `nph-action-result` | `@iatec/nephos-vue/nph-action-result` | `NphActionResult` |  |  |  |
 | `nph-ai-panel` | `@iatec/nephos-vue/nph-ai-panel` | `NphAiPanel` | `@nph-close`, `@nph-copy`, `@nph-regenerate`, `@nph-retry` |  |  |
+| `nph-app-grid` | `@iatec/nephos-vue/nph-app-grid` | `NphAppGrid` | `@nph-filter-clear` |  |  |
 | `nph-app-launcher` | `@iatec/nephos-vue/nph-app-launcher` | `NphAppLauncher` |  |  |  |
 | `nph-avatar` | `@iatec/nephos-vue/nph-avatar` | `NphAvatar` |  |  |  |
 | `nph-avatar-stack` | `@iatec/nephos-vue/nph-avatar-stack` | `NphAvatarStack` |  |  |  |

@@ -125,6 +125,17 @@ api:
       The title wraps on as many lines as it needs and is never cut (WCAG 1.4.10 Reflow). Off by
       default: the title keeps one line with an ellipsis. The property is wrapHeading. Added by
       DSA-167 for the Action result block, whose result title is never cut.
+  description-lines:
+    type: number
+    required: false
+    default: 0
+    reflects: false
+    constraint: >-
+      The description is cut at this many lines with an ellipsis. A whole number from 1; 0 is no
+      limit and the description wraps on as many lines as it needs. The property is
+      descriptionLines. A negative or non-whole value draws nothing and emits console.error in
+      development. Added by DSA-195 (GC-PD11) for the App grid block, which sets 2 on the phone
+      screen only; it has no effect without a description.
   heading-level:
     type: enum
     values: [2, 3, 4, 5, 6]
@@ -400,7 +411,7 @@ relations:
     - "nph-icon, nph-separator and nph-skeleton, drawn by the card"
     - "nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included"
     - "free content in the default slot"
-  complements_block: [action-result, ai-panel, draggable-item-palette]
+  complements_block: [action-result, ai-panel, app-grid, draggable-item-palette]
   appears_in:
     - "a summary of a record with actions, in the base type"
     - "a navigable collection, in the clickable type with media at the top"
@@ -472,7 +483,8 @@ card pattern in the APG.
 - Maximum: every zone on.
 - Long text: the title truncates with an ellipsis before the status, which never hides, unless
   `wrap-heading` is on and it wraps with no cut; the
-  description, the content and the key-value list wrap.
+  description wraps, or is cut at the lines of `description-lines` with an ellipsis; the content
+  and the key-value list wrap.
 - Empty: with the title, which is the only required zone.
 - Many items: the card has no list of its own; a long list goes in the free content, with the list
   piece, and the page scrolls.
@@ -595,7 +607,7 @@ collection the parent is a `ul` with one `li` per card, the consumer's.
 `nph-avatar`, `nph-badge` and `nph-button`, the icon-only one included, slotted by the consumer; and free
 content in the default slot, never a card.
 
-**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps, and `ai-panel`, which uses the elevated section card with the badge in the status slot, the notice as the description, the detection line in the default slot, the pairs in `items` and its actions in the footer, and `draggable-item-palette`, which uses the base outlined compact card as its surface, with the notice and the groups in the default slot, the title as the heading that wraps and the marker in the leading slot.
+**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps, and `ai-panel`, which uses the elevated section card with the badge in the status slot, the notice as the description, the detection line in the default slot, the pairs in `items` and its actions in the footer, and `draggable-item-palette`, which uses the base outlined compact card as its surface, with the notice and the groups in the default slot, the title as the heading that wraps and the marker in the leading slot. It is also used by `app-grid`, for each app: a clickable outlined or elevated card with the start logo or icon, the badge in the status slot, the optional body and footer, and `description-lines` set to 2 on the phone screen.
 
 **Appears in the layouts:** a summary of a record with actions, a navigable collection, a detail
 block in a panel, a profile and a file. None in a layout yet.
