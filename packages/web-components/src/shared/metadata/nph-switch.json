@@ -222,7 +222,9 @@
       "nph-field"
     ],
     "children": [],
-    "complements_block": [],
+    "complements_block": [
+      "participant-list"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

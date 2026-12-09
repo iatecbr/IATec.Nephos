@@ -132,7 +132,8 @@
       "draggable-item-palette",
       "document-viewer",
       "top-bar",
-      "app-grid"
+      "app-grid",
+      "participant-list"
     ],
     "appears_in": [
       "pending"

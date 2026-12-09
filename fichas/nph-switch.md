@@ -186,7 +186,7 @@ relations:
   combines_with: [nph-field]
   parents: ["settings list", "table cell", "nph-field"]
   children: []
-  complements_block: []
+  complements_block: [participant-list]
   appears_in: []
 anti_patterns:
   - "Using the piece in a form whose choice only counts on submission."
@@ -323,7 +323,7 @@ counts on submission, it is `nph-checkbox`.
 
 **What is the child:** none. The piece has no slot.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `participant-list`, for `Seguir ordem`, at the end of the title line.
 
 **Appears in layouts:** none yet.
 

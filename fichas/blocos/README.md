@@ -3,12 +3,12 @@
 This directory holds the **block** specs: `fichas/blocos/<name>.md`, one file per
 block, as [`design.md`](../../design.md) declares in §9.
 
-> **Nineteen blocks documented.** `page-header` is the first (DSA-133), `empty-and-loading-states`
+> **Twenty-one blocks documented.** `page-header` is the first (DSA-133), `empty-and-loading-states`
 > the second (DSA-161), `filter-bar` the third (DSA-162), `app-launcher` the fourth (DSA-163),
 > `paginated-table` the fifth (DSA-164), `footer-action-bar` the sixth (DSA-165),
 > `action-result` the seventh (DSA-167), `collapsible-option-group` the eighth (DSA-169),
 > `form-section` the ninth (DSA-175), `summary-row-with-action` the tenth (DSA-177),
-> `document-upload` the eleventh (DSA-178), `validation-checklist` the twelfth (DSA-176), `edit-panel` the thirteenth (DSA-170), `ai-panel` the fourteenth (DSA-171), `page-thumbnails` the fifteenth (DSA-172), `draggable-item-palette` the sixteenth (DSA-173) `document-viewer` the seventeenth (DSA-174), `top-bar` the eighteenth (DSA-194), `app-grid` the nineteenth (DSA-195) and `folder-picker` the twentieth (DSA-196).
+> `document-upload` the eleventh (DSA-178), `validation-checklist` the twelfth (DSA-176), `edit-panel` the thirteenth (DSA-170), `ai-panel` the fourteenth (DSA-171), `page-thumbnails` the fifteenth (DSA-172), `draggable-item-palette` the sixteenth (DSA-173) `document-viewer` the seventeenth (DSA-174), `top-bar` the eighteenth (DSA-194), `app-grid` the nineteenth (DSA-195) `folder-picker` the twentieth (DSA-196) and `participant-list` the twenty-first (DSA-199).
 > The code of a block lives in `packages/web-components/src/blocs/<tag>/`, apart from the components.
 > The convention below stays as written,
 > and a new block is written here only after the origin restriction of section 4 is met.
