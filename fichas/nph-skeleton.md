@@ -71,7 +71,7 @@ relations:
   combines_with: [nph-avatar, nph-spinner]
   parents: [list, card, paragraph]
   children: []
-  complements_block: [empty-and-loading-states, app-launcher, collapsible-option-group, summary-row-with-action, ai-panel, document-viewer]
+  complements_block: [empty-and-loading-states, app-launcher, collapsible-option-group, summary-row-with-action, ai-panel, document-viewer, shell]
   appears_in: []
 anti_patterns:
   - "Using the skeleton as an empty state."
@@ -171,7 +171,7 @@ container carries `aria-busy`.
 
 **What is the child:** nothing.
 
-**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with a known shape, `app-launcher`, for its loading body, `collapsible-option-group`, for its loading rows, and `summary-row-with-action`, for the loading of its value, and `ai-panel`, for the four waiting lines and the icon place of its modal. It is also used by `document-viewer`, for the block skeleton of the loading state.
+**Which block this piece complements:** `empty-and-loading-states`, for the loading of a list, table or area with a known shape, `app-launcher`, for its loading body, `collapsible-option-group`, for its loading rows, and `summary-row-with-action`, for the loading of its value, and `ai-panel`, for the four waiting lines and the icon place of its modal. It is also used by `document-viewer`, for the block skeleton of the loading state. It is also used by `shell`, for the content of the slot while the Shell is loading: the skeleton is the page's, with no title line straight on the page background (DP-SH16).
 
 **Appears in layouts:** none.
 

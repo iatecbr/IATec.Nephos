@@ -102,7 +102,8 @@
       "collapsible-option-group",
       "summary-row-with-action",
       "ai-panel",
-      "document-viewer"
+      "document-viewer",
+      "shell"
     ],
     "appears_in": []
   },

@@ -379,7 +379,7 @@ relations:
   combines_with: [nph-sidebar-item, nph-sidebar-subitem, nph-sidebar-rail-button, nph-button, nph-input, nph-skeleton, nph-tooltip, nph-icon, nph-dropdown-menu]
   parents: []
   children: [nph-sidebar-item, nph-sidebar-subitem, nph-sidebar-rail-button, nph-button, nph-input, nph-separator, nph-skeleton, nph-tooltip]
-  complements_block: []
+  complements_block: [shell]
   appears_in: []
 anti_patterns:
   - "Putting a page action in the corner button."
@@ -540,7 +540,7 @@ left; in the mobile mode it floats over the screen.
 
 **What is the child:** the pieces above, and the flyout panel, which is drawn by the menu itself.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `shell`, for the side menu of the frame: the Shell writes `mode`, `open`, `loading`, `background` and `hide-corner-button` on it, keeps it neutral and floating, and turns the corner button off.
 
 **Appears in layouts:** none yet.
 
