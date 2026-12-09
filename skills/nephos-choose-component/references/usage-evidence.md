@@ -78,7 +78,7 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-tree`](components/nph-tree.md) | none | no screen consumes it yet; the Tree Select and the Tree Table will |
 | [`nph-action-result`](blocks/action-result.md) | see text | Origin screens E5a, E5b, G7a and C3a cited by the Figma page were not seen; the approved mock is the root 1735:1477 accepted on 2026-12-02 |
 | [`nph-ai-panel`](blocks/ai-panel.md) | see text | The screens of the Signature prototype: the card of the send step, the button that opens it, the pop-up and the Manage menu |
-| [`nph-app-grid`](blocks/app-grid.md) | see text | Signature prototype ZvznRQvsmolyCbpKvi1VPs: the apps screen, A0 759:1664 and first delivery 1838:78559 |
+| [`nph-app-grid`](blocks/app-grid.md) | see text | Signature prototype (see the task DSA-195): the apps screen, A0 759:1664 and first delivery 1838:78559 |
 | [`nph-app-launcher`](blocks/app-launcher.md) | see text | The pop-up `Aplicações por área` of the Signature file, shown in the origin evidence 884:1988 of the blocks file |
 | [`nph-collapsible-option-group`](blocks/collapsible-option-group.md) | see text | The `Signatários` step of the first delivery of the Signature prototype (G-PD1, not approved yet); the approved mock is the design owner's acceptance of 2026-12-04 |
 | [`nph-document-upload`](blocks/document-upload.md) | see text | The approved mock is the drawing accepted on page 7:10 of the blocks file; the Signature screens E1a, E2a, E2d and M1a are a reference of use |

@@ -264,7 +264,7 @@ sources:
   design_md: "design.md, section 9, breakpoints md, lg and xl, radius/surface, color/border-subtle, space/container-padding, space/section, space/stack, space/stack-snug, space/stack-tight, space/inline-tight, text/heading-sm and text/body-md"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-12-08, task DSA-195; pending decisions GC-PD1 to GC-PD12"
   tests: "packages/web-components/src/blocs/nph-app-grid/nph-app-grid.test.ts"
-  usage_evidence: "Signature prototype ZvznRQvsmolyCbpKvi1VPs: the apps screen, A0 759:1664 and first delivery 1838:78559"
+  usage_evidence: "Signature prototype (see the task DSA-195): the apps screen, A0 759:1664 and first delivery 1838:78559"
   storybook: "packages/web-components/src/blocs/nph-app-grid/nph-app-grid.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 7:6, Root 2818:25023, documentation 2215:7054, Annex 2215:7056 and COMPONENT_SET 2818:25026"
 ---
