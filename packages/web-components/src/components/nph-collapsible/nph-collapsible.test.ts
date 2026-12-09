@@ -44,7 +44,7 @@ beforeAll(async () => {
 let listeners = new AbortController();
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   listeners.abort();
   listeners = new AbortController();
   document.body.replaceChildren();

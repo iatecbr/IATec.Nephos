@@ -40,7 +40,7 @@ import type {
 } from './nph-data-table';
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   vi.restoreAllMocks();
 });

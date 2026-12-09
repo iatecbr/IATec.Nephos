@@ -42,7 +42,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   document.body.setAttribute('tabindex', '-1');
   document.body.focus();

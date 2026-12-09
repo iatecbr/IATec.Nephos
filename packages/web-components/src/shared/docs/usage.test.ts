@@ -129,7 +129,7 @@ async function reportsOf(markup: string): Promise<string[]> {
    * The pointer rests wherever an earlier test left it. Over the top of the page, it would hover
    * the markup as it appears, and a tooltip without tokens would report that.
    */
-  await userEvent.hover(document.body, { position: { x: 1, y: window.innerHeight - 2 } });
+  await userEvent.hover(document.body, { force: true, position: { x: 1, y: window.innerHeight - 2 } });
   await nextFrames();
   const reported: string[] = [];
   const report = (...args: unknown[]) => {

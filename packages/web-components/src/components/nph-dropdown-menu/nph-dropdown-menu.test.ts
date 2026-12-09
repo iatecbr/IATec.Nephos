@@ -29,7 +29,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   document.documentElement.removeAttribute('data-nph-color-scheme');
   vi.restoreAllMocks();
@@ -385,7 +385,7 @@ describe('the open trigger (DSA-67 D-2)', () => {
 
   it('an nph-button trigger takes the open look and the expanded state while the menu is open, and loses them on close', async () => {
     const { menu, button, control } = await mountButton();
-    await userEvent.unhover(document.body);
+    await userEvent.unhover(document.body, { force: true });
     const rest = getComputedStyle(control).backgroundColor;
     expect(control.getAttribute('aria-haspopup')).toBe('menu');
     expect(control.getAttribute('aria-expanded')).toBe('false');

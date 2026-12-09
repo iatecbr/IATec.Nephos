@@ -40,7 +40,7 @@ beforeAll(async () => {
 let listeners = new AbortController();
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   listeners.abort();
   listeners = new AbortController();
   document.body.replaceChildren();
@@ -1618,7 +1618,7 @@ describe('the cut label and its balloon', () => {
     await wait(300);
     expect(balloon.open).toBe(true);
     expect(item(tree, 'long-two').tabIndex).toBe(0);
-    await userEvent.hover(document.body);
+    await userEvent.hover(document.body, { force: true });
     await vi.waitFor(() => expect(balloon.open).toBe(false));
     expect(item(tree, 'long-two').tabIndex).toBe(-1);
   });
@@ -1649,7 +1649,7 @@ describe('the cut label and its balloon', () => {
     await frame();
     await settle(tree);
     await userEvent.hover(labelOf(tree, 'long-two'));
-    await userEvent.hover(document.body);
+    await userEvent.hover(document.body, { force: true });
     await tree.updateComplete;
     const stops = [...root(tree).querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((element) => element.tabIndex === 0);
     expect(stops.map((element) => element.dataset.key)).toEqual(['long']);

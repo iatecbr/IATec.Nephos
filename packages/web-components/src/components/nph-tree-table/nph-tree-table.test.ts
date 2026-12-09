@@ -24,7 +24,7 @@ import { NphTreeTable } from './nph-tree-table';
 import type { NphTreeTableLoadDetail, NphTreeTableRow } from './nph-tree-table';
 
 afterEach(async () => {
-  await userEvent.unhover(document.body).catch(() => {});
+  await userEvent.unhover(document.body, { force: true }).catch(() => {});
   document.body.replaceChildren();
   vi.restoreAllMocks();
 });
