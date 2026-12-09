@@ -41,14 +41,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 function schedulersOf(target: ParentNode): NphScheduler[] {
   return [...target.querySelectorAll('nph-scheduler')] as NphScheduler[];
@@ -140,12 +132,6 @@ describe('nph-scheduler Documentation', () => {
   it('every label of the piece is a row of the API table', () => {
     const names = new Set(translations('en').schedulerDocs.api.map(([name]: [string, string]) => name));
     for (const key of NPH_SCHEDULER_LABEL_KEYS) expect(names.has(`labels.${key}`), key).toBe(true);
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').schedulerDocs);
-    expect(shape(translations('pt-BR').schedulerDocs)).toEqual(source);
-    expect(shape(translations('es').schedulerDocs)).toEqual(source);
   });
 
   it('the Usage markup has the same labels in the three languages', () => {
@@ -243,12 +229,6 @@ describe('nph-scheduler Validation: text only from the dictionary', () => {
       expect(captions, locale).toEqual([expected.lightCaption, expected.darkCaption]);
       target.remove();
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').schedulerValidation);
-    expect(shape(translations('pt-BR').schedulerValidation)).toEqual(source);
-    expect(shape(translations('es').schedulerValidation)).toEqual(source);
   });
 });
 

@@ -309,9 +309,10 @@ describe('the column, its order and its corner (default screen)', () => {
     const { region, toasts } = await mount([{ description: 'Old.' }]);
     const before = rect(toasts[0] as NphNotification).top;
     const entering = await add(region, { description: 'New.' });
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    expect(rect(entering).bottom).toBeCloseTo(document.documentElement.clientHeight - resolvedPx('--nph-toast-region-inset'), 0);
-    expect(rect(toasts[0] as NphNotification).top).toBeLessThan(before);
+    await vi.waitFor(() => {
+      expect(rect(entering).bottom).toBeCloseTo(document.documentElement.clientHeight - resolvedPx('--nph-toast-region-inset'), 0);
+      expect(rect(toasts[0] as NphNotification).top).toBeLessThan(before);
+    });
   });
 
   it('aligns toasts of different widths by the end edge', async () => {

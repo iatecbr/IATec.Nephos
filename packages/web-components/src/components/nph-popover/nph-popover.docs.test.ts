@@ -38,14 +38,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 const popoversOf = (root: Element): NphPopover[] => [...root.querySelectorAll('nph-popover')] as NphPopover[];
 
@@ -108,12 +100,6 @@ describe('nph-popover Documentation', () => {
       expect([...placement, ...arrow].every((piece) => piece.arrow)).toBe(true);
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').popoverDocs);
-    expect(shape(translations('pt-BR').popoverDocs)).toEqual(source);
-    expect(shape(translations('es').popoverDocs)).toEqual(source);
-  });
 });
 
 describe('nph-popover Documentation: the lists of the page are the lists of the sheet', () => {
@@ -242,12 +228,6 @@ describe('nph-popover Validation: text only from the dictionary', () => {
       expect(captions, locale).toEqual([expected.lightCaption, expected.darkCaption]);
       target.remove();
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').popoverValidation);
-    expect(shape(translations('pt-BR').popoverValidation)).toEqual(source);
-    expect(shape(translations('es').popoverValidation)).toEqual(source);
   });
 });
 

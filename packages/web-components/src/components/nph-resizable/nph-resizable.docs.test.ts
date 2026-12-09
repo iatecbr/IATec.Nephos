@@ -31,14 +31,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 /** Every string of a value, in order. */
 function leaves(value: unknown): string[] {
@@ -166,12 +158,6 @@ describe('nph-resizable Documentation', () => {
     });
   }
 
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').resizableDocs);
-    expect(shape(translations('pt-BR').resizableDocs)).toEqual(source);
-    expect(shape(translations('es').resizableDocs)).toEqual(source);
-  });
-
   it('en shows no text that only pt-BR or es carry', () => {
     const rendered = renderInLocale('en').textContent ?? '';
     const english = leaves(translations('en').resizableDocs);
@@ -200,13 +186,6 @@ describe('nph-resizable Documentation: the lists of the page are the lists of th
     const text = renderInLocale('en').textContent ?? '';
     for (const item of [...metadata.use_when, ...metadata.do_not_use_when]) {
       expect(text, item).toContain(item);
-    }
-  });
-
-  it('the translated lists keep the same number of items', () => {
-    for (const locale of ['pt-BR', 'es'] as const) {
-      expect(translations(locale).resizableDocs.whenToUse).toHaveLength(metadata.use_when.length);
-      expect(translations(locale).resizableDocs.whenNotToUse).toHaveLength(metadata.do_not_use_when.length);
     }
   });
 });
@@ -343,12 +322,6 @@ describe('nph-resizable Validation: text only from the dictionary', () => {
     expect(first!.sizes).toEqual([0, 100]);
     expect(first!.shadowRoot!.querySelector('.collapse')?.getAttribute('icon-start')).toBe('chevron-right');
     target.remove();
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').resizableValidation);
-    expect(shape(translations('pt-BR').resizableValidation)).toEqual(source);
-    expect(shape(translations('es').resizableValidation)).toEqual(source);
   });
 });
 

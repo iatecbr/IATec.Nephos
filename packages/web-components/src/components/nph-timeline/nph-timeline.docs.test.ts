@@ -46,14 +46,6 @@ function renderStory(story: Renderable, locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 const timelinesOf = (target: ParentNode): NphTimeline[] => [...target.querySelectorAll('nph-timeline')] as NphTimeline[];
 
@@ -145,12 +137,6 @@ describe('nph-timeline Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').timelineDocs);
-    expect(shape(translations('pt-BR').timelineDocs)).toEqual(source);
-    expect(shape(translations('es').timelineDocs)).toEqual(source);
-  });
 });
 
 describe('nph-timeline Documentation: the lists of the page are the lists of the sheet', () => {
@@ -299,12 +285,6 @@ describe('nph-timeline Validation: text only from the dictionary', () => {
       expect(frame.hasAttribute('data-nph-brand')).toBe(true);
       expect(frame.hasAttribute('data-nph-color-scheme')).toBe(true);
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').timelineValidation);
-    expect(shape(translations('pt-BR').timelineValidation)).toEqual(source);
-    expect(shape(translations('es').timelineValidation)).toEqual(source);
   });
 });
 

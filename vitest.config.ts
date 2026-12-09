@@ -12,7 +12,7 @@
  */
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig, type Plugin } from 'vitest/config';
+import { configDefaults, defineConfig, type Plugin } from 'vitest/config';
 
 /**
  * Time a test may take. Vitest browser mode gives 15 s by default. On the shared Azure agents
@@ -30,7 +30,20 @@ const TEST_TIMEOUT = 30_000;
  * story that hangs still fails, after 60 s.
  */
 const STORY_TIMEOUT = 60_000;
+/**
+ * How long a `vi.waitFor` or an `expect.poll` with no timeout of its own waits in the `unit` project. Vitest
+ * waits 1 s and, on a loaded agent, a right wait ran out (build of 08/12/2026). The wait ends as soon as it
+ * passes, so only a wrong test takes longer. The setup file `shared/testing/wait-for.ts` reads it.
+ */
+const WAIT_FOR_TIMEOUT = 10_000;
 
+/**
+ * Test files that run in Node, with no browser: the pure logic of a component (dates, events,
+ * layout arithmetic), with no DOM, no layout and no Lit. Vitest starts no Chromium page for them, so
+ * they cost no iframe, no import over HTTP and no wait on a loaded agent. A file joins the list by
+ * its name, `<name>.logic.test.ts`, and must import no module that touches `document` or `window`.
+ */
+const NODE_TESTS = ['packages/web-components/src/components/**/*.logic.test.ts'];
 /** A new object per project: Vitest writes the project name into each instance. */
 const browser = () => ({
   enabled: true,
@@ -55,6 +68,14 @@ const node = (
     process: { env: Record<string, string | undefined>; stderr: { write(text: string): void } };
   }
 ).process;
+/**
+ * Retries of a failed test, on the Azure agents only (`TF_BUILD`). A stall of the shared host freezes Chromium
+ * for about 2 minutes and several tests time out together (build of 08/12/2026: `nph-table`, `nph-tree` and
+ * `nph-pagination.docs`, all right when run alone). Vitest runs again only the test that failed, in place,
+ * instead of the 15 minutes of a whole shard; a test that is wrong fails every attempt and still fails the run.
+ * Locally there is no retry, so a flaky test is seen.
+ */
+const RETRY = node.env.TF_BUILD ? 2 : 0;
 const requestLog = (project: string): Plugin[] =>
   node.env.NEPHOS_TEST_DIAGNOSTICS
     ? [
@@ -93,7 +114,12 @@ export default defineConfig({
         test: {
           name: 'unit',
           testTimeout: TEST_TIMEOUT,
+          retry: RETRY,
           include: ['packages/web-components/src/**/*.test.ts', 'packages/behaviors/src/{dom,testing}/**/*.test.ts'],
+          exclude: [...configDefaults.exclude, ...NODE_TESTS],
+          setupFiles: ['packages/web-components/src/shared/testing/wait-for.ts'],
+          provide: { waitForTimeout: WAIT_FOR_TIMEOUT },
+          expect: { poll: { timeout: WAIT_FOR_TIMEOUT } },
           browser: browser(),
         },
       },
@@ -105,7 +131,7 @@ export default defineConfig({
         test: {
           name: 'behaviors',
           testTimeout: TEST_TIMEOUT,
-          include: ['packages/behaviors/src/core/**/*.test.ts'],
+          include: ['packages/behaviors/src/core/**/*.test.ts', ...NODE_TESTS],
           environment: 'node',
         },
       },
@@ -114,6 +140,7 @@ export default defineConfig({
         test: {
           name: 'storybook',
           testTimeout: STORY_TIMEOUT,
+          retry: RETRY,
           browser: browser(),
         },
       },

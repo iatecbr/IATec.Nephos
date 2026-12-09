@@ -600,8 +600,7 @@ describe('nph-edit-panel: the tooltip of close', () => {
     await focusFromKeyboard();
     await userEvent.tab({ shift: true });
     await userEvent.tab();
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    expect(shown()).toBe(true);
+    await vi.waitFor(() => expect(shown()).toBe(true));
     const seen = listen(panel, 'nph-close');
     await userEvent.keyboard('{Escape}');
     await new Promise((resolve) => setTimeout(resolve, 400));

@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | `sidebar/accent-foreground` | `--nph-sidebar-accent-foreground` | light: `core/slate/900`; dark: `core/slate/100` | Text of the item on hover. |  |
 | `sidebar/accent` | `--nph-sidebar-accent` | light: `core/surface/100`; dark: `core/slate/700` | Sidebar item on hover. | Active item. |
-| `sidebar/background` | `--nph-sidebar-background` | light: `core/surface/50`; dark: `core/slate/950` | Sidebar background. |  |
+| `sidebar/background` | `--nph-sidebar-background` | light: `core/surface/50`; dark: `core/slate/950` | Sidebar background. | Page background: there it is color/background-sunken. |
 | `sidebar/border` | `--nph-sidebar-border` | `color/border` | Separates the sidebar from the content. |  |
 | `sidebar/foreground` | `--nph-sidebar-foreground` | light: `core/slate/700`; dark: `core/slate/300` | Text of an unselected item. |  |
 | `sidebar/primary-foreground` | `--nph-sidebar-primary-foreground` | `theme/brand-on-600` | Text of the active item. |  |

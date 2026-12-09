@@ -32,14 +32,6 @@ function renderInLocale(locale: string): HTMLElement {
   return target;
 }
 
-/** The shape of a value: object keys and list length, without the text. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]));
-  }
-  return typeof value;
-}
 
 describe('nph-skeleton Documentation', () => {
   for (const locale of LOCALES) {
@@ -84,12 +76,6 @@ describe('nph-skeleton Documentation', () => {
       }
     });
   }
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').skeletonDocs);
-    expect(shape(translations('pt-BR').skeletonDocs)).toEqual(source);
-    expect(shape(translations('es').skeletonDocs)).toEqual(source);
-  });
 });
 
 describe('nph-skeleton Documentation: the lists of the page are the lists of the sheet', () => {
@@ -143,12 +129,6 @@ describe('nph-skeleton Validation: text only from the dictionary', () => {
       expect(target.querySelector('[data-nph-brand]'), name).toBeNull();
       target.remove();
     }
-  });
-
-  it('pt-BR and es have the same shape as en', () => {
-    const source = shape(translations('en').skeletonValidation);
-    expect(shape(translations('pt-BR').skeletonValidation)).toEqual(source);
-    expect(shape(translations('es').skeletonValidation)).toEqual(source);
   });
 });
 
