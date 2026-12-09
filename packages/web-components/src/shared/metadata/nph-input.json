@@ -292,7 +292,8 @@
     ],
     "complements_block": [
       "filter-bar",
-      "document-upload"
+      "document-upload",
+      "folder-picker"
     ],
     "appears_in": []
   },

@@ -185,7 +185,8 @@
       "nph-label"
     ],
     "complements_block": [
-      "document-upload"
+      "document-upload",
+      "folder-picker"
     ],
     "appears_in": []
   },

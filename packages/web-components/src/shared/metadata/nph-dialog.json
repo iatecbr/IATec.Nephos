@@ -304,7 +304,8 @@
       "nph-separator"
     ],
     "complements_block": [
-      "action-result"
+      "action-result",
+      "folder-picker"
     ],
     "appears_in": []
   },

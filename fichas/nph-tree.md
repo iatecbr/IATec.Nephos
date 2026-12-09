@@ -304,7 +304,7 @@ relations:
   combines_with: [nph-checkbox, nph-icon, nph-spinner, nph-skeleton, nph-empty, nph-tooltip, nph-context-menu]
   parents: ["a card, a panel or a popover that gives the surface and the scroll"]
   children: [nph-checkbox, nph-icon, nph-spinner, nph-skeleton, nph-empty, nph-tooltip]
-  complements_block: []
+  complements_block: [folder-picker]
   appears_in: []
 anti_patterns:
   - "Using the tree for the main navigation menu of the product."
@@ -443,7 +443,7 @@ its own and sets no overflow: the container gives the surface and the scroll.
 **What is the child:** `nph-checkbox`, `nph-icon`, `nph-spinner`, `nph-skeleton`, `nph-empty` and
 `nph-tooltip`, drawn by the piece.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `folder-picker`, for the folders of the window, in single selection with icons.
 
 **Appears in layouts:** none yet.
 

@@ -337,7 +337,8 @@
       "footer-action-bar",
       "edit-panel",
       "ai-panel",
-      "document-viewer"
+      "document-viewer",
+      "folder-picker"
     ],
     "appears_in": []
   },

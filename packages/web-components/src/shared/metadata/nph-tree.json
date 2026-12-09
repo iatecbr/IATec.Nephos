@@ -305,7 +305,9 @@
       "nph-empty",
       "nph-tooltip"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "folder-picker"
+    ],
     "appears_in": []
   },
   "anti_patterns": [
