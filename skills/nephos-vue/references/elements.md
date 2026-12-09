@@ -61,6 +61,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-page-thumbnails` | `@iatec/nephos-vue/nph-page-thumbnails` | `NphPageThumbnails` | `@nph-thumbnail-change` |  |  |
 | `nph-paginated-table` | `@iatec/nephos-vue/nph-paginated-table` | `NphPaginatedTable` | `@nph-action`, `@nph-filter-clear`, `@nph-page-change`, `@nph-row-action`, `@nph-selection-change`, `@nph-sort-change` |  |  |
 | `nph-pagination` | `@iatec/nephos-vue/nph-pagination` | `NphPagination` | `@nph-page-change` |  |  |
+| `nph-participant-list` | `@iatec/nephos-vue/nph-participant-list` | `NphParticipantList` | `@nph-participant-list-add`, `@nph-participant-list-change`, `@nph-participant-list-order`, `@nph-participant-list-remove`, `@nph-participant-list-reorder`, `@nph-participant-list-restore`, `@nph-participant-list-retry`, `@nph-participant-list-search` |  |  |
 | `nph-popconfirm` | `@iatec/nephos-vue/nph-popconfirm` | `NphPopconfirm` | `@nph-cancel`, `@nph-confirm` |  |  |
 | `nph-popover` | `@iatec/nephos-vue/nph-popover` | `NphPopover` | `@nph-close` |  |  |
 | `nph-progress` | `@iatec/nephos-vue/nph-progress` | `NphProgress` |  |  |  |

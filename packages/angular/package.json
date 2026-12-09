@@ -66,6 +66,7 @@
     "./nph-page-thumbnails": "./blocs/nph-page-thumbnails/nph-page-thumbnails.directive.ts",
     "./nph-paginated-table": "./blocs/nph-paginated-table/nph-paginated-table.directive.ts",
     "./nph-pagination": "./nph-pagination/nph-pagination.directive.ts",
+    "./nph-participant-list": "./blocs/nph-participant-list/nph-participant-list.directive.ts",
     "./nph-popconfirm": "./nph-popconfirm/nph-popconfirm.directive.ts",
     "./nph-popover": "./nph-popover/nph-popover.directive.ts",
     "./nph-progress": "./nph-progress/nph-progress.directive.ts",

@@ -47,7 +47,7 @@ Holds the place of a content whose shape is known while it loads, with a still s
 
 - combines_with: nph-avatar, nph-spinner
 - parents: list, card, paragraph
-- complements_block: empty-and-loading-states, app-launcher, collapsible-option-group, summary-row-with-action, ai-panel, document-viewer
+- complements_block: empty-and-loading-states, app-launcher, collapsible-option-group, summary-row-with-action, ai-panel, document-viewer, participant-list
 
 ## Accessibility
 

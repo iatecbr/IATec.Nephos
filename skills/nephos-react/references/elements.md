@@ -61,6 +61,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-page-thumbnails` | `@iatec/nephos-react/nph-page-thumbnails` | `NphPageThumbnails` | `onNphThumbnailChange` |  |  |
 | `nph-paginated-table` | `@iatec/nephos-react/nph-paginated-table` | `NphPaginatedTable` | `onNphAction`, `onNphFilterClear`, `onNphPageChange`, `onNphRowAction`, `onNphSelectionChange`, `onNphSortChange` |  |  |
 | `nph-pagination` | `@iatec/nephos-react/nph-pagination` | `NphPagination` | `onNphPageChange` |  |  |
+| `nph-participant-list` | `@iatec/nephos-react/nph-participant-list` | `NphParticipantList` | `onNphParticipantListAdd`, `onNphParticipantListChange`, `onNphParticipantListOrder`, `onNphParticipantListRemove`, `onNphParticipantListReorder`, `onNphParticipantListRestore`, `onNphParticipantListRetry`, `onNphParticipantListSearch` |  |  |
 | `nph-popconfirm` | `@iatec/nephos-react/nph-popconfirm` | `NphPopconfirm` | `onNphCancel`, `onNphConfirm` |  |  |
 | `nph-popover` | `@iatec/nephos-react/nph-popover` | `NphPopover` | `onNphClose` |  |  |
 | `nph-progress` | `@iatec/nephos-react/nph-progress` | `NphProgress` |  |  |  |
