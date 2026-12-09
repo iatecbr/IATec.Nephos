@@ -43,7 +43,7 @@ Separates sibling items or regions of a container with a decorative line, withou
 
 - combines_with: nph-button
 - parents: menu, action bar, card
-- complements_block: app-launcher, footer-action-bar, summary-row-with-action, edit-panel
+- complements_block: app-launcher, footer-action-bar, summary-row-with-action, edit-panel, folder-picker
 
 ## Accessibility
 

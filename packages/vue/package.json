@@ -57,6 +57,10 @@
       "types": "./dist/blocs/nph-filter-bar/nph-filter-bar.d.ts",
       "import": "./dist/blocs/nph-filter-bar/nph-filter-bar.js"
     },
+    "./nph-folder-picker": {
+      "types": "./dist/blocs/nph-folder-picker/nph-folder-picker.d.ts",
+      "import": "./dist/blocs/nph-folder-picker/nph-folder-picker.js"
+    },
     "./nph-footer-action-bar": {
       "types": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.d.ts",
       "import": "./dist/blocs/nph-footer-action-bar/nph-footer-action-bar.js"

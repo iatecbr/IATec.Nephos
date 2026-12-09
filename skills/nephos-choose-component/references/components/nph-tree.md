@@ -78,6 +78,7 @@ Shows items organized in levels, such as folders and files, so the person opens 
 - combines_with: nph-checkbox, nph-icon, nph-spinner, nph-skeleton, nph-empty, nph-tooltip, nph-context-menu
 - parents: a card, a panel or a popover that gives the surface and the scroll
 - children: nph-checkbox, nph-icon, nph-spinner, nph-skeleton, nph-empty, nph-tooltip
+- complements_block: folder-picker
 
 ## Accessibility
 

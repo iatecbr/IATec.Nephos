@@ -41,6 +41,7 @@ Every element and block of `@iatec/nephos-angular`. Import the directive from th
 | `nph-file-upload` | `@iatec/nephos-angular/nph-file-upload` | `NphFileUploadDirective` | `nphFileUploadAdd` |  |  |
 | `nph-file-upload-item` | `@iatec/nephos-angular/nph-file-upload-item` | `NphFileUploadItemDirective` | `nphFileUploadRemove`, `nphFileUploadRetry` |  |  |
 | `nph-filter-bar` | `@iatec/nephos-angular/nph-filter-bar` | `NphFilterBarDirective` | `nphFilterApply`, `nphFilterCancel`, `nphFilterClear`, `nphFilterOpenChange`, `nphFilterRemove`, `nphFilterSearch` |  |  |
+| `nph-folder-picker` | `@iatec/nephos-angular/nph-folder-picker` | `NphFolderPickerDirective` | `nphFolderPickerChoose`, `nphFolderPickerClose`, `nphFolderPickerConfirm`, `nphFolderPickerCreate`, `nphFolderPickerEntity`, `nphFolderPickerLoad`, `nphFolderPickerRetry`, `nphFolderPickerSearch` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-angular/nph-footer-action-bar` | `NphFooterActionBarDirective` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-angular/nph-form-section` | `NphFormSectionDirective` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-angular/nph-hover-card` | `NphHoverCardDirective` |  |  |  |

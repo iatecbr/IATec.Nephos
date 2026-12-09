@@ -46,6 +46,7 @@
     "./nph-file-upload": "./nph-file-upload/nph-file-upload.directive.ts",
     "./nph-file-upload-item": "./nph-file-upload-item/nph-file-upload-item.directive.ts",
     "./nph-filter-bar": "./blocs/nph-filter-bar/nph-filter-bar.directive.ts",
+    "./nph-folder-picker": "./blocs/nph-folder-picker/nph-folder-picker.directive.ts",
     "./nph-footer-action-bar": "./blocs/nph-footer-action-bar/nph-footer-action-bar.directive.ts",
     "./nph-form-section": "./blocs/nph-form-section/nph-form-section.directive.ts",
     "./nph-hover-card": "./nph-hover-card/nph-hover-card.directive.ts",

@@ -71,7 +71,7 @@ Gives the person a one-line field to type or edit a value, such as a name, an em
 - combines_with: nph-field, nph-label, nph-icon, nph-button
 - parents: nph-field, form
 - children: nph-icon
-- complements_block: filter-bar, document-upload
+- complements_block: filter-bar, document-upload, folder-picker
 
 ## Accessibility
 

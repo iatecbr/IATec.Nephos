@@ -41,6 +41,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-file-upload` | `@iatec/nephos-react/nph-file-upload` | `NphFileUpload` | `onNphFileUploadAdd` |  |  |
 | `nph-file-upload-item` | `@iatec/nephos-react/nph-file-upload-item` | `NphFileUploadItem` | `onNphFileUploadRemove`, `onNphFileUploadRetry` |  |  |
 | `nph-filter-bar` | `@iatec/nephos-react/nph-filter-bar` | `NphFilterBar` | `onNphFilterApply`, `onNphFilterCancel`, `onNphFilterClear`, `onNphFilterOpenChange`, `onNphFilterRemove`, `onNphFilterSearch` |  |  |
+| `nph-folder-picker` | `@iatec/nephos-react/nph-folder-picker` | `NphFolderPicker` | `onNphFolderPickerChoose`, `onNphFolderPickerClose`, `onNphFolderPickerConfirm`, `onNphFolderPickerCreate`, `onNphFolderPickerEntity`, `onNphFolderPickerLoad`, `onNphFolderPickerRetry`, `onNphFolderPickerSearch` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-react/nph-footer-action-bar` | `NphFooterActionBar` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-react/nph-form-section` | `NphFormSection` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-react/nph-hover-card` | `NphHoverCard` |  |  |  |
