@@ -256,7 +256,8 @@
     "complements_block": [
       "document-upload",
       "top-bar",
-      "folder-picker"
+      "folder-picker",
+      "participant-list"
     ],
     "appears_in": []
   },

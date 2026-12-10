@@ -108,7 +108,7 @@ relations:
   combines_with: [nph-button, nph-spinner, nph-input]
   parents: [nph-button, "the controls that contain it"]
   children: []
-  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar, app-grid]
+  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar, app-grid, participant-list]
   appears_in: [pending]
 
 anti_patterns:
@@ -223,7 +223,7 @@ draw an icon of this core.
 
 **What is the child:** nothing. `nph-icon` is a leaf — it contains no other piece.
 
-**Which block it complements:** `app-launcher`, for the symbol of each app, the check of the current app and It is also used by `document-viewer`, for the icons of the bar, the check of the signed box and the tag icon, and by `top-bar`, for `globe`, `bell`, `grid-2` and `bars`, and by `app-grid`, for the decorative icon of each area and the icon of the start of a card that has no logo.
+**Which block it complements:** `app-launcher`, for the symbol of each app, the check of the current app and It is also used by `document-viewer`, for the icons of the bar, the check of the signed box and the tag icon, and by `top-bar`, for `globe`, `bell`, `grid-2` and `bars`, and by `app-grid`, for the decorative icon of each area and the icon of the start of a card that has no logo, and by `participant-list`, for the lock of the owner and the inherited row.
 the arrow of the footer link, `action-result`, for the solid status icon of the start of the result, through `nph-card`,
 `summary-row-with-action`, for the decorative start icon of the row, `document-upload`, for the icons of the zone and the item, `page-thumbnails`, for the icon of the empty and error photo, through `nph-image`, and `draggable-item-palette`, for the grip, the notice icon and the icon of each field type inside `nph-button` (five of them, `calendar-check`, `input-text`, `hashtag`, `id-card` and `square-check`, enter the core with that block, DSA-173).
 

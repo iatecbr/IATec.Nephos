@@ -5,6 +5,7 @@
 export { findArrowOffset, type ArrowAlignment, type ArrowOffsetInput, type ArrowSide } from './arrow';
 export { hasCommandModifier, type KeyInput } from './keys';
 export { LISTBOX_PAGE_STEP, stepIndex } from './listbox';
+export { findDropIndex, findMoveTarget, reorder, type ReorderMove } from './reorder';
 export { createPending, type Pending } from './pending';
 export { nextIndex, pickTabStop, type NextIndexOptions, type Orientation } from './roving';
 export {

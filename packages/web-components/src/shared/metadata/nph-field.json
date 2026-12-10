@@ -186,7 +186,8 @@
     ],
     "complements_block": [
       "document-upload",
-      "folder-picker"
+      "folder-picker",
+      "participant-list"
     ],
     "appears_in": []
   },

@@ -91,6 +91,7 @@ Gives the person a field where typing filters a long list of options to pick one
 - combines_with: nph-field, nph-option, nph-empty, nph-spinner, nph-kbd, nph-separator, nph-icon, nph-avatar
 - parents: nph-field, form
 - children: nph-option, nph-empty, nph-spinner, nph-separator, nph-icon, nph-avatar
+- complements_block: participant-list
 
 ## Accessibility
 

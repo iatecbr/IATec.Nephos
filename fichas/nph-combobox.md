@@ -418,7 +418,7 @@ relations:
   combines_with: [nph-field, nph-option, nph-empty, nph-spinner, nph-kbd, nph-separator, nph-icon, nph-avatar]
   parents: [nph-field, "form"]
   children: [nph-option, nph-empty, nph-spinner, nph-separator, nph-icon, nph-avatar]
-  complements_block: []
+  complements_block: [participant-list]
   appears_in: []
 anti_patterns:
   - "Using it for several options."
@@ -601,7 +601,7 @@ button and the arrow.
 **What is the child:** `nph-option`, `nph-empty`, `nph-spinner` and `nph-separator` in the
 list; `nph-icon` and `nph-avatar` in the field.
 
-**Which block this piece complements:** none yet.
+**Which block this piece complements:** `participant-list`, for the add field, with people and groups in one search and the create row for an e-mail with no account.
 
 **Appears in layouts:** none yet.
 

@@ -111,7 +111,7 @@ relations:
   combines_with: [nph-icon]
   parents: ["list or table row", "item header"]
   children: [nph-icon]
-  complements_block: [page-header, collapsible-option-group, edit-panel, ai-panel, app-grid]
+  complements_block: [page-header, collapsible-option-group, edit-panel, ai-panel, app-grid, participant-list]
   appears_in: []
 anti_patterns:
   - "Using it as a button."
@@ -208,7 +208,7 @@ words, so the person recognizes the item without reading the detail.
 
 **What is the child:** `nph-icon`, through the `icon` property. The badge has no slot.
 
-**Which block this piece complements:** `page-header`, for the status of the item header (optional), and `collapsible-option-group`, for the badge that says the options are optional, and `edit-panel`, for the warning badge that says the situation of the record beside the title (optional), and `ai-panel`, for the badge "IA" that marks the summary as generated. It is also used by `app-grid`, for the New badge in the status slot of the card, secondary light.
+**Which block this piece complements:** `page-header`, for the status of the item header (optional), and `collapsible-option-group`, for the badge that says the options are optional, and `edit-panel`, for the warning badge that says the situation of the record beside the title (optional), and `ai-panel`, for the badge "IA" that marks the summary as generated. It is also used by `app-grid`, for the New badge in the status slot of the card, secondary light. It is also used by `participant-list`, for `Posicionando campos`, `Externo`, `Mínimo do tipo` and `Exigido a mais`.
 
 **Appears in layouts:** none.
 

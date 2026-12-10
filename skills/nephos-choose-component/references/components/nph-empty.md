@@ -59,7 +59,7 @@ Says why an area has no content to show and what the person can do, with an illu
 
 - combines_with: nph-combobox
 - parents: nph-combobox, list, search, area
-- complements_block: empty-and-loading-states, app-launcher, document-viewer
+- complements_block: empty-and-loading-states, app-launcher, document-viewer, participant-list
 
 ## Accessibility
 

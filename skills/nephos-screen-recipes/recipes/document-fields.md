@@ -18,7 +18,7 @@ The page owns the total, the current page, the zoom, the fields and the person. 
 
 ## Gaps of the sheets
 
-The palette sheet sends two things to other blocks that do not exist in the package: the participant list that chooses the person, and the field panel that sets up a field after the drop. This recipe does not draw them. If the screen needs them, return a `GAP` and do not invent a block.
+The palette sheet sends two things to other blocks: the participant list that chooses the person, which is [`nph-participant-list`](../../nephos-choose-component/references/blocks/participant-list.md) and is not part of this recipe, and the field panel that sets up a field after the drop, which does not exist in the package. This recipe does not draw them. For the field panel, return a `GAP` and do not invent a block.
 
 ## Layout rules
 

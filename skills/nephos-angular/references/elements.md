@@ -61,6 +61,7 @@ Every element and block of `@iatec/nephos-angular`. Import the directive from th
 | `nph-page-thumbnails` | `@iatec/nephos-angular/nph-page-thumbnails` | `NphPageThumbnailsDirective` | `nphThumbnailChange` |  |  |
 | `nph-paginated-table` | `@iatec/nephos-angular/nph-paginated-table` | `NphPaginatedTableDirective` | `nphAction`, `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphSelectionChange`, `nphSortChange` |  |  |
 | `nph-pagination` | `@iatec/nephos-angular/nph-pagination` | `NphPaginationDirective` | `nphPageChange` |  |  |
+| `nph-participant-list` | `@iatec/nephos-angular/nph-participant-list` | `NphParticipantListDirective` | `nphParticipantListAdd`, `nphParticipantListChange`, `nphParticipantListOrder`, `nphParticipantListRemove`, `nphParticipantListReorder`, `nphParticipantListRestore`, `nphParticipantListRetry`, `nphParticipantListSearch` |  |  |
 | `nph-popconfirm` | `@iatec/nephos-angular/nph-popconfirm` | `NphPopconfirmDirective` | `nphCancel`, `nphConfirm` |  |  |
 | `nph-popover` | `@iatec/nephos-angular/nph-popover` | `NphPopoverDirective` | `nphClose` |  |  |
 | `nph-progress` | `@iatec/nephos-angular/nph-progress` | `NphProgressDirective` |  |  |  |
