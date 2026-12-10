@@ -11584,6 +11584,28 @@ repository takes `skills/<name>/` from a clone or a checkout of the repository, 
 copies the folder into the skills directory of its agent; nothing is installed and no script writes outside the repository. No package, artifact or installer
 is created for the skills. The text of `docs/consuming.md` that says this is DSA-191. Open item: a consumer that cannot clone the repository has no way to
 get the skills; a separate artifact of the pipeline would be a new decision.
+**Amendment of 10/12/2026 (DSA-202), items 5, 7 and 9.** Decided by the requester: a seventh skill, `nephos-code-style`, is added for the code of an application that
+uses Nephos (TypeScript in Angular, React and Vue): names, folders by feature, import order, size, flow, types, errors, comments and performance habits, with the
+configuration of the formatter and the linter. Three things change in the items above.
+(a) Item 7 gains this scope. The skill does not choose a component or a token and does not copy a sheet.
+(b) Item 5 holds in a different way for this skill. Nothing in it comes from the sheets or the manifest, so nothing is generated: the rules are written by hand, and
+each one cites the style guide of its framework (Angular, Vue, React) or the Oxc documentation, or says that it is a choice of the skill. What the skill claims is
+proved by running it: the code of every page of `examples/` passes `oxfmt --check`, `oxlint` with its type-aware rules and the type checker of its framework with
+the shipped configuration (the run is in `docs/operacao/evidencias/DSA-202/`), and `scripts/skill-code-style.test.mjs` keeps the three configurations equal where
+they must be equal.
+(c) Item 9 gains folders. Besides `SKILL.md`, the hand-written files of `nephos-code-style` are `rules/`, `examples/` and `config/` (the configuration files:
+`.oxfmtrc.json` and `.oxlintrc.json` per framework, `.editorconfig`, `.gitattributes` and `tsconfig.base.json`). `skills/*/references/` stays generated.
+**Oxc is a tool of the consumer, not of this repository.** Oxfmt and Oxlint (with `oxlint-tsgolint`) are not dependencies of any workspace, run on no code of this
+repository and are not in the pipeline. The skill only ships their configuration, for a project that has no style of its own; a project that has one keeps it. The
+skill pins the tested versions (`oxfmt` 0.82.0, `oxlint` 1.97.0, `oxlint-tsgolint` 7.0.2009), because Oxfmt is a `0.x` release and its output can change.
+**Alternatives considered.** (a) Prettier and ESLint: rejected by the requester, who chose Oxc alone. (b) ESLint only for the Angular and Vue templates, which Oxlint
+does not read: rejected by the requester; templates are checked by review and the skill says so. (c) A CI test that installs the pinned Oxc versions and runs the
+configuration: rejected for now, because it would add a dependency to a repository that does not use the tool; the equality test of the configurations needs none.
+**Out of scope.** Running Oxc on this repository. Evaluation scenarios for this skill in `skills/evaluation/` (the runner has no group for them; a new group is a new
+decision). A linter for Angular and Vue templates. A skill for the code of the contributors of this repository.
+**Open items.** The configuration pins an Oxfmt `0.x` release: raising the version is a change of this skill and is proved again with the examples. The index table at
+the top of this note has no row for P152; it is not added here.
+**Status.** Brought by `DSA-202` on 10/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ## P153 — The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146)
 
 **Technical conflict.** P147 item 14 and P151 item 14 keep `@iatec/nephos-react` and `@iatec/nephos-vue` `private: true`, outside the lockstep and outside the pack of the
