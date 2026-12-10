@@ -176,6 +176,7 @@
   --nph-core-layout-width-list-time-compact: 4.5rem;
   --nph-core-layout-width-tree-column: 15rem;
   --nph-core-layout-width-date-picker-shortcuts: 12rem;
+  --nph-core-layout-width-indicator-min: 13.75rem;
   --nph-core-line-height-100: 1rem;
   --nph-core-line-height-200: 1.25rem;
   --nph-core-radius-0: 0px;
@@ -669,6 +670,7 @@
   --nph-space-stack-snug: var(--nph-core-space-200);
   --nph-space-inline-loose: var(--nph-core-space-300);
   --nph-space-overlay-padding: var(--nph-core-space-600);
+  --nph-state-drag-source-opacity: var(--nph-core-opacity-50);
   --nph-switch-track-width: var(--nph-core-layout-width-switch-track);
   --nph-switch-track-width-sm: var(--nph-core-layout-width-switch-track-sm);
   --nph-switch-thumb-size-sm: var(--nph-core-icon-size-50);
@@ -844,6 +846,8 @@
   --nph-split-button-gap: var(--nph-core-space-50);
   --nph-checkbox-label-offset: var(--nph-core-space-50);
   --nph-radio-label-offset: var(--nph-core-space-50);
+  --nph-dashboard-indicator-min-width: var(--nph-core-layout-width-indicator-min);
+  --nph-shell-region-gap: var(--nph-core-space-600);
   --nph-chart-y-label-gap: var(--nph-space-inline);
   --nph-chart-x-label-gap: var(--nph-space-stack-tight);
   --nph-chart-grid-width: var(--nph-border-width);
@@ -1294,6 +1298,9 @@
   --nph-split-button-inner-radius: var(--nph-radius-inner);
   --nph-split-button-focus-border-inner-radius: var(--nph-focus-border-radius-inner);
   --nph-split-button-focus-halo-inner-radius: var(--nph-focus-radius-inner-with-border);
+  --nph-list-participants-row-dragging-opacity: var(--nph-state-drag-source-opacity);
+  --nph-shell-content-padding-block: var(--nph-layout-margin-default);
+  --nph-shell-content-padding-block-compact: var(--nph-layout-margin-compact);
 }
 
 /* layer 2 - semantic, dependent invariants: the alias points to theme/* or
