@@ -2,7 +2,7 @@
 
 # Index of the semantic tokens
 
-Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1864 semantic tokens in 86 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
+Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1870 semantic tokens in 88 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
 
 | Group | Tokens | With guidance |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`command`](command.md) | 16 | 0 |
 | [`context-menu`](context-menu.md) | 4 | 0 |
 | [`control`](control.md) | 4 | 4 |
+| [`dashboard`](dashboard.md) | 1 | 0 |
 | [`data-table`](data-table.md) | 20 | 0 |
 | [`date-picker`](date-picker.md) | 13 | 0 |
 | [`dialog`](dialog.md) | 11 | 0 |
@@ -47,7 +48,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`kbd`](kbd.md) | 3 | 0 |
 | [`label`](label.md) | 3 | 0 |
 | [`layout`](layout.md) | 31 | 31 |
-| [`list-participants`](list-participants.md) | 2 | 0 |
+| [`list-participants`](list-participants.md) | 3 | 0 |
 | [`menubar`](menubar.md) | 8 | 0 |
 | [`motion`](motion.md) | 19 | 19 |
 | [`multi-combobox`](multi-combobox.md) | 15 | 0 |
@@ -70,13 +71,14 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`select`](select.md) | 37 | 1 |
 | [`separator`](separator.md) | 1 | 1 |
 | [`shadow`](shadow.md) | 3 | 3 |
+| [`shell`](shell.md) | 3 | 0 |
 | [`sidebar`](sidebar.md) | 50 | 11 |
 | [`skeleton`](skeleton.md) | 3 | 3 |
 | [`slider`](slider.md) | 7 | 0 |
 | [`space`](space.md) | 11 | 11 |
 | [`spinner`](spinner.md) | 1 | 0 |
 | [`split-button`](split-button.md) | 6 | 0 |
-| [`state`](state.md) | 2 | 2 |
+| [`state`](state.md) | 3 | 2 |
 | [`status`](status.md) | 30 | 30 |
 | [`stepper`](stepper.md) | 40 | 0 |
 | [`switch`](switch.md) | 15 | 6 |
@@ -93,4 +95,4 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`tree-select`](tree-select.md) | 8 | 0 |
 | [`tree-table`](tree-table.md) | 26 | 0 |
 
-The core (304) and theme (18) tokens are not consumable: see [not-consumable.md](not-consumable.md).
+The core (305) and theme (18) tokens are not consumable: see [not-consumable.md](not-consumable.md).
