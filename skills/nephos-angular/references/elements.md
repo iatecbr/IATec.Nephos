@@ -71,6 +71,7 @@ Every element and block of `@iatec/nephos-angular`. Import the directive from th
 | `nph-scheduler` | `@iatec/nephos-angular/nph-scheduler` | `NphSchedulerDirective` | `nphCalendarToggle`, `nphDateChange`, `nphDayClick`, `nphEventClick`, `nphEventClose`, `nphFilterClick`, `nphFilterSelect`, `nphNewEvent`, `nphSidePanelChange`, `nphViewChange` |  |  |
 | `nph-select` | `@iatec/nephos-angular/nph-select` | `NphSelectDirective` |  | `NphSelectControlDirective` | value: value |
 | `nph-separator` | `@iatec/nephos-angular/nph-separator` | `NphSeparatorDirective` |  |  |  |
+| `nph-shell` | `@iatec/nephos-angular/nph-shell` | `NphShellDirective` | `nphMenuChange` |  |  |
 | `nph-sidebar` | `@iatec/nephos-angular/nph-sidebar` | `NphSidebarDirective` | `nphClose`, `nphCornerAction`, `nphGroupToggle`, `nphItemSelect`, `nphModeChange`, `nphSearchChange` |  |  |
 | `nph-sidebar-item` | `@iatec/nephos-angular/nph-sidebar-item` | `NphSidebarItemDirective` | `nphItemSelect`, `nphToggle` |  |  |
 | `nph-sidebar-rail-button` | `@iatec/nephos-angular/nph-sidebar-rail-button` | `NphSidebarRailButtonDirective` | `nphToggle` |  |  |

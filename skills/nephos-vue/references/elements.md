@@ -71,6 +71,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-scheduler` | `@iatec/nephos-vue/nph-scheduler` | `NphScheduler` | `@nph-calendar-toggle`, `@nph-date-change`, `@nph-day-click`, `@nph-event-click`, `@nph-event-close`, `@nph-filter-click`, `@nph-filter-select`, `@nph-new-event`, `@nph-side-panel-change`, `@nph-view-change` |  |  |
 | `nph-select` | `@iatec/nephos-vue/nph-select` | `NphSelect` |  | v-model (value, on change) |  |
 | `nph-separator` | `@iatec/nephos-vue/nph-separator` | `NphSeparator` |  |  |  |
+| `nph-shell` | `@iatec/nephos-vue/nph-shell` | `NphShell` | `@nph-menu-change` |  |  |
 | `nph-sidebar` | `@iatec/nephos-vue/nph-sidebar` | `NphSidebar` | `@nph-close`, `@nph-corner-action`, `@nph-group-toggle`, `@nph-item-select`, `@nph-mode-change`, `@nph-search-change` |  |  |
 | `nph-sidebar-item` | `@iatec/nephos-vue/nph-sidebar-item` | `NphSidebarItem` | `@nph-item-select`, `@nph-toggle` |  |  |
 | `nph-sidebar-rail-button` | `@iatec/nephos-vue/nph-sidebar-rail-button` | `NphSidebarRailButton` | `@nph-toggle` |  |  |

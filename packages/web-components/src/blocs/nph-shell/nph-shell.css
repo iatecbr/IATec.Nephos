@@ -1,0 +1,153 @@
+/**
+ * Internal style of `nph-shell`.
+ *
+ * Classes and selectors here are NOT public API (P02). The block exposes no `::part` and declares
+ * no custom property of its own: it has no token layer (DSA-201, rule T9). It redefines two
+ * existing custom properties inside its own areas, as `nph-sidebar` does for what it holds: the
+ * background of the entity selector of the top (DP-SH12) and the default control height of the
+ * action bar on the phone (DP-SH14).
+ *
+ * No literal design value goes in here. The written quantities are box relations (`0`, `1`,
+ * `auto`, `100%`, `none`) and the 1280 px breakpoint of `design.md` for the side edges of a
+ * top-only page, which a container query cannot take from a custom property, so it is written as
+ * `80rem`, as the Footer action bar does (P87). The 768 px and 1024 px switches of the screen are
+ * read by the element, not by this file.
+ */
+/* Invalid input takes up no space: no visual fallback. */
+:host {
+  display: none;
+}
+/* The Shell fills the height its parent gives it and measures its own width. */
+:host([data-nph-rendered]) {
+  display: block;
+  box-sizing: border-box;
+  block-size: 100%;
+  container-type: inline-size;
+}
+:host([hidden]) {
+  display: none;
+}
+/* The page background, behind everything, and the edges of the screen (`layout/margin-*`). */
+.frame {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--nph-layout-gutter);
+  block-size: 100%;
+  padding: var(--nph-layout-margin-default);
+  background-color: var(--nph-color-background-sunken);
+  color: var(--nph-color-foreground);
+}
+.frame[data-screen='phone'] {
+  padding: var(--nph-layout-margin-compact);
+}
+/* A top-only page from 1280 px has wide side edges. */
+@container (width >= 80rem) {
+  .frame[data-menu='top-only']:not([data-screen='phone']) {
+    padding-inline: var(--nph-layout-margin-wide);
+  }
+}
+/* ----- the skip link: drawn only on focus ---------------------------------- */
+.skip {
+  position: absolute;
+  inset-block-start: var(--nph-space-inline);
+  inset-inline-start: var(--nph-space-inline);
+  z-index: 1;
+  box-sizing: border-box;
+  padding-block: var(--nph-space-inline-tight);
+  padding-inline: var(--nph-space-inline);
+  border: var(--nph-border-width) solid var(--nph-focus-border);
+  border-radius: var(--nph-radius-control);
+  background-color: var(--nph-color-card);
+  color: var(--nph-color-foreground);
+  font-family: var(--nph-text-label-md-font-family);
+  font-size: var(--nph-text-label-md-font-size);
+  font-weight: var(--nph-text-label-md-font-weight);
+  line-height: var(--nph-text-label-md-line-height);
+  letter-spacing: var(--nph-text-label-md-letter-spacing);
+  white-space: nowrap;
+  outline: none;
+}
+.skip:not(:focus) {
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.skip:focus {
+  box-shadow: 0 0 0 var(--nph-focus-ring-width) var(--nph-focus-halo);
+}
+/* ----- the side menu --------------------------------------------------------- */
+/* The sidebar fills the height of the frame and keeps its own width; a drawer takes no room. */
+.menu {
+  display: flex;
+  flex: none;
+  min-block-size: 0;
+}
+.frame[data-screen='phone'] .menu {
+  display: contents;
+}
+.frame[data-menu='top-only'] .menu {
+  display: none;
+}
+/* ----- the column: top, content and action bar ------------------------------------- */
+/* Above `layout/max-app` the column stops and is centered in the space the menu leaves (DP-SH18). */
+.column {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--nph-layout-gutter);
+  min-block-size: 0;
+  min-inline-size: 0;
+  max-inline-size: var(--nph-layout-max-app);
+  margin-inline: auto;
+}
+/*
+ * The top area: the banner, `layout/header-height`, the Top bar centered. The entity selector has
+ * no fill of its own here: it shows the page background (DP-SH12), with the border and the bottom
+ * line of `nph-select`.
+ */
+.top {
+  --nph-select-background: var(--nph-color-background-sunken);
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: var(--nph-layout-header-height);
+}
+.top ::slotted(*) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--nph-layout-gutter);
+  min-block-size: 0;
+  outline: none;
+}
+/*
+ * The content scrolls in its own area. It takes the room of the focus border and halo on each
+ * edge and gives it back with a negative margin, so the ring of a piece at the edge is never
+ * clipped and the content stays aligned with the column.
+ */
+.content {
+  --_ring: calc(var(--nph-border-width) + var(--nph-focus-ring-width));
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-block-size: 0;
+  margin: calc(-1 * var(--_ring));
+  padding: var(--_ring);
+  overflow: auto;
+}
+/* The action bar sits below the scrolling area, in place, and takes no room while empty. */
+.actions {
+  flex: none;
+}
+.actions[hidden] {
+  display: none;
+}
+/* On a touch screen the buttons of the action bar are large (DP-SH14, `control/height-large`). */
+.frame[data-screen='phone'] .actions {
+  --nph-control-height-default: var(--nph-control-height-large);
+}

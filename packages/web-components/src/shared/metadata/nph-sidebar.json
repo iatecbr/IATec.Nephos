@@ -380,7 +380,9 @@
       "nph-skeleton",
       "nph-tooltip"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "shell"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

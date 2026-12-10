@@ -69,6 +69,7 @@ import { NphRichTextEditorDirective } from '../nph-rich-text-editor/nph-rich-tex
 import { NphSchedulerDirective } from '../nph-scheduler/nph-scheduler.directive';
 import { NphSelectDirective } from '../nph-select/nph-select.directive';
 import { NphSeparatorDirective } from '../nph-separator/nph-separator.directive';
+import { NphShellDirective } from '../blocs/nph-shell/nph-shell.directive';
 import { NphSidebarDirective } from '../nph-sidebar/nph-sidebar.directive';
 import { NphSidebarItemDirective } from '../nph-sidebar-item/nph-sidebar-item.directive';
 import { NphSidebarRailButtonDirective } from '../nph-sidebar-rail-button/nph-sidebar-rail-button.directive';
@@ -617,6 +618,14 @@ class NphSeparatorHost {
 }
 
 @Component({
+  imports: [NphShellDirective],
+  template: `<nph-shell [menu]="undefined" [screen]="undefined" [loading]="undefined" [skipLabel]="undefined" (nphMenuChange)="record($event)" />`,
+})
+class NphShellHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphSidebarDirective],
   template: `<nph-sidebar [mode]="undefined" [navigation]="undefined" [background]="undefined" [open]="undefined" [loading]="undefined" [items]="undefined" [label]="undefined" [logoSrc]="undefined" [logoMarkSrc]="undefined" [logoLabel]="undefined" [logoHref]="undefined" [searchLabel]="undefined" [searchPlaceholder]="undefined" [searchValue]="undefined" [collapseLabel]="undefined" [expandLabel]="undefined" [closeLabel]="undefined" [cornerLabel]="undefined" [hideCollapseButton]="undefined" [hideCornerButton]="undefined" [emptyText]="undefined" [errorText]="undefined" [openSecond]="undefined" [openThird]="undefined" (nphModeChange)="record($event)" (nphClose)="record($event)" (nphSearchChange)="record($event)" (nphCornerAction)="record($event)" (nphGroupToggle)="record($event)" (nphItemSelect)="record($event)" />`,
 })
@@ -882,6 +891,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-scheduler', NphSchedulerHost, NphSchedulerDirective],
   ['nph-select', NphSelectHost, NphSelectDirective],
   ['nph-separator', NphSeparatorHost, NphSeparatorDirective],
+  ['nph-shell', NphShellHost, NphShellDirective],
   ['nph-sidebar', NphSidebarHost, NphSidebarDirective],
   ['nph-sidebar-item', NphSidebarItemHost, NphSidebarItemDirective],
   ['nph-sidebar-rail-button', NphSidebarRailButtonHost, NphSidebarRailButtonDirective],

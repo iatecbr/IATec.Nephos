@@ -90,6 +90,7 @@ Shows the main navigation of a product in a column on the left, in three modes (
 
 - combines_with: nph-sidebar-item, nph-sidebar-subitem, nph-sidebar-rail-button, nph-button, nph-input, nph-skeleton, nph-tooltip, nph-icon, nph-dropdown-menu
 - children: nph-sidebar-item, nph-sidebar-subitem, nph-sidebar-rail-button, nph-button, nph-input, nph-separator, nph-skeleton, nph-tooltip
+- complements_block: shell
 
 ## Accessibility
 
