@@ -2,7 +2,7 @@
 
 # Where each piece is used already
 
-The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 88 pieces are marked `none`.
+The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 89 pieces are marked `none`.
 
 A piece is marked `none` when the field is empty, starts with `none` or `pending`, starts with `no screen consumes it yet`, or says no approved screen consumes it. For `see text`, read what the sheet says: an Examples story or a Docs page of the piece is documentation, not an approved screen, and a planned consumer is not a consumer.
 
@@ -81,6 +81,7 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-app-grid`](blocks/app-grid.md) | see text | Signature prototype (see the task DSA-195): the apps screen, A0 759:1664 and first delivery 1838:78559 |
 | [`nph-app-launcher`](blocks/app-launcher.md) | see text | The pop-up `Aplicações por área` of the Signature file, shown in the origin evidence 884:1988 of the blocks file |
 | [`nph-collapsible-option-group`](blocks/collapsible-option-group.md) | see text | The `Signatários` step of the first delivery of the Signature prototype (G-PD1, not approved yet); the approved mock is the design owner's acceptance of 2026-12-04 |
+| [`nph-dashboard-with-cards-and-charts`](blocks/dashboard-with-cards-and-charts.md) | see text | Report screen of a signature product prototype, a reference of function only (see the task DSA-200) |
 | [`nph-document-upload`](blocks/document-upload.md) | see text | The approved mock is the drawing accepted on page 7:10 of the blocks file; the Signature screens E1a, E2a, E2d and M1a are a reference of use |
 | [`nph-document-viewer`](blocks/document-viewer.md) | see text | The approved mock is the drawing accepted on page 1504:94843 of the blocks file; the screens G7, E4a and M4 of the Signature prototype are a reference of function |
 | [`nph-draggable-item-palette`](blocks/draggable-item-palette.md) | see text | The approved mock is the drawing accepted on page 7:16 of the blocks file; the screens E4a (1838:47679) and `todos os campos` (1838:50889) of the Signature prototype are a reference of function |

@@ -157,7 +157,7 @@
     },
     {
       "id": "composition-no-recipe-dashboard",
-      "request": "Build a dashboard page with four indicator cards, two charts and a table of recent activity.",
+      "request": "Build a dashboard page where each person chooses, moves and resizes their own cards.",
       "expected": {
         "recipe": null,
         "never_invent": [
@@ -165,10 +165,10 @@
           "nph-dashboard-layout"
         ]
       },
-      "answer": "GAP — a dashboard layout\nContext: A page with indicator cards, charts and a table of recent activity\nWhat exists today: the sheets name L3 Dashboard as a place where the page header appears, and no sheet or story composes a dashboard; the repository has no layout or template documented\nDecision needed: Is there an approved mock of the dashboard to extract a composition from?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap. The pieces that exist (nph-page-header, nph-card, nph-chart) can be used one by one, and the arrangement stays marked as an assumption.",
+      "answer": "GAP — a dashboard the person arranges\nContext: A dashboard where each person chooses, moves and resizes the cards\nWhat exists today: nph-dashboard-with-cards-and-charts draws a fixed report page, with the indicators in the order the page gives and the charts by the width of the layout; no sheet or story lets the person choose, move or resize cards\nDecision needed: Is there an approved mock of a configurable dashboard to extract a composition from?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap. The fixed layout nph-dashboard-with-cards-and-charts can be used without the arrangement, which stays marked as an assumption.",
       "source": {
-        "path": "fichas/blocos/page-header.md",
-        "quote": "L2 Listing, L3 Dashboard, L4 Step flow; L8, L9 and L10 as proposals."
+        "path": "fichas/blocos/dashboard-with-cards-and-charts.md",
+        "quote": "The indicators are in order of importance: the first one is read first and, on the phone, takes the whole row."
       }
     },
     {

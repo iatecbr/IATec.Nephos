@@ -89,7 +89,7 @@ Groups on one surface the content and the actions of one subject, for the person
 - combines_with: nph-button, nph-icon-button, an nph-button with no text, nph-badge, nph-image, nph-avatar, nph-separator, nph-skeleton, nph-icon, nph-dropdown-menu
 - parents: a page, a panel, a grid or a list: the container gives the width, an li of a ul, for a collection of cards
 - children: nph-icon, nph-separator and nph-skeleton, drawn by the card, nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included, free content in the default slot
-- complements_block: action-result, ai-panel, app-grid, draggable-item-palette
+- complements_block: action-result, ai-panel, app-grid, draggable-item-palette, dashboard-with-cards-and-charts
 - appears_in: a summary of a record with actions, in the base type, a navigable collection, in the clickable type with media at the top, a detail block in a panel, in the section type, outlined, a profile, with an avatar at the start, a file, with a thumbnail at the start and the menu action
 
 ## Accessibility

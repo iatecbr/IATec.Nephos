@@ -803,7 +803,12 @@
     "blocs-nph-app-grid-validation--flat": "Flat",
     "blocs-nph-app-grid-validation--states": "States",
     "blocs-nph-app-grid-validation--limits": "Limits",
-    "blocs-nph-app-grid-validation--required-examples": "Required examples"
+    "blocs-nph-app-grid-validation--required-examples": "Required examples",
+    "blocs-nph-dashboard-with-cards-and-charts-validation": "Validation",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "Screens",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Cases",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "Limits",
+    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Required examples"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9276,7 +9281,11 @@
       "blocs-nph-app-grid-validation--flat": "The flat content on the three screens: one grid with no area, elevated cards, and the same columns by width.",
       "blocs-nph-app-grid-validation--states": "The four states of the Empty and loading states block in place of the grid: loading, empty, no result and error, with the error also on the phone screen.",
       "blocs-nph-app-grid-validation--limits": "The phone minimum, four columns from 1280 px, long text, many apps and the icon at the start of every card.",
-      "blocs-nph-app-grid-validation--required-examples": "The four required examples: grouped on the wide screen, flat with three cards, grouped on the phone screen and the four states."
+      "blocs-nph-app-grid-validation--required-examples": "The four required examples: grouped on the wide screen, flat with three cards, grouped on the phone screen and the four states.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "The wide, medium and phone screens, each in light and dark mode: the indicators and the charts follow the width of the layout, and the phone ends after the charts.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "The cases of the matrix: loading, empty in the period, no result, an error in one chart card and an error in one indicator, each card on its own, with the header of the chart card in view.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "The minimum, six indicators, more than six series and long titles.",
+      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "The three required examples: the consumption report on the wide screen, on the medium screen and on the phone."
     }
   },
   "multiComboboxDocs": {
@@ -19717,5 +19726,140 @@
     "example2": "Example 2: flat, three cards, such as the favorites.",
     "example3": "Example 3: grouped, phone screen.",
     "example4": "Example 4: the four states: loading, empty, no result and error."
+  },
+  "dashboardValidation": {
+    "lightCaption": "Light mode",
+    "darkCaption": "Dark mode",
+    "title": "Consumption report",
+    "description": "The numbers of the period, how they changed and where they come from.",
+    "export": "Export",
+    "periodLabel": "Period",
+    "periods": [
+      "This month",
+      "This quarter",
+      "This year"
+    ],
+    "updated": "Updated today, 08:00",
+    "updatedAfter": "Updated today, 09:15",
+    "indicatorsLabel": "Indicators of the period",
+    "chartsLabel": "Charts of the period",
+    "loadingLabel": "Loading the indicator",
+    "errorText": "Could not load",
+    "retryLabel": "Try again",
+    "indicatorTitles": [
+      "Packages sent",
+      "Pending signatures",
+      "Average time to sign",
+      "Storage used",
+      "Active people"
+    ],
+    "indicatorDescriptions": [
+      "Packages created in the period",
+      "Waiting for someone to sign",
+      "From sending to the last signature",
+      "Of the plan limit",
+      "Signed in during the period"
+    ],
+    "indicatorValues": [
+      "342",
+      "28",
+      "1.8 days",
+      "102 GB",
+      "57"
+    ],
+    "indicatorChanges": [
+      "12%",
+      "8%",
+      "0%",
+      "5%",
+      "3%"
+    ],
+    "indicatorChangeLabels": [
+      "up 12% vs last month",
+      "down 8% vs last month",
+      "steady vs last month",
+      "up 5% vs last month",
+      "up 3% vs last month"
+    ],
+    "comparison": "vs last month",
+    "longIndicatorTitle": "Packages sent by the whole commercial team in the period",
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+    "packagesTitle": "Packages per month",
+    "packagesDescription": "Signed, pending and canceled",
+    "packagesSummary": "Packages per month, from January to June: signed packages grow from 42 to 66, pending ones stay between 7 and 14.",
+    "packagesViewTable": "View packages per month as table",
+    "longChartTitle": "Packages sent, signed, pending and canceled per month by the whole commercial team",
+    "signed": "Signed",
+    "pending": "Pending",
+    "canceled": "Canceled",
+    "extraSeries": [
+      "Expired",
+      "Refused",
+      "Draft",
+      "Archived"
+    ],
+    "storageTitle": "Storage per folder",
+    "storageDescription": "Gigabytes used",
+    "storageSummary": "Storage per folder: Contracts uses 38 GB, the largest, and Archive uses 6 GB, the smallest.",
+    "storageViewTable": "View storage per folder as table",
+    "folders": [
+      "Contracts",
+      "Invoices",
+      "Human Resources",
+      "Proposals",
+      "Archive"
+    ],
+    "unitPackages": "packages",
+    "unitGigabytes": "GB",
+    "typeStacked": "Stacked column chart",
+    "typeBar": "Horizontal bar chart",
+    "chart": {
+      "othersLabel": "Others",
+      "seriesLabel": "Series",
+      "totalLabel": "packages",
+      "noDataLabel": "No data",
+      "noValueLabel": "No value",
+      "categoryLabel": "Month",
+      "valueLabel": "Value",
+      "differenceLabel": "Difference",
+      "viewTableLabel": "View as table",
+      "viewChartLabel": "View as chart",
+      "retryLabel": "Try again",
+      "errorMessage": "Could not load the chart.",
+      "loadingLabel": "Loading the chart.",
+      "emptyHeading": "No data for the period",
+      "emptyDescription": "Choose another period to see the data.",
+      "noResultHeading": "No data for this filter",
+      "noResultDescription": "Change or clear the filter to see the data.",
+      "noSeriesHeading": "No series selected",
+      "noSeriesDescription": "Turn on a series in the legend to see the data."
+    },
+    "tableTitle": "Packages of the period",
+    "tableDescription": "Every package sent in the period, with its signers and status.",
+    "wideCaption": "Wide screen, 1280 px: five indicators in one row and the two charts half and half.",
+    "mediumCaption": "Medium screen, 768 px: two indicators per row, the last one full width, and the charts one below the other.",
+    "phoneCaption": "Phone, below 768 px: the first indicator full width, the others two per row, and the page ends after the charts.",
+    "loadingCaption": "Loading: every card with its skeleton, and the header of each chart card in view.",
+    "emptyCaption": "Empty in the period: the indicators at zero with no change, and the charts with the empty state.",
+    "noResultCaption": "No result: the charts say there is no data for the filter, and the indicators keep the period.",
+    "chartErrorCaption": "Error in one chart card: only that card shows the error and Try again; the rest of the page goes on.",
+    "indicatorErrorCaption": "Error in one indicator: the title and the description stay, and the value gives way to the sentence and Try again.",
+    "phoneLoadingCaption": "Loading on the phone screen.",
+    "minimumCaption": "The minimum on the wide screen: one indicator and one chart card, with no table.",
+    "minimumMediumCaption": "The minimum on the medium screen: the indicator and the chart card take the full width.",
+    "sixCaption": "Six indicators: five in the first row and the sixth stretching across the second.",
+    "sevenCaption": "More than six series: from the seventh on, the chart groups them into Others.",
+    "longCaption": "Long titles: cut with an ellipsis on one line, with the full title in the accessible name.",
+    "longPhoneCaption": "Long titles on the phone: they wrap.",
+    "example1": "Recommended: the consumption report on the wide screen. One period for the page, the indicators in one row, packages per month beside storage per folder, and the table of the period.",
+    "example2": "Alternative: the same page on the medium screen. Indicators two per row and the charts one below the other, with no sideways scroll.",
+    "example3": "Phone: the main indicator at full width, the others two per row, period and charts at full width; the page ends after the charts."
   }
 }

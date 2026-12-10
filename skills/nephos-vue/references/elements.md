@@ -28,6 +28,7 @@ Every element and block of `@iatec/nephos-vue` (release candidate, private feed)
 | `nph-combobox` | `@iatec/nephos-vue/nph-combobox` | `NphCombobox` | `@nph-create`, `@nph-search` | v-model (value, on input) |  |
 | `nph-command` | `@iatec/nephos-vue/nph-command` | `NphCommand` | `@nph-run`, `@nph-search` |  |  |
 | `nph-context-menu` | `@iatec/nephos-vue/nph-context-menu` | `NphContextMenu` | `@nph-close`, `@nph-item-select`, `@nph-open` |  |  |
+| `nph-dashboard-with-cards-and-charts` | `@iatec/nephos-vue/nph-dashboard-with-cards-and-charts` | `NphDashboardWithCardsAndCharts` | `@nph-period-change`, `@nph-retry` |  |  |
 | `nph-data-table` | `@iatec/nephos-vue/nph-data-table` | `NphDataTable` | `@nph-filter-clear`, `@nph-page-change`, `@nph-row-action`, `@nph-row-switch`, `@nph-row-toggle`, `@nph-selection-change`, `@nph-sort-change` |  |  |
 | `nph-date-picker` | `@iatec/nephos-vue/nph-date-picker` | `NphDatePicker` |  | v-model (value, on change); v-model:start (start, on change); v-model:end (end, on change) |  |
 | `nph-dialog` | `@iatec/nephos-vue/nph-dialog` | `NphDialog` | `@nph-close`, `@nph-open-change` |  |  |

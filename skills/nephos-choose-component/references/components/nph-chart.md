@@ -77,6 +77,7 @@ Shows one measure across categories, over time or in parts of a whole, so the pe
 - combines_with: nph-card, nph-toggle-group, nph-select, nph-button, nph-table, nph-skeleton, nph-empty, nph-icon
 - parents: nph-card
 - children: nph-button, nph-table, nph-skeleton, nph-empty, nph-icon
+- complements_block: dashboard-with-cards-and-charts
 - appears_in: dashboard, report
 
 ## Accessibility

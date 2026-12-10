@@ -396,7 +396,8 @@
       "draggable-item-palette",
       "document-viewer",
       "top-bar",
-      "folder-picker"
+      "folder-picker",
+      "dashboard-with-cards-and-charts"
     ],
     "appears_in": []
   },

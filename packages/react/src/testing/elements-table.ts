@@ -25,6 +25,7 @@ import { NphCollapsibleOptionGroup } from '../blocs/nph-collapsible-option-group
 import { NphCombobox } from '../elements/nph-combobox/nph-combobox.js';
 import { NphCommand } from '../elements/nph-command/nph-command.js';
 import { NphContextMenu } from '../elements/nph-context-menu/nph-context-menu.js';
+import { NphDashboardWithCardsAndCharts } from '../blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.js';
 import { NphDataTable } from '../elements/nph-data-table/nph-data-table.js';
 import { NphDatePicker } from '../elements/nph-date-picker/nph-date-picker.js';
 import { NphDialog } from '../elements/nph-dialog/nph-dialog.js';
@@ -259,6 +260,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['for' as const satisfies keyof ComponentProps<typeof NphContextMenu>, 'open' as const satisfies keyof ComponentProps<typeof NphContextMenu>, 'items' as const satisfies keyof ComponentProps<typeof NphContextMenu>, 'size' as const satisfies keyof ComponentProps<typeof NphContextMenu>, 'label' as const satisfies keyof ComponentProps<typeof NphContextMenu>, 'openSubmenu' as const satisfies keyof ComponentProps<typeof NphContextMenu>],
     events: [{ prop: 'onNphOpen' as const satisfies keyof ComponentProps<typeof NphContextMenu>, name: 'nph-open' }, { prop: 'onNphClose' as const satisfies keyof ComponentProps<typeof NphContextMenu>, name: 'nph-close' }, { prop: 'onNphItemSelect' as const satisfies keyof ComponentProps<typeof NphContextMenu>, name: 'nph-item-select' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphContextMenu>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphContextMenu>, name: 'input' }],
+  },
+  {
+    tag: 'nph-dashboard-with-cards-and-charts',
+    Component: NphDashboardWithCardsAndCharts,
+    inputs: ['periods' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'period' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'periodLabel' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'updatedText' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'indicators' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'charts' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'chartTexts' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'locale' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'indicatorsLabel' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'chartsLabel' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'loadingLabel' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'errorText' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'retryLabel' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'tableTitle' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, 'tableDescription' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>],
+    events: [{ prop: 'onNphPeriodChange' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, name: 'nph-period-change' }, { prop: 'onNphRetry' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, name: 'nph-retry' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphDashboardWithCardsAndCharts>, name: 'input' }],
   },
   {
     tag: 'nph-data-table',
