@@ -565,7 +565,7 @@ step turns them into one ES module, once, at build time.
 
 ## Agent skills
 The repository has agent skills in `skills/` (P152): `nephos-choose-component`,
-`nephos-design-contract`, `nephos-screen-recipes` and, for each framework,
+`nephos-design-contract`, `nephos-screen-recipes`, `nephos-code-style` and, for each framework,
 `nephos-angular`, `nephos-react` and `nephos-vue`. They stay at the root of the
 repository and are **not** in `@iatec/nephos`: the package carries no `skills/`
 folder, so do not look for one in `node_modules/@iatec/nephos`. Nothing installs
@@ -586,6 +586,10 @@ again after you update the package. Whoever changes a component, a block or a
 sheet in the repository regenerates the references of the skills
 (`npm run generate:skills`) in the same pull request. A consumer that cannot
 clone the repository has no other way to get the skills today.
+`nephos-code-style` also carries the configuration of Oxfmt (formatter) and Oxlint
+(linter) for Angular, React and Vue, in `config/`. Use it only in a project that
+has no formatter and no linter of its own; Oxc is a tool of the application, and
+this repository does not run it on its own code. The skill says how to install it.
 
 ## Checking the package
 

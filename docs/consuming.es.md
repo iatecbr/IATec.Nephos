@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=16bb1bf7da69753e851d2d48416bae56635ba346a6b8ff49b310af615ff7aa1e | status=rascunho -->
+<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=95ba0b092ee3ee40d75cfe00a929ec7bd0691f4f228d6ff867afe2290d006561 | status=rascunho -->
 
 # Consumir Nephos
 
@@ -571,7 +571,7 @@ compilación.
 
 ## Skills de agente
 El repositorio tiene skills de agente en `skills/` (P152): `nephos-choose-component`,
-`nephos-design-contract`, `nephos-screen-recipes` y, para cada framework,
+`nephos-design-contract`, `nephos-screen-recipes`, `nephos-code-style` y, para cada framework,
 `nephos-angular`, `nephos-react` y `nephos-vue`. Están en la raíz del
 repositorio y **no** están en `@iatec/nephos`: el paquete no trae una carpeta
 `skills/`, así que no la busque en `node_modules/@iatec/nephos`. Nada las instala
@@ -593,6 +593,10 @@ copie de nuevo después de actualizar el paquete. Quien cambia un componente, un
 bloque o una ficha en el repositorio regenera las referencias de las skills
 (`npm run generate:skills`) en el mismo pull request. Hoy, quien no puede clonar
 el repositorio no tiene otra forma de obtener las skills.
+`nephos-code-style` trae además la configuración de Oxfmt (formateador) y de Oxlint
+(linter) para Angular, React y Vue, en `config/`. Úsela solo en un proyecto que no
+tenga formateador ni linter propios; Oxc es una herramienta de la aplicación, y
+este repositorio no la ejecuta sobre su propio código. La skill explica cómo instalarla.
 
 ## Verificar el paquete
 
