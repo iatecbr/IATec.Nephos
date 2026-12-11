@@ -6,7 +6,7 @@ Brand and color scheme are two independent dimensions, set as two attributes on 
 
 | Subject | What design.md says |
 | --- | --- |
-| Brand and color scheme | Brand and color scheme are independent dimensions, exposed as two attributes on the root element: `data-nph-brand` (`sistemas`, `gerencial`, `educacao`, `comercial`, `financeiro`, `igrejas`, `rh`) and `data-nph-color-scheme` (`light`, `dark`). |
+| Brand and color scheme | Brand and color scheme are independent dimensions, exposed as two attributes on the root element: `data-nph-brand` (`sistemas`, `gerencial`, `educacao`, `comercial`, `financeiro`, `igrejas`, `rh`) and `data-nph-color-scheme` (`light`, `dark`). The attribute value is the lowercase name of the brand, and `rh` is the value of the brand Recursos Humanos. With no attribute the theme is `sistemas` in `light` (`:root` in `tokens.css`). |
 | Prefix of a component | nph- |
 | Prefix of a custom property | --nph- |
 
