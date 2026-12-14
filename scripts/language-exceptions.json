@@ -1079,14 +1079,5 @@
       "larga"
     ],
     "reason": "Figma names and interface texts of the Shell block quoted in the task (property Fundo, the frames Telas, Disposição móvel, the buttons Voltar and Enviar para assinatura, the widths tela média and tela larga)."
-  },
-  {
-    "file": "docs/operacao/tarefas/DSA-201.md",
-    "class": "contract-term",
-    "names": [
-      "regras",
-      "decisao"
-    ],
-    "reason": "Keys of the design.md contract quoted in the task (the grid rules key and the direct-by-decision key)."
   }
 ]
