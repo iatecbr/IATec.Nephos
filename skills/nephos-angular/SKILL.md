@@ -1,13 +1,13 @@
 ---
 name: nephos-angular
-description: Use when writing or reviewing Angular 22.3 or later code that uses Nephos components: installing the packages and the Font Awesome Pro token, loading the tokens in angular.json, provideNephos and its features, importing the directive of an element, typed inputs and outputs such as (nphChange), forms with Signal Forms, formControl, formControlName or ngModel, nph-field errors, routes and nphRouterLinks, dialog and toast controllers, @defer, or using the elements with no package.
+description: Use when writing or reviewing Angular 22.3 or later code that uses Nephos components: installing the packages and the Font Awesome Pro token, loading the tokens in angular.json, provideNephos and its features, importing the component of an element, typed inputs and outputs such as (nphChange), forms with Signal Forms, formControl, formControlName or ngModel, nph-field errors, routes and nphRouterLinks, dialog and toast controllers, @defer, or using the elements with no package.
 ---
 
 # Nephos in Angular
 
 Answer in the language of the person you are talking to. This text is in English; code, tags and names stay as written.
 
-This skill is the binding of `@iatec/nephos-angular` to Angular. It copies the README of the package (`packages/angular/README.md`) and `docs/consuming.md`, and adds nothing to them. It does not choose a component (use the skill `nephos-choose-component`) and does not choose tokens (use `nephos-design-contract`). [references/elements.md](references/elements.md) maps every tag to its directive, its outputs and its control directive: read it before you write an import, an output or a form binding. A name that is not there does not exist.
+This skill is the binding of `@iatec/nephos-angular` to Angular. It copies the README of the package (`packages/angular/README.md`) and `docs/consuming.md`, and adds nothing to them. It does not choose a component (use the skill `nephos-choose-component`) and does not choose tokens (use `nephos-design-contract`). [references/elements.md](references/elements.md) maps every tag to its component, its outputs and its control directive: read it before you write an import, an output or a form binding. A name that is not there does not exist.
 
 ## Status of the package
 
@@ -58,17 +58,17 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-## Elements: one entry point and one directive per element
+## Elements: one entry point and one component per element
 
-Import the directive of the element, from `@iatec/nephos-angular/<tag>`, in the component that uses it. It registers the element and gives typed inputs and outputs. There is no barrel, and the component needs no `CUSTOM_ELEMENTS_SCHEMA`: with the package, never add it.
+Import the component of the element, from `@iatec/nephos-angular/<tag>`, in the component that uses it. It registers the element and gives typed inputs and outputs. There is no barrel, and the component needs no `CUSTOM_ELEMENTS_SCHEMA`: with the package, never add it.
 
 ```ts
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary" [loading]="saving()">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -88,11 +88,11 @@ An element that takes part in a form has a control directive, `Nph<Element>Contr
 
 ```ts
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="message()">
       <nph-input type="email" [formField]="profile.email" />
@@ -102,7 +102,7 @@ import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 export class Profile {}
 ```
 
-`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same directive.
+`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same control directive.
 
 - **`nph-field` owns `required`, the label and the message.** The control never writes `invalid` or `required`: give the message to `nph-field` through `error`, from the state of the field. The application decides when an error shows, after `touched` or after a save.
 - The value rises on `input` when the element fires it and on `change` otherwise. `nph-checkbox` keeps `checked` as the model, and the value it submits is the input `submitValue`.
@@ -112,7 +112,7 @@ export class Profile {}
 
 ## Routes
 
-Use the native `routerLink`, `routerLinkActive` and `isActive()`. `nph-card` and `nph-hover-card` take a `routerLink`. `nph-sidebar`, `nph-breadcrumb` and `nph-navigation-menu` draw their links from data, so turn on `withRouterIntegration()`: a click goes through `router.navigateByUrl`, with guards and resolvers, and the page does not reload. Add the attribute `nphRouterLinks` to a table for its link cells, and never to `nph-file-upload-item`. `injectRouterHref()` gives the `href` and the active state of an item. Import the directive of the element before a `routerLink` on it is created, or the link is not drawn as a link.
+Use the native `routerLink`, `routerLinkActive` and `isActive()`. `nph-card` and `nph-hover-card` take a `routerLink`. `nph-sidebar`, `nph-breadcrumb` and `nph-navigation-menu` draw their links from data, so turn on `withRouterIntegration()`: a click goes through `router.navigateByUrl`, with guards and resolvers, and the page does not reload. Add the attribute `nphRouterLinks` to a table for its link cells, and never to `nph-file-upload-item`. `injectRouterHref()` gives the `href` and the active state of an item. Import the component of the element before a `routerLink` on it is created, or the link is not drawn as a link.
 
 ## Toasts and dialogs
 
@@ -134,11 +134,11 @@ The content of a dialog is a component. Its buttons go in the footer through `<n
 
 ```ts
 import { NPH_DIALOG_DATA, NphDialogClose, NphDialogFooter } from '@iatec/nephos-angular/dialog';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
 
 @Component({
   selector: 'app-edit-user',
-  imports: [NphButtonDirective, NphDialogFooter, NphDialogClose],
+  imports: [NphButtonComponent, NphDialogFooter, NphDialogClose],
   template: `
     <p>{{ user.name }}</p>
     <ng-template nphDialogFooter>
@@ -167,7 +167,7 @@ export class Bar {
 
 ## Load on demand
 
-A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the directive in that component, in a file of its own, and the element is registered when the block loads, not with the first screen.
+A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the component of the element in that component, in a file of its own, and the element is registered when the block loads, not with the first screen.
 
 ## Limits
 

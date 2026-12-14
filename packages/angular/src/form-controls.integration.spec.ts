@@ -19,19 +19,19 @@ import type { NphRadio } from '@iatec/nephos/nph-radio';
 import type { NphRichTextEditor } from '@iatec/nephos/nph-rich-text-editor';
 import type { NphSlider } from '@iatec/nephos/nph-slider';
 import type { NphTreeSelect } from '@iatec/nephos/nph-tree-select';
-import { NphCheckboxControlDirective } from '../nph-checkbox/nph-checkbox.directive';
-import { NphComboboxControlDirective } from '../nph-combobox/nph-combobox.directive';
-import { NphDatePickerControlDirective } from '../nph-date-picker/nph-date-picker.directive';
-import { NphFieldDirective } from '../nph-field/nph-field.directive';
-import { NphInputControlDirective, NphInputDirective } from '../nph-input/nph-input.directive';
-import { NphMultiComboboxControlDirective } from '../nph-multi-combobox/nph-multi-combobox.directive';
-import { NphRadioDirective, NphRadioGroupDirective } from '../nph-radio/nph-radio.directive';
-import { NphRichTextEditorControlDirective } from '../nph-rich-text-editor/nph-rich-text-editor.directive';
-import { NphSliderControlDirective, type NphSliderValue } from '../nph-slider/nph-slider.directive';
-import { NphTreeSelectControlDirective, type NphTreeSelectValue } from '../nph-tree-select/nph-tree-select.directive';
-import * as switchModule from '../nph-switch/nph-switch.directive';
-import * as toggleGroupModule from '../nph-toggle-group/nph-toggle-group.directive';
-import * as togglebuttonModule from '../nph-togglebutton/nph-togglebutton.directive';
+import { NphCheckboxControlDirective } from '../nph-checkbox/nph-checkbox.component';
+import { NphComboboxControlDirective } from '../nph-combobox/nph-combobox.component';
+import { NphDatePickerControlDirective } from '../nph-date-picker/nph-date-picker.component';
+import { NphFieldComponent } from '../nph-field/nph-field.component';
+import { NphInputControlDirective, NphInputComponent } from '../nph-input/nph-input.component';
+import { NphMultiComboboxControlDirective } from '../nph-multi-combobox/nph-multi-combobox.component';
+import { NphRadioComponent, NphRadioGroupDirective } from '../nph-radio/nph-radio.component';
+import { NphRichTextEditorControlDirective } from '../nph-rich-text-editor/nph-rich-text-editor.component';
+import { NphSliderControlDirective, type NphSliderValue } from '../nph-slider/nph-slider.component';
+import { NphTreeSelectControlDirective, type NphTreeSelectValue } from '../nph-tree-select/nph-tree-select.component';
+import * as switchModule from '../nph-switch/nph-switch.component';
+import * as toggleGroupModule from '../nph-toggle-group/nph-toggle-group.component';
+import * as togglebuttonModule from '../nph-togglebutton/nph-togglebutton.component';
 
 async function settle(fixture: ComponentFixture<unknown>): Promise<void> {
   await fixture.whenStable();
@@ -64,7 +64,7 @@ const focusout = (element: Element): boolean =>
 const REQUIRED_MESSAGE = 'Required';
 
 @Component({
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="Name" [error]="message()">
       <nph-input [formField]="profile.name" />
@@ -126,10 +126,32 @@ describe('what the control leaves to nph-field', () => {
   });
 });
 
+@Component({
+  imports: [FormField, NphInputControlDirective],
+  template: `<nph-input [formField]="profile.name" [placeholder]="hint()" type="email" />`,
+})
+class ControlWithPlainInputs {
+  readonly hint = signal('Your name');
+  readonly model = signal({ name: 'Ada' });
+  readonly profile = form(this.model);
+}
+describe('the inputs of a control that the form does not write', () => {
+  it('reach the element when Angular binds them, as in the plain component, and the value still follows the form', async () => {
+    const fixture = TestBed.createComponent(ControlWithPlainInputs);
+    await settle(fixture);
+    const input = find<NphInput>(fixture, 'nph-input');
+    expect(input.placeholder).toBe('Your name');
+    expect(input.type).toBe('email');
+    expect(input.value).toBe('Ada');
+    fixture.componentInstance.hint.set('Full name');
+    await settle(fixture);
+    expect(input.placeholder).toBe('Full name');
+  });
+});
 /* ----- one directive per element ----------------------------------------------------------------------------------- */
 
 @Component({
-  imports: [FormsModule, NphInputDirective, NphInputControlDirective],
+  imports: [FormsModule, NphInputComponent, NphInputControlDirective],
   template: `
     <nph-input id="plain" name="plain" />
     <nph-input id="bound" name="bound" [(ngModel)]="text" />
@@ -145,19 +167,19 @@ describe('one directive per element', () => {
     await settle(fixture);
     const plain = fixture.debugElement.children.find((node) => node.nativeElement.id === 'plain');
     const bound = fixture.debugElement.children.find((node) => node.nativeElement.id === 'bound');
-    expect(plain?.injector.get(NphInputDirective, null)).not.toBeNull();
+    expect(plain?.injector.get(NphInputComponent, null)).not.toBeNull();
     expect(plain?.injector.get(NphInputControlDirective, null)).toBeNull();
-    expect(bound?.injector.get(NphInputDirective, null)).toBeNull();
+    expect(bound?.injector.get(NphInputComponent, null)).toBeNull();
     expect(bound?.injector.get(NphInputControlDirective, null)).not.toBeNull();
   });
 
   it('does not make a control of an element that is not one', () => {
     for (const module of [toggleGroupModule, togglebuttonModule, switchModule]) {
-      expect(Object.keys(module).filter((name) => /Control|Group/.test(name) && !name.endsWith('GroupDirective'))).toEqual([]);
+      expect(Object.keys(module).filter((name) => /(Control|Group)Directive$/.test(name))).toEqual([]);
     }
-    expect(Object.keys(toggleGroupModule)).toEqual(['NphToggleGroupDirective']);
-    expect(Object.keys(togglebuttonModule)).toEqual(['NphTogglebuttonDirective']);
-    expect(Object.keys(switchModule)).toEqual(['NphSwitchDirective']);
+    expect(Object.keys(toggleGroupModule)).toEqual(['NphToggleGroupComponent']);
+    expect(Object.keys(togglebuttonModule)).toEqual(['NphTogglebuttonComponent']);
+    expect(Object.keys(switchModule)).toEqual(['NphSwitchComponent']);
   });
 });
 
@@ -209,7 +231,7 @@ describe('nph-checkbox', () => {
 /* ----- the group of nph-radio -------------------------------------------------------------------------------------- */
 
 @Component({
-  imports: [FormField, NphRadioGroupDirective, NphRadioDirective],
+  imports: [FormField, NphRadioGroupDirective, NphRadioComponent],
   template: `
     <div nphRadioGroup role="radiogroup" [formField]="payment.method">
       <nph-radio name="method" value="card" text="Card" />

@@ -2,10 +2,11 @@
 
 # Tokens: list-participants
 
-- Tokens: 2 in 2 row(s); 0 row(s) have guidance in the header of `design.md`.
+- Tokens: 3 in 3 row(s); 0 row(s) have guidance in the header of `design.md`.
 - A row without guidance is a gap in the header, not a permission: ask, never invent a use.
 
 | Token | CSS name | Value (in each mode) | Use | Do not use |
 | --- | --- | --- | --- | --- |
 | `list-participants/handle-foreground` | `--nph-list-participants-handle-foreground` | light: `core/slate/300`; dark: `core/slate/200` | (no guidance in design.md) |  |
 | `list-participants/marker-foreground` | `--nph-list-participants-marker-foreground` | light: `core/slate/400`; dark: `core/slate/300` | (no guidance in design.md) |  |
+| `list-participants/row-dragging-opacity` | `--nph-list-participants-row-dragging-opacity` | `state/drag-source-opacity` | (no guidance in design.md) |  |

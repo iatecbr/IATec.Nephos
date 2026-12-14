@@ -25,9 +25,9 @@ import '@iatec/nephos/nph-multi-combobox';
 import '@iatec/nephos/nph-slider';
 import '@iatec/nephos/nph-toggle-group';
 import '@iatec/nephos/nph-radio';
-import { NphFieldDirective } from '../nph-field/nph-field.directive';
-import { NphRadioDirective } from '../nph-radio/nph-radio.directive';
-import { NphToggleGroupDirective } from '../nph-toggle-group/nph-toggle-group.directive';
+import { NphFieldComponent } from '../nph-field/nph-field.component';
+import { NphRadioComponent } from '../nph-radio/nph-radio.component';
+import { NphToggleGroupComponent } from '../nph-toggle-group/nph-toggle-group.component';
 import type { NphCheckbox } from '@iatec/nephos/nph-checkbox';
 import type { NphField } from '@iatec/nephos/nph-field';
 import type { NphInput } from '@iatec/nephos/nph-input';
@@ -267,7 +267,7 @@ class SignalCheckbox {
 }
 
 @Component({
-  imports: [FormField, RadioGroupControl, NphRadioDirective],
+  imports: [FormField, RadioGroupControl, NphRadioComponent],
   template: `
     <div spikeRadioGroup role="radiogroup" [formField]="payment.method">
       <nph-radio name="method" value="card" text="Card" />
@@ -612,7 +612,7 @@ describe('Q5: input or change', () => {
 const REQUIRED_MESSAGE = 'Required';
 
 @Component({
-  imports: [FormField, TextControl, NphFieldDirective],
+  imports: [FormField, TextControl, NphFieldComponent],
   template: `
     <nph-field label="Name" [error]="message()">
       <nph-input spikeValue [formField]="profile.name" />
@@ -754,7 +754,7 @@ class SignalList {
 }
 
 @Component({
-  imports: [NphToggleGroupDirective],
+  imports: [NphToggleGroupComponent],
   template: `<nph-toggle-group label="View" />`,
 })
 class PlainToggleGroup {}

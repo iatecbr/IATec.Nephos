@@ -211,7 +211,7 @@ sources:
   design_md: "design.md, A2, A24, section 9, layout/header-height, layout/input-width, space/inline, text/heading-xs, color/foreground, control/height-large, focus/border, focus/halo and select/border-bottom"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-12-08, task DSA-194; pending decisions DP-TB1 to DP-TB12"
   tests: "packages/web-components/src/blocs/nph-top-bar/nph-top-bar.test.ts"
-  usage_evidence: "Signature prototype ZvznRQvsmolyCbpKvi1VPs: screens E1b, G0, E5c and CF1 draw the top bar"
+  usage_evidence: "Signature prototype `ZvznRQvsmolyCbpKvi1VPs`: screens E1b, G0, E5c and CF1 draw the top bar"
   storybook: "packages/web-components/src/blocs/nph-top-bar/nph-top-bar.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 2:9, documentation 2248:15374, Annex 2248:15380 and COMPONENT_SET 1046:1449"
 ---

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { NphAvatarDirective } from '@iatec/nephos-angular/nph-avatar';
-import { NphBreadcrumbDirective } from '@iatec/nephos-angular/nph-breadcrumb';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphDropdownMenuDirective } from '@iatec/nephos-angular/nph-dropdown-menu';
+import { NphAvatarComponent } from '@iatec/nephos-angular/nph-avatar';
+import { NphBreadcrumbComponent } from '@iatec/nephos-angular/nph-breadcrumb';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphDropdownMenuComponent } from '@iatec/nephos-angular/nph-dropdown-menu';
 import { NphToastController } from '@iatec/nephos-angular/toast';
 import type { NphDropdownMenuEntry, NphDropdownMenuHeader } from '@iatec/nephos/nph-dropdown-menu';
 import { injectMessages } from '../messages/messages';
@@ -11,7 +11,7 @@ import { Breadcrumbs } from '../navigation/breadcrumbs';
 /** The bar above the page: the button of the menu on a compact screen, the breadcrumb, the command palette and the user menu. */
 @Component({
   selector: 'app-header',
-  imports: [NphAvatarDirective, NphBreadcrumbDirective, NphButtonDirective, NphDropdownMenuDirective],
+  imports: [NphAvatarComponent, NphBreadcrumbComponent, NphButtonComponent, NphDropdownMenuComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (compact()) {

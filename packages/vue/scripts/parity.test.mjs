@@ -1,59 +1,56 @@
 /**
- * What the Vue package must agree on with the Angular and the React packages (P151). The three are generated apart and share no code, so
+ * What the Vue package must agree on with the Angular and the React packages (P151). The three are generated apart, each from its own render, so
  * this is the test that stops them from drifting: the same elements, the elements that draw links from data, and the controls that
  * take part in a form, each of which has a `v-model` here.
  *
  * Run with: node --test scripts/parity.test.mjs (inside packages/vue), part of npm run test:vue.
  */
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import {
+  angularFormControls,
+  angularRouterLinkList,
+  componentElements,
+  elementEntryPoints,
+  read,
+  tagsIn,
+  wrapperElements,
+  wrapperRouterLinkList,
+  wrapperSource,
+} from '../../../scripts/wrapper-parity-lib.mjs';
 import { listenerName } from './generate.mjs';
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const angularRoot = join(packageRoot, '..', 'angular');
 const reactRoot = join(packageRoot, '..', 'react');
-const read = (...path) => readFileSync(join(...path), 'utf8');
 /* The blocks sit in `src/blocs` here and in the React package, and in `blocs/` in the Angular one (DSA-163). */
-const elementsOf = (root) => [...readdirSync(join(root, 'src', 'elements')), ...readdirSync(join(root, 'src', 'blocs'))].sort();
-const vueElements = elementsOf(packageRoot);
-const foldersWithDirective = (root) =>
-  readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.directive.ts`)))
-    .map((entry) => entry.name);
-const angularElements = [...foldersWithDirective(angularRoot), ...foldersWithDirective(join(angularRoot, 'blocs'))].sort();
+const vueElements = wrapperElements(packageRoot);
+const angularElements = componentElements(angularRoot);
 describe('the elements', () => {
-  it('are the same ones the Angular package has a directive for, and the React package a component', () => {
+  it('are the same ones the Angular package has a component for, and the React package a component', () => {
     assert.deepEqual(vueElements, angularElements);
-    assert.deepEqual(vueElements, elementsOf(reactRoot));
+    assert.deepEqual(vueElements, wrapperElements(reactRoot));
   });
   it('have the same entry points as the Angular package, one per element', () => {
     const vue = JSON.parse(read(packageRoot, 'package.json')).exports;
     assert.ok('./nph-*' in vue, 'the Vue package exposes the elements with one pattern');
-    const angular = Object.keys(JSON.parse(read(angularRoot, 'package.json')).exports)
-      .filter((key) => key.startsWith('./nph-'))
-      .sort();
-    assert.deepEqual(angular, vueElements.map((tag) => `./${tag}`));
+    assert.deepEqual(elementEntryPoints(join(angularRoot, 'package.json')), vueElements.map((tag) => `./${tag}`));
   });
 });
 describe('the elements that draw links from data', () => {
   it('are the same ones the Angular generator applies NphRouterLinks to, and the React package listens to', () => {
-    const angular = read(angularRoot, 'scripts', 'generate.mjs').match(/export const ROUTER_LINK_TAGS = \[([^\]]*)\]/)?.[1];
-    const pattern = /ROUTER_LINK_TAGS: ReadonlySet<string> = new Set\(\[([^\]]*)\]\)/;
-    const vue = read(packageRoot, 'src', 'router', 'link-navigation.ts').match(pattern)?.[1];
-    const react = read(reactRoot, 'src', 'router', 'link-navigation.ts').match(pattern)?.[1];
+    const angular = angularRouterLinkList(angularRoot);
+    const vue = wrapperRouterLinkList(packageRoot);
+    const react = wrapperRouterLinkList(reactRoot);
     assert.ok(angular && vue && react, 'the three lists are found');
-    const tags = (text) => [...text.matchAll(/'(nph-[\w-]+)'/g)].map((match) => match[1]).sort();
-    assert.deepEqual(tags(vue), tags(angular));
-    assert.deepEqual(tags(vue), tags(react));
+    assert.deepEqual(tagsIn(vue), tagsIn(angular));
+    assert.deepEqual(tagsIn(vue), tagsIn(react));
   });
 });
 describe('the form controls', () => {
-  const angular = JSON.parse(read(angularRoot, 'scripts', 'form-controls.json')).controls;
   const vue = JSON.parse(read(packageRoot, 'scripts', 'v-model.json')).controls;
-  const controls = Object.entries(angular).filter(([, entry]) => entry.kind !== 'none');
-  const wrapperOf = (tag) => read(packageRoot, 'src', existsSync(join(packageRoot, 'src', 'blocs', tag)) ? 'blocs' : 'elements', tag, `${tag}.ts`);
+  const controls = angularFormControls(angularRoot);
   it('each take v-model, so no control the Angular package binds to a form is left without one', () => {
     for (const [tag] of controls) assert.ok(vue[tag], `${tag} is a form control of the Angular package and has no v-model in scripts/v-model.json`);
   });
@@ -62,7 +59,7 @@ describe('the form controls', () => {
   });
   it('filter, as a listener, each event the Angular control listens to', () => {
     for (const [tag, entry] of controls) {
-      const wrapper = wrapperOf(tag);
+      const wrapper = wrapperSource(packageRoot, tag);
       for (const name of [...(entry.events ?? []), ...(entry.native ?? [])]) {
         assert.match(wrapper, new RegExp(`native: \\[[^\\]]*'${name}'`), `${tag} lacks ${listenerName(name)}`);
       }

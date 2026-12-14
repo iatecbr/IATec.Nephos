@@ -12,6 +12,9 @@ consumo_de_tema: >-
   Brand and color scheme are independent dimensions, exposed as two attributes
   on the root element: `data-nph-brand` (`sistemas`, `gerencial`, `educacao`, `comercial`,
   `financeiro`, `igrejas`, `rh`) and `data-nph-color-scheme` (`light`, `dark`).
+  The attribute value is the lowercase name of the brand, and `rh` is the value
+  of the brand Recursos Humanos. With no attribute the theme is `sistemas` in
+  `light` (`:root` in `tokens.css`).
 escopo_migrado_para_json: >-
   The core, theme (in the seven modes) and semantic (in the two modes) layers, in
   packages/web-components/src/tokens/source/*.tokens.json. Each layer declares its own count in
@@ -649,7 +652,7 @@ tokens_semantic:
     css: '--nph-focus-halo-error'
     claro: focus/halo-danger
     escuro: core/danger/600
-    use: "Focus HALO when the field is invalid. Decoration; the border meets the contrast, and in this state it is status/error. Light tone in light mode (focus/halo-danger); in dark mode core/danger/600, so the error border shows against the halo (2.49:1 over color/background, 2.53:1 against status/error). The halo of the danger nph-button keeps focus/halo-danger. Renamed from focus/ring-error, for the same reason as focus/border. Also the focus halo around the nph-rich-option choice card in error (rich-option/focus-halo-error). Also the focus halo of the invalid nph-rich-text-editor box (rich-text-editor/focus-halo-error)."
+    use: "Focus HALO when the field is invalid. Decoration; the border meets the contrast, and in this state it is status/error. Light tone in light mode (focus/halo-danger); in dark mode core/danger/600, so the error border shows against the halo (2.49:1 over color/background, 2.53:1 against status/error). The halo of the danger nph-button keeps focus/halo-danger. Separate from focus/ring-error, which stays as the ring of focus-ring/invalid. Also the focus halo around the nph-rich-option choice card in error (rich-option/focus-halo-error). Also the focus halo of the invalid nph-rich-text-editor box (rich-text-editor/focus-halo-error)."
   sidebar/background:
     css: '--nph-sidebar-background'
     claro: core/surface/50

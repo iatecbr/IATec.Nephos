@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, ErrorHandler, inject, signal, type WritableSignal } from '@angular/core';
 import { form, FormField, required, submit, validate, type FieldTree } from '@angular/forms/signals';
 import { injectNphDialogOverlay, NPH_DIALOG_DATA, NphDialogClose, NphDialogFooter } from '@iatec/nephos-angular/dialog';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
 import { NphDatePickerControlDirective } from '@iatec/nephos-angular/nph-date-picker';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
-import { NphOptionDirective } from '@iatec/nephos-angular/nph-option';
+import { NphOptionComponent } from '@iatec/nephos-angular/nph-option';
 import { NphSelectControlDirective } from '@iatec/nephos-angular/nph-select';
 import { injectMessages } from '../../../core/messages/messages';
 import { isOrderStatus, ORDER_STATUSES, type Order, type OrderDraft } from '../order.model';
@@ -38,13 +38,13 @@ function readTotal(text: string): number {
   selector: 'app-order-form-dialog',
   imports: [
     FormField,
-    NphButtonDirective,
+    NphButtonComponent,
     NphDatePickerControlDirective,
     NphDialogClose,
     NphDialogFooter,
-    NphFieldDirective,
+    NphFieldComponent,
     NphInputControlDirective,
-    NphOptionDirective,
+    NphOptionComponent,
     NphSelectControlDirective,
     OrderStatusBadge,
   ],

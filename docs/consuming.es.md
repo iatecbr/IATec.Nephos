@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=16bb1bf7da69753e851d2d48416bae56635ba346a6b8ff49b310af615ff7aa1e | status=rascunho -->
+<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=70927b194e5ac88321b9eb8673bf887ca390baa8560d701b2804e870364ce45b | status=rascunho -->
 
 # Consumir Nephos
 
@@ -185,18 +185,18 @@ Una feature indicada dos veces lanza un error, y un servicio llamado sin su feat
 
 ### Elementos
 
-Cada elemento tiene su punto de entrada, `@iatec/nephos-angular/<tag>`. Importe su directiva en el componente que usa el elemento: da
+Cada elemento tiene su punto de entrada, `@iatec/nephos-angular/<tag>`. Importe su componente en el componente que usa el elemento: da
 inputs y outputs tipados y registra el elemento, y el componente no necesita `CUSTOM_ELEMENTS_SCHEMA`. El punto de entrada principal no registra ningún elemento, y
 no hay barrel, así que la aplicación carga solo lo que importa.
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -220,12 +220,12 @@ Un elemento que participa en un formulario tiene una directiva de control, `Nph<
 ```ts
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
   selector: 'app-profile',
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="message()">
       <nph-input type="email" [formField]="profile.email" />
@@ -239,7 +239,7 @@ export class ProfileComponent {
 }
 ```
 
-`<nph-input formControlName="email" />` y `<nph-input [(ngModel)]="email" name="email" />` usan la misma directiva. `nph-field` es dueño de `required`, de la etiqueta y del
+`<nph-input formControlName="email" />` y `<nph-input [(ngModel)]="email" name="email" />` usan la misma directiva de control. `nph-field` es dueño de `required`, de la etiqueta y del
 mensaje: el control nunca escribe `invalid`, así que entregue el mensaje a `nph-field` a partir del estado del campo. `nph-switch`, `nph-toggle-group` y
 `nph-togglebutton` no son controles de formulario: enlácelos a mano, o use `nph-checkbox` para una elección que va junto con el envío. El README del paquete lista todos los controles, los
 casos de rango y de grupo y el reset.
@@ -248,7 +248,7 @@ casos de rango y de grupo y el reset.
 
 `routerLink`, `routerLinkActive` e `isActive()` nativos son el camino para usar rutas. `nph-card` y `nph-hover-card` aceptan un `routerLink`. `nph-sidebar`, `nph-breadcrumb`
 y `nph-navigation-menu` dibujan sus enlaces a partir de datos, así que active `withRouterIntegration()` (arriba): el clic pasa entonces por `router.navigateByUrl`, con guards y resolvers, y la página
-no se recarga. Añada el atributo `nphRouterLinks` a una tabla para sus celdas de enlace. Importe la directiva de un elemento antes de crear un `routerLink` en él, o el enlace
+no se recarga. Añada el atributo `nphRouterLinks` a una tabla para sus celdas de enlace. Importe el componente de un elemento antes de crear un `routerLink` en él, o el enlace
 no se dibuja como enlace; el README explica el porqué.
 
 ### Toasts y diálogos
@@ -271,7 +271,7 @@ Las opciones, `canDismiss`, el pie y el resultado están en el README.
 
 ### Carga bajo demanda
 
-Un componente en un bloque `@defer`, o detrás de `loadComponent`, lleva sus elementos consigo: importe la directiva en ese componente, y el elemento se registra cuando el
+Un componente en un bloque `@defer`, o detrás de `loadComponent`, lleva sus elementos consigo: importe el componente del elemento en ese componente, y el elemento se registra cuando el
 bloque carga, no con la primera pantalla.
 
 ### Límites
@@ -571,7 +571,7 @@ compilación.
 
 ## Skills de agente
 El repositorio tiene skills de agente en `skills/` (P152): `nephos-choose-component`,
-`nephos-design-contract`, `nephos-screen-recipes` y, para cada framework,
+`nephos-design-contract`, `nephos-screen-recipes`, `nephos-code-style` y, para cada framework,
 `nephos-angular`, `nephos-react` y `nephos-vue`. Están en la raíz del
 repositorio y **no** están en `@iatec/nephos`: el paquete no trae una carpeta
 `skills/`, así que no la busque en `node_modules/@iatec/nephos`. Nada las instala
@@ -593,6 +593,10 @@ copie de nuevo después de actualizar el paquete. Quien cambia un componente, un
 bloque o una ficha en el repositorio regenera las referencias de las skills
 (`npm run generate:skills`) en el mismo pull request. Hoy, quien no puede clonar
 el repositorio no tiene otra forma de obtener las skills.
+`nephos-code-style` trae además la configuración de Oxfmt (formateador) y de Oxlint
+(linter) para Angular, React y Vue, en `config/`. Úsela solo en un proyecto que no
+tenga formateador ni linter propios; Oxc es una herramienta de la aplicación, y
+este repositorio no la ejecuta sobre su propio código. La skill explica cómo instalarla.
 
 ## Verificar el paquete
 

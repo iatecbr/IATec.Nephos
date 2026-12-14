@@ -179,18 +179,18 @@ A feature given twice throws, and a service called without its feature fails in 
 
 ### Elements
 
-Each element has its own entry point, `@iatec/nephos-angular/<tag>`. Import its directive in the component that uses the element: it gives
+Each element has its own entry point, `@iatec/nephos-angular/<tag>`. Import its component in the component that uses the element: it gives
 typed inputs and outputs and registers the element, and the component needs no `CUSTOM_ELEMENTS_SCHEMA`. The primary entry point registers no element, and
 there is no barrel, so an application loads only what it imports.
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -214,12 +214,12 @@ An element that takes part in a form has a control directive, `Nph<Element>Contr
 ```ts
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
   selector: 'app-profile',
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="message()">
       <nph-input type="email" [formField]="profile.email" />
@@ -233,7 +233,7 @@ export class ProfileComponent {
 }
 ```
 
-`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same directive. `nph-field` owns `required`, the label and the
+`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same control directive. `nph-field` owns `required`, the label and the
 message: the control never writes `invalid`, so give the message to `nph-field` from the state of the field. `nph-switch`, `nph-toggle-group` and
 `nph-togglebutton` are not form controls: bind them by hand, or use `nph-checkbox` for a choice that goes with a submission. The README of the package lists every control, the
 range and group cases and the reset.
@@ -242,7 +242,7 @@ range and group cases and the reset.
 
 The native `routerLink`, `routerLinkActive` and `isActive()` are the way to use routes. `nph-card` and `nph-hover-card` take a `routerLink`. `nph-sidebar`, `nph-breadcrumb`
 and `nph-navigation-menu` draw their links from data, so turn on `withRouterIntegration()` (above): a click then goes through `router.navigateByUrl`, with guards and resolvers, and the page
-does not reload. Add the `nphRouterLinks` attribute to a table for its link cells. Import the directive of an element before a `routerLink` on it is created, or the link is
+does not reload. Add the `nphRouterLinks` attribute to a table for its link cells. Import the component of an element before a `routerLink` on it is created, or the link is
 not drawn as a link; the README explains why.
 
 ### Toasts and dialogs
@@ -265,7 +265,7 @@ The options, `canDismiss`, the footer and the result are in the README.
 
 ### Load on demand
 
-A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the directive in that component, and the element is registered when the
+A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the component of the element in that component, and the element is registered when the
 block loads, not with the first screen.
 
 ### Limits
@@ -565,7 +565,7 @@ step turns them into one ES module, once, at build time.
 
 ## Agent skills
 The repository has agent skills in `skills/` (P152): `nephos-choose-component`,
-`nephos-design-contract`, `nephos-screen-recipes` and, for each framework,
+`nephos-design-contract`, `nephos-screen-recipes`, `nephos-code-style` and, for each framework,
 `nephos-angular`, `nephos-react` and `nephos-vue`. They stay at the root of the
 repository and are **not** in `@iatec/nephos`: the package carries no `skills/`
 folder, so do not look for one in `node_modules/@iatec/nephos`. Nothing installs
@@ -586,6 +586,10 @@ again after you update the package. Whoever changes a component, a block or a
 sheet in the repository regenerates the references of the skills
 (`npm run generate:skills`) in the same pull request. A consumer that cannot
 clone the repository has no other way to get the skills today.
+`nephos-code-style` also carries the configuration of Oxfmt (formatter) and Oxlint
+(linter) for Angular, React and Vue, in `config/`. Use it only in a project that
+has no formatter and no linter of its own; Oxc is a tool of the application, and
+this repository does not run it on its own code. The skill says how to install it.
 
 ## Checking the package
 
