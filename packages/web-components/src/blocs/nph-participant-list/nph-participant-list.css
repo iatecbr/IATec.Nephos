@@ -2,8 +2,8 @@
  * Internal style of `nph-participant-list`.
  *
  * Classes and selectors here are NOT public API (P02). The block exposes no `::part` and declares no
- * custom property of its own. Its token layer is two semantic tokens, `list-participants/handle-foreground`
- * and `list-participants/marker-foreground` (DSA-199). The pieces bring their own tokens by instance.
+ * custom property of its own. Its token layer is three semantic tokens, `list-participants/handle-foreground`,
+ * `list-participants/marker-foreground` and `list-participants/row-dragging-opacity` (DSA-199). The pieces bring their own tokens by instance.
  *
  * Literal values, each a declared exception until the pending item is decided (task DSA-199):
  * - 12, 2 and 6 px of the drawing (LP-PD10): `0.75rem`, `0.125rem` and `0.375rem`;
@@ -355,9 +355,9 @@
 .row.card[data-folded] .top {
   min-block-size: var(--nph-control-height-large);
 }
-/* LP-PD5: the source row stays in place and dims; `state/drag-source-opacity` is not in tokens.css yet. */
+/* LP-PD5: the source row stays in place and dims (B1, `list-participants/row-dragging-opacity`). */
 .row[data-dragging] {
-  opacity: var(--nph-state-disabled-opacity);
+  opacity: var(--nph-list-participants-row-dragging-opacity);
 }
 .row[data-drop]::before {
   content: none;

@@ -739,6 +739,9 @@ describe('the drag by the handle', () => {
     pointer('pointermove', handle, middleOf(last) + 5);
     await list.updateComplete;
     expect(rowOf(list, 'Ana Souza').hasAttribute('data-dragging')).toBe(true);
+    expect(getComputedStyle(rowOf(list, 'Ana Souza')).opacity).toBe(
+      getComputedStyle(list).getPropertyValue('--nph-list-participants-row-dragging-opacity').trim(),
+    );
     expect(last.getAttribute('data-drop')).toBe('after');
     expect(q(list, '.preview')).not.toBeNull();
     pointer('pointerup', handle, middleOf(last) + 5);
@@ -811,9 +814,12 @@ describe('keyboard and names', () => {
   });
 });
 describe('the token contract', () => {
-  it('has both tokens of the block in both modes and uses them for the handle and the marker', () => {
+  it('has the tokens of the block and uses them for the handle, the marker and the dragged row', () => {
     expect(tokensCss).toContain('--nph-list-participants-handle-foreground');
     expect(tokensCss).toContain('--nph-list-participants-marker-foreground');
+    expect(tokensCss).toContain('--nph-list-participants-row-dragging-opacity: var(--nph-state-drag-source-opacity)');
+    expect(componentCss).toContain('opacity: var(--nph-list-participants-row-dragging-opacity)');
+    expect(componentCss).not.toContain('--nph-state-disabled-opacity');
     expect(componentCss).toContain('--nph-icon-button-secondary-foreground: var(--nph-list-participants-handle-foreground)');
     expect(componentCss).toContain('background: var(--nph-list-participants-marker-foreground)');
   });

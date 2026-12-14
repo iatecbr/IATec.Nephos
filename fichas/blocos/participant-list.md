@@ -272,7 +272,7 @@ states:
     token: "control/height-large"
     changes_for_user: "Phone: the fields fold and each person is a short row with handle, number and row menu."
   dragging:
-    token: "state/disabled-opacity (provisional), focus/border, elevation/dropdown"
+    token: "list-participants/row-dragging-opacity, focus/border, elevation/dropdown"
     changes_for_user: "The source row dims, a line marks where it will land and a preview follows the pointer."
 business_rules:
   - "Handle and number show only with the order on (send); with the order off the order is kept and nobody sees a handle."
@@ -410,7 +410,7 @@ only after a move, a remove, an undo and in the Reorder mode (see the business r
 **Provisional decisions:** LP-PD1 to LP-PD19 in the task DSA-199 stay open. The code follows the
 recommended or the drawn behavior: the handle in the Tab order with its name (LP-PD2), the screen by the
 width of the block (LP-PD3), the focus on the list action button in the mode (LP-PD4), the source row
-dimmed with `state/disabled-opacity` because `state/drag-source-opacity` is not in `tokens.css` yet and the
+dimmed with `list-participants/row-dragging-opacity` (on `state/drag-source-opacity`, B1 closed) and the
 drop line in the focus color (LP-PD5), the block's own status region (LP-PD6), the focus after remove
 (LP-PD7) and after a move (LP-PD8), the hidden items at the ends (LP-PD9), the literal 12, 2 and 6 px
 (LP-PD10) and 260 px (LP-PD16), the switch as it is (LP-PD11), the e-mail cut with an ellipsis (LP-PD12 to
