@@ -203,6 +203,10 @@ candidate with its exact version or with `@rc`, never without a tag. The first p
 each framework package (`@iatec/nephos-angular`, `@iatec/nephos-react`, `@iatec/nephos-vue`) is expected to take `latest` the same way (P75, annotation of 07/11/2026); check
 `npm view <package> dist-tags` after it and record the result here.
 
+Read on 2026-12-11 (DSA-198): the three framework packages were first published at `5.0.0-rc.6`, and took
+`latest` there. `@iatec/nephos` has `latest` on `5.0.0-rc.1`, and `@iatec/nephos-angular`, `@iatec/nephos-react` and
+`@iatec/nephos-vue` on `5.0.0-rc.6`; the four have `rc` on `5.0.0-rc.7`.
+
 If Build fails on the version guard, the tag does not match
 `packages/web-components/package.json`: fix the version through a PR and tag again with the right name.
 If Publish says the version already exists, bump to the next `rc.N`.
