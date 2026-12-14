@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { NphTimelineDirective } from '@iatec/nephos-angular/nph-timeline';
+import { NphTimelineComponent } from '@iatec/nephos-angular/nph-timeline';
 import type { NphTimelineItem } from '@iatec/nephos/nph-timeline';
 import { fillMessage, injectMessages } from '../../../core/messages/messages';
 import type { Activity, ActivityKind } from '../dashboard.model';
@@ -18,7 +18,7 @@ const TIMEZONE = '-0300';
 /** The history of what happened, from the most recent event to the oldest. */
 @Component({
   selector: 'app-activity-timeline',
-  imports: [NphTimelineDirective],
+  imports: [NphTimelineComponent],
   providers: [DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

@@ -11237,6 +11237,35 @@ scope, "publishing the package, the version script and the pipeline of publicati
 **Annotation of 02/12/2026 (DSA-154).** Item 13 holds. Task `DSA-154` (`NphAlertController`) was removed from the queue by Helielton on
 02/12/2026, because `nph-alert-dialog` does not exist and nobody schedules it; the task file is in the Git history. The package still has no
 alert controller and never builds an alert on `nph-dialog`. When `nph-alert-dialog` exists, a new task opens with its own number.
+**Amendment of 14/12/2026 (proposal, this pull request): a component per element, with plain inputs and no `effect`.** *Conflict:* item 6 names every generated
+class `Nph<Name>Directive` "because `Nph<Name>` is the class of the element", and the generated class wrote each input to the element with an `input()` signal and
+an `effect()`: two objects and one closure per input, a write that waits for the next change detection, and 418 KB of source for 70 elements. `@ionic/angular` 9.1.0
+and `@stencil/angular-output-target` 1.6.0 generate a component (`selector` of the tag, `template: '<ng-content></ng-content>'`) whose inputs are properties that
+write to the element when Angular binds them. Angular 22 has `OnPush` as the default (`ChangeDetectionStrategy.Eager` is the other one), so the component sets no
+change detection. *Proposal:*
+1. **A component per element.** Each element and each block is `Nph<Name>Component`, in `<tag>/<tag>.component.ts` (`blocs/<tag>/<tag>.component.ts` for a block),
+   a `@Component` whose `selector` is the tag (the complement of the forms selector for an element that has a control, as the amendment of DSA-148 says), with the same `exportAs`,
+   the same `element` field, the same outputs, and `hostDirectives: [NphRouterLinks]` on the same three elements. It replaces `Nph<Name>Directive`, which no longer
+   exists. `Nph<Element>ControlDirective` and `NphRadioGroupDirective` are still directives, because they are: the control is added to an element that has `[formField]`,
+   `formControl`, `formControlName` or `ngModel`, and the group is added to a container. The README and `docs/consuming.md` say "component" for the first and
+   "control directive" for the second.
+2. **A setter per input, no `effect`.** An input is `@Input() set severity(value)` that writes `element.severity` unless the value is `undefined`, with a getter that
+   reads it back; a boolean input is `@Input({ transform: booleanAttribute })`, so `<nph-button disabled>` is still `true`. An input that is not bound is never
+   written, and one bound to `undefined` writes nothing, as before (the generated `elements.spec.ts` binds every input to `undefined`). `strictTemplates` types a
+   binding as before: `scripts/test-types.mjs` still rejects its 13 wrong bindings, with the same messages.
+3. **The control keeps signals only for what the form writes.** `disabled`, `name`, `min`, `max` and `submitValue` stay `input()` signals with an `effect`, because Angular
+   Forms sets them through the signal (`RECEIVED_FIELD_NAMES`), as do `value` and `checked`, which stay `model()`. Every other input of a control is a setter.
+   `[formField]`, `formControl`, `formControlName` and `ngModel` work as DSA-148 proved: the 525 tests of the package, which include the generated spec of every control through
+   the three APIs, pass with no assertion changed, only the class names.
+4. **Not the runtime of Ionic and Stencil.** Their `ProxyCmp` defines the accessors on the prototype from a list of names, in a file the generated components import. Here
+   an entry point cannot import a file of another one, and importing it from the primary entry point would break DSA-149: each element imports only its own
+   `@iatec/nephos/<tag>` and the bundles share no chunk, which `scripts/entry-points.test.mjs` proves. A setter written in each component has the same effect at run time
+   with no shared code, and the compiler types it with no declaration merging.
+*Measured on the output of `npm run build:angular`:* the bundles of the elements go from 795,297 to 471,901 bytes (`nph-button`, 6,914 to 3,489; `nph-input`, 19,105 to 12,355),
+and from 55,178 to 45,362 bytes together, gzipped. *What changes for a consumer:* the class to import (`NphButtonComponent`), and an input is no longer a signal of the
+instance (`save.severity()` becomes `save.severity`, which reads the property of the element). The package is a release candidate, so no deprecation period is kept. The
+documents and the proof app are updated in the same pull request; the evidence of the tasks before this date keeps the old names, as written.
+*Review:* in the pull request that brings it; the merge is the approval.
 ---
 ## P147 — The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146)
 
@@ -11342,6 +11371,19 @@ the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-168` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 **Annotation of 07/12/2026 (DSA-179).** "A Vue package" in the out-of-scope list above is superseded by P151, which adds `@iatec/nephos-vue`. The text above stays as it was
 written.
+**Amendment of 14/12/2026 (proposal, this pull request): one reader and one writer for the three generators.** *Conflict:* P147 item 3 and its fidelity
+paragraph, and P151 item 3, say the generators of the React and Vue packages share no code with the Angular one, "so a change to one cannot break the other".
+What that cost is in the repository: `packages/react/scripts/lib/read.mjs` and `packages/vue/scripts/lib/read.mjs` were two copies of the same 340 lines, and
+the Angular generator held a third copy of the functions that read the manifest and the source (the events and their `detail`, the superclass chain, the
+exports of a module, the breakpoints). A fix to how an event is read had to be made three times and could be made in one. *Proposal:* the reading and the
+writing that are the same move to `scripts/wrapper-read-lib.mjs` (the manifest, the source, the errors of each generator) and `scripts/wrapper-write-lib.mjs`
+(the tags, the context of an element, the file of breakpoints, the `exports` of the React and Vue packages, and the write and `--check` of the generated
+files), and the helper of the two parity tests to `scripts/wrapper-parity-lib.mjs`. The render of a wrapper stays in each package, because what a wrapper is
+made of is what makes the package; nothing a package publishes changes, and the output of the three generators is byte for byte the one before. The
+independence P147 wanted is kept by two proofs that do not depend on the implementation: `generate:check` of each package compares the committed files with the
+output, and `npm run test:generators` proves that Angular, React and Vue resolve every element of the manifest to the same events, details and inputs. The
+`v-model` table of Vue stays its own and shares nothing with the form table of Angular (P151 item 5). *Review:* in the pull request that brings it; the merge is
+the approval.
 ## P148 — `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87)
 **Technical conflict.** `nph-dialog` has only `nph-close`, which fires before the dialog closes and can be canceled. Nothing says that the entry or the exit
 has finished, so whoever opens the dialog from code and has to remove the element, return a promise or restore the focus after the exit must guess the
@@ -11535,6 +11577,7 @@ rendering and Nuxt (the composables answer `false` on the server). Vue 2 and Vue
 FormKit). A named slot written with `v-slot`: an element takes `slot="..."` on the child, as in Angular and React. A package shared by the overlays of
 the three packages. The command palette, the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-179` on 07/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Annotation of 14/12/2026.** "Shares no code with the Angular or the React generator" in item 3 is superseded by the amendment of 14/12/2026 in P147: the three generators share one reader and one writer. The text above stays as it was written.
 ## P152 — The agent skills: where they live, how they reach a consumer, their language and the source of each statement (extends P75, P144 and P151)
 **Technical conflict.** An agent that builds a screen with Nephos reads `design.md`, the sheets and `docs/consuming.md`, which are written for the
 contributors of this repository. It has no short, loadable guide that says which component to pick, which token to use, how the three framework packages
@@ -11584,6 +11627,28 @@ repository takes `skills/<name>/` from a clone or a checkout of the repository, 
 copies the folder into the skills directory of its agent; nothing is installed and no script writes outside the repository. No package, artifact or installer
 is created for the skills. The text of `docs/consuming.md` that says this is DSA-191. Open item: a consumer that cannot clone the repository has no way to
 get the skills; a separate artifact of the pipeline would be a new decision.
+**Amendment of 10/12/2026 (DSA-202), items 5, 7 and 9.** Decided by the requester: a seventh skill, `nephos-code-style`, is added for the code of an application that
+uses Nephos (TypeScript in Angular, React and Vue): names, folders by feature, import order, size, flow, types, errors, comments and performance habits, with the
+configuration of the formatter and the linter. Three things change in the items above.
+(a) Item 7 gains this scope. The skill does not choose a component or a token and does not copy a sheet.
+(b) Item 5 holds in a different way for this skill. Nothing in it comes from the sheets or the manifest, so nothing is generated: the rules are written by hand, and
+each one cites the style guide of its framework (Angular, Vue, React) or the Oxc documentation, or says that it is a choice of the skill. What the skill claims is
+proved by running it: the code of every page of `examples/` passes `oxfmt --check`, `oxlint` with its type-aware rules and the type checker of its framework with
+the shipped configuration (the run is in `docs/operacao/evidencias/DSA-202/`), and `scripts/skill-code-style.test.mjs` keeps the three configurations equal where
+they must be equal.
+(c) Item 9 gains folders. Besides `SKILL.md`, the hand-written files of `nephos-code-style` are `rules/`, `examples/` and `config/` (the configuration files:
+`.oxfmtrc.json` and `.oxlintrc.json` per framework, `.editorconfig`, `.gitattributes` and `tsconfig.base.json`). `skills/*/references/` stays generated.
+**Oxc is a tool of the consumer, not of this repository.** Oxfmt and Oxlint (with `oxlint-tsgolint`) are not dependencies of any workspace, run on no code of this
+repository and are not in the pipeline. The skill only ships their configuration, for a project that has no style of its own; a project that has one keeps it. The
+skill pins the tested versions (`oxfmt` 0.82.0, `oxlint` 1.97.0, `oxlint-tsgolint` 7.0.2009), because Oxfmt is a `0.x` release and its output can change.
+**Alternatives considered.** (a) Prettier and ESLint: rejected by the requester, who chose Oxc alone. (b) ESLint only for the Angular and Vue templates, which Oxlint
+does not read: rejected by the requester; templates are checked by review and the skill says so. (c) A CI test that installs the pinned Oxc versions and runs the
+configuration: rejected for now, because it would add a dependency to a repository that does not use the tool; the equality test of the configurations needs none.
+**Out of scope.** Running Oxc on this repository. Evaluation scenarios for this skill in `skills/evaluation/` (the runner has no group for them; a new group is a new
+decision). A linter for Angular and Vue templates. A skill for the code of the contributors of this repository.
+**Open items.** The configuration pins an Oxfmt `0.x` release: raising the version is a change of this skill and is proved again with the examples. The index table at
+the top of this note has no row for P152; it is not added here.
+**Status.** Brought by `DSA-202` on 10/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 ## P153 — The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146)
 
 **Technical conflict.** P147 item 14 and P151 item 14 keep `@iatec/nephos-react` and `@iatec/nephos-vue` `private: true`, outside the lockstep and outside the pack of the

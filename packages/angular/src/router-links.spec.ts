@@ -16,14 +16,14 @@ import type { NphBreadcrumb } from '@iatec/nephos/nph-breadcrumb';
 import type { NphDropdownMenu } from '@iatec/nephos/nph-dropdown-menu';
 import type { NphSidebarItem } from '@iatec/nephos/nph-sidebar-item';
 import type { NphTable, NphTableRow } from '@iatec/nephos/nph-table';
-import { NphBreadcrumbDirective } from '../nph-breadcrumb/nph-breadcrumb.directive';
-import { NphDataTableDirective } from '../nph-data-table/nph-data-table.directive';
-import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
-import { NphNavigationMenuDirective } from '../nph-navigation-menu/nph-navigation-menu.directive';
-import { NphSidebarDirective } from '../nph-sidebar/nph-sidebar.directive';
-import { NphSidebarItemDirective } from '../nph-sidebar-item/nph-sidebar-item.directive';
-import { NphTableDirective } from '../nph-table/nph-table.directive';
-import { NphTreeTableDirective } from '../nph-tree-table/nph-tree-table.directive';
+import { NphBreadcrumbComponent } from '../nph-breadcrumb/nph-breadcrumb.component';
+import { NphDataTableComponent } from '../nph-data-table/nph-data-table.component';
+import { NphFileUploadItemComponent } from '../nph-file-upload-item/nph-file-upload-item.component';
+import { NphNavigationMenuComponent } from '../nph-navigation-menu/nph-navigation-menu.component';
+import { NphSidebarComponent } from '../nph-sidebar/nph-sidebar.component';
+import { NphSidebarItemComponent } from '../nph-sidebar-item/nph-sidebar-item.component';
+import { NphTableComponent } from '../nph-table/nph-table.component';
+import { NphTreeTableComponent } from '../nph-tree-table/nph-tree-table.component';
 import { injectRouterHref, NphRouterLinks, withRouterIntegration } from '../router/router';
 import { linkNavigation } from '../router/router-links';
 
@@ -284,7 +284,7 @@ describe('the pieces of the library', () => {
   const routerLinks = (debug: DebugElement) => debug.injector.get(NphRouterLinks, null);
 
   @Component({
-    imports: [NphSidebarDirective, NphSidebarItemDirective, NphBreadcrumbDirective, NphNavigationMenuDirective],
+    imports: [NphSidebarComponent, NphSidebarItemComponent, NphBreadcrumbComponent, NphNavigationMenuComponent],
     template: `
       <nph-sidebar><nph-sidebar-item label="Reports" icon="inbox" href="/reports" /></nph-sidebar>
       <nph-breadcrumb #trail [levels]="levels" [collapsed]="true" ellipsisLabel="More" />
@@ -302,7 +302,7 @@ describe('the pieces of the library', () => {
   }
 
   @Component({
-    imports: [NphTableDirective, NphDataTableDirective, NphTreeTableDirective, NphRouterLinks],
+    imports: [NphTableComponent, NphDataTableComponent, NphTreeTableComponent, NphRouterLinks],
     template: `
       <nph-table nphRouterLinks #plain [columns]="columns" [rows]="rows" />
       <nph-data-table nphRouterLinks [columns]="columns" [rows]="rows" />
@@ -315,7 +315,7 @@ describe('the pieces of the library', () => {
   }
 
   @Component({
-    imports: [NphFileUploadItemDirective],
+    imports: [NphFileUploadItemComponent],
     template: `<nph-file-upload-item name="a.pdf" status="done" href="/reports" />`,
   })
   class Upload {}

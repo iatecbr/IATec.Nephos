@@ -387,6 +387,14 @@ stages:
             env:
               NEPHOS_TEST_DIAGNOSTICS: '1'
               VITEST_PW_DEBUG: '1'
+          # The three wrapper generators share one reader and one writer (scripts/wrapper-*-lib.mjs, P147 as amended on 14/12/2026): their tests
+          # run once here, on the manifest of build:lib, and prove that Angular, React and Vue read every element the same way.
+          - bash: |
+              set -euo pipefail
+              npm run build:lib
+              npm run test:generators
+            displayName: Wrapper generators (shared reader and writer)
+            workingDirectory: $(Build.SourcesDirectory)
           # The Angular package (DSA-143, P146) is built and tested with the Angular CLI in the same
           # job as the tests above, so it reuses their Chromium, and its test runs in the same private
           # network namespace. Build packs and publishes it (DSA-160), after its own pack checks.

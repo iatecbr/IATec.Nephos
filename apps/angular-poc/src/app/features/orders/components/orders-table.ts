@@ -1,9 +1,9 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, Injector, input, output, viewChild } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphDataTableDirective } from '@iatec/nephos-angular/nph-data-table';
-import { NphPopconfirmDirective } from '@iatec/nephos-angular/nph-popconfirm';
-import { NphToolbarDirective } from '@iatec/nephos-angular/nph-toolbar';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphDataTableComponent } from '@iatec/nephos-angular/nph-data-table';
+import { NphPopconfirmComponent } from '@iatec/nephos-angular/nph-popconfirm';
+import { NphToolbarComponent } from '@iatec/nephos-angular/nph-toolbar';
 import type { NphDataTableColumn, NphDataTableRow } from '@iatec/nephos/nph-data-table';
 import type { NphDropdownMenuEntry } from '@iatec/nephos/nph-dropdown-menu';
 import { fillMessage, injectMessages } from '../../../core/messages/messages';
@@ -26,7 +26,7 @@ const TRASH_TRIGGER_ID = 'orders-trash-trigger';
  */
 @Component({
   selector: 'app-orders-table',
-  imports: [NphButtonDirective, NphDataTableDirective, NphPopconfirmDirective, NphToolbarDirective],
+  imports: [NphButtonComponent, NphDataTableComponent, NphPopconfirmComponent, NphToolbarComponent],
   providers: [CurrencyPipe, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -138,7 +138,7 @@ export class OrdersTable {
   private readonly currency = inject(CurrencyPipe);
   private readonly date = inject(DatePipe);
   private readonly injector = inject(Injector);
-  private readonly confirmation = viewChild(NphPopconfirmDirective);
+  private readonly confirmation = viewChild(NphPopconfirmComponent);
 
   protected readonly actions: readonly NphDropdownMenuEntry[] = [{ value: 'edit', text: this.messages.orders.actions.edit, icon: 'pen' }];
 

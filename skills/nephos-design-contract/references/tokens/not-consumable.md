@@ -4,7 +4,7 @@
 
 A component consumes only semantic tokens (design.md, hard rule 4). The core tokens below are the primitives the semantic layer aliases; the theme tokens switch with the brand. Never write one of them in component CSS or in an application: pick the semantic token of the same intent from the other files of this folder.
 
-## Core (304)
+## Core (305)
 
 - `core/alpha`: black-0, black-10, black-25, black-40, black-5, black-60, danger-400-40, success-400-40, warn-400-40, white-10, white-15
 - `core/avatar-overlap`: 100
@@ -29,7 +29,7 @@ A component consumes only semantic tokens (design.md, hard rule 4). The core tok
 - `core/info`: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900
 - `core/layout-height`: header, sidebar-logo, sidebar-logo-mark, tooltip, separator, list, textarea-min, textarea-max, dialog-max, chart
 - `core/layout-offset`: top
-- `core/layout-width`: app, reading, sidebar-collapsed, sidebar-expanded, tooltip, field, input, rich-option, multi-combobox, separator, switch-track, switch-track-sm, dialog-min, dialog-sm, dialog-lg, dialog-content-sm, dialog-content-md, dialog-content-lg, media, page-size-select, chip, toast, toast-max, menu-min, popover-sm, popover-md, popover-lg, popconfirm-sm, popconfirm-md, stepper-text, list-time-compact, tree-column, date-picker-shortcuts
+- `core/layout-width`: app, reading, sidebar-collapsed, sidebar-expanded, tooltip, field, input, rich-option, multi-combobox, separator, switch-track, switch-track-sm, dialog-min, dialog-sm, dialog-lg, dialog-content-sm, dialog-content-md, dialog-content-lg, media, page-size-select, chip, toast, toast-max, menu-min, popover-sm, popover-md, popover-lg, popconfirm-sm, popconfirm-md, stepper-text, list-time-compact, tree-column, date-picker-shortcuts, indicator-min
 - `core/line-height`: 100, 200
 - `core/radius`: 0, 100, 200, 300, 400, 450, 500, 600, 900, full
 - `core/radius/off-scale`: 5, 7, 9, 11, 13, 15, 17, 18, 19

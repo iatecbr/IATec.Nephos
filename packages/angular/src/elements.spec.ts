@@ -4,101 +4,101 @@
  */
 import { Component, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NphAccordionDirective } from '../nph-accordion/nph-accordion.directive';
-import { NphAccordionItemDirective } from '../nph-accordion-item/nph-accordion-item.directive';
-import { NphActionResultDirective } from '../blocs/nph-action-result/nph-action-result.directive';
-import { NphAiPanelDirective } from '../blocs/nph-ai-panel/nph-ai-panel.directive';
-import { NphAppGridDirective } from '../blocs/nph-app-grid/nph-app-grid.directive';
-import { NphAppLauncherDirective } from '../blocs/nph-app-launcher/nph-app-launcher.directive';
-import { NphAvatarDirective } from '../nph-avatar/nph-avatar.directive';
-import { NphAvatarStackDirective } from '../nph-avatar-stack/nph-avatar-stack.directive';
-import { NphBadgeDirective } from '../nph-badge/nph-badge.directive';
-import { NphBreadcrumbDirective } from '../nph-breadcrumb/nph-breadcrumb.directive';
-import { NphButtonDirective } from '../nph-button/nph-button.directive';
-import { NphCalendarDirective } from '../nph-calendar/nph-calendar.directive';
-import { NphCardDirective } from '../nph-card/nph-card.directive';
-import { NphCarouselDirective } from '../nph-carousel/nph-carousel.directive';
-import { NphChartDirective } from '../nph-chart/nph-chart.directive';
-import { NphCheckboxDirective } from '../nph-checkbox/nph-checkbox.directive';
-import { NphChipDirective } from '../nph-chip/nph-chip.directive';
-import { NphCollapsibleDirective } from '../nph-collapsible/nph-collapsible.directive';
-import { NphCollapsibleOptionGroupDirective } from '../blocs/nph-collapsible-option-group/nph-collapsible-option-group.directive';
-import { NphComboboxDirective } from '../nph-combobox/nph-combobox.directive';
-import { NphCommandDirective } from '../nph-command/nph-command.directive';
-import { NphContextMenuDirective } from '../nph-context-menu/nph-context-menu.directive';
-import { NphDashboardWithCardsAndChartsDirective } from '../blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.directive';
-import { NphDataTableDirective } from '../nph-data-table/nph-data-table.directive';
-import { NphDatePickerDirective } from '../nph-date-picker/nph-date-picker.directive';
-import { NphDialogDirective } from '../nph-dialog/nph-dialog.directive';
-import { NphDocumentUploadDirective } from '../blocs/nph-document-upload/nph-document-upload.directive';
-import { NphDocumentViewerDirective } from '../blocs/nph-document-viewer/nph-document-viewer.directive';
-import { NphDraggableItemPaletteDirective } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.directive';
-import { NphDropdownMenuDirective } from '../nph-dropdown-menu/nph-dropdown-menu.directive';
-import { NphEditPanelDirective } from '../blocs/nph-edit-panel/nph-edit-panel.directive';
-import { NphEmptyDirective } from '../nph-empty/nph-empty.directive';
-import { NphEmptyAndLoadingStatesDirective } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.directive';
-import { NphFieldDirective } from '../nph-field/nph-field.directive';
-import { NphFileUploadDirective } from '../nph-file-upload/nph-file-upload.directive';
-import { NphFileUploadItemDirective } from '../nph-file-upload-item/nph-file-upload-item.directive';
-import { NphFilterBarDirective } from '../blocs/nph-filter-bar/nph-filter-bar.directive';
-import { NphFolderPickerDirective } from '../blocs/nph-folder-picker/nph-folder-picker.directive';
-import { NphFooterActionBarDirective } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.directive';
-import { NphFormSectionDirective } from '../blocs/nph-form-section/nph-form-section.directive';
-import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
-import { NphIconDirective } from '../nph-icon/nph-icon.directive';
-import { NphImageDirective } from '../nph-image/nph-image.directive';
-import { NphInputDirective } from '../nph-input/nph-input.directive';
-import { NphInputOtpDirective } from '../nph-input-otp/nph-input-otp.directive';
-import { NphKbdDirective } from '../nph-kbd/nph-kbd.directive';
-import { NphLabelDirective } from '../nph-label/nph-label.directive';
-import { NphMenubarDirective } from '../nph-menubar/nph-menubar.directive';
-import { NphMultiComboboxDirective } from '../nph-multi-combobox/nph-multi-combobox.directive';
-import { NphNavigationMenuDirective } from '../nph-navigation-menu/nph-navigation-menu.directive';
-import { NphNotificationDirective } from '../nph-notification/nph-notification.directive';
-import { NphOptionDirective } from '../nph-option/nph-option.directive';
-import { NphPageHeaderDirective } from '../blocs/nph-page-header/nph-page-header.directive';
-import { NphPageThumbnailsDirective } from '../blocs/nph-page-thumbnails/nph-page-thumbnails.directive';
-import { NphPaginatedTableDirective } from '../blocs/nph-paginated-table/nph-paginated-table.directive';
-import { NphPaginationDirective } from '../nph-pagination/nph-pagination.directive';
-import { NphPopconfirmDirective } from '../nph-popconfirm/nph-popconfirm.directive';
-import { NphPopoverDirective } from '../nph-popover/nph-popover.directive';
-import { NphProgressDirective } from '../nph-progress/nph-progress.directive';
-import { NphRadioDirective } from '../nph-radio/nph-radio.directive';
-import { NphResizableDirective } from '../nph-resizable/nph-resizable.directive';
-import { NphRichOptionDirective } from '../nph-rich-option/nph-rich-option.directive';
-import { NphRichTextEditorDirective } from '../nph-rich-text-editor/nph-rich-text-editor.directive';
-import { NphSchedulerDirective } from '../nph-scheduler/nph-scheduler.directive';
-import { NphSelectDirective } from '../nph-select/nph-select.directive';
-import { NphSeparatorDirective } from '../nph-separator/nph-separator.directive';
-import { NphSidebarDirective } from '../nph-sidebar/nph-sidebar.directive';
-import { NphSidebarItemDirective } from '../nph-sidebar-item/nph-sidebar-item.directive';
-import { NphSidebarRailButtonDirective } from '../nph-sidebar-rail-button/nph-sidebar-rail-button.directive';
-import { NphSidebarSubitemDirective } from '../nph-sidebar-subitem/nph-sidebar-subitem.directive';
-import { NphSkeletonDirective } from '../nph-skeleton/nph-skeleton.directive';
-import { NphSliderDirective } from '../nph-slider/nph-slider.directive';
-import { NphSpinnerDirective } from '../nph-spinner/nph-spinner.directive';
-import { NphSplitButtonDirective } from '../nph-split-button/nph-split-button.directive';
-import { NphStepperDirective } from '../nph-stepper/nph-stepper.directive';
-import { NphSummaryRowWithActionDirective } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.directive';
-import { NphSwitchDirective } from '../nph-switch/nph-switch.directive';
-import { NphTableDirective } from '../nph-table/nph-table.directive';
-import { NphTabsDirective } from '../nph-tabs/nph-tabs.directive';
-import { NphTextareaDirective } from '../nph-textarea/nph-textarea.directive';
-import { NphTimelineDirective } from '../nph-timeline/nph-timeline.directive';
-import { NphToastRegionDirective } from '../nph-toast-region/nph-toast-region.directive';
-import { NphToggleGroupDirective } from '../nph-toggle-group/nph-toggle-group.directive';
-import { NphTogglebuttonDirective } from '../nph-togglebutton/nph-togglebutton.directive';
-import { NphToolbarDirective } from '../nph-toolbar/nph-toolbar.directive';
-import { NphTooltipDirective } from '../nph-tooltip/nph-tooltip.directive';
-import { NphTopBarDirective } from '../blocs/nph-top-bar/nph-top-bar.directive';
-import { NphTreeDirective } from '../nph-tree/nph-tree.directive';
-import { NphTreeSelectDirective } from '../nph-tree-select/nph-tree-select.directive';
-import { NphTreeTableDirective } from '../nph-tree-table/nph-tree-table.directive';
-import { NphValidationChecklistDirective } from '../blocs/nph-validation-checklist/nph-validation-checklist.directive';
+import { NphAccordionComponent } from '../nph-accordion/nph-accordion.component';
+import { NphAccordionItemComponent } from '../nph-accordion-item/nph-accordion-item.component';
+import { NphActionResultComponent } from '../blocs/nph-action-result/nph-action-result.component';
+import { NphAiPanelComponent } from '../blocs/nph-ai-panel/nph-ai-panel.component';
+import { NphAppGridComponent } from '../blocs/nph-app-grid/nph-app-grid.component';
+import { NphAppLauncherComponent } from '../blocs/nph-app-launcher/nph-app-launcher.component';
+import { NphAvatarComponent } from '../nph-avatar/nph-avatar.component';
+import { NphAvatarStackComponent } from '../nph-avatar-stack/nph-avatar-stack.component';
+import { NphBadgeComponent } from '../nph-badge/nph-badge.component';
+import { NphBreadcrumbComponent } from '../nph-breadcrumb/nph-breadcrumb.component';
+import { NphButtonComponent } from '../nph-button/nph-button.component';
+import { NphCalendarComponent } from '../nph-calendar/nph-calendar.component';
+import { NphCardComponent } from '../nph-card/nph-card.component';
+import { NphCarouselComponent } from '../nph-carousel/nph-carousel.component';
+import { NphChartComponent } from '../nph-chart/nph-chart.component';
+import { NphCheckboxComponent } from '../nph-checkbox/nph-checkbox.component';
+import { NphChipComponent } from '../nph-chip/nph-chip.component';
+import { NphCollapsibleComponent } from '../nph-collapsible/nph-collapsible.component';
+import { NphCollapsibleOptionGroupComponent } from '../blocs/nph-collapsible-option-group/nph-collapsible-option-group.component';
+import { NphComboboxComponent } from '../nph-combobox/nph-combobox.component';
+import { NphCommandComponent } from '../nph-command/nph-command.component';
+import { NphContextMenuComponent } from '../nph-context-menu/nph-context-menu.component';
+import { NphDashboardWithCardsAndChartsComponent } from '../blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.component';
+import { NphDataTableComponent } from '../nph-data-table/nph-data-table.component';
+import { NphDatePickerComponent } from '../nph-date-picker/nph-date-picker.component';
+import { NphDialogComponent } from '../nph-dialog/nph-dialog.component';
+import { NphDocumentUploadComponent } from '../blocs/nph-document-upload/nph-document-upload.component';
+import { NphDocumentViewerComponent } from '../blocs/nph-document-viewer/nph-document-viewer.component';
+import { NphDraggableItemPaletteComponent } from '../blocs/nph-draggable-item-palette/nph-draggable-item-palette.component';
+import { NphDropdownMenuComponent } from '../nph-dropdown-menu/nph-dropdown-menu.component';
+import { NphEditPanelComponent } from '../blocs/nph-edit-panel/nph-edit-panel.component';
+import { NphEmptyComponent } from '../nph-empty/nph-empty.component';
+import { NphEmptyAndLoadingStatesComponent } from '../blocs/nph-empty-and-loading-states/nph-empty-and-loading-states.component';
+import { NphFieldComponent } from '../nph-field/nph-field.component';
+import { NphFileUploadComponent } from '../nph-file-upload/nph-file-upload.component';
+import { NphFileUploadItemComponent } from '../nph-file-upload-item/nph-file-upload-item.component';
+import { NphFilterBarComponent } from '../blocs/nph-filter-bar/nph-filter-bar.component';
+import { NphFolderPickerComponent } from '../blocs/nph-folder-picker/nph-folder-picker.component';
+import { NphFooterActionBarComponent } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.component';
+import { NphFormSectionComponent } from '../blocs/nph-form-section/nph-form-section.component';
+import { NphHoverCardComponent } from '../nph-hover-card/nph-hover-card.component';
+import { NphIconComponent } from '../nph-icon/nph-icon.component';
+import { NphImageComponent } from '../nph-image/nph-image.component';
+import { NphInputComponent } from '../nph-input/nph-input.component';
+import { NphInputOtpComponent } from '../nph-input-otp/nph-input-otp.component';
+import { NphKbdComponent } from '../nph-kbd/nph-kbd.component';
+import { NphLabelComponent } from '../nph-label/nph-label.component';
+import { NphMenubarComponent } from '../nph-menubar/nph-menubar.component';
+import { NphMultiComboboxComponent } from '../nph-multi-combobox/nph-multi-combobox.component';
+import { NphNavigationMenuComponent } from '../nph-navigation-menu/nph-navigation-menu.component';
+import { NphNotificationComponent } from '../nph-notification/nph-notification.component';
+import { NphOptionComponent } from '../nph-option/nph-option.component';
+import { NphPageHeaderComponent } from '../blocs/nph-page-header/nph-page-header.component';
+import { NphPageThumbnailsComponent } from '../blocs/nph-page-thumbnails/nph-page-thumbnails.component';
+import { NphPaginatedTableComponent } from '../blocs/nph-paginated-table/nph-paginated-table.component';
+import { NphPaginationComponent } from '../nph-pagination/nph-pagination.component';
+import { NphPopconfirmComponent } from '../nph-popconfirm/nph-popconfirm.component';
+import { NphPopoverComponent } from '../nph-popover/nph-popover.component';
+import { NphProgressComponent } from '../nph-progress/nph-progress.component';
+import { NphRadioComponent } from '../nph-radio/nph-radio.component';
+import { NphResizableComponent } from '../nph-resizable/nph-resizable.component';
+import { NphRichOptionComponent } from '../nph-rich-option/nph-rich-option.component';
+import { NphRichTextEditorComponent } from '../nph-rich-text-editor/nph-rich-text-editor.component';
+import { NphSchedulerComponent } from '../nph-scheduler/nph-scheduler.component';
+import { NphSelectComponent } from '../nph-select/nph-select.component';
+import { NphSeparatorComponent } from '../nph-separator/nph-separator.component';
+import { NphSidebarComponent } from '../nph-sidebar/nph-sidebar.component';
+import { NphSidebarItemComponent } from '../nph-sidebar-item/nph-sidebar-item.component';
+import { NphSidebarRailButtonComponent } from '../nph-sidebar-rail-button/nph-sidebar-rail-button.component';
+import { NphSidebarSubitemComponent } from '../nph-sidebar-subitem/nph-sidebar-subitem.component';
+import { NphSkeletonComponent } from '../nph-skeleton/nph-skeleton.component';
+import { NphSliderComponent } from '../nph-slider/nph-slider.component';
+import { NphSpinnerComponent } from '../nph-spinner/nph-spinner.component';
+import { NphSplitButtonComponent } from '../nph-split-button/nph-split-button.component';
+import { NphStepperComponent } from '../nph-stepper/nph-stepper.component';
+import { NphSummaryRowWithActionComponent } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.component';
+import { NphSwitchComponent } from '../nph-switch/nph-switch.component';
+import { NphTableComponent } from '../nph-table/nph-table.component';
+import { NphTabsComponent } from '../nph-tabs/nph-tabs.component';
+import { NphTextareaComponent } from '../nph-textarea/nph-textarea.component';
+import { NphTimelineComponent } from '../nph-timeline/nph-timeline.component';
+import { NphToastRegionComponent } from '../nph-toast-region/nph-toast-region.component';
+import { NphToggleGroupComponent } from '../nph-toggle-group/nph-toggle-group.component';
+import { NphTogglebuttonComponent } from '../nph-togglebutton/nph-togglebutton.component';
+import { NphToolbarComponent } from '../nph-toolbar/nph-toolbar.component';
+import { NphTooltipComponent } from '../nph-tooltip/nph-tooltip.component';
+import { NphTopBarComponent } from '../blocs/nph-top-bar/nph-top-bar.component';
+import { NphTreeComponent } from '../nph-tree/nph-tree.component';
+import { NphTreeSelectComponent } from '../nph-tree-select/nph-tree-select.component';
+import { NphTreeTableComponent } from '../nph-tree-table/nph-tree-table.component';
+import { NphValidationChecklistComponent } from '../blocs/nph-validation-checklist/nph-validation-checklist.component';
 
 /* Every input is bound to `undefined`, which writes nothing: the element keeps its defaults. */
 @Component({
-  imports: [NphAccordionDirective],
+  imports: [NphAccordionComponent],
   template: `<nph-accordion [appearance]="undefined" [expansion]="undefined" [size]="undefined" [headingLevel]="undefined" />`,
 })
 class NphAccordionHost {
@@ -106,7 +106,7 @@ class NphAccordionHost {
 }
 
 @Component({
-  imports: [NphAccordionItemDirective],
+  imports: [NphAccordionItemComponent],
   template: `<nph-accordion-item [label]="undefined" [description]="undefined" [start]="undefined" [icon]="undefined" [mediaSrc]="undefined" [startLabel]="undefined" [tag]="undefined" [status]="undefined" [statusLabel]="undefined" [indicator]="undefined" [open]="undefined" [disabled]="undefined" [persistent]="undefined" [size]="undefined" [headingLevel]="undefined" [region]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphAccordionItemHost {
@@ -114,7 +114,7 @@ class NphAccordionItemHost {
 }
 
 @Component({
-  imports: [NphActionResultDirective],
+  imports: [NphActionResultComponent],
   template: `<nph-action-result [type]="undefined" [container]="undefined" [heading]="undefined" [description]="undefined" [headingLevel]="undefined" [orderLabel]="undefined" [replacesContent]="undefined" [open]="undefined" [closeLabel]="undefined" />`,
 })
 class NphActionResultHost {
@@ -122,7 +122,7 @@ class NphActionResultHost {
 }
 
 @Component({
-  imports: [NphAiPanelDirective],
+  imports: [NphAiPanelComponent],
   template: `<nph-ai-panel [form]="undefined" [state]="undefined" [open]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [badgeText]="undefined" [notice]="undefined" [detectionText]="undefined" [items]="undefined" [blocks]="undefined" [generatingText]="undefined" [readyText]="undefined" [errorHeading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [regenerateLabel]="undefined" [copyLabel]="undefined" [closeLabel]="undefined" [copiedText]="undefined" (nphClose)="record($event)" (nphRetry)="record($event)" (nphRegenerate)="record($event)" (nphCopy)="record($event)" />`,
 })
 class NphAiPanelHost {
@@ -130,7 +130,7 @@ class NphAiPanelHost {
 }
 
 @Component({
-  imports: [NphAppGridDirective],
+  imports: [NphAppGridComponent],
   template: `<nph-app-grid [state]="undefined" [areas]="undefined" [apps]="undefined" [headingLevel]="undefined" [listLabel]="undefined" [searchFor]="undefined" [loadingLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [noResultsHeading]="undefined" [noResultsDescription]="undefined" [clearLabel]="undefined" [errorText]="undefined" [retryLabel]="undefined" (nphFilterClear)="record($event)" />`,
 })
 class NphAppGridHost {
@@ -138,7 +138,7 @@ class NphAppGridHost {
 }
 
 @Component({
-  imports: [NphAppLauncherDirective],
+  imports: [NphAppLauncherComponent],
   template: `<nph-app-launcher [for]="undefined" [open]="undefined" [heading]="undefined" [areas]="undefined" [state]="undefined" [footerLabel]="undefined" [footerHref]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [errorText]="undefined" [retryLabel]="undefined" [loadingLabel]="undefined" />`,
 })
 class NphAppLauncherHost {
@@ -146,7 +146,7 @@ class NphAppLauncherHost {
 }
 
 @Component({
-  imports: [NphAvatarDirective],
+  imports: [NphAvatarComponent],
   template: `<nph-avatar [size]="undefined" [src]="undefined" [label]="undefined" />`,
 })
 class NphAvatarHost {
@@ -154,7 +154,7 @@ class NphAvatarHost {
 }
 
 @Component({
-  imports: [NphAvatarStackDirective],
+  imports: [NphAvatarStackComponent],
   template: `<nph-avatar-stack [size]="undefined" [count]="undefined" [label]="undefined" />`,
 })
 class NphAvatarStackHost {
@@ -162,7 +162,7 @@ class NphAvatarStackHost {
 }
 
 @Component({
-  imports: [NphBadgeDirective],
+  imports: [NphBadgeComponent],
   template: `<nph-badge [severity]="undefined" [emphasis]="undefined" [text]="undefined" [icon]="undefined" />`,
 })
 class NphBadgeHost {
@@ -170,7 +170,7 @@ class NphBadgeHost {
 }
 
 @Component({
-  imports: [NphBreadcrumbDirective],
+  imports: [NphBreadcrumbComponent],
   template: `<nph-breadcrumb [levels]="undefined" [collapsed]="undefined" [label]="undefined" [ellipsisLabel]="undefined" [hostName]="undefined" />`,
 })
 class NphBreadcrumbHost {
@@ -178,7 +178,7 @@ class NphBreadcrumbHost {
 }
 
 @Component({
-  imports: [NphButtonDirective],
+  imports: [NphButtonComponent],
   template: `<nph-button [severity]="undefined" [emphasis]="undefined" [size]="undefined" [text]="undefined" [iconStart]="undefined" [iconEnd]="undefined" [label]="undefined" [disabled]="undefined" [loading]="undefined" [shape]="undefined" [controls]="undefined" [description]="undefined" />`,
 })
 class NphButtonHost {
@@ -186,7 +186,7 @@ class NphButtonHost {
 }
 
 @Component({
-  imports: [NphCalendarDirective],
+  imports: [NphCalendarComponent],
   template: `<nph-calendar [mode]="undefined" [size]="undefined" [months]="undefined" [value]="undefined" [start]="undefined" [end]="undefined" [min]="undefined" [max]="undefined" [month]="undefined" [weekStart]="undefined" [now]="undefined" [labels]="undefined" [unavailable]="undefined" [allowsNonContiguousRanges]="undefined" (nphMonthChange)="record($event)" (nphPick)="record($event)" />`,
 })
 class NphCalendarHost {
@@ -194,7 +194,7 @@ class NphCalendarHost {
 }
 
 @Component({
-  imports: [NphCardDirective],
+  imports: [NphCardComponent],
   template: `<nph-card [type]="undefined" [surface]="undefined" [media]="undefined" [density]="undefined" [disabled]="undefined" [loading]="undefined" [wrapHeading]="undefined" [descriptionLines]="undefined" [iconTone]="undefined" [heading]="undefined" [headingLevel]="undefined" [description]="undefined" [icon]="undefined" [href]="undefined" [loadingLabel]="undefined" [hideDivider]="undefined" [items]="undefined" />`,
 })
 class NphCardHost {
@@ -202,7 +202,7 @@ class NphCardHost {
 }
 
 @Component({
-  imports: [NphCarouselDirective],
+  imports: [NphCarouselComponent],
   template: `<nph-carousel [layout]="undefined" [index]="undefined" [hideArrows]="undefined" [hideIndicators]="undefined" [counter]="undefined" [label]="undefined" [hostName]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [indicatorsLabel]="undefined" [slideLabel]="undefined" [pageLabel]="undefined" [positionLabel]="undefined" (nphSlideChange)="record($event)" />`,
 })
 class NphCarouselHost {
@@ -210,7 +210,7 @@ class NphCarouselHost {
 }
 
 @Component({
-  imports: [NphChartDirective],
+  imports: [NphChartComponent],
   template: `<nph-chart [type]="undefined" [state]="undefined" [categories]="undefined" [series]="undefined" [othersLabel]="undefined" [typeLabel]="undefined" [seriesLabel]="undefined" [highlight]="undefined" [goal]="undefined" [goalLabel]="undefined" [showValues]="undefined" [unit]="undefined" [locale]="undefined" [summary]="undefined" [totalLabel]="undefined" [noDataLabel]="undefined" [noValueLabel]="undefined" [categoryLabel]="undefined" [valueLabel]="undefined" [differenceLabel]="undefined" [viewTableLabel]="undefined" [viewChartLabel]="undefined" [retryLabel]="undefined" [errorMessage]="undefined" [loadingLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [noResultHeading]="undefined" [noResultDescription]="undefined" [noSeriesHeading]="undefined" [noSeriesDescription]="undefined" (nphSeriesVisibilityChange)="record($event)" (nphRetry)="record($event)" />`,
 })
 class NphChartHost {
@@ -218,7 +218,7 @@ class NphChartHost {
 }
 
 @Component({
-  imports: [NphCheckboxDirective],
+  imports: [NphCheckboxComponent],
   template: `<nph-checkbox [indeterminate]="undefined" [invalid]="undefined" [hover]="undefined" [text]="undefined" [label]="undefined" [checked]="undefined" [disabled]="undefined" [name]="undefined" [value]="undefined" />`,
 })
 class NphCheckboxHost {
@@ -226,7 +226,7 @@ class NphCheckboxHost {
 }
 
 @Component({
-  imports: [NphChipDirective],
+  imports: [NphChipComponent],
   template: `<nph-chip [type]="undefined" [severity]="undefined" [size]="undefined" [text]="undefined" [icon]="undefined" [avatar]="undefined" [avatarSrc]="undefined" [counter]="undefined" [removeLabel]="undefined" [selected]="undefined" [marked]="undefined" [readonly]="undefined" [invalid]="undefined" [disabled]="undefined" (nphSelectedChange)="record($event)" (nphRemove)="record($event)" />`,
 })
 class NphChipHost {
@@ -234,7 +234,7 @@ class NphChipHost {
 }
 
 @Component({
-  imports: [NphCollapsibleDirective],
+  imports: [NphCollapsibleComponent],
   template: `<nph-collapsible [type]="undefined" [appearance]="undefined" [indicator]="undefined" [size]="undefined" [open]="undefined" [disabled]="undefined" [label]="undefined" [openLabel]="undefined" [description]="undefined" [icon]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphCollapsibleHost {
@@ -242,7 +242,7 @@ class NphCollapsibleHost {
 }
 
 @Component({
-  imports: [NphCollapsibleOptionGroupDirective],
+  imports: [NphCollapsibleOptionGroupComponent],
   template: `<nph-collapsible-option-group [open]="undefined" [size]="undefined" [disabled]="undefined" [loading]="undefined" [label]="undefined" [description]="undefined" [optionalLabel]="undefined" />`,
 })
 class NphCollapsibleOptionGroupHost {
@@ -250,7 +250,7 @@ class NphCollapsibleOptionGroupHost {
 }
 
 @Component({
-  imports: [NphComboboxDirective],
+  imports: [NphComboboxComponent],
   template: `<nph-combobox [options]="undefined" [size]="undefined" [placeholder]="undefined" [start]="undefined" [icon]="undefined" [clearable]="undefined" [clearLabel]="undefined" [filter]="undefined" [loading]="undefined" [loadingLabel]="undefined" [creatable]="undefined" [createLabel]="undefined" [freeText]="undefined" [noSuggestionsLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [open]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [value]="undefined" (nphSearch)="record($event)" (nphCreate)="record($event)" />`,
 })
 class NphComboboxHost {
@@ -258,7 +258,7 @@ class NphComboboxHost {
 }
 
 @Component({
-  imports: [NphCommandDirective],
+  imports: [NphCommandComponent],
   template: `<nph-command [items]="undefined" [open]="undefined" [query]="undefined" [filter]="undefined" [loading]="undefined" [label]="undefined" [placeholder]="undefined" [loadingLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [resultsLabel]="undefined" [hintNavigate]="undefined" [hintOpen]="undefined" [hintClose]="undefined" [hideFooter]="undefined" [globalShortcut]="undefined" (nphSearch)="record($event)" (nphRun)="record($event)" />`,
 })
 class NphCommandHost {
@@ -266,7 +266,7 @@ class NphCommandHost {
 }
 
 @Component({
-  imports: [NphContextMenuDirective],
+  imports: [NphContextMenuComponent],
   template: `<nph-context-menu [for]="undefined" [open]="undefined" [items]="undefined" [size]="undefined" [label]="undefined" [openSubmenu]="undefined" (nphOpen)="record($event)" (nphClose)="record($event)" (nphItemSelect)="record($event)" />`,
 })
 class NphContextMenuHost {
@@ -274,7 +274,7 @@ class NphContextMenuHost {
 }
 
 @Component({
-  imports: [NphDashboardWithCardsAndChartsDirective],
+  imports: [NphDashboardWithCardsAndChartsComponent],
   template: `<nph-dashboard-with-cards-and-charts [periods]="undefined" [period]="undefined" [periodLabel]="undefined" [updatedText]="undefined" [indicators]="undefined" [charts]="undefined" [chartTexts]="undefined" [locale]="undefined" [indicatorsLabel]="undefined" [chartsLabel]="undefined" [loadingLabel]="undefined" [errorText]="undefined" [retryLabel]="undefined" [tableTitle]="undefined" [tableDescription]="undefined" (nphPeriodChange)="record($event)" (nphRetry)="record($event)" />`,
 })
 class NphDashboardWithCardsAndChartsHost {
@@ -282,7 +282,7 @@ class NphDashboardWithCardsAndChartsHost {
 }
 
 @Component({
-  imports: [NphDataTableDirective],
+  imports: [NphDataTableComponent],
   template: `<nph-data-table [columns]="undefined" [rows]="undefined" [sortKey]="undefined" [sortDirection]="undefined" [selectable]="undefined" [selected]="undefined" [selectAllLabel]="undefined" [selectLabel]="undefined" [selectedText]="undefined" [actions]="undefined" [actionsLabel]="undefined" [switchHeader]="undefined" [switchLabel]="undefined" [loading]="undefined" [clearLabel]="undefined" [page]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [totalItems]="undefined" [paginationLayout]="undefined" [paginationLabel]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [size]="undefined" [framed]="undefined" [stickyHeader]="undefined" [striped]="undefined" [grid]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [footer]="undefined" (nphSortChange)="record($event)" (nphSelectionChange)="record($event)" (nphRowSwitch)="record($event)" (nphRowAction)="record($event)" (nphFilterClear)="record($event)" (nphPageChange)="record($event)" (nphRowToggle)="record($event)" />`,
 })
 class NphDataTableHost {
@@ -290,7 +290,7 @@ class NphDataTableHost {
 }
 
 @Component({
-  imports: [NphDatePickerDirective],
+  imports: [NphDatePickerComponent],
   template: `<nph-date-picker [mode]="undefined" [size]="undefined" [value]="undefined" [start]="undefined" [end]="undefined" [min]="undefined" [max]="undefined" [unavailable]="undefined" [label]="undefined" [startLabel]="undefined" [endLabel]="undefined" [error]="undefined" [startError]="undefined" [endError]="undefined" [name]="undefined" [startName]="undefined" [endName]="undefined" [required]="undefined" [disabled]="undefined" [open]="undefined" [weekStart]="undefined" [now]="undefined" [labels]="undefined" [allowsNonContiguousRanges]="undefined" />`,
 })
 class NphDatePickerHost {
@@ -298,7 +298,7 @@ class NphDatePickerHost {
 }
 
 @Component({
-  imports: [NphDialogDirective],
+  imports: [NphDialogComponent],
   template: `<nph-dialog [heading]="undefined" [description]="undefined" [size]="undefined" [status]="undefined" [actions]="undefined" [hideClose]="undefined" [closeLabel]="undefined" [headerSeparator]="undefined" [footerSeparator]="undefined" [hideHeading]="undefined" [noPadding]="undefined" [closeOnBackdrop]="undefined" [topOffset]="undefined" [open]="undefined" (nphOpenChange)="record($event)" (nphClose)="record($event)" />`,
 })
 class NphDialogHost {
@@ -306,7 +306,7 @@ class NphDialogHost {
 }
 
 @Component({
-  imports: [NphDocumentUploadDirective],
+  imports: [NphDocumentUploadComponent],
   template: `<nph-document-upload />`,
 })
 class NphDocumentUploadHost {
@@ -314,7 +314,7 @@ class NphDocumentUploadHost {
 }
 
 @Component({
-  imports: [NphDocumentViewerDirective],
+  imports: [NphDocumentViewerComponent],
   template: `<nph-document-viewer [mode]="undefined" [navigation]="undefined" [state]="undefined" [loadingShape]="undefined" [fileName]="undefined" [total]="undefined" [current]="undefined" [zoom]="undefined" [fit]="undefined" [pageWidth]="undefined" [pageHeight]="undefined" [fields]="undefined" [texts]="undefined" [announcement]="undefined" [areaSize]="undefined" [dropPoint]="undefined" (nphViewerPageChange)="record($event)" (nphViewerZoomChange)="record($event)" (nphViewerDownload)="record($event)" (nphViewerFieldActivate)="record($event)" (nphViewerFieldDrop)="record($event)" />`,
 })
 class NphDocumentViewerHost {
@@ -322,7 +322,7 @@ class NphDocumentViewerHost {
 }
 
 @Component({
-  imports: [NphDraggableItemPaletteDirective],
+  imports: [NphDraggableItemPaletteComponent],
   template: `<nph-draggable-item-palette [person]="undefined" [groups]="undefined" [heading]="undefined" [emptyHeading]="undefined" [notice]="undefined" [announcement]="undefined" [stopId]="undefined" [draggingId]="undefined" (nphFieldInsert)="record($event)" />`,
 })
 class NphDraggableItemPaletteHost {
@@ -330,7 +330,7 @@ class NphDraggableItemPaletteHost {
 }
 
 @Component({
-  imports: [NphDropdownMenuDirective],
+  imports: [NphDropdownMenuComponent],
   template: `<nph-dropdown-menu [for]="undefined" [open]="undefined" [items]="undefined" [header]="undefined" [size]="undefined" [align]="undefined" [label]="undefined" (nphItemSelect)="record($event)" />`,
 })
 class NphDropdownMenuHost {
@@ -338,7 +338,7 @@ class NphDropdownMenuHost {
 }
 
 @Component({
-  imports: [NphEditPanelDirective],
+  imports: [NphEditPanelComponent],
   template: `<nph-edit-panel [open]="undefined" [state]="undefined" [size]="undefined" [heading]="undefined" [description]="undefined" [dirty]="undefined" [back]="undefined" [backLabel]="undefined" [badgeText]="undefined" [headerSeparator]="undefined" [closeLabel]="undefined" [cancelLabel]="undefined" [saveLabel]="undefined" [tertiaryLabel]="undefined" [tertiaryDanger]="undefined" [loadingLabel]="undefined" [errorText]="undefined" (nphClose)="record($event)" (nphSave)="record($event)" (nphBack)="record($event)" (nphTertiary)="record($event)" />`,
 })
 class NphEditPanelHost {
@@ -346,7 +346,7 @@ class NphEditPanelHost {
 }
 
 @Component({
-  imports: [NphEmptyDirective],
+  imports: [NphEmptyComponent],
   template: `<nph-empty [heading]="undefined" [description]="undefined" />`,
 })
 class NphEmptyHost {
@@ -354,7 +354,7 @@ class NphEmptyHost {
 }
 
 @Component({
-  imports: [NphEmptyAndLoadingStatesDirective],
+  imports: [NphEmptyAndLoadingStatesComponent],
   template: `<nph-empty-and-loading-states [state]="undefined" [lines]="undefined" [loadingLabel]="undefined" [heading]="undefined" [description]="undefined" [countText]="undefined" [clearLabel]="undefined" [errorText]="undefined" [retryLabel]="undefined" (nphFilterClear)="record($event)" />`,
 })
 class NphEmptyAndLoadingStatesHost {
@@ -362,7 +362,7 @@ class NphEmptyAndLoadingStatesHost {
 }
 
 @Component({
-  imports: [NphFieldDirective],
+  imports: [NphFieldComponent],
   template: `<nph-field [label]="undefined" [required]="undefined" [info]="undefined" [infoLabel]="undefined" [help]="undefined" [error]="undefined" [counter]="undefined" [disabled]="undefined" />`,
 })
 class NphFieldHost {
@@ -370,7 +370,7 @@ class NphFieldHost {
 }
 
 @Component({
-  imports: [NphFileUploadDirective],
+  imports: [NphFileUploadComponent],
   template: `<nph-file-upload [files]="undefined" [format]="undefined" [accept]="undefined" [maxSize]="undefined" [maxFiles]="undefined" [disabled]="undefined" [error]="undefined" [size]="undefined" [label]="undefined" [description]="undefined" [invalid]="undefined" [required]="undefined" [prompt]="undefined" [buttonText]="undefined" [draggingText]="undefined" [rule]="undefined" [limitText]="undefined" [limitRule]="undefined" [uploadingText]="undefined" [sentText]="undefined" [doneText]="undefined" [retryText]="undefined" [removeLabel]="undefined" [cancelLabel]="undefined" [addedText]="undefined" [sentAnnouncement]="undefined" [errorAnnouncement]="undefined" [removedAnnouncement]="undefined" (nphFileUploadAdd)="record($event)" />`,
 })
 class NphFileUploadHost {
@@ -378,7 +378,7 @@ class NphFileUploadHost {
 }
 
 @Component({
-  imports: [NphFileUploadItemDirective],
+  imports: [NphFileUploadItemComponent],
   template: `<nph-file-upload-item [name]="undefined" [status]="undefined" [kind]="undefined" [format]="undefined" [bytes]="undefined" [progress]="undefined" [reason]="undefined" [href]="undefined" [thumbnail]="undefined" [size]="undefined" [disabled]="undefined" [fileId]="undefined" [uploadingText]="undefined" [sentText]="undefined" [doneText]="undefined" [retryText]="undefined" [removeLabel]="undefined" [cancelLabel]="undefined" (nphFileUploadRemove)="record($event)" (nphFileUploadRetry)="record($event)" />`,
 })
 class NphFileUploadItemHost {
@@ -386,7 +386,7 @@ class NphFileUploadItemHost {
 }
 
 @Component({
-  imports: [NphFilterBarDirective],
+  imports: [NphFilterBarComponent],
   template: `<nph-filter-bar [label]="undefined" [searchLabel]="undefined" [placeholder]="undefined" [value]="undefined" [filterLabel]="undefined" [count]="undefined" [open]="undefined" [panelTitle]="undefined" [panelDescription]="undefined" [closeLabel]="undefined" [clearLabel]="undefined" [cancelLabel]="undefined" [applyLabel]="undefined" [appliedLabel]="undefined" [removeLabel]="undefined" [removedText]="undefined" [clearedText]="undefined" [resultText]="undefined" [filters]="undefined" (nphFilterOpenChange)="record($event)" (nphFilterCancel)="record($event)" (nphFilterApply)="record($event)" (nphFilterSearch)="record($event)" (nphFilterRemove)="record($event)" (nphFilterClear)="record($event)" />`,
 })
 class NphFilterBarHost {
@@ -394,7 +394,7 @@ class NphFilterBarHost {
 }
 
 @Component({
-  imports: [NphFolderPickerDirective],
+  imports: [NphFolderPickerComponent],
   template: `<nph-folder-picker [open]="undefined" [use]="undefined" [heading]="undefined" [description]="undefined" [texts]="undefined" [entities]="undefined" [entity]="undefined" [folders]="undefined" [results]="undefined" [selected]="undefined" [expanded]="undefined" [initialFolder]="undefined" [query]="undefined" [loading]="undefined" [loadError]="undefined" [searching]="undefined" [accessNotice]="undefined" [canCreate]="undefined" [creating]="undefined" [createError]="undefined" [createBusy]="undefined" (nphFolderPickerClose)="record($event)" (nphFolderPickerConfirm)="record($event)" (nphFolderPickerChoose)="record($event)" (nphFolderPickerLoad)="record($event)" (nphFolderPickerEntity)="record($event)" (nphFolderPickerSearch)="record($event)" (nphFolderPickerCreate)="record($event)" (nphFolderPickerRetry)="record($event)" />`,
 })
 class NphFolderPickerHost {
@@ -402,7 +402,7 @@ class NphFolderPickerHost {
 }
 
 @Component({
-  imports: [NphFooterActionBarDirective],
+  imports: [NphFooterActionBarComponent],
   template: `<nph-footer-action-bar [backPosition]="undefined" [background]="undefined" [moreLabel]="undefined" [status]="undefined" [label]="undefined" />`,
 })
 class NphFooterActionBarHost {
@@ -410,7 +410,7 @@ class NphFooterActionBarHost {
 }
 
 @Component({
-  imports: [NphFormSectionDirective],
+  imports: [NphFormSectionComponent],
   template: `<nph-form-section [heading]="undefined" [headingLevel]="undefined" />`,
 })
 class NphFormSectionHost {
@@ -418,7 +418,7 @@ class NphFormSectionHost {
 }
 
 @Component({
-  imports: [NphHoverCardDirective],
+  imports: [NphHoverCardComponent],
   template: `<nph-hover-card [href]="undefined" [heading]="undefined" [description]="undefined" [meta]="undefined" [metaIcon]="undefined" [metaTitle]="undefined" [side]="undefined" [arrow]="undefined" [open]="undefined" />`,
 })
 class NphHoverCardHost {
@@ -426,7 +426,7 @@ class NphHoverCardHost {
 }
 
 @Component({
-  imports: [NphIconDirective],
+  imports: [NphIconComponent],
   template: `<nph-icon [name]="undefined" [variant]="undefined" [size]="undefined" [label]="undefined" />`,
 })
 class NphIconHost {
@@ -434,7 +434,7 @@ class NphIconHost {
 }
 
 @Component({
-  imports: [NphImageDirective],
+  imports: [NphImageComponent],
   template: `<nph-image [size]="undefined" [ratio]="undefined" [src]="undefined" [alt]="undefined" [interactive]="undefined" [disabled]="undefined" />`,
 })
 class NphImageHost {
@@ -442,7 +442,7 @@ class NphImageHost {
 }
 
 @Component({
-  imports: [NphInputDirective],
+  imports: [NphInputComponent],
   template: `<nph-input [type]="undefined" [size]="undefined" [placeholder]="undefined" [name]="undefined" [autocomplete]="undefined" [required]="undefined" [readOnly]="undefined" [disabled]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [iconStart]="undefined" [iconEnd]="undefined" [clearLabel]="undefined" [prefixText]="undefined" [suffixText]="undefined" [value]="undefined" />`,
 })
 class NphInputHost {
@@ -450,7 +450,7 @@ class NphInputHost {
 }
 
 @Component({
-  imports: [NphInputOtpDirective],
+  imports: [NphInputOtpComponent],
   template: `<nph-input-otp [length]="undefined" [size]="undefined" [invalid]="undefined" [disabled]="undefined" [masked]="undefined" [numeric]="undefined" [required]="undefined" [name]="undefined" [label]="undefined" [description]="undefined" [value]="undefined" />`,
 })
 class NphInputOtpHost {
@@ -458,7 +458,7 @@ class NphInputOtpHost {
 }
 
 @Component({
-  imports: [NphKbdDirective],
+  imports: [NphKbdComponent],
   template: `<nph-kbd [text]="undefined" />`,
 })
 class NphKbdHost {
@@ -466,7 +466,7 @@ class NphKbdHost {
 }
 
 @Component({
-  imports: [NphLabelDirective],
+  imports: [NphLabelComponent],
   template: `<nph-label [text]="undefined" [required]="undefined" [for]="undefined" [info]="undefined" [infoLabel]="undefined" />`,
 })
 class NphLabelHost {
@@ -474,7 +474,7 @@ class NphLabelHost {
 }
 
 @Component({
-  imports: [NphMenubarDirective],
+  imports: [NphMenubarComponent],
   template: `<nph-menubar [menus]="undefined" [openMenu]="undefined" [openSubmenu]="undefined" [label]="undefined" [moreLabel]="undefined" [narrow]="undefined" [menuLabel]="undefined" [visibleCount]="undefined" [stopKey]="undefined" [moreOpen]="undefined" (nphItemSelect)="record($event)" />`,
 })
 class NphMenubarHost {
@@ -482,7 +482,7 @@ class NphMenubarHost {
 }
 
 @Component({
-  imports: [NphMultiComboboxDirective],
+  imports: [NphMultiComboboxComponent],
   template: `<nph-multi-combobox [options]="undefined" [size]="undefined" [placeholder]="undefined" [counter]="undefined" [subject]="undefined" [chipIcon]="undefined" [removeLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [open]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [value]="undefined" [defaultValue]="undefined" [query]="undefined" />`,
 })
 class NphMultiComboboxHost {
@@ -490,7 +490,7 @@ class NphMultiComboboxHost {
 }
 
 @Component({
-  imports: [NphNavigationMenuDirective],
+  imports: [NphNavigationMenuComponent],
   template: `<nph-navigation-menu [items]="undefined" [narrow]="undefined" [open]="undefined" [active]="undefined" [label]="undefined" [menuLabel]="undefined" [hostName]="undefined" />`,
 })
 class NphNavigationMenuHost {
@@ -498,7 +498,7 @@ class NphNavigationMenuHost {
 }
 
 @Component({
-  imports: [NphNotificationDirective],
+  imports: [NphNotificationComponent],
   template: `<nph-notification [placement]="undefined" [severity]="undefined" [emphasis]="undefined" [layout]="undefined" [heading]="undefined" [description]="undefined" [action]="undefined" [secondaryAction]="undefined" [hideClose]="undefined" [closeLabel]="undefined" [duration]="undefined" [timeBar]="undefined" [paused]="undefined" [coarse]="undefined" (nphAction)="record($event)" (nphClose)="record($event)" />`,
 })
 class NphNotificationHost {
@@ -506,7 +506,7 @@ class NphNotificationHost {
 }
 
 @Component({
-  imports: [NphOptionDirective],
+  imports: [NphOptionComponent],
   template: `<nph-option [secondary]="undefined" [start]="undefined" [icon]="undefined" [src]="undefined" [status]="undefined" [marker]="undefined" [rich]="undefined" [description]="undefined" [disabled]="undefined" />`,
 })
 class NphOptionHost {
@@ -514,7 +514,7 @@ class NphOptionHost {
 }
 
 @Component({
-  imports: [NphPageHeaderDirective],
+  imports: [NphPageHeaderComponent],
   template: `<nph-page-header [size]="undefined" />`,
 })
 class NphPageHeaderHost {
@@ -522,7 +522,7 @@ class NphPageHeaderHost {
 }
 
 @Component({
-  imports: [NphPageThumbnailsDirective],
+  imports: [NphPageThumbnailsComponent],
   template: `<nph-page-thumbnails [orientation]="undefined" [total]="undefined" [current]="undefined" [images]="undefined" [disabled]="undefined" [heading]="undefined" [label]="undefined" [itemLabel]="undefined" [focusPage]="undefined" [near]="undefined" (nphThumbnailChange)="record($event)" />`,
 })
 class NphPageThumbnailsHost {
@@ -530,7 +530,7 @@ class NphPageThumbnailsHost {
 }
 
 @Component({
-  imports: [NphPaginatedTableDirective],
+  imports: [NphPaginatedTableComponent],
   template: `<nph-paginated-table [size]="undefined" [stickyHeader]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [columns]="undefined" [rows]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [clearLabel]="undefined" [loading]="undefined" [errorText]="undefined" [retryLabel]="undefined" [sortKey]="undefined" [sortDirection]="undefined" [selectable]="undefined" [selected]="undefined" [selectAllLabel]="undefined" [selectLabel]="undefined" [selectedText]="undefined" [actions]="undefined" [actionsLabel]="undefined" [page]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [totalItems]="undefined" [paginationLabel]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [pageStatusText]="undefined" [sortAscendingText]="undefined" [sortDescendingText]="undefined" (nphSortChange)="record($event)" (nphSelectionChange)="record($event)" (nphRowAction)="record($event)" (nphFilterClear)="record($event)" (nphPageChange)="record($event)" (nphAction)="record($event)" />`,
 })
 class NphPaginatedTableHost {
@@ -538,7 +538,7 @@ class NphPaginatedTableHost {
 }
 
 @Component({
-  imports: [NphPaginationDirective],
+  imports: [NphPaginationComponent],
   template: `<nph-pagination [type]="undefined" [page]="undefined" [pageCount]="undefined" [totalItems]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [goToPage]="undefined" [label]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [goToLabel]="undefined" (nphPageChange)="record($event)" />`,
 })
 class NphPaginationHost {
@@ -546,7 +546,7 @@ class NphPaginationHost {
 }
 
 @Component({
-  imports: [NphPopconfirmDirective],
+  imports: [NphPopconfirmComponent],
   template: `<nph-popconfirm [for]="undefined" [open]="undefined" [heading]="undefined" [description]="undefined" [type]="undefined" [size]="undefined" [side]="undefined" [align]="undefined" [arrow]="undefined" [hideIcon]="undefined" [confirmLabel]="undefined" [cancelLabel]="undefined" [loading]="undefined" [returnFocusTo]="undefined" [resolvedSide]="undefined" (nphCancel)="record($event)" (nphConfirm)="record($event)" />`,
 })
 class NphPopconfirmHost {
@@ -554,7 +554,7 @@ class NphPopconfirmHost {
 }
 
 @Component({
-  imports: [NphPopoverDirective],
+  imports: [NphPopoverComponent],
   template: `<nph-popover [for]="undefined" [open]="undefined" [heading]="undefined" [description]="undefined" [side]="undefined" [align]="undefined" [arrow]="undefined" [size]="undefined" [closable]="undefined" [closeLabel]="undefined" [resolvedSide]="undefined" (nphClose)="record($event)" />`,
 })
 class NphPopoverHost {
@@ -562,7 +562,7 @@ class NphPopoverHost {
 }
 
 @Component({
-  imports: [NphProgressDirective],
+  imports: [NphProgressComponent],
   template: `<nph-progress [type]="undefined" [size]="undefined" [status]="undefined" [value]="undefined" [steps]="undefined" [step]="undefined" [errorStep]="undefined" [label]="undefined" [valueText]="undefined" [help]="undefined" [hostName]="undefined" />`,
 })
 class NphProgressHost {
@@ -570,7 +570,7 @@ class NphProgressHost {
 }
 
 @Component({
-  imports: [NphRadioDirective],
+  imports: [NphRadioComponent],
   template: `<nph-radio [disabled]="undefined" [invalid]="undefined" [value]="undefined" [text]="undefined" [label]="undefined" [checked]="undefined" [name]="undefined" />`,
 })
 class NphRadioHost {
@@ -578,7 +578,7 @@ class NphRadioHost {
 }
 
 @Component({
-  imports: [NphResizableDirective],
+  imports: [NphResizableComponent],
   template: `<nph-resizable [direction]="undefined" [disabled]="undefined" [hideCollapseButton]="undefined" [collapseLabel]="undefined" [expandLabel]="undefined" [sizes]="undefined" [dragging]="undefined" (nphResize)="record($event)" />`,
 })
 class NphResizableHost {
@@ -586,7 +586,7 @@ class NphResizableHost {
 }
 
 @Component({
-  imports: [NphRichOptionDirective],
+  imports: [NphRichOptionComponent],
   template: `<nph-rich-option [control]="undefined" [disabled]="undefined" [invalid]="undefined" [name]="undefined" [value]="undefined" [text]="undefined" [description]="undefined" [icon]="undefined" [shortcut]="undefined" [keyShortcuts]="undefined" [checked]="undefined" />`,
 })
 class NphRichOptionHost {
@@ -594,7 +594,7 @@ class NphRichOptionHost {
 }
 
 @Component({
-  imports: [NphRichTextEditorDirective],
+  imports: [NphRichTextEditorComponent],
   template: `<nph-rich-text-editor [placeholder]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [readOnly]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [counter]="undefined" [texts]="undefined" [value]="undefined" />`,
 })
 class NphRichTextEditorHost {
@@ -602,7 +602,7 @@ class NphRichTextEditorHost {
 }
 
 @Component({
-  imports: [NphSchedulerDirective],
+  imports: [NphSchedulerComponent],
   template: `<nph-scheduler [events]="undefined" [calendars]="undefined" [labels]="undefined" [filterItems]="undefined" [view]="undefined" [date]="undefined" [weekStart]="undefined" [hideSidePanel]="undefined" [loading]="undefined" [now]="undefined" [openEvent]="undefined" [compact]="undefined" [gridMonth]="undefined" [gridFocus]="undefined" [metrics]="undefined" [clock]="undefined" [announcement]="undefined" [hasDetail]="undefined" (nphDateChange)="record($event)" (nphViewChange)="record($event)" (nphSidePanelChange)="record($event)" (nphCalendarToggle)="record($event)" (nphNewEvent)="record($event)" (nphFilterClick)="record($event)" (nphFilterSelect)="record($event)" (nphDayClick)="record($event)" (nphEventClose)="record($event)" (nphEventClick)="record($event)" />`,
 })
 class NphSchedulerHost {
@@ -610,7 +610,7 @@ class NphSchedulerHost {
 }
 
 @Component({
-  imports: [NphSelectDirective],
+  imports: [NphSelectComponent],
   template: `<nph-select [size]="undefined" [placeholder]="undefined" [start]="undefined" [icon]="undefined" [open]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [value]="undefined" />`,
 })
 class NphSelectHost {
@@ -618,7 +618,7 @@ class NphSelectHost {
 }
 
 @Component({
-  imports: [NphSeparatorDirective],
+  imports: [NphSeparatorComponent],
   template: `<nph-separator [orientation]="undefined" />`,
 })
 class NphSeparatorHost {
@@ -626,7 +626,7 @@ class NphSeparatorHost {
 }
 
 @Component({
-  imports: [NphSidebarDirective],
+  imports: [NphSidebarComponent],
   template: `<nph-sidebar [mode]="undefined" [navigation]="undefined" [background]="undefined" [open]="undefined" [loading]="undefined" [items]="undefined" [label]="undefined" [logoSrc]="undefined" [logoMarkSrc]="undefined" [logoLabel]="undefined" [logoHref]="undefined" [searchLabel]="undefined" [searchPlaceholder]="undefined" [searchValue]="undefined" [collapseLabel]="undefined" [expandLabel]="undefined" [closeLabel]="undefined" [cornerLabel]="undefined" [hideCollapseButton]="undefined" [hideCornerButton]="undefined" [emptyText]="undefined" [errorText]="undefined" [openSecond]="undefined" [openThird]="undefined" (nphModeChange)="record($event)" (nphClose)="record($event)" (nphSearchChange)="record($event)" (nphCornerAction)="record($event)" (nphGroupToggle)="record($event)" (nphItemSelect)="record($event)" />`,
 })
 class NphSidebarHost {
@@ -634,7 +634,7 @@ class NphSidebarHost {
 }
 
 @Component({
-  imports: [NphSidebarItemDirective],
+  imports: [NphSidebarItemComponent],
   template: `<nph-sidebar-item [type]="undefined" [label]="undefined" [icon]="undefined" [href]="undefined" [active]="undefined" [expanded]="undefined" [counter]="undefined" [disabled]="undefined" [tooltip]="undefined" [actions]="undefined" [actionsLabel]="undefined" [controls]="undefined" (nphToggle)="record($event)" (nphItemSelect)="record($event)" />`,
 })
 class NphSidebarItemHost {
@@ -642,7 +642,7 @@ class NphSidebarItemHost {
 }
 
 @Component({
-  imports: [NphSidebarRailButtonDirective],
+  imports: [NphSidebarRailButtonComponent],
   template: `<nph-sidebar-rail-button [type]="undefined" [label]="undefined" [icon]="undefined" [href]="undefined" [active]="undefined" [expanded]="undefined" [counter]="undefined" [disabled]="undefined" [controls]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphSidebarRailButtonHost {
@@ -650,7 +650,7 @@ class NphSidebarRailButtonHost {
 }
 
 @Component({
-  imports: [NphSidebarSubitemDirective],
+  imports: [NphSidebarSubitemComponent],
   template: `<nph-sidebar-subitem [label]="undefined" [href]="undefined" [active]="undefined" [options]="undefined" [expanded]="undefined" [disabled]="undefined" [tooltip]="undefined" [controls]="undefined" (nphToggle)="record($event)" />`,
 })
 class NphSidebarSubitemHost {
@@ -658,7 +658,7 @@ class NphSidebarSubitemHost {
 }
 
 @Component({
-  imports: [NphSkeletonDirective],
+  imports: [NphSkeletonComponent],
   template: `<nph-skeleton [shape]="undefined" />`,
 })
 class NphSkeletonHost {
@@ -666,7 +666,7 @@ class NphSkeletonHost {
 }
 
 @Component({
-  imports: [NphSliderDirective],
+  imports: [NphSliderComponent],
   template: `<nph-slider [orientation]="undefined" [mode]="undefined" [min]="undefined" [max]="undefined" [step]="undefined" [name]="undefined" [text]="undefined" [limits]="undefined" [marks]="undefined" [inputs]="undefined" [steppers]="undefined" [startLabel]="undefined" [endLabel]="undefined" [decreaseLabel]="undefined" [increaseLabel]="undefined" [label]="undefined" [description]="undefined" [required]="undefined" [disabled]="undefined" [invalid]="undefined" [value]="undefined" [start]="undefined" [end]="undefined" />`,
 })
 class NphSliderHost {
@@ -674,7 +674,7 @@ class NphSliderHost {
 }
 
 @Component({
-  imports: [NphSpinnerDirective],
+  imports: [NphSpinnerComponent],
   template: `<nph-spinner [size]="undefined" [label]="undefined" />`,
 })
 class NphSpinnerHost {
@@ -682,7 +682,7 @@ class NphSpinnerHost {
 }
 
 @Component({
-  imports: [NphSplitButtonDirective],
+  imports: [NphSplitButtonComponent],
   template: `<nph-split-button [severity]="undefined" [emphasis]="undefined" [size]="undefined" [text]="undefined" [iconStart]="undefined" [menuLabel]="undefined" [label]="undefined" [items]="undefined" [disabled]="undefined" [mainDisabled]="undefined" [menuDisabled]="undefined" [loading]="undefined" (nphMainAction)="record($event)" (nphItemSelect)="record($event)" />`,
 })
 class NphSplitButtonHost {
@@ -690,7 +690,7 @@ class NphSplitButtonHost {
 }
 
 @Component({
-  imports: [NphStepperDirective],
+  imports: [NphStepperComponent],
   template: `<nph-stepper [steps]="undefined" [current]="undefined" [nonLinear]="undefined" [label]="undefined" [completedLabel]="undefined" [pendingLabel]="undefined" [errorLabel]="undefined" [optionalLabel]="undefined" [stepText]="undefined" [hostName]="undefined" (nphStepSelect)="record($event)" />`,
 })
 class NphStepperHost {
@@ -698,7 +698,7 @@ class NphStepperHost {
 }
 
 @Component({
-  imports: [NphSummaryRowWithActionDirective],
+  imports: [NphSummaryRowWithActionComponent],
   template: `<nph-summary-row-with-action [label]="undefined" [value]="undefined" [icon]="undefined" [actionText]="undefined" [collapseText]="undefined" [open]="undefined" [layout]="undefined" [size]="undefined" [actionLoading]="undefined" [valueLoading]="undefined" [valueError]="undefined" (nphSummaryRowToggle)="record($event)" />`,
 })
 class NphSummaryRowWithActionHost {
@@ -706,7 +706,7 @@ class NphSummaryRowWithActionHost {
 }
 
 @Component({
-  imports: [NphSwitchDirective],
+  imports: [NphSwitchComponent],
   template: `<nph-switch [checked]="undefined" [invalid]="undefined" [hover]="undefined" [disabled]="undefined" [size]="undefined" [text]="undefined" [label]="undefined" />`,
 })
 class NphSwitchHost {
@@ -714,7 +714,7 @@ class NphSwitchHost {
 }
 
 @Component({
-  imports: [NphTableDirective],
+  imports: [NphTableComponent],
   template: `<nph-table [size]="undefined" [framed]="undefined" [stickyHeader]="undefined" [striped]="undefined" [grid]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [columns]="undefined" [rows]="undefined" [footer]="undefined" (nphRowToggle)="record($event)" (nphRowAction)="record($event)" />`,
 })
 class NphTableHost {
@@ -722,7 +722,7 @@ class NphTableHost {
 }
 
 @Component({
-  imports: [NphTabsDirective],
+  imports: [NphTabsComponent],
   template: `<nph-tabs [tabs]="undefined" [value]="undefined" [variant]="undefined" [activation]="undefined" [label]="undefined" [hostName]="undefined" [scrollPreviousLabel]="undefined" [scrollNextLabel]="undefined" (nphTabChange)="record($event)" />`,
 })
 class NphTabsHost {
@@ -730,7 +730,7 @@ class NphTabsHost {
 }
 
 @Component({
-  imports: [NphTextareaDirective],
+  imports: [NphTextareaComponent],
   template: `<nph-textarea [placeholder]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [readOnly]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [counter]="undefined" [value]="undefined" />`,
 })
 class NphTextareaHost {
@@ -738,7 +738,7 @@ class NphTextareaHost {
 }
 
 @Component({
-  imports: [NphTimelineDirective],
+  imports: [NphTimelineComponent],
   template: `<nph-timeline [items]="undefined" [type]="undefined" [label]="undefined" [hostName]="undefined" [labelledBy]="undefined" [hasMore]="undefined" [loading]="undefined" [live]="undefined" [completedLabel]="undefined" [currentLabel]="undefined" [pendingLabel]="undefined" [errorLabel]="undefined" [warningLabel]="undefined" [loadingLabel]="undefined" [moreLabel]="undefined" [newLabel]="undefined" [loadedLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" (nphTimelineAction)="record($event)" (nphTimelineMore)="record($event)" />`,
 })
 class NphTimelineHost {
@@ -746,7 +746,7 @@ class NphTimelineHost {
 }
 
 @Component({
-  imports: [NphToastRegionDirective],
+  imports: [NphToastRegionComponent],
   template: `<nph-toast-region [label]="undefined" [scrolls]="undefined" />`,
 })
 class NphToastRegionHost {
@@ -754,7 +754,7 @@ class NphToastRegionHost {
 }
 
 @Component({
-  imports: [NphToggleGroupDirective],
+  imports: [NphToggleGroupComponent],
   template: `<nph-toggle-group [label]="undefined" [selection]="undefined" [size]="undefined" [value]="undefined" (nphValueChange)="record($event)" />`,
 })
 class NphToggleGroupHost {
@@ -762,7 +762,7 @@ class NphToggleGroupHost {
 }
 
 @Component({
-  imports: [NphTogglebuttonDirective],
+  imports: [NphTogglebuttonComponent],
   template: `<nph-togglebutton [pressed]="undefined" [invalid]="undefined" [disabled]="undefined" [size]="undefined" [shape]="undefined" [text]="undefined" [label]="undefined" [iconStart]="undefined" [iconEnd]="undefined" (nphChange)="record($event)" />`,
 })
 class NphTogglebuttonHost {
@@ -770,7 +770,7 @@ class NphTogglebuttonHost {
 }
 
 @Component({
-  imports: [NphToolbarDirective],
+  imports: [NphToolbarComponent],
   template: `<nph-toolbar [type]="undefined" [size]="undefined" [label]="undefined" [countText]="undefined" [trigger]="undefined" [removedText]="undefined" [clearedText]="undefined" />`,
 })
 class NphToolbarHost {
@@ -778,7 +778,7 @@ class NphToolbarHost {
 }
 
 @Component({
-  imports: [NphTooltipDirective],
+  imports: [NphTooltipComponent],
   template: `<nph-tooltip [text]="undefined" [for]="undefined" [side]="undefined" [open]="undefined" [relation]="undefined" />`,
 })
 class NphTooltipHost {
@@ -786,7 +786,7 @@ class NphTooltipHost {
 }
 
 @Component({
-  imports: [NphTopBarDirective],
+  imports: [NphTopBarComponent],
   template: `<nph-top-bar [phone]="undefined" [pageTitle]="undefined" [menuLabel]="undefined" [menuOpen]="undefined" (nphTopBarMenu)="record($event)" />`,
 })
 class NphTopBarHost {
@@ -794,7 +794,7 @@ class NphTopBarHost {
 }
 
 @Component({
-  imports: [NphTreeDirective],
+  imports: [NphTreeComponent],
   template: `<nph-tree [items]="undefined" [selection]="undefined" [selected]="undefined" [checked]="undefined" [expanded]="undefined" [icons]="undefined" [checkStrictly]="undefined" [loading]="undefined" [label]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [errorText]="undefined" [retryText]="undefined" [hostName]="undefined" (nphTreeToggle)="record($event)" (nphTreeSelect)="record($event)" (nphTreeCheck)="record($event)" (nphTreeLoad)="record($event)" />`,
 })
 class NphTreeHost {
@@ -802,7 +802,7 @@ class NphTreeHost {
 }
 
 @Component({
-  imports: [NphTreeSelectDirective],
+  imports: [NphTreeSelectComponent],
   template: `<nph-tree-select [mode]="undefined" [size]="undefined" [items]="undefined" [expanded]="undefined" [placeholder]="undefined" [counter]="undefined" [subject]="undefined" [icons]="undefined" [loading]="undefined" [removeLabel]="undefined" [clearLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [noResultHeading]="undefined" [noResultDescription]="undefined" [errorText]="undefined" [retryText]="undefined" [open]="undefined" [name]="undefined" [required]="undefined" [disabled]="undefined" [invalid]="undefined" [label]="undefined" [description]="undefined" [value]="undefined" [query]="undefined" [values]="undefined" (nphTreeToggle)="record($event)" (nphTreeLoad)="record($event)" />`,
 })
 class NphTreeSelectHost {
@@ -810,7 +810,7 @@ class NphTreeSelectHost {
 }
 
 @Component({
-  imports: [NphTreeTableDirective],
+  imports: [NphTreeTableComponent],
   template: `<nph-tree-table [rows]="undefined" [errorText]="undefined" [retryText]="undefined" [columns]="undefined" [sortKey]="undefined" [sortDirection]="undefined" [selectable]="undefined" [selected]="undefined" [selectAllLabel]="undefined" [selectLabel]="undefined" [selectedText]="undefined" [actions]="undefined" [actionsLabel]="undefined" [switchHeader]="undefined" [switchLabel]="undefined" [loading]="undefined" [clearLabel]="undefined" [page]="undefined" [pageSize]="undefined" [pageSizes]="undefined" [totalItems]="undefined" [paginationLayout]="undefined" [paginationLabel]="undefined" [pageLabel]="undefined" [firstLabel]="undefined" [previousLabel]="undefined" [nextLabel]="undefined" [lastLabel]="undefined" [positionText]="undefined" [pageSizeLabel]="undefined" [size]="undefined" [framed]="undefined" [stickyHeader]="undefined" [striped]="undefined" [grid]="undefined" [caption]="undefined" [description]="undefined" [total]="undefined" [label]="undefined" [noValueLabel]="undefined" [emptyHeading]="undefined" [emptyDescription]="undefined" [footer]="undefined" (nphRowLoad)="record($event)" (nphSelectionChange)="record($event)" (nphSortChange)="record($event)" (nphRowSwitch)="record($event)" (nphRowAction)="record($event)" (nphFilterClear)="record($event)" (nphPageChange)="record($event)" (nphRowToggle)="record($event)" />`,
 })
 class NphTreeTableHost {
@@ -818,7 +818,7 @@ class NphTreeTableHost {
 }
 
 @Component({
-  imports: [NphValidationChecklistDirective],
+  imports: [NphValidationChecklistComponent],
   template: `<nph-validation-checklist [kind]="undefined" [heading]="undefined" [subtitle]="undefined" [items]="undefined" [emptyText]="undefined" />`,
 })
 class NphValidationChecklistHost {
@@ -826,107 +826,107 @@ class NphValidationChecklistHost {
 }
 
 const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> = [
-  ['nph-accordion', NphAccordionHost, NphAccordionDirective],
-  ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemDirective],
-  ['nph-action-result', NphActionResultHost, NphActionResultDirective],
-  ['nph-ai-panel', NphAiPanelHost, NphAiPanelDirective],
-  ['nph-app-grid', NphAppGridHost, NphAppGridDirective],
-  ['nph-app-launcher', NphAppLauncherHost, NphAppLauncherDirective],
-  ['nph-avatar', NphAvatarHost, NphAvatarDirective],
-  ['nph-avatar-stack', NphAvatarStackHost, NphAvatarStackDirective],
-  ['nph-badge', NphBadgeHost, NphBadgeDirective],
-  ['nph-breadcrumb', NphBreadcrumbHost, NphBreadcrumbDirective],
-  ['nph-button', NphButtonHost, NphButtonDirective],
-  ['nph-calendar', NphCalendarHost, NphCalendarDirective],
-  ['nph-card', NphCardHost, NphCardDirective],
-  ['nph-carousel', NphCarouselHost, NphCarouselDirective],
-  ['nph-chart', NphChartHost, NphChartDirective],
-  ['nph-checkbox', NphCheckboxHost, NphCheckboxDirective],
-  ['nph-chip', NphChipHost, NphChipDirective],
-  ['nph-collapsible', NphCollapsibleHost, NphCollapsibleDirective],
-  ['nph-collapsible-option-group', NphCollapsibleOptionGroupHost, NphCollapsibleOptionGroupDirective],
-  ['nph-combobox', NphComboboxHost, NphComboboxDirective],
-  ['nph-command', NphCommandHost, NphCommandDirective],
-  ['nph-context-menu', NphContextMenuHost, NphContextMenuDirective],
-  ['nph-dashboard-with-cards-and-charts', NphDashboardWithCardsAndChartsHost, NphDashboardWithCardsAndChartsDirective],
-  ['nph-data-table', NphDataTableHost, NphDataTableDirective],
-  ['nph-date-picker', NphDatePickerHost, NphDatePickerDirective],
-  ['nph-dialog', NphDialogHost, NphDialogDirective],
-  ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadDirective],
-  ['nph-document-viewer', NphDocumentViewerHost, NphDocumentViewerDirective],
-  ['nph-draggable-item-palette', NphDraggableItemPaletteHost, NphDraggableItemPaletteDirective],
-  ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuDirective],
-  ['nph-edit-panel', NphEditPanelHost, NphEditPanelDirective],
-  ['nph-empty', NphEmptyHost, NphEmptyDirective],
-  ['nph-empty-and-loading-states', NphEmptyAndLoadingStatesHost, NphEmptyAndLoadingStatesDirective],
-  ['nph-field', NphFieldHost, NphFieldDirective],
-  ['nph-file-upload', NphFileUploadHost, NphFileUploadDirective],
-  ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemDirective],
-  ['nph-filter-bar', NphFilterBarHost, NphFilterBarDirective],
-  ['nph-folder-picker', NphFolderPickerHost, NphFolderPickerDirective],
-  ['nph-footer-action-bar', NphFooterActionBarHost, NphFooterActionBarDirective],
-  ['nph-form-section', NphFormSectionHost, NphFormSectionDirective],
-  ['nph-hover-card', NphHoverCardHost, NphHoverCardDirective],
-  ['nph-icon', NphIconHost, NphIconDirective],
-  ['nph-image', NphImageHost, NphImageDirective],
-  ['nph-input', NphInputHost, NphInputDirective],
-  ['nph-input-otp', NphInputOtpHost, NphInputOtpDirective],
-  ['nph-kbd', NphKbdHost, NphKbdDirective],
-  ['nph-label', NphLabelHost, NphLabelDirective],
-  ['nph-menubar', NphMenubarHost, NphMenubarDirective],
-  ['nph-multi-combobox', NphMultiComboboxHost, NphMultiComboboxDirective],
-  ['nph-navigation-menu', NphNavigationMenuHost, NphNavigationMenuDirective],
-  ['nph-notification', NphNotificationHost, NphNotificationDirective],
-  ['nph-option', NphOptionHost, NphOptionDirective],
-  ['nph-page-header', NphPageHeaderHost, NphPageHeaderDirective],
-  ['nph-page-thumbnails', NphPageThumbnailsHost, NphPageThumbnailsDirective],
-  ['nph-paginated-table', NphPaginatedTableHost, NphPaginatedTableDirective],
-  ['nph-pagination', NphPaginationHost, NphPaginationDirective],
-  ['nph-popconfirm', NphPopconfirmHost, NphPopconfirmDirective],
-  ['nph-popover', NphPopoverHost, NphPopoverDirective],
-  ['nph-progress', NphProgressHost, NphProgressDirective],
-  ['nph-radio', NphRadioHost, NphRadioDirective],
-  ['nph-resizable', NphResizableHost, NphResizableDirective],
-  ['nph-rich-option', NphRichOptionHost, NphRichOptionDirective],
-  ['nph-rich-text-editor', NphRichTextEditorHost, NphRichTextEditorDirective],
-  ['nph-scheduler', NphSchedulerHost, NphSchedulerDirective],
-  ['nph-select', NphSelectHost, NphSelectDirective],
-  ['nph-separator', NphSeparatorHost, NphSeparatorDirective],
-  ['nph-sidebar', NphSidebarHost, NphSidebarDirective],
-  ['nph-sidebar-item', NphSidebarItemHost, NphSidebarItemDirective],
-  ['nph-sidebar-rail-button', NphSidebarRailButtonHost, NphSidebarRailButtonDirective],
-  ['nph-sidebar-subitem', NphSidebarSubitemHost, NphSidebarSubitemDirective],
-  ['nph-skeleton', NphSkeletonHost, NphSkeletonDirective],
-  ['nph-slider', NphSliderHost, NphSliderDirective],
-  ['nph-spinner', NphSpinnerHost, NphSpinnerDirective],
-  ['nph-split-button', NphSplitButtonHost, NphSplitButtonDirective],
-  ['nph-stepper', NphStepperHost, NphStepperDirective],
-  ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionDirective],
-  ['nph-switch', NphSwitchHost, NphSwitchDirective],
-  ['nph-table', NphTableHost, NphTableDirective],
-  ['nph-tabs', NphTabsHost, NphTabsDirective],
-  ['nph-textarea', NphTextareaHost, NphTextareaDirective],
-  ['nph-timeline', NphTimelineHost, NphTimelineDirective],
-  ['nph-toast-region', NphToastRegionHost, NphToastRegionDirective],
-  ['nph-toggle-group', NphToggleGroupHost, NphToggleGroupDirective],
-  ['nph-togglebutton', NphTogglebuttonHost, NphTogglebuttonDirective],
-  ['nph-toolbar', NphToolbarHost, NphToolbarDirective],
-  ['nph-tooltip', NphTooltipHost, NphTooltipDirective],
-  ['nph-top-bar', NphTopBarHost, NphTopBarDirective],
-  ['nph-tree', NphTreeHost, NphTreeDirective],
-  ['nph-tree-select', NphTreeSelectHost, NphTreeSelectDirective],
-  ['nph-tree-table', NphTreeTableHost, NphTreeTableDirective],
-  ['nph-validation-checklist', NphValidationChecklistHost, NphValidationChecklistDirective],
+  ['nph-accordion', NphAccordionHost, NphAccordionComponent],
+  ['nph-accordion-item', NphAccordionItemHost, NphAccordionItemComponent],
+  ['nph-action-result', NphActionResultHost, NphActionResultComponent],
+  ['nph-ai-panel', NphAiPanelHost, NphAiPanelComponent],
+  ['nph-app-grid', NphAppGridHost, NphAppGridComponent],
+  ['nph-app-launcher', NphAppLauncherHost, NphAppLauncherComponent],
+  ['nph-avatar', NphAvatarHost, NphAvatarComponent],
+  ['nph-avatar-stack', NphAvatarStackHost, NphAvatarStackComponent],
+  ['nph-badge', NphBadgeHost, NphBadgeComponent],
+  ['nph-breadcrumb', NphBreadcrumbHost, NphBreadcrumbComponent],
+  ['nph-button', NphButtonHost, NphButtonComponent],
+  ['nph-calendar', NphCalendarHost, NphCalendarComponent],
+  ['nph-card', NphCardHost, NphCardComponent],
+  ['nph-carousel', NphCarouselHost, NphCarouselComponent],
+  ['nph-chart', NphChartHost, NphChartComponent],
+  ['nph-checkbox', NphCheckboxHost, NphCheckboxComponent],
+  ['nph-chip', NphChipHost, NphChipComponent],
+  ['nph-collapsible', NphCollapsibleHost, NphCollapsibleComponent],
+  ['nph-collapsible-option-group', NphCollapsibleOptionGroupHost, NphCollapsibleOptionGroupComponent],
+  ['nph-combobox', NphComboboxHost, NphComboboxComponent],
+  ['nph-command', NphCommandHost, NphCommandComponent],
+  ['nph-context-menu', NphContextMenuHost, NphContextMenuComponent],
+  ['nph-dashboard-with-cards-and-charts', NphDashboardWithCardsAndChartsHost, NphDashboardWithCardsAndChartsComponent],
+  ['nph-data-table', NphDataTableHost, NphDataTableComponent],
+  ['nph-date-picker', NphDatePickerHost, NphDatePickerComponent],
+  ['nph-dialog', NphDialogHost, NphDialogComponent],
+  ['nph-document-upload', NphDocumentUploadHost, NphDocumentUploadComponent],
+  ['nph-document-viewer', NphDocumentViewerHost, NphDocumentViewerComponent],
+  ['nph-draggable-item-palette', NphDraggableItemPaletteHost, NphDraggableItemPaletteComponent],
+  ['nph-dropdown-menu', NphDropdownMenuHost, NphDropdownMenuComponent],
+  ['nph-edit-panel', NphEditPanelHost, NphEditPanelComponent],
+  ['nph-empty', NphEmptyHost, NphEmptyComponent],
+  ['nph-empty-and-loading-states', NphEmptyAndLoadingStatesHost, NphEmptyAndLoadingStatesComponent],
+  ['nph-field', NphFieldHost, NphFieldComponent],
+  ['nph-file-upload', NphFileUploadHost, NphFileUploadComponent],
+  ['nph-file-upload-item', NphFileUploadItemHost, NphFileUploadItemComponent],
+  ['nph-filter-bar', NphFilterBarHost, NphFilterBarComponent],
+  ['nph-folder-picker', NphFolderPickerHost, NphFolderPickerComponent],
+  ['nph-footer-action-bar', NphFooterActionBarHost, NphFooterActionBarComponent],
+  ['nph-form-section', NphFormSectionHost, NphFormSectionComponent],
+  ['nph-hover-card', NphHoverCardHost, NphHoverCardComponent],
+  ['nph-icon', NphIconHost, NphIconComponent],
+  ['nph-image', NphImageHost, NphImageComponent],
+  ['nph-input', NphInputHost, NphInputComponent],
+  ['nph-input-otp', NphInputOtpHost, NphInputOtpComponent],
+  ['nph-kbd', NphKbdHost, NphKbdComponent],
+  ['nph-label', NphLabelHost, NphLabelComponent],
+  ['nph-menubar', NphMenubarHost, NphMenubarComponent],
+  ['nph-multi-combobox', NphMultiComboboxHost, NphMultiComboboxComponent],
+  ['nph-navigation-menu', NphNavigationMenuHost, NphNavigationMenuComponent],
+  ['nph-notification', NphNotificationHost, NphNotificationComponent],
+  ['nph-option', NphOptionHost, NphOptionComponent],
+  ['nph-page-header', NphPageHeaderHost, NphPageHeaderComponent],
+  ['nph-page-thumbnails', NphPageThumbnailsHost, NphPageThumbnailsComponent],
+  ['nph-paginated-table', NphPaginatedTableHost, NphPaginatedTableComponent],
+  ['nph-pagination', NphPaginationHost, NphPaginationComponent],
+  ['nph-popconfirm', NphPopconfirmHost, NphPopconfirmComponent],
+  ['nph-popover', NphPopoverHost, NphPopoverComponent],
+  ['nph-progress', NphProgressHost, NphProgressComponent],
+  ['nph-radio', NphRadioHost, NphRadioComponent],
+  ['nph-resizable', NphResizableHost, NphResizableComponent],
+  ['nph-rich-option', NphRichOptionHost, NphRichOptionComponent],
+  ['nph-rich-text-editor', NphRichTextEditorHost, NphRichTextEditorComponent],
+  ['nph-scheduler', NphSchedulerHost, NphSchedulerComponent],
+  ['nph-select', NphSelectHost, NphSelectComponent],
+  ['nph-separator', NphSeparatorHost, NphSeparatorComponent],
+  ['nph-sidebar', NphSidebarHost, NphSidebarComponent],
+  ['nph-sidebar-item', NphSidebarItemHost, NphSidebarItemComponent],
+  ['nph-sidebar-rail-button', NphSidebarRailButtonHost, NphSidebarRailButtonComponent],
+  ['nph-sidebar-subitem', NphSidebarSubitemHost, NphSidebarSubitemComponent],
+  ['nph-skeleton', NphSkeletonHost, NphSkeletonComponent],
+  ['nph-slider', NphSliderHost, NphSliderComponent],
+  ['nph-spinner', NphSpinnerHost, NphSpinnerComponent],
+  ['nph-split-button', NphSplitButtonHost, NphSplitButtonComponent],
+  ['nph-stepper', NphStepperHost, NphStepperComponent],
+  ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionComponent],
+  ['nph-switch', NphSwitchHost, NphSwitchComponent],
+  ['nph-table', NphTableHost, NphTableComponent],
+  ['nph-tabs', NphTabsHost, NphTabsComponent],
+  ['nph-textarea', NphTextareaHost, NphTextareaComponent],
+  ['nph-timeline', NphTimelineHost, NphTimelineComponent],
+  ['nph-toast-region', NphToastRegionHost, NphToastRegionComponent],
+  ['nph-toggle-group', NphToggleGroupHost, NphToggleGroupComponent],
+  ['nph-togglebutton', NphTogglebuttonHost, NphTogglebuttonComponent],
+  ['nph-toolbar', NphToolbarHost, NphToolbarComponent],
+  ['nph-tooltip', NphTooltipHost, NphTooltipComponent],
+  ['nph-top-bar', NphTopBarHost, NphTopBarComponent],
+  ['nph-tree', NphTreeHost, NphTreeComponent],
+  ['nph-tree-select', NphTreeSelectHost, NphTreeSelectComponent],
+  ['nph-tree-table', NphTreeTableHost, NphTreeTableComponent],
+  ['nph-validation-checklist', NphValidationChecklistHost, NphValidationChecklistComponent],
 ];
 
-describe('a directive for every element of the manifest', () => {
-  it.each(ELEMENTS)('%s is typed, defined and found by its directive', async (tag, host, directive) => {
+describe('a component for every element of the manifest', () => {
+  it.each(ELEMENTS)('%s is typed, defined and found by its component', async (tag, host, component) => {
     const fixture = TestBed.createComponent(host);
     await fixture.whenStable();
     const element = (fixture.nativeElement as HTMLElement).querySelector(tag);
     expect(element).not.toBeNull();
     expect(customElements.get(tag)).toBeDefined();
-    const instance = fixture.debugElement.children[0]?.injector.get(directive) as { element: Element } | undefined;
+    const instance = fixture.debugElement.children[0]?.injector.get(component) as { element: Element } | undefined;
     expect(instance?.element).toBe(element);
   });
 });

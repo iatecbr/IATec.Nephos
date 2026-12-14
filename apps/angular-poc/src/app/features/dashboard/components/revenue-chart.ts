@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe, PercentPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { NphChartDirective } from '@iatec/nephos-angular/nph-chart';
+import { NphChartComponent } from '@iatec/nephos-angular/nph-chart';
 import type { NphChartHighlight, NphChartSeries, NphChartState } from '@iatec/nephos/nph-chart';
 import { fillMessage, injectMessages } from '../../../core/messages/messages';
 import type { Revenue } from '../dashboard.model';
@@ -10,7 +10,7 @@ import type { Revenue } from '../dashboard.model';
  */
 @Component({
   selector: 'app-revenue-chart',
-  imports: [NphChartDirective],
+  imports: [NphChartComponent],
   providers: [CurrencyPipe, DatePipe, PercentPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
