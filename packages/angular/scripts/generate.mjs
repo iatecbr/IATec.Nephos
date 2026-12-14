@@ -1,8 +1,8 @@
 /**
- * The generator of the Angular directives of `@iatec/nephos-angular` (P146 items 6, 9 and 11).
+ * The generator of the Angular components of `@iatec/nephos-angular` (P146 items 6, 9 and 11, and its amendment of 14/12/2026).
  *
- * For each element of the manifest it reads two sources and writes one directive, under
- * `packages/angular/<tag>/<tag>.directive.ts` (`packages/angular/blocs/<tag>/<tag>.directive.ts` for a block, an element of
+ * For each element of the manifest it reads two sources and writes one component, under
+ * `packages/angular/<tag>/<tag>.component.ts` (`packages/angular/blocs/<tag>/<tag>.component.ts` for a block, an element of
  * `src/blocs` in the core package, DSA-163):
  *
  * - the properties come from the Custom Elements Manifest, `packages/web-components/dist/custom-elements.json`,
@@ -21,7 +21,7 @@
  *
  * The generated files are committed and never edited by hand. `--check` writes nothing: it compares the output
  * with the files on disk and fails on any difference, so the pipeline fails when a component changed and the
- * directives were not generated again.
+ * components were not generated again.
  *
  * It fails, with a message that names the element, when an element of the table is not in the manifest, when the
  * source fires an event whose name or detail it cannot resolve, when one event has two details in one element, and
@@ -76,7 +76,7 @@ export const NOTICE = [
 ].join('\n');
 
 /**
- * The elements that draw `<a href>` from data (`items`, `levels`), where a directive cannot go on each link: the generator applies
+ * The elements that draw `<a href>` from data (`items`, `levels`), where a component cannot go on each link: the generator applies
  * `NphRouterLinks` (`@iatec/nephos-angular/router`, DSA-151) to them as a host directive. The tables use it by attribute, and
  * `nph-file-upload-item` never has it.
  */
@@ -90,11 +90,11 @@ export const { findDeclaration, readEvents, checkManifestEvents, superclassChain
 export { className, exportedNames, firedEvents, importedElementTypes, manifestTags, outputName };
 
 /**
- * Where the directive of an element is written, relative to the package: `<tag>/<tag>.directive.ts`, or
- * `blocs/<tag>/<tag>.directive.ts` for a block (DSA-163). The entry point name, `./<tag>`, is the same for both.
+ * Where the component of an element is written, relative to the package: `<tag>/<tag>.component.ts`, or
+ * `blocs/<tag>/<tag>.component.ts` for a block (DSA-163). The entry point name, `./<tag>`, is the same for both.
  */
-export function directivePath(tag, blocks = new Set()) {
-  return blocks.has(tag) ? `blocs/${tag}/${tag}.directive.ts` : `${tag}/${tag}.directive.ts`;
+export function componentPath(tag, blocks = new Set()) {
+  return blocks.has(tag) ? `blocs/${tag}/${tag}.component.ts` : `${tag}/${tag}.component.ts`;
 }
 /**
  * The inputs: every public field that can be written, without the static fields and the global attributes. The
@@ -111,10 +111,23 @@ export function inputDeclaration(element, field) {
     : `  readonly ${field.name}: InputSignal<${element}['${field.name}'] | undefined> = input<${element}['${field.name}']>();`;
 }
 
-/** The text of the directive of one element. */
-export function renderDirective({ tag, inputs, events, control }) {
+/**
+ * One input of a component, written as a setter that puts the value on the property of the element, and a getter that reads it back.
+ * No signal and no `effect`: the value reaches the element when Angular binds it. A value that is `undefined` writes nothing, so an
+ * input that is bound to `undefined` leaves the default of the element as an input that is not bound does. A boolean input is the
+ * attribute `<nph-button disabled>` read as `true`, as `booleanAttribute` does.
+ */
+export function inputSetter(element, field) {
+  return [
+    field.boolean ? '  @Input({ transform: booleanAttribute })' : '  @Input()',
+    `  set ${field.name}(value: ${element}['${field.name}'] | undefined) { if (value !== undefined) this.element.${field.name} = value; }`,
+    `  get ${field.name}(): ${element}['${field.name}'] { return this.element.${field.name}; }`,
+  ];
+}
+/** The text of the component of one element. */
+export function renderComponent({ tag, inputs, events, control }) {
   const element = className(tag);
-  const directive = `${element}Directive`;
+  const component = `${element}Component`;
   const routerLinks = ROUTER_LINK_TAGS.includes(tag);
   /* A detail type is imported from the entry point of the element that fires the event: a subclass fires the events of its parent. */
   const detailsByModule = new Map();
@@ -123,17 +136,10 @@ export function renderDirective({ tag, inputs, events, control }) {
     const module = event.module ?? tag;
     detailsByModule.set(module, new Set([...(detailsByModule.get(module) ?? []), event.detail]));
   }
-  const angular = new Set(['Directive', 'ElementRef', 'inject']);
-  /* An element with no input and no event, such as a block that only places what the page gives it, has no effect to write and
-     no constructor: importing `effect` and `input`, or reading `element` without using it, fails the build (TS6133). */
-  const bound = inputs.length > 0 || events.length > 0;
-  if (inputs.length > 0 || control) {
-    angular.add('effect');
-    angular.add('input');
-  }
-  /* Every input is typed by name (`InputSignal<NphX['y']>`), so the declaration file never has to spell the type out (TS2883). */
-  if (inputs.some((field) => !field.boolean)) angular.add('InputSignal');
-  if (inputs.some((field) => field.boolean)) angular.add('InputSignalWithTransform');
+  const angular = new Set(['Component', 'ElementRef', 'inject']);
+  /* An element with no input and no event, such as a block that only places what the page gives it, has no setter and no constructor:
+     importing `Input` or `DestroyRef` without using it fails the build (TS6133). */
+  if (inputs.length > 0) angular.add('Input');
   if (inputs.some((field) => field.boolean)) angular.add('booleanAttribute');
   if (events.length > 0) {
     angular.add('DestroyRef');
@@ -150,7 +156,6 @@ export function renderDirective({ tag, inputs, events, control }) {
   const angularSymbols = [...angular]
     .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
     .map((symbol) => (TYPES.has(symbol) ? `type ${symbol}` : symbol));
-
   const lines = [
     NOTICE,
     `import { ${angularSymbols.join(', ')} } from '@angular/core';`,
@@ -163,36 +168,31 @@ export function renderDirective({ tag, inputs, events, control }) {
     }),
     '',
     '/**',
-    ` * Typed inputs and outputs for \`<${tag}>\`. An input that is not bound writes nothing, so the element keeps its`,
-    ' * default and its static attribute; a native event, such as `change`, stays a native event.',
+    ` * \`<${tag}>\` for Angular, with typed inputs and outputs. An input writes the property of the element when it is bound, and one that is`,
+    ' * not bound writes nothing, so the element keeps its default and its static attribute; a native event, such as `change`, stays a',
+    ' * native event. The element draws itself: the component only gives the content of the tag to it.',
     ' */',
-    `@Directive({ selector: '${control && control.shape !== 'group' ? plainSelector(tag) : tag}', exportAs: '${outputName(tag)}'${routerLinks ? ', hostDirectives: [NphRouterLinks]' : ''} })`,
-    `export class ${directive} {`,
-    `  /** The \`${tag}\` element of this directive. */`,
+    `@Component({`,
+    `  selector: '${control && control.shape !== 'group' ? plainSelector(tag) : tag}',`,
+    `  exportAs: '${outputName(tag)}',`,
+    `  template: '<ng-content />',`,
+    ...(routerLinks ? ['  hostDirectives: [NphRouterLinks],'] : []),
+    '})',
+    `export class ${component} {`,
+    `  /** The \`${tag}\` element of this component. */`,
     `  readonly element: ${element} = inject<ElementRef<${element}>>(ElementRef).nativeElement;`,
     '',
   ];
   for (const field of inputs) {
-    lines.push(inputDeclaration(element, field));
+    lines.push(...inputSetter(element, field));
   }
   for (const event of events) {
     lines.push(
       `  readonly ${outputName(event.name)}: OutputEmitterRef<CustomEvent<${event.detail ?? 'null'}>> = output<CustomEvent<${event.detail ?? 'null'}>>();`,
     );
   }
-  if (bound) lines.push('', '  constructor() {', '    const element = this.element;');
-  else if (lines[lines.length - 1] === '') lines.pop();
-  for (const field of inputs) {
-    lines.push(
-      '    effect(() => {',
-      `      const value = this.${field.name}();`,
-      '      if (value !== undefined) {',
-      `        element.${field.name} = value;`,
-      '      }',
-      '    });',
-    );
-  }
   if (events.length > 0) {
+    lines.push('', '  constructor() {', '    const element = this.element;');
     lines.push('    /* Only the events of this element: the same event bubbling from an element inside it is not its own. */');
     lines.push('    const listeners: Array<[string, (event: Event) => void]> = [');
     for (const event of events) {
@@ -210,9 +210,12 @@ export function renderDirective({ tag, inputs, events, control }) {
       '        element.removeEventListener(name, listener);',
       '      }',
       '    });',
+      '  }',
     );
+  } else if (lines[lines.length - 1] === '') {
+    lines.pop();
   }
-  lines.push(...(bound ? ['  }'] : []), '}', '');
+  lines.push('}', '');
   if (control) {
     lines.push('');
     if (control.shape === 'group') lines.push(...renderRadioGroupClass({ tag }));
@@ -220,8 +223,7 @@ export function renderDirective({ tag, inputs, events, control }) {
   }
   return lines.join('\n');
 }
-
-/** Reads the sources of one element and returns what its directive is made of, checking everything it cannot resolve. */
+/** Reads the sources of one element and returns what its component is made of, checking everything it cannot resolve. */
 export function resolveElement(tag, { manifest, readSource, readDeclarations, controls }) {
   const { declaration, events } = reader.resolveElementParts(tag, { manifest, readSource, readDeclarations });
   const entry = controls?.[tag];
@@ -235,7 +237,7 @@ export function resolveElement(tag, { manifest, readSource, readDeclarations, co
 
 /**
  * The `exports` field of `package.json` (DSA-149). The library builder, `@angular/build:library`, takes the entry points of the
- * package from it: the primary one, and one secondary entry point per element, `./<tag>`, whose file is the directive. The
+ * package from it: the primary one, and one secondary entry point per element, `./<tag>`, whose file is the component. The
  * generator keeps this field, and only this field, in step with the elements of the manifest.
  */
 export function renderEntryPoints(tags, blocks = new Set()) {
@@ -244,7 +246,7 @@ export function renderEntryPoints(tags, blocks = new Set()) {
     './dialog': './dialog/dialog.ts',
     './router': './router/router.ts',
     './toast': './toast/toast.ts',
-    ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${directivePath(tag, blocks)}`])),
+    ...Object.fromEntries(tags.map((tag) => [`./${tag}`, `./${componentPath(tag, blocks)}`])),
   };
 }
 
@@ -255,10 +257,10 @@ export function renderPackageJson(currentText, tags, blocks = new Set()) {
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 
-/** The directive of one element: the text of `<tag>/<tag>.directive.ts`. */
+/** The component of one element: the text of `<tag>/<tag>.component.ts`. */
 export function generateElement(tag, context) {
   const element = resolveElement(tag, context);
-  const text = renderDirective(element);
+  const text = renderComponent(element);
   for (const event of element.events) {
     if (!text.includes(`readonly ${outputName(event.name)}: OutputEmitterRef<`)) {
       throw new GenerateError(tag, `the event ${event.name} has no output.`);
@@ -269,8 +271,8 @@ export function generateElement(tag, context) {
 
 /**
  * The type test of every element (DSA-147): a template with no schema binds every input and every output of the
- * directive, so a property or an event the directive does not declare fails to compile, and the test renders the
- * element and finds its directive. It is generated, so a new element gets its test with its directive.
+ * component, so a property or an event the component does not declare fails to compile, and the test renders the
+ * element and finds its component. It is generated, so a new element gets its test with its component.
  */
 export function renderElementsSpec(elements, blocks = new Set()) {
   const hostName = (tag) => `${className(tag)}Host`;
@@ -278,7 +280,7 @@ export function renderElementsSpec(elements, blocks = new Set()) {
     NOTICE,
     "import { Component, type Type } from '@angular/core';",
     "import { TestBed } from '@angular/core/testing';",
-    ...elements.map(({ tag }) => `import { ${className(tag)}Directive } from '../${directivePath(tag, blocks).replace(/\.ts$/, '')}';`),
+    ...elements.map(({ tag }) => `import { ${className(tag)}Component } from '../${componentPath(tag, blocks).replace(/\.ts$/, '')}';`),
     '',
     '/* Every input is bound to `undefined`, which writes nothing: the element keeps its defaults. */',
   ];
@@ -289,7 +291,7 @@ export function renderElementsSpec(elements, blocks = new Set()) {
     ];
     lines.push(
       '@Component({',
-      `  imports: [${className(tag)}Directive],`,
+      `  imports: [${className(tag)}Component],`,
       bindings.length === 0 ? `  template: \`<${tag} />\`,` : `  template: \`<${tag} ${bindings.join(' ')} />\`,`,
       '})',
       `class ${hostName(tag)} {`,
@@ -300,17 +302,17 @@ export function renderElementsSpec(elements, blocks = new Set()) {
   }
   lines.push(
     'const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> = [',
-    ...elements.map(({ tag }) => `  ['${tag}', ${hostName(tag)}, ${className(tag)}Directive],`),
+    ...elements.map(({ tag }) => `  ['${tag}', ${hostName(tag)}, ${className(tag)}Component],`),
     '];',
     '',
-    "describe('a directive for every element of the manifest', () => {",
-    "  it.each(ELEMENTS)('%s is typed, defined and found by its directive', async (tag, host, directive) => {",
+    "describe('a component for every element of the manifest', () => {",
+    "  it.each(ELEMENTS)('%s is typed, defined and found by its component', async (tag, host, component) => {",
     '    const fixture = TestBed.createComponent(host);',
     '    await fixture.whenStable();',
     '    const element = (fixture.nativeElement as HTMLElement).querySelector(tag);',
     '    expect(element).not.toBeNull();',
     '    expect(customElements.get(tag)).toBeDefined();',
-    '    const instance = fixture.debugElement.children[0]?.injector.get(directive) as { element: Element } | undefined;',
+    '    const instance = fixture.debugElement.children[0]?.injector.get(component) as { element: Element } | undefined;',
     '    expect(instance?.element).toBe(element);',
     '  });',
     '});',
@@ -427,7 +429,7 @@ export function generateAll() {
     readSheet: (tag) => readFileSync(join(repositoryRoot, 'fichas', `${tag}.md`), 'utf8'),
   });
   const tags = manifestTags(manifest);
-  const files = new Map(tags.map((tag) => [directivePath(tag, blocks), generateElement(tag, context)]));
+  const files = new Map(tags.map((tag) => [componentPath(tag, blocks), generateElement(tag, context)]));
   files.set('package.json', renderPackageJson(readFileSync(join(packageRoot, 'package.json'), 'utf8'), tags, blocks));
   files.set(join('src', 'elements.spec.ts'), renderElementsSpec(tags.map((tag) => resolveElement(tag, context)), blocks));
   const controlEntries = Object.entries(table.controls)

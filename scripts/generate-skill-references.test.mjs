@@ -647,10 +647,10 @@ describe('the framework references', () => {
     put('packages/react/package.json', exportsOf());
     put('packages/vue/src/testing/elements-table.ts', TABLE("{ name: 'modelValue' as const, prop: 'value', event: 'input', kind: 'value' }"));
     put('packages/vue/package.json', exportsOf());
-    put('packages/angular/package.json', JSON.stringify({ exports: { '.': './src/public-api.ts', './nph-button': './nph-button/nph-button.directive.ts', './toast': './toast/toast.ts' } }));
+    put('packages/angular/package.json', JSON.stringify({ exports: { '.': './src/public-api.ts', './nph-button': './nph-button/nph-button.component.ts', './toast': './toast/toast.ts' } }));
     put('packages/angular/src/public-api.ts', 'export class NphPlatform {}\n');
     put('packages/angular/toast/toast.ts', 'export class NphToastController {}\n');
-    put('packages/angular/nph-button/nph-button.directive.ts', 'export class NphButtonDirective {\n  readonly nphChange: OutputEmitterRef<CustomEvent> = output();\n}\nexport class NphButtonControlDirective {\n  readonly touch: OutputEmitterRef<void> = output();\n}\n');
+    put('packages/angular/nph-button/nph-button.component.ts', 'export class NphButtonComponent {\n  readonly nphChange: OutputEmitterRef<CustomEvent> = output();\n}\nexport class NphButtonControlDirective {\n  readonly touch: OutputEmitterRef<void> = output();\n}\n');
     put('packages/angular/scripts/form-controls.json', JSON.stringify({ controls: { 'nph-button': { kind: 'value', properties: ['value'] } } }));
     for (const name of ['react', 'vue', 'angular']) skill(name, '');
   });
@@ -659,7 +659,7 @@ describe('the framework references', () => {
     assert.equal(run(root, { log: quiet }), 0);
     assert.match(read(`${FW('react')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-react\/nph-button` \| `NphButton` \| `onNphChange` \| `value` \| `onCancel` \|/);
     assert.match(read(`${FW('vue')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-vue\/nph-button` \| `NphButton` \| `@nph-change` \| v-model \(value, on input\) \| `@cancel` \|/);
-    assert.match(read(`${FW('angular')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-angular\/nph-button` \| `NphButtonDirective` \| `nphChange` \| `NphButtonControlDirective` \| value: value \|/);
+    assert.match(read(`${FW('angular')}/references/elements.md`), /\| `nph-button` \| `@iatec\/nephos-angular\/nph-button` \| `NphButtonComponent` \| `nphChange` \| `NphButtonControlDirective` \| value: value \|/);
   });
 
   it('leaves the touch output of a control out of the outputs', () => {

@@ -129,7 +129,7 @@ export function renderElement({ tag, events, native = [], inputs = [], booleans 
  * The table the tests read, `src/testing/elements-table.ts`: for each element, its component, the inputs of the manifest, its events and
  * its models. Each name is written with `satisfies keyof PropsOf<Component>`, so the compiler fails when a wrapper lacks a property of
  * the element, an event the source fires or a model of the table. It is the proof that the wrapper takes the same API the Angular
- * directive and the React component take.
+ * component and the React component take.
  */
 export function renderElementsTable(elements, blocks = new Set()) {
   const lines = [

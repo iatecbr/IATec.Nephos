@@ -2,19 +2,21 @@
  * The form controls of the Angular package (DSA-148, P146 item 10 and its amendment of 01/12/2026).
  *
  * For each element of `scripts/form-controls.json` whose kind is not `none`, the generator writes, in the entry point of the
- * element, a second directive beside the plain one: the control. It is a directive whose `value` (or `checked`) is a `model()`,
+ * element, a directive beside the plain component: the control. It is a directive whose `value` (or `checked`) is a `model()`,
  * with a `touch` output and the inputs of the field it takes, so `[formField]`, `formControl`, `formControlName` and `ngModel`
  * find it with no `ControlValueAccessor`.
  *
  * - The control applies only when a forms directive is on the element, as the value accessors of Angular do; the plain
- *   directive of the element takes the complement of that selector, so the two never sit on one host (they would both declare
+ *   component of the element takes the complement of that selector, so the two never sit on one host (they would both declare
  *   `value`, and the field would be typed against both).
+ * - The control keeps as signals only the inputs the form writes (`disabled`, `name`, `min` and `max`, see RECEIVED_FIELD_NAMES): Angular
+ *   Forms sets them through the signal. Every other input of the element is a setter, as in the plain component.
  * - The control never declares `invalid`, `required`, `errors`, `touched` or `dirty`: Angular writes every input a control
  *   declares, and a declared `invalid` marks the control with no message, which `nph-field` forbids.
  * - The value rises on `input` when the element fires it and on `change` otherwise.
  * - Each file is self-contained: an entry point imports its own `@iatec/nephos/<tag>` and nothing else of the library (DSA-149).
  */
-import { GenerateError, inputDeclaration } from './generate.mjs';
+import { GenerateError, inputDeclaration, inputSetter } from './generate.mjs';
 
 /** The forms directives a control answers to, in the order of the selector. */
 export const FORM_DIRECTIVES = ['formField', 'formControl', 'formControlName', 'ngModel'];
@@ -58,7 +60,7 @@ export function controlSelector(tag) {
   return FORM_DIRECTIVES.map((directive) => `${tag}[${directive}]`).join(', ');
 }
 
-/** The selector of the plain directive of a form control: the element with none of the forms directives. */
+/** The selector of the plain component of a form control: the element with none of the forms directives. */
 export function plainSelector(tag) {
   return `${tag}${FORM_DIRECTIVES.map((directive) => `:not([${directive}])`).join('')}`;
 }
@@ -95,8 +97,18 @@ export function controlInputs(inputs, shape) {
 }
 
 const FIELD_IMPORT = "import { FormField } from '@angular/forms/signals';";
-
-/** Lines that write one input of the element when it is bound, as the plain directive does. */
+/**
+ * The inputs of the control, in two lists: the ones the form writes, which stay signals (`signals`), and the other ones, which are
+ * setters as in the plain component (`setters`).
+ */
+export function splitControlInputs(inputs, shape) {
+  const received = controlInputs(inputs, shape);
+  return {
+    signals: received.filter((field) => RECEIVED_FIELD_NAMES.has(field.name)),
+    setters: received.filter((field) => !RECEIVED_FIELD_NAMES.has(field.name)),
+  };
+}
+/** Lines that write one input of the element when it is bound, as the plain component does. */
 function inputEffect(field) {
   return [
     '    effect(() => {',
@@ -107,18 +119,22 @@ function inputEffect(field) {
     '    });',
   ];
 }
-
-/** The symbols of Angular the control needs beside the ones its model, outputs and listeners use: the input types it writes. */
+/**
+ * The symbols of Angular the control uses beside the ones its model, outputs and listeners use: `Directive` and `effect` (the model
+ * is written by an effect), the signals of the inputs the form writes and the types they are declared with, and the setters.
+ */
 export function controlAngularSymbols(shape, inputs) {
-  const received = shape === 'group' ? [] : controlInputs(inputs, shape);
-  const symbols = [];
+  const symbols = ['Directive', 'effect'];
+  if (shape === 'group') return [...symbols, 'input', 'InputSignalWithTransform', 'booleanAttribute'];
+  const { signals, setters } = splitControlInputs(inputs, shape);
   const rangeBound = (field) => shape === 'range' && (field.name === 'min' || field.name === 'max');
-  if (shape === 'checked' || received.some((field) => !field.boolean && !rangeBound(field))) symbols.push('InputSignal');
-  if (shape === 'group' || received.some((field) => field.boolean || rangeBound(field))) symbols.push('InputSignalWithTransform');
-  if (shape === 'group' || received.some((field) => field.boolean)) symbols.push('booleanAttribute');
+  if (shape === 'checked' || signals.length > 0) symbols.push('input');
+  if (shape === 'checked' || signals.some((field) => !field.boolean && !rangeBound(field))) symbols.push('InputSignal');
+  if (signals.some((field) => field.boolean || rangeBound(field))) symbols.push('InputSignalWithTransform');
+  if (setters.length > 0) symbols.push('Input');
+  if (signals.some((field) => field.boolean) || setters.some((field) => field.boolean)) symbols.push('booleanAttribute');
   return symbols;
 }
-
 /** The module-level helpers a shape needs. */
 function helpers(shape, element) {
   const lines = [];
@@ -273,11 +289,11 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
   const element = pascal(tag);
   const directive = `${element}ControlDirective`;
   const model = modelCode(shape, element, valueType);
-  const received = controlInputs(inputs, shape);
+  const { signals, setters } = splitControlInputs(inputs, shape);
   const lines = [
     '/**',
     ` * \`<${tag}>\` as a form control (\`[formField]\`, \`formControl\`, \`formControlName\` and \`ngModel\`). It replaces the plain`,
-    ' * directive on an element that has one of them. It declares no `invalid` and no `required`: `nph-field` owns them.',
+    ' * component on an element that has one of them. It declares no `invalid` and no `required`: `nph-field` owns them.',
     ' */',
     '@Directive({',
     `  selector: '${controlSelector(tag)}',`,
@@ -298,7 +314,7 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
       `  readonly submitValue: InputSignal<${element}['value'] | undefined> = input<${element}['value']>();`,
     );
   }
-  for (const field of received) {
+  for (const field of signals) {
     /*
      * A range control holds `{ start, end }`, and Angular types the `min` and `max` of the field with the type of the whole value:
      * an input that wrote only the type of its own bound would make `[formField]` fail on a field of `{ start, end }`. The write
@@ -314,11 +330,12 @@ export function renderControlClass({ tag, inputs, events, entry, shape, valueTyp
       lines.push(inputDeclaration(element, field));
     }
   }
+  for (const field of setters) lines.push(...inputSetter(element, field));
   for (const event of events) {
     lines.push(`  readonly ${outputName(event.name)}: OutputEmitterRef<CustomEvent<${event.detail ?? 'null'}>> = output<CustomEvent<${event.detail ?? 'null'}>>();`);
   }
   lines.push('', '  constructor() {', '    const element = this.element;');
-  for (const field of received) lines.push(...inputEffect(field));
+  for (const field of signals) lines.push(...inputEffect(field));
   if (shape === 'checked') {
     lines.push(
       '    effect(() => {',
@@ -482,7 +499,7 @@ export const CASE_PROFILES = {
     b: "'grace'",
     empty: "''",
     children: '<nph-option value="ada">Ada</nph-option><nph-option value="grace">Grace</nph-option>',
-    imports: [['NphOptionDirective', 'nph-option']],
+    imports: [['NphOptionComponent', 'nph-option']],
   },
   'nph-slider': { type: 'number', a: '20', b: '70', empty: '0' },
   'nph-textarea': { type: 'string', a: "'Ada'", b: "'Grace'", empty: "''" },
@@ -529,11 +546,11 @@ export function renderFormControlsSpec(entries, notice) {
   ];
   for (const item of cases) {
     const names = [directiveOf(item)];
-    if (item.group) names.push(`${item.element}Directive`);
+    if (item.group) names.push(`${item.element}Component`);
     for (const [name, module] of item.profile.imports ?? []) {
-      if (module !== item.tag) lines.push(`import { ${name} } from '../${module}/${module}.directive';`);
+      if (module !== item.tag) lines.push(`import { ${name} } from '../${module}/${module}.component';`);
     }
-    lines.push(`import { ${names.sort().join(', ')} } from '../${item.tag}/${item.tag}.directive';`);
+    lines.push(`import { ${names.sort().join(', ')} } from '../${item.tag}/${item.tag}.component';`);
   }
   lines.push(
     '',
@@ -651,7 +668,7 @@ export function renderFormControlsSpec(entries, notice) {
   );
   for (const item of cases) {
     const { tag, profile, element } = item;
-    const directives = [directiveOf(item), ...(item.group ? [`${element}Directive`] : []), ...(profile.imports ?? []).map(([name]) => name)];
+    const directives = [directiveOf(item), ...(item.group ? [`${element}Component`] : []), ...(profile.imports ?? []).map(([name]) => name)];
     const hostImports = (api) => {
       const imports = [...directives];
       if (api === 'formField') imports.push('FormField');

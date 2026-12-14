@@ -6,20 +6,20 @@ import { Component, Directive, signal, viewChild, type Type, type WritableSignal
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { disabled, form, FormField, validate } from '@angular/forms/signals';
-import { NphCheckboxControlDirective } from '../nph-checkbox/nph-checkbox.directive';
-import { NphComboboxControlDirective } from '../nph-combobox/nph-combobox.directive';
-import { NphDatePickerControlDirective } from '../nph-date-picker/nph-date-picker.directive';
-import { NphInputControlDirective } from '../nph-input/nph-input.directive';
-import { NphInputOtpControlDirective } from '../nph-input-otp/nph-input-otp.directive';
-import { NphMultiComboboxControlDirective } from '../nph-multi-combobox/nph-multi-combobox.directive';
-import { NphRadioDirective, NphRadioGroupDirective } from '../nph-radio/nph-radio.directive';
-import { NphRichOptionControlDirective } from '../nph-rich-option/nph-rich-option.directive';
-import { NphRichTextEditorControlDirective } from '../nph-rich-text-editor/nph-rich-text-editor.directive';
-import { NphOptionDirective } from '../nph-option/nph-option.directive';
-import { NphSelectControlDirective } from '../nph-select/nph-select.directive';
-import { NphSliderControlDirective } from '../nph-slider/nph-slider.directive';
-import { NphTextareaControlDirective } from '../nph-textarea/nph-textarea.directive';
-import { NphTreeSelectControlDirective } from '../nph-tree-select/nph-tree-select.directive';
+import { NphCheckboxControlDirective } from '../nph-checkbox/nph-checkbox.component';
+import { NphComboboxControlDirective } from '../nph-combobox/nph-combobox.component';
+import { NphDatePickerControlDirective } from '../nph-date-picker/nph-date-picker.component';
+import { NphInputControlDirective } from '../nph-input/nph-input.component';
+import { NphInputOtpControlDirective } from '../nph-input-otp/nph-input-otp.component';
+import { NphMultiComboboxControlDirective } from '../nph-multi-combobox/nph-multi-combobox.component';
+import { NphRadioComponent, NphRadioGroupDirective } from '../nph-radio/nph-radio.component';
+import { NphRichOptionControlDirective } from '../nph-rich-option/nph-rich-option.component';
+import { NphRichTextEditorControlDirective } from '../nph-rich-text-editor/nph-rich-text-editor.component';
+import { NphOptionComponent } from '../nph-option/nph-option.component';
+import { NphSelectControlDirective } from '../nph-select/nph-select.component';
+import { NphSliderControlDirective } from '../nph-slider/nph-slider.component';
+import { NphTextareaControlDirective } from '../nph-textarea/nph-textarea.component';
+import { NphTreeSelectControlDirective } from '../nph-tree-select/nph-tree-select.component';
 
 /** What a test needs of a form, whichever API holds the value. */
 interface FormHost {
@@ -349,7 +349,7 @@ class NphMultiComboboxNgModelHost extends TemplateHost<string[]> {
 }
 
 @Component({
-  imports: [NphRadioGroupDirective, NphRadioDirective, FormField],
+  imports: [NphRadioGroupDirective, NphRadioComponent, FormField],
   template: `@if (shown()) { <div nphRadioGroup role="radiogroup" [formField]="profile.value"><nph-radio name="method" value="card" text="Card" /><nph-radio name="method" value="pix" text="Pix" /></div> }`,
 })
 class NphRadioFormFieldHost extends FieldHost {
@@ -365,7 +365,7 @@ class NphRadioFormFieldHost extends FieldHost {
 }
 
 @Component({
-  imports: [NphRadioGroupDirective, NphRadioDirective, ReactiveFormsModule],
+  imports: [NphRadioGroupDirective, NphRadioComponent, ReactiveFormsModule],
   template: `@if (shown()) { <div nphRadioGroup role="radiogroup" [formControl]="control"><nph-radio name="method" value="card" text="Card" /><nph-radio name="method" value="pix" text="Pix" /></div> }`,
 })
 class NphRadioFormControlHost extends ReactiveHost<string> {
@@ -375,7 +375,7 @@ class NphRadioFormControlHost extends ReactiveHost<string> {
 }
 
 @Component({
-  imports: [NphRadioGroupDirective, NphRadioDirective, FormsModule],
+  imports: [NphRadioGroupDirective, NphRadioComponent, FormsModule],
   template: `@if (shown()) { <div nphRadioGroup role="radiogroup" [(ngModel)]="bound"><nph-radio name="method" value="card" text="Card" /><nph-radio name="method" value="pix" text="Pix" /></div> }`,
 })
 class NphRadioNgModelHost extends TemplateHost<string> {
@@ -457,7 +457,7 @@ class NphRichTextEditorNgModelHost extends TemplateHost<string> {
 }
 
 @Component({
-  imports: [NphSelectControlDirective, NphOptionDirective, FormField],
+  imports: [NphSelectControlDirective, NphOptionComponent, FormField],
   template: `@if (shown()) { <nph-select [formField]="profile.value"><nph-option value="ada">Ada</nph-option><nph-option value="grace">Grace</nph-option></nph-select> }`,
 })
 class NphSelectFormFieldHost extends FieldHost {
@@ -473,7 +473,7 @@ class NphSelectFormFieldHost extends FieldHost {
 }
 
 @Component({
-  imports: [NphSelectControlDirective, NphOptionDirective, ReactiveFormsModule],
+  imports: [NphSelectControlDirective, NphOptionComponent, ReactiveFormsModule],
   template: `@if (shown()) { <nph-select [formControl]="control"><nph-option value="ada">Ada</nph-option><nph-option value="grace">Grace</nph-option></nph-select> }`,
 })
 class NphSelectFormControlHost extends ReactiveHost<string> {
@@ -483,7 +483,7 @@ class NphSelectFormControlHost extends ReactiveHost<string> {
 }
 
 @Component({
-  imports: [NphSelectControlDirective, NphOptionDirective, FormsModule],
+  imports: [NphSelectControlDirective, NphOptionComponent, FormsModule],
   template: `@if (shown()) { <nph-select [(ngModel)]="bound"><nph-option value="ada">Ada</nph-option><nph-option value="grace">Grace</nph-option></nph-select> }`,
 })
 class NphSelectNgModelHost extends TemplateHost<string> {

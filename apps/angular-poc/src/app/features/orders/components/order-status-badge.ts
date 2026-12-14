@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { NphBadgeDirective } from '@iatec/nephos-angular/nph-badge';
+import { NphBadgeComponent } from '@iatec/nephos-angular/nph-badge';
 import type { NphBadgeSeverity } from '@iatec/nephos/nph-badge';
 import { injectMessages } from '../../../core/messages/messages';
 import type { OrderStatus } from '../order.model';
@@ -15,7 +15,7 @@ export const ORDER_STATUS_SEVERITY: Readonly<Record<OrderStatus, NphBadgeSeverit
 /** The state of an order as a badge, with the word of the dictionary. */
 @Component({
   selector: 'app-order-status-badge',
-  imports: [NphBadgeDirective],
+  imports: [NphBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<nph-badge emphasis="light" [severity]="severity()" [text]="text()" />`,
   styles: `

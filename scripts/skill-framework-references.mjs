@@ -3,11 +3,11 @@
  *
  * Writes `skills/nephos-<framework>/references/elements.md` for each framework package that is generated in the
  * repository: one row per element and block, from the generated tables of the package and nothing else.
- *   - Angular: the entry point, the directive, its outputs, and the control directive with the kind of control.
+ *   - Angular: the entry point, the component, its outputs, and the control directive with the kind of control.
  *   - React:   the entry point, the component, the event props, the form props and the other native event props.
  *   - Vue:     the entry point, the component, the listeners, the `v-model` and the other native listeners.
  *
- * Sources: `packages/angular/<entry>` (the generated directives), `packages/<react|vue>/src/testing/elements-table.ts`, the
+ * Sources: `packages/angular/<entry>` (the generated components), `packages/<react|vue>/src/testing/elements-table.ts`, the
  * form table of the Angular package (`packages/angular/scripts/form-controls.json`) and the `v-model` table of the Vue
  * package. A framework whose package has no generated table in the repository is skipped, so a repository without it still builds.
  *
@@ -56,17 +56,17 @@ function angular(root) {
   const rows = [];
   for (const [tag, info] of [...elements].sort(([a], [b]) => a.localeCompare(b))) {
     const names = [...(entries.get(`./${tag}`) ?? [])];
-    const directive = names.filter((n) => /Directive$/.test(n) && !/ControlDirective$/.test(n));
+    const component = names.filter((n) => /Component$/.test(n));
     const control = names.filter((n) => /ControlDirective$/.test(n));
     const c = controls[tag];
     const form = c && c.kind !== 'none' ? `${c.kind}: ${(c.properties ?? []).join(', ')}` : c ? 'not a form control' : '';
-    rows.push([`\`${tag}\``, `\`${PACKAGE('angular')}/${tag}\``, code(directive), code([...info.outputs].filter((o) => !CONTROL_INTERNALS.has(o)).sort()), code(control), form]);
+    rows.push([`\`${tag}\``, `\`${PACKAGE('angular')}/${tag}\``, code(component), code([...info.outputs].filter((o) => !CONTROL_INTERNALS.has(o)).sort()), code(control), form]);
   }
   return {
     rows,
     text: [
-      ...head('angular', 'Elements in Angular', `Every element and block of \`${PACKAGE('angular')}\`. Import the directive from the entry point of the element. An output is the \`nph-\` event in camelCase. An element with a control directive takes \`[formField]\`, \`formControl\`, \`formControlName\` and \`ngModel\`; the form column says what the control holds. A native event (\`click\`, \`input\`, \`change\`) is listened to as on any element.`, 'the generated directives of the Angular package and its form table'),
-      table(['Tag', 'Entry point', 'Directive', 'Outputs', 'Control directive', 'Form'], rows),
+      ...head('angular', 'Elements in Angular', `Every element and block of \`${PACKAGE('angular')}\`. Import the component from the entry point of the element. An output is the \`nph-\` event in camelCase. An element with a control directive takes \`[formField]\`, \`formControl\`, \`formControlName\` and \`ngModel\`; the form column says what the control holds. A native event (\`click\`, \`input\`, \`change\`) is listened to as on any element.`, 'the generated directives of the Angular package and its form table'),
+      table(['Tag', 'Entry point', 'Component', 'Outputs', 'Control directive', 'Form'], rows),
       '',
     ].join('\n'),
   };

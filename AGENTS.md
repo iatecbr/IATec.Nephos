@@ -107,7 +107,7 @@ Before analyzing, proposing, editing or implementing:
 - Every component is a Web Component written with Lit and with the `nph-`
   prefix.
 - Every new component and every new block is delivered as a Web Component and with its wrappers, all in the same pull request that
-  creates it: the element in Lit with the `nph-` prefix, its Angular directive, its React component and its Vue component. A block is no exception: it
+  creates it: the element in Lit with the `nph-` prefix, its Angular component, its React component and its Vue component. A block is no exception: it
   is a Web Component too (`piece` `blocos/<name>`), its code lives in `packages/web-components/src/blocs/<name>/` and not among the components (P150), and it is not done with the element alone. After `npm run build:lib`, run the three
   generators and commit what they write with the component. `npm run generate:wrappers` does the three after `build:lib`, and
   `npm run generate:wrappers:check` proves nothing is left to generate; the agent hook `generate-wrappers` (in `.kiro/hooks`) runs the first one when a file of

@@ -14,12 +14,12 @@ export function wrapperElements(root) {
 }
 
 /** The elements the Angular package has a directive for: the folders at its root and in `blocs/`, sorted. */
-export function directiveElements(angularRoot) {
-  const withDirective = (root) =>
+export function componentElements(angularRoot) {
+  const withComponent = (root) =>
     readdirSync(root, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.directive.ts`)))
+      .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.component.ts`)))
       .map((entry) => entry.name);
-  return [...withDirective(angularRoot), ...withDirective(join(angularRoot, 'blocs'))].sort();
+  return [...withComponent(angularRoot), ...withComponent(join(angularRoot, 'blocs'))].sort();
 }
 
 /** The `./nph-` entry points of a `package.json`, sorted. */

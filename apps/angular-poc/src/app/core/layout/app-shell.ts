@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { NphPlatform } from '@iatec/nephos-angular';
-import { NphCommandDirective } from '@iatec/nephos-angular/nph-command';
-import { NphSidebarDirective } from '@iatec/nephos-angular/nph-sidebar';
+import { NphCommandComponent } from '@iatec/nephos-angular/nph-command';
+import { NphSidebarComponent } from '@iatec/nephos-angular/nph-sidebar';
 import { injectRouterHref } from '@iatec/nephos-angular/router';
 import type { NphCommandEntry } from '@iatec/nephos/nph-command';
 import type { NphSidebarEntry, NphSidebarMode } from '@iatec/nephos/nph-sidebar';
@@ -19,7 +19,7 @@ import { DEMO_LOGO, DEMO_LOGO_MARK } from './demo-logo';
  */
 @Component({
   selector: 'app-shell',
-  imports: [AppHeader, NphCommandDirective, NphSidebarDirective, RouterOutlet],
+  imports: [AppHeader, NphCommandComponent, NphSidebarComponent, RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nph-sidebar
@@ -94,7 +94,7 @@ export class AppShell {
   protected readonly messages = injectMessages();
   protected readonly platform = inject(NphPlatform);
   private readonly router = inject(Router);
-  private readonly command = viewChild.required(NphCommandDirective);
+  private readonly command = viewChild.required(NphCommandComponent);
 
   /** One address and one `isActive()` per item, made once. */
   private readonly links = (() => {

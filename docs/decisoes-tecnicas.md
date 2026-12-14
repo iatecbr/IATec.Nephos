@@ -11237,6 +11237,35 @@ scope, "publishing the package, the version script and the pipeline of publicati
 **Annotation of 02/12/2026 (DSA-154).** Item 13 holds. Task `DSA-154` (`NphAlertController`) was removed from the queue by Helielton on
 02/12/2026, because `nph-alert-dialog` does not exist and nobody schedules it; the task file is in the Git history. The package still has no
 alert controller and never builds an alert on `nph-dialog`. When `nph-alert-dialog` exists, a new task opens with its own number.
+**Amendment of 14/12/2026 (proposal, this pull request): a component per element, with plain inputs and no `effect`.** *Conflict:* item 6 names every generated
+class `Nph<Name>Directive` "because `Nph<Name>` is the class of the element", and the generated class wrote each input to the element with an `input()` signal and
+an `effect()`: two objects and one closure per input, a write that waits for the next change detection, and 418 KB of source for 70 elements. `@ionic/angular` 9.1.0
+and `@stencil/angular-output-target` 1.6.0 generate a component (`selector` of the tag, `template: '<ng-content></ng-content>'`) whose inputs are properties that
+write to the element when Angular binds them. Angular 22 has `OnPush` as the default (`ChangeDetectionStrategy.Eager` is the other one), so the component sets no
+change detection. *Proposal:*
+1. **A component per element.** Each element and each block is `Nph<Name>Component`, in `<tag>/<tag>.component.ts` (`blocs/<tag>/<tag>.component.ts` for a block),
+   a `@Component` whose `selector` is the tag (the complement of the forms selector for an element that has a control, as the amendment of DSA-148 says), with the same `exportAs`,
+   the same `element` field, the same outputs, and `hostDirectives: [NphRouterLinks]` on the same three elements. It replaces `Nph<Name>Directive`, which no longer
+   exists. `Nph<Element>ControlDirective` and `NphRadioGroupDirective` are still directives, because they are: the control is added to an element that has `[formField]`,
+   `formControl`, `formControlName` or `ngModel`, and the group is added to a container. The README and `docs/consuming.md` say "component" for the first and
+   "control directive" for the second.
+2. **A setter per input, no `effect`.** An input is `@Input() set severity(value)` that writes `element.severity` unless the value is `undefined`, with a getter that
+   reads it back; a boolean input is `@Input({ transform: booleanAttribute })`, so `<nph-button disabled>` is still `true`. An input that is not bound is never
+   written, and one bound to `undefined` writes nothing, as before (the generated `elements.spec.ts` binds every input to `undefined`). `strictTemplates` types a
+   binding as before: `scripts/test-types.mjs` still rejects its 13 wrong bindings, with the same messages.
+3. **The control keeps signals only for what the form writes.** `disabled`, `name`, `min`, `max` and `submitValue` stay `input()` signals with an `effect`, because Angular
+   Forms sets them through the signal (`RECEIVED_FIELD_NAMES`), as do `value` and `checked`, which stay `model()`. Every other input of a control is a setter.
+   `[formField]`, `formControl`, `formControlName` and `ngModel` work as DSA-148 proved: the 525 tests of the package, which include the generated spec of every control through
+   the three APIs, pass with no assertion changed, only the class names.
+4. **Not the runtime of Ionic and Stencil.** Their `ProxyCmp` defines the accessors on the prototype from a list of names, in a file the generated components import. Here
+   an entry point cannot import a file of another one, and importing it from the primary entry point would break DSA-149: each element imports only its own
+   `@iatec/nephos/<tag>` and the bundles share no chunk, which `scripts/entry-points.test.mjs` proves. A setter written in each component has the same effect at run time
+   with no shared code, and the compiler types it with no declaration merging.
+*Measured on the output of `npm run build:angular`:* the bundles of the elements go from 795,297 to 471,901 bytes (`nph-button`, 6,914 to 3,489; `nph-input`, 19,105 to 12,355),
+and from 55,178 to 45,362 bytes together, gzipped. *What changes for a consumer:* the class to import (`NphButtonComponent`), and an input is no longer a signal of the
+instance (`save.severity()` becomes `save.severity`, which reads the property of the element). The package is a release candidate, so no deprecation period is kept. The
+documents and the proof app are updated in the same pull request; the evidence of the tasks before this date keeps the old names, as written.
+*Review:* in the pull request that brings it; the merge is the approval.
 ---
 ## P147 — The React package `@iatec/nephos-react`: wrappers made with `@lit/react` and the hooks of the platform (extends P144 and P146)
 

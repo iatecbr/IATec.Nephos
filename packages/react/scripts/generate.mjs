@@ -103,7 +103,7 @@ export function renderElement({ tag, events, native = [] }) {
 /**
  * The table the tests read, `src/testing/elements-table.ts`: for each element, its component, the inputs of the manifest and its events.
  * Each name is written with `satisfies keyof ComponentProps<typeof Component>`, so the compiler fails when a wrapper lacks a property of the
- * element or an event the source fires. It is the proof that the wrapper takes the same API the Angular directive takes.
+ * element or an event the source fires. It is the proof that the wrapper takes the same API the Angular component takes.
  */
 export function renderElementsTable(elements, blocks = new Set()) {
   const lines = [

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import {
   angularFormControls,
   angularRouterLinkList,
-  directiveElements,
+  componentElements,
   elementEntryPoints,
   read,
   tagsIn,
@@ -26,9 +26,9 @@ const angularRoot = join(packageRoot, '..', 'angular');
 const reactRoot = join(packageRoot, '..', 'react');
 /* The blocks sit in `src/blocs` here and in the React package, and in `blocs/` in the Angular one (DSA-163). */
 const vueElements = wrapperElements(packageRoot);
-const angularElements = directiveElements(angularRoot);
+const angularElements = componentElements(angularRoot);
 describe('the elements', () => {
-  it('are the same ones the Angular package has a directive for, and the React package a component', () => {
+  it('are the same ones the Angular package has a component for, and the React package a component', () => {
     assert.deepEqual(vueElements, angularElements);
     assert.deepEqual(vueElements, wrapperElements(reactRoot));
   });

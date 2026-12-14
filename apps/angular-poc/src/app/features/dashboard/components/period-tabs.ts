@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { NphTabsDirective } from '@iatec/nephos-angular/nph-tabs';
+import { NphTabsComponent } from '@iatec/nephos-angular/nph-tabs';
 import type { NphTab } from '@iatec/nephos/nph-tabs';
 import { injectMessages } from '../../../core/messages/messages';
 import { DASHBOARD_PERIODS, type DashboardPeriod } from '../dashboard.model';
 /** The switch of the period of the revenue. It only says which period the person chose: what to load is the page's. */
 @Component({
   selector: 'app-period-tabs',
-  imports: [NphTabsDirective],
+  imports: [NphTabsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<nph-tabs [tabs]="tabs()" [value]="period()" [label]="messages.dashboard.periods.label" (nphTabChange)="choose($event.detail.value)" />`,
   styles: `

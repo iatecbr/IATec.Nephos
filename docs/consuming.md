@@ -179,18 +179,18 @@ A feature given twice throws, and a service called without its feature fails in 
 
 ### Elements
 
-Each element has its own entry point, `@iatec/nephos-angular/<tag>`. Import its directive in the component that uses the element: it gives
+Each element has its own entry point, `@iatec/nephos-angular/<tag>`. Import its component in the component that uses the element: it gives
 typed inputs and outputs and registers the element, and the component needs no `CUSTOM_ELEMENTS_SCHEMA`. The primary entry point registers no element, and
 there is no barrel, so an application loads only what it imports.
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -214,12 +214,12 @@ An element that takes part in a form has a control directive, `Nph<Element>Contr
 ```ts
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
   selector: 'app-profile',
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="message()">
       <nph-input type="email" [formField]="profile.email" />
@@ -233,7 +233,7 @@ export class ProfileComponent {
 }
 ```
 
-`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same directive. `nph-field` owns `required`, the label and the
+`<nph-input formControlName="email" />` and `<nph-input [(ngModel)]="email" name="email" />` use the same control directive. `nph-field` owns `required`, the label and the
 message: the control never writes `invalid`, so give the message to `nph-field` from the state of the field. `nph-switch`, `nph-toggle-group` and
 `nph-togglebutton` are not form controls: bind them by hand, or use `nph-checkbox` for a choice that goes with a submission. The README of the package lists every control, the
 range and group cases and the reset.
@@ -242,7 +242,7 @@ range and group cases and the reset.
 
 The native `routerLink`, `routerLinkActive` and `isActive()` are the way to use routes. `nph-card` and `nph-hover-card` take a `routerLink`. `nph-sidebar`, `nph-breadcrumb`
 and `nph-navigation-menu` draw their links from data, so turn on `withRouterIntegration()` (above): a click then goes through `router.navigateByUrl`, with guards and resolvers, and the page
-does not reload. Add the `nphRouterLinks` attribute to a table for its link cells. Import the directive of an element before a `routerLink` on it is created, or the link is
+does not reload. Add the `nphRouterLinks` attribute to a table for its link cells. Import the component of an element before a `routerLink` on it is created, or the link is
 not drawn as a link; the README explains why.
 
 ### Toasts and dialogs
@@ -265,7 +265,7 @@ The options, `canDismiss`, the footer and the result are in the README.
 
 ### Load on demand
 
-A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the directive in that component, and the element is registered when the
+A component in a `@defer` block, or behind `loadComponent`, brings its elements with it: import the component of the element in that component, and the element is registered when the
 block loads, not with the first screen.
 
 ### Limits
