@@ -11342,6 +11342,19 @@ the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-168` on 03/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 **Annotation of 07/12/2026 (DSA-179).** "A Vue package" in the out-of-scope list above is superseded by P151, which adds `@iatec/nephos-vue`. The text above stays as it was
 written.
+**Amendment of 14/12/2026 (proposal, this pull request): one reader and one writer for the three generators.** *Conflict:* P147 item 3 and its fidelity
+paragraph, and P151 item 3, say the generators of the React and Vue packages share no code with the Angular one, "so a change to one cannot break the other".
+What that cost is in the repository: `packages/react/scripts/lib/read.mjs` and `packages/vue/scripts/lib/read.mjs` were two copies of the same 340 lines, and
+the Angular generator held a third copy of the functions that read the manifest and the source (the events and their `detail`, the superclass chain, the
+exports of a module, the breakpoints). A fix to how an event is read had to be made three times and could be made in one. *Proposal:* the reading and the
+writing that are the same move to `scripts/wrapper-read-lib.mjs` (the manifest, the source, the errors of each generator) and `scripts/wrapper-write-lib.mjs`
+(the tags, the context of an element, the file of breakpoints, the `exports` of the React and Vue packages, and the write and `--check` of the generated
+files), and the helper of the two parity tests to `scripts/wrapper-parity-lib.mjs`. The render of a wrapper stays in each package, because what a wrapper is
+made of is what makes the package; nothing a package publishes changes, and the output of the three generators is byte for byte the one before. The
+independence P147 wanted is kept by two proofs that do not depend on the implementation: `generate:check` of each package compares the committed files with the
+output, and `npm run test:generators` proves that Angular, React and Vue resolve every element of the manifest to the same events, details and inputs. The
+`v-model` table of Vue stays its own and shares nothing with the form table of Angular (P151 item 5). *Review:* in the pull request that brings it; the merge is
+the approval.
 ## P148 — `nph-dialog`: the event `nph-open-change`, fired when the entry and the exit have finished (extends P87)
 **Technical conflict.** `nph-dialog` has only `nph-close`, which fires before the dialog closes and can be canceled. Nothing says that the entry or the exit
 has finished, so whoever opens the dialog from code and has to remove the element, return a promise or restore the focus after the exit must guess the
@@ -11535,6 +11548,7 @@ rendering and Nuxt (the composables answer `false` on the server). Vue 2 and Vue
 FormKit). A named slot written with `v-slot`: an element takes `slot="..."` on the child, as in Angular and React. A package shared by the overlays of
 the three packages. The command palette, the breadcrumb and the rich text editor in the proof app.
 **Status.** Brought by `DSA-179` on 07/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Annotation of 14/12/2026.** "Shares no code with the Angular or the React generator" in item 3 is superseded by the amendment of 14/12/2026 in P147: the three generators share one reader and one writer. The text above stays as it was written.
 ## P152 — The agent skills: where they live, how they reach a consumer, their language and the source of each statement (extends P75, P144 and P151)
 **Technical conflict.** An agent that builds a screen with Nephos reads `design.md`, the sheets and `docs/consuming.md`, which are written for the
 contributors of this repository. It has no short, loadable guide that says which component to pick, which token to use, how the three framework packages

@@ -29,10 +29,28 @@
  *
  * Run with: npm run generate:angular (after npm run build:lib); npm run generate:angular -- --check
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import {
+  blockTags as blockTagsOf,
+  componentTags as componentTagsOf,
+  loadElementContext,
+  renderBreakpoints as renderBreakpointsOf,
+  writeGenerated,
+} from '../../../scripts/wrapper-write-lib.mjs';
+import {
+  className,
+  createGenerateError,
+  createReader,
+  exportedNames,
+  firedEvents,
+  GLOBAL_ATTRIBUTES,
+  importedElementTypes,
+  manifestTags,
+  outputName,
+  writableMembers,
+} from '../../../scripts/wrapper-read-lib.mjs';
 import {
   controlAngularSymbols,
   controlShape,
@@ -48,24 +66,7 @@ const repositoryRoot = join(packageRoot, '..', '..');
 const componentsRoot = join(repositoryRoot, 'packages', 'web-components');
 
 
-/**
- * Global attributes of every HTML element: an Angular template already binds them, so they are never an input of
- * a directive.
- */
-export const GLOBAL_ATTRIBUTES = new Set([
-  'id',
-  'class',
-  'style',
-  'slot',
-  'hidden',
-  'title',
-  'tabindex',
-  'tabIndex',
-  'role',
-  'dir',
-  'lang',
-  'inert',
-]);
+export { GLOBAL_ATTRIBUTES };
 
 export const NOTICE = [
   '/*',
@@ -82,25 +83,11 @@ export const NOTICE = [
 export const ROUTER_LINK_TAGS = ['nph-breadcrumb', 'nph-navigation-menu', 'nph-sidebar'];
 export const ROUTER_ENTRY_IMPORT = "import { NphRouterLinks } from '@iatec/nephos-angular/router';";
 /** Thrown for every input the generator cannot resolve; the message names the element. */
-export class GenerateError extends Error {
-  constructor(tag, message) {
-    super(`[generate:angular] ${tag}: ${message}`);
-    this.name = 'GenerateError';
-  }
-}
+export const GenerateError = createGenerateError('angular');
 
-/** `nph-togglebutton` becomes `NphTogglebutton`, the name of the class of the element. */
-export function className(tag) {
-  return tag
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('');
-}
-
-/** `nph-change` becomes `nphChange`, the name of the output. */
-export function outputName(event) {
-  return event.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-}
+const reader = createReader(GenerateError);
+export const { findDeclaration, readEvents, checkManifestEvents, superclassChain } = reader;
+export { className, exportedNames, firedEvents, importedElementTypes, manifestTags, outputName };
 
 /**
  * Where the directive of an element is written, relative to the package: `<tag>/<tag>.directive.ts`, or
@@ -109,212 +96,12 @@ export function outputName(event) {
 export function directivePath(tag, blocks = new Set()) {
   return blocks.has(tag) ? `blocs/${tag}/${tag}.directive.ts` : `${tag}/${tag}.directive.ts`;
 }
-/** The tag of every custom element of the manifest, sorted: each one has a directive (DSA-147). */
-export function manifestTags(manifest) {
-  const tags = [];
-  for (const module of manifest.modules ?? []) {
-    for (const declaration of module.declarations ?? []) {
-      if (declaration.customElement === true && typeof declaration.tagName === 'string') tags.push(declaration.tagName);
-    }
-  }
-  return [...new Set(tags)].sort();
-}
-
-/** The declaration of the element in the manifest, found by its tag. */
-export function findDeclaration(manifest, tag) {
-  for (const module of manifest.modules ?? []) {
-    for (const declaration of module.declarations ?? []) {
-      if (declaration.customElement === true && declaration.tagName === tag) {
-        return declaration;
-      }
-    }
-  }
-  throw new GenerateError(tag, 'the element is not in the Custom Elements Manifest. Run npm run build:lib first.');
-}
-
 /**
  * The inputs: every public field that can be written, without the static fields and the global attributes. The
  * manifest writes `privacy: "public"` on each of them.
  */
 export function readInputs(declaration) {
-  return (declaration.members ?? [])
-    .filter(
-      (member) =>
-        member.kind === 'field' &&
-        member.privacy === 'public' &&
-        member.static !== true &&
-        member.readonly !== true &&
-        !GLOBAL_ATTRIBUTES.has(member.name),
-    )
-    .map((member) => ({ name: member.name, boolean: member.type?.text === 'boolean' }));
-}
-
-/** The string constants declared at the top level of a source file, by name. */
-function topLevelStrings(source) {
-  const strings = new Map();
-  for (const statement of source.statements) {
-    if (!ts.isVariableStatement(statement) || (statement.declarationList.flags & ts.NodeFlags.Const) === 0) {
-      continue;
-    }
-    for (const declaration of statement.declarationList.declarations) {
-      if (ts.isIdentifier(declaration.name) && declaration.initializer && ts.isStringLiteralLike(declaration.initializer)) {
-        strings.set(declaration.name.text, declaration.initializer.text);
-      }
-    }
-  }
-  return strings;
-}
-
-/**
- * The events the source fires: each `new CustomEvent<Detail>(name, ...)`. Only the `nph-` events become outputs: a
- * native event, such as `change` or `input`, is never an output (P146 item 6), so `(change)` fires once.
- */
-export function readEvents(tag, sourceText, fileName = `${tag}.ts`) {
-  const source = ts.createSourceFile(fileName, sourceText, ts.ScriptTarget.Latest, true);
-  const strings = topLevelStrings(source);
-  const events = new Map();
-  const where = (node) => `line ${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`;
-
-  /**
-   * A method that only forwards its parameter as the name of the event, `fire<T>(name: string, detail: T)`: the name
-   * is read at each call, `this.fire<Detail>('nph-x', ...)`. `typeParameter` is true when the detail is the type
-   * parameter of the method, so the call gives it.
-   */
-  const wrappers = new Map();
-  const findWrappers = (node) => {
-    if (ts.isMethodDeclaration(node) && ts.isIdentifier(node.name) && node.body) {
-      const parameters = node.parameters.map((parameter) => (ts.isIdentifier(parameter.name) ? parameter.name.text : ''));
-      const generics = new Set((node.typeParameters ?? []).map((parameter) => parameter.name.text));
-      const inner = (child) => {
-        if (ts.isNewExpression(child) && ts.isIdentifier(child.expression) && child.expression.text === 'CustomEvent') {
-          const [argument] = child.arguments ?? [];
-          const index = argument && ts.isIdentifier(argument) ? parameters.indexOf(argument.text) : -1;
-          if (index >= 0) {
-            const [typeArgument] = child.typeArguments ?? [];
-            const typeParameter =
-              typeArgument !== undefined &&
-              ts.isTypeReferenceNode(typeArgument) &&
-              ts.isIdentifier(typeArgument.typeName) &&
-              generics.has(typeArgument.typeName.text);
-            wrappers.set(node.name.text, { index, typeParameter, typeArgument });
-          }
-        }
-        ts.forEachChild(child, inner);
-      };
-      inner(node.body);
-    }
-    ts.forEachChild(node, findWrappers);
-  };
-  findWrappers(source);
-
-  const resolveName = (argument, node) => {
-    if (argument && ts.isStringLiteralLike(argument)) return argument.text;
-    if (argument && ts.isIdentifier(argument) && strings.has(argument.text)) return strings.get(argument.text);
-    throw new GenerateError(
-      tag,
-      `the event at ${where(node)} is not named by a string or a string constant of the file, so it has no output.`,
-    );
-  };
-  const detailOf = (name, typeArgument, node) => {
-    if (typeArgument === undefined) return null;
-    if (!ts.isTypeReferenceNode(typeArgument) || !ts.isIdentifier(typeArgument.typeName) || typeArgument.typeArguments) {
-      throw new GenerateError(tag, `the detail of "${name}" at ${where(node)} is not a named type the module exports.`);
-    }
-    return typeArgument.typeName.text;
-  };
-  const add = (name, detail, constant) => {
-    if (!name.startsWith('nph-')) return;
-    const known = events.get(name);
-    if (known !== undefined && known.detail !== detail) {
-      throw new GenerateError(tag, `"${name}" is fired with two details, ${known.detail} and ${detail}.`);
-    }
-    events.set(name, { name, detail, constant });
-  };
-
-  const visit = (node) => {
-    if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'CustomEvent') {
-      const [argument] = node.arguments ?? [];
-      const forwarded = [...wrappers.values()].some((wrapper) => {
-        const method = ts.findAncestor(node, ts.isMethodDeclaration);
-        return method !== undefined && wrappers.get(method.name.text) === wrapper;
-      });
-      if (!forwarded) {
-        const name = resolveName(argument, node);
-        add(name, detailOf(name, (node.typeArguments ?? [])[0], node), ts.isIdentifier(argument) ? argument.text : null);
-      }
-    }
-    if (
-      ts.isCallExpression(node) &&
-      ts.isPropertyAccessExpression(node.expression) &&
-      node.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
-      wrappers.has(node.expression.name.text)
-    ) {
-      const wrapper = wrappers.get(node.expression.name.text);
-      const argument = (node.arguments ?? [])[wrapper.index];
-      const name = resolveName(argument, node);
-      const typeArgument = wrapper.typeParameter ? (node.typeArguments ?? [])[0] : wrapper.typeArgument;
-      add(name, detailOf(name, typeArgument, node), ts.isIdentifier(argument) ? argument.text : null);
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-  return [...events.values()];
-}
-
-/**
- * The names a source imports from the module of another element (`../nph-pagination/nph-pagination`), by name, with
- * the tag of that element. An event whose detail type lives in another element is imported from that element.
- */
-export function importedElementTypes(sourceText, fileName = 'source.ts') {
-  const source = ts.createSourceFile(fileName, sourceText, ts.ScriptTarget.Latest, true);
-  const imported = new Map();
-  for (const statement of source.statements) {
-    if (!ts.isImportDeclaration(statement) || !ts.isStringLiteralLike(statement.moduleSpecifier)) continue;
-    const tag = statement.moduleSpecifier.text.match(/^\.\.\/([\w-]+)\/\1(?:\.js)?$/)?.[1];
-    const bindings = statement.importClause?.namedBindings;
-    if (tag === undefined || bindings === undefined || !ts.isNamedImports(bindings)) continue;
-    for (const element of bindings.elements) imported.set(element.name.text, tag);
-  }
-  return imported;
-}
-
-/** Every name the published module of the element exports, read from its declaration file. */
-export function exportedNames(declarationText) {
-  const source = ts.createSourceFile('module.d.ts', declarationText, ts.ScriptTarget.Latest, true);
-  const names = new Set();
-  for (const statement of source.statements) {
-    if (ts.isExportDeclaration(statement) && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
-      for (const element of statement.exportClause.elements) names.add(element.name.text);
-    }
-    const exported = ts.canHaveModifiers(statement)
-      ? ts.getModifiers(statement)?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
-      : false;
-    if (exported && 'name' in statement && statement.name && ts.isIdentifier(statement.name)) {
-      names.add(statement.name.text);
-    }
-    if (exported && ts.isVariableStatement(statement)) {
-      for (const declaration of statement.declarationList.declarations) {
-        if (ts.isIdentifier(declaration.name)) names.add(declaration.name.text);
-      }
-    }
-  }
-  return names;
-}
-
-/**
- * Each event of the manifest must be one the source fires: the manifest writes the string, or the name of the
- * constant that holds it.
- */
-export function checkManifestEvents(tag, declaration, events) {
-  for (const entry of declaration.events ?? []) {
-    /* The analyzer cannot name an event whose name is computed (`nph-image` re-dispatches `load` and `error`): it is native, so it has no output. */
-    if (typeof entry.name !== 'string') continue;
-    const found = events.some((event) => event.name === entry.name || event.constant === entry.name);
-    const own = entry.name.startsWith('nph-') || /^NPH_[A-Z0-9_]+_EVENT$/.test(entry.name);
-    if (own && !found) {
-      throw new GenerateError(tag, `the manifest lists the event ${entry.name}, which the source does not fire.`);
-    }
-  }
+  return writableMembers(declaration).map((member) => ({ name: member.name, boolean: member.type?.text === 'boolean' }));
 }
 
 /** The declaration of one input, with its type written out so the declaration file keeps the name (`NphX['y']`). */
@@ -434,60 +221,9 @@ export function renderDirective({ tag, inputs, events, control }) {
   return lines.join('\n');
 }
 
-/**
- * The tags of the element and of its superclasses that are elements of the library, nearest first. A subclass
- * (`nph-data-table` extends `nph-table`) fires the events of its parent, and the manifest lists them as inherited.
- */
-export function superclassChain(manifest, tag) {
-  const chain = [tag];
-  let declaration = findDeclaration(manifest, tag);
-  while (declaration.superclass !== undefined && declaration.superclass.module?.startsWith('dist/')) {
-    const parent = declaration.superclass.module.match(/^dist\/([\w-]+)\/\1\.js$/)?.[1];
-    if (parent === undefined) {
-      throw new GenerateError(tag, `the superclass module ${declaration.superclass.module} is not the module of an element.`);
-    }
-    if (chain.includes(parent)) throw new GenerateError(tag, `the superclass chain has a cycle at ${parent}.`);
-    chain.push(parent);
-    declaration = findDeclaration(manifest, parent);
-  }
-  return chain;
-}
-
 /** Reads the sources of one element and returns what its directive is made of, checking everything it cannot resolve. */
 export function resolveElement(tag, { manifest, readSource, readDeclarations, controls }) {
-  const declaration = findDeclaration(manifest, tag);
-  if (declaration.name !== className(tag)) {
-    throw new GenerateError(tag, `the class is ${declaration.name}, not ${className(tag)}.`);
-  }
-  const chain = superclassChain(manifest, tag);
-  const events = [];
-  for (const owner of chain) {
-    for (const event of readEvents(owner, readSource(owner))) {
-      const known = events.find((entry) => entry.name === event.name);
-      if (known === undefined) events.push({ ...event, module: owner });
-      else if (known.detail !== event.detail) {
-        throw new GenerateError(tag, `"${event.name}" is fired with two details, ${known.detail} in ${known.module} and ${event.detail} in ${owner}.`);
-      }
-    }
-  }
-  checkManifestEvents(tag, declaration, events);
-  const exported = new Map();
-  const exportsOf = (module) => {
-    if (!exported.has(module)) exported.set(module, exportedNames(readDeclarations(module)));
-    return exported.get(module);
-  };
-  if (!exportsOf(tag).has(declaration.name)) {
-    throw new GenerateError(tag, `@iatec/nephos/${tag} does not export ${declaration.name}.`);
-  }
-  /* The detail type is imported from the element that defines it: the one that fires the event, or the one its source imports it from. */
-  for (const event of events) {
-    if (event.detail === null) continue;
-    const owner = event.module;
-    event.module = importedElementTypes(readSource(owner)).get(event.detail) ?? owner;
-    if (!exportsOf(event.module).has(event.detail)) {
-      throw new GenerateError(tag, `@iatec/nephos/${event.module} does not export ${event.detail}.`);
-    }
-  }
+  const { declaration, events } = reader.resolveElementParts(tag, { manifest, readSource, readDeclarations });
   const entry = controls?.[tag];
   const valueType = declaration.members?.find((member) => member.kind === 'field' && member.name === 'value')?.type?.text;
   const control =
@@ -589,23 +325,6 @@ export const FORM_CONTROL_KINDS = ['value', 'checked', 'group', 'none'];
 const CONTROL_KEYS = new Set(['kind', 'properties', 'events', 'native', 'sheet', 'note']);
 const NONE_KEYS = new Set(['kind', 'sheet', 'reason']);
 
-/** Every event name the source fires, through `new Event(name)` or `new CustomEvent(name)`, by string or constant. */
-export function firedEvents(sourceText) {
-  const source = ts.createSourceFile('source.ts', sourceText, ts.ScriptTarget.Latest, true);
-  const strings = topLevelStrings(source);
-  const names = new Set();
-  const visit = (node) => {
-    if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && ['Event', 'CustomEvent'].includes(node.expression.text)) {
-      const [argument] = node.arguments ?? [];
-      if (argument && ts.isStringLiteralLike(argument)) names.add(argument.text);
-      else if (argument && ts.isIdentifier(argument) && strings.has(argument.text)) names.add(strings.get(argument.text));
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-  return names;
-}
-
 /** The keys of the `api:` map in the front matter of a sheet. */
 export function sheetApiKeys(sheetText) {
   const frontMatter = sheetText.startsWith('---\n') ? sheetText.slice(4, sheetText.indexOf('\n---', 4)) : '';
@@ -683,77 +402,28 @@ export function checkFormControls(table, { manifest, tags, readSource, readSheet
   }
 }
 
-/** The tags of a source folder of the core package: each folder with a source file of the same name. */
-function sourceTags(folder) {
-  const root = join(componentsRoot, 'src', folder);
-  if (!existsSync(root)) return [];
-  return readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.ts`)))
-    .map((entry) => entry.name)
-    .sort();
-}
 /** The tags of the blocks: each folder of `src/blocs` with a source file of the same name (DSA-163). */
 export function blockTags() {
-  return sourceTags('blocs');
-}
-/** The tags of the elements: the components of `src/components` and the blocks of `src/blocs`. */
-function componentTags() {
-  return [...sourceTags('components'), ...blockTags()].sort();
+  return blockTagsOf(componentsRoot);
 }
 
 /** The breakpoints of `tokens_breakpoint` in design.md, in px: the build values (DSA-150). */
-export function readBreakpoints(designText) {
-  const block = designText.match(/^tokens_breakpoint:\n((?:[ \t]+\S.*\n)+)/m);
-  if (!block) {
-    throw new GenerateError('breakpoints', 'design.md has no tokens_breakpoint block.');
-  }
-  const breakpoints = [...block[1].matchAll(/^[ \t]+([a-z]+):[ \t]*\{[ \t]*valor:[ \t]*(\d+),[ \t]*css:[ \t]*'--nph-breakpoint-\1'/gm)].map(
-    (match) => ({ name: match[1], px: Number(match[2]) }),
-  );
-  if (breakpoints.length === 0 || breakpoints.length !== block[1].trim().split('\n').length) {
-    throw new GenerateError('breakpoints', 'a line of tokens_breakpoint in design.md is not `name: { valor: <px>, css: \'--nph-breakpoint-<name>\' }`.');
-  }
-  return breakpoints;
-}
+export const { readBreakpoints } = reader;
 
 /** The text of `src/platform/breakpoints.ts`: the breakpoints in rem, as the media queries of the components write them. */
 export function renderBreakpoints(breakpoints) {
-  const lines = [
-    '/*',
-    ' * Generated by `npm run generate:angular` (packages/angular/scripts/generate.mjs) from `tokens_breakpoint` in',
-    ' * design.md. Do not edit by hand: change design.md and generate again (P146, DSA-150).',
-    ' */',
-    '',
-    '/** The breakpoints of design.md, in rem: a media query in rem follows the default font size of the browser, 16 px. */',
-    'export const NPH_BREAKPOINTS = {',
-    ...breakpoints.map(({ name, px }) => `  ${name}: '${px / 16}rem',`),
-    '} as const;',
-    '',
-    'export type NphBreakpoint = keyof typeof NPH_BREAKPOINTS;',
-    '',
-  ];
-  return lines.join('\n');
+  return renderBreakpointsOf(breakpoints, { generator: 'angular', decision: 'P146, DSA-150' });
 }
 
 /** The files of every element of the table, and the breakpoints, by path relative to the package. */
 export function generateAll() {
-  const manifestPath = join(componentsRoot, 'dist', 'custom-elements.json');
-  if (!existsSync(manifestPath)) {
-    throw new GenerateError('manifest', `${relative(repositoryRoot, manifestPath)} does not exist. Run npm run build:lib first.`);
-  }
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const { manifest, blocks, readSource, readDeclarations } = loadElementContext({ repositoryRoot, componentsRoot, GenerateError });
   const table = JSON.parse(readFileSync(join(packageRoot, 'scripts', 'form-controls.json'), 'utf8'));
-  const blocks = new Set(blockTags());
-  const context = {
-    manifest,
-    controls: table.controls,
-    readSource: (tag) => readFileSync(join(componentsRoot, 'src', blocks.has(tag) ? 'blocs' : 'components', tag, `${tag}.ts`), 'utf8'),
-    readDeclarations: (tag) => readFileSync(join(componentsRoot, 'dist', tag, `${tag}.d.ts`), 'utf8'),
-  };
+  const context = { manifest, controls: table.controls, readSource, readDeclarations };
   checkFormControls(table, {
     manifest,
-    tags: componentTags(),
-    readSource: context.readSource,
+    tags: componentTagsOf(componentsRoot),
+    readSource,
     readSheet: (tag) => readFileSync(join(repositoryRoot, 'fichas', `${tag}.md`), 'utf8'),
   });
   const tags = manifestTags(manifest);
@@ -773,27 +443,13 @@ export function generateAll() {
 function main(argv) {
   const check = argv.includes('--check');
   const files = generateAll();
-  const stale = [];
-  for (const [path, text] of files) {
-    const target = join(packageRoot, path);
-    const current = existsSync(target) ? readFileSync(target, 'utf8') : null;
-    if (current === text) continue;
-    if (check) {
-      stale.push(path);
-    } else {
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, text);
-      console.log(`generate:angular: wrote ${path}`);
-    }
-  }
+  const { stale, message } = writeGenerated(files, { packageRoot, generator: 'angular', check, announce: true });
   if (stale.length > 0) {
-    console.error(
-      `generate:angular: ${stale.join(', ')} differ from the output of the generator. Run npm run generate:angular and commit the result.`,
-    );
+    console.error(message);
     process.exitCode = 1;
     return;
   }
-  console.log(`generate:angular: ${files.size} file(s) ${check ? 'up to date' : 'generated'}.`);
+  console.log(message);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

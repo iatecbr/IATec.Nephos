@@ -24,6 +24,7 @@
     "generate:skills:check": "npm run build:lib && node scripts/generate-skill-references.mjs --check",
     "test:skills": "node --test scripts/generate-skill-references.test.mjs scripts/design-header-lib.test.mjs scripts/skill-evaluation.test.mjs scripts/skill-recipes.test.mjs scripts/skill-code-style.test.mjs",
     "evaluate:skills": "npm run build:lib && node scripts/skill-evaluation.mjs",
+    "test:generators": "node --test scripts/wrapper-read-lib.test.mjs scripts/wrapper-write-lib.test.mjs",
     "generate:wrappers:check": "npm run build:lib && npm run generate:check -w @iatec/nephos-angular && npm run generate:check -w @iatec/nephos-react && npm run generate:check -w @iatec/nephos-vue",
     "test:react": "npm run test -w @iatec/nephos-react",
     "test:vue": "npm run test -w @iatec/nephos-vue",
