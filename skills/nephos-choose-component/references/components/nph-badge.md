@@ -56,7 +56,7 @@ Labels the state or category of an item with one or two words, so the person rec
 - combines_with: nph-icon
 - parents: list or table row, item header
 - children: nph-icon
-- complements_block: page-header, collapsible-option-group, edit-panel, ai-panel, app-grid
+- complements_block: page-header, collapsible-option-group, edit-panel, ai-panel, app-grid, participant-list
 
 ## Accessibility
 

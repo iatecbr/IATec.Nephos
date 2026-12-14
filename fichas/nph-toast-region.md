@@ -114,7 +114,7 @@ relations:
   combines_with: [nph-notification, nph-dialog]
   parents: ["the page root, once, at the start of the page"]
   children: [nph-notification]
-  complements_block: []
+  complements_block: [participant-list]
   appears_in: []
 anti_patterns:
   - "A validation error of a field in a toast."
@@ -277,7 +277,7 @@ region never goes.
 **What is the child:** `nph-notification` with `placement="toast"`; inside each one, `nph-button`,
 `nph-icon` and `nph-spinner` by composition.
 
-**Which block this piece complements:** none.
+**Which block this piece complements:** `participant-list`, for the toast with `Desfazer` that the block puts in it after a remove.
 
 **Appears in layouts:** none.
 

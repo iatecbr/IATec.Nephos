@@ -60,7 +60,7 @@ Composes the label, the control, the help text and the error message of a form f
 - combines_with: nph-label, nph-tooltip, nph-input, nph-checkbox, nph-radio, nph-switch
 - parents: form
 - children: nph-label
-- complements_block: document-upload, folder-picker
+- complements_block: document-upload, folder-picker, participant-list
 
 ## Accessibility
 

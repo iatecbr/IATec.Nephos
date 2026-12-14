@@ -133,7 +133,8 @@
     ],
     "complements_block": [
       "document-viewer",
-      "top-bar"
+      "top-bar",
+      "participant-list"
     ],
     "appears_in": []
   },

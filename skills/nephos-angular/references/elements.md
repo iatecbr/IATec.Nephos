@@ -62,6 +62,7 @@ Every element and block of `@iatec/nephos-angular`. Import the component from th
 | `nph-page-thumbnails` | `@iatec/nephos-angular/nph-page-thumbnails` | `NphPageThumbnailsComponent` | `nphThumbnailChange` |  |  |
 | `nph-paginated-table` | `@iatec/nephos-angular/nph-paginated-table` | `NphPaginatedTableComponent` | `nphAction`, `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphSelectionChange`, `nphSortChange` |  |  |
 | `nph-pagination` | `@iatec/nephos-angular/nph-pagination` | `NphPaginationComponent` | `nphPageChange` |  |  |
+| `nph-participant-list` | `@iatec/nephos-angular/nph-participant-list` | `NphParticipantListComponent` | `nphParticipantListAdd`, `nphParticipantListChange`, `nphParticipantListOrder`, `nphParticipantListRemove`, `nphParticipantListReorder`, `nphParticipantListRestore`, `nphParticipantListRetry`, `nphParticipantListSearch` |  |  |
 | `nph-popconfirm` | `@iatec/nephos-angular/nph-popconfirm` | `NphPopconfirmComponent` | `nphCancel`, `nphConfirm` |  |  |
 | `nph-popover` | `@iatec/nephos-angular/nph-popover` | `NphPopoverComponent` | `nphClose` |  |  |
 | `nph-progress` | `@iatec/nephos-angular/nph-progress` | `NphProgressComponent` |  |  |  |

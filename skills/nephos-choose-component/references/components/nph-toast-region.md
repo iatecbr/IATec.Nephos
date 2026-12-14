@@ -53,6 +53,7 @@ Places and stacks the toasts of the nph-notification in a fixed region of the sc
 - combines_with: nph-notification, nph-dialog
 - parents: the page root, once, at the start of the page
 - children: nph-notification
+- complements_block: participant-list
 
 ## Accessibility
 

@@ -133,7 +133,8 @@
       "document-viewer",
       "top-bar",
       "app-grid",
-      "dashboard-with-cards-and-charts"
+      "dashboard-with-cards-and-charts",
+      "participant-list"
     ],
     "appears_in": [
       "pending"

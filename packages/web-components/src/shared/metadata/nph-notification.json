@@ -338,7 +338,8 @@
       "edit-panel",
       "ai-panel",
       "document-viewer",
-      "folder-picker"
+      "folder-picker",
+      "participant-list"
     ],
     "appears_in": []
   },

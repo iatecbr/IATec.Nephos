@@ -1142,6 +1142,23 @@
         "path": "fichas/blocos/dashboard-with-cards-and-charts.md",
         "quote": "A report or follow-up screen: usage, billing, storage use, progress of a process."
       }
+    },
+    {
+      "id": "choice-68",
+      "request": "The list of who signs a document and in which order, with an add field, the role of each person and a way to move people up and down.",
+      "expected": {
+        "choose": [
+          "nph-participant-list"
+        ],
+        "reject": [
+          "nph-data-table"
+        ]
+      },
+      "answer": "Use the Participant list block, nph-participant-list.",
+      "source": {
+        "path": "fichas/blocos/participant-list.md",
+        "quote": "In the send of a document, to say who signs and in which order, or who receives at the same time."
+      }
     }
   ]
 }

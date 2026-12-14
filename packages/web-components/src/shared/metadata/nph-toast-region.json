@@ -149,7 +149,9 @@
     "children": [
       "nph-notification"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "participant-list"
+    ],
     "appears_in": []
   },
   "anti_patterns": [

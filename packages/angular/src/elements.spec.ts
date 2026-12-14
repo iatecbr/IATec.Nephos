@@ -60,6 +60,7 @@ import { NphPageHeaderComponent } from '../blocs/nph-page-header/nph-page-header
 import { NphPageThumbnailsComponent } from '../blocs/nph-page-thumbnails/nph-page-thumbnails.component';
 import { NphPaginatedTableComponent } from '../blocs/nph-paginated-table/nph-paginated-table.component';
 import { NphPaginationComponent } from '../nph-pagination/nph-pagination.component';
+import { NphParticipantListComponent } from '../blocs/nph-participant-list/nph-participant-list.component';
 import { NphPopconfirmComponent } from '../nph-popconfirm/nph-popconfirm.component';
 import { NphPopoverComponent } from '../nph-popover/nph-popover.component';
 import { NphProgressComponent } from '../nph-progress/nph-progress.component';
@@ -547,6 +548,14 @@ class NphPaginationHost {
 }
 
 @Component({
+  imports: [NphParticipantListComponent],
+  template: `<nph-participant-list [type]="undefined" [ordered]="undefined" [participants]="undefined" [activeId]="undefined" [options]="undefined" [suggestions]="undefined" [texts]="undefined" [minimum]="undefined" [maximum]="undefined" [loading]="undefined" [error]="undefined" [readonly]="undefined" [reordering]="undefined" [headingLevel]="undefined" [screen]="undefined" (nphParticipantListOrder)="record($event)" (nphParticipantListAdd)="record($event)" (nphParticipantListSearch)="record($event)" (nphParticipantListChange)="record($event)" (nphParticipantListRetry)="record($event)" (nphParticipantListReorder)="record($event)" (nphParticipantListRemove)="record($event)" (nphParticipantListRestore)="record($event)" />`,
+})
+class NphParticipantListHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphPopconfirmComponent],
   template: `<nph-popconfirm [for]="undefined" [open]="undefined" [heading]="undefined" [description]="undefined" [type]="undefined" [size]="undefined" [side]="undefined" [align]="undefined" [arrow]="undefined" [hideIcon]="undefined" [confirmLabel]="undefined" [cancelLabel]="undefined" [loading]="undefined" [returnFocusTo]="undefined" [resolvedSide]="undefined" (nphCancel)="record($event)" (nphConfirm)="record($event)" />`,
 })
@@ -891,6 +900,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-page-thumbnails', NphPageThumbnailsHost, NphPageThumbnailsComponent],
   ['nph-paginated-table', NphPaginatedTableHost, NphPaginatedTableComponent],
   ['nph-pagination', NphPaginationHost, NphPaginationComponent],
+  ['nph-participant-list', NphParticipantListHost, NphParticipantListComponent],
   ['nph-popconfirm', NphPopconfirmHost, NphPopconfirmComponent],
   ['nph-popover', NphPopoverHost, NphPopoverComponent],
   ['nph-progress', NphProgressHost, NphProgressComponent],

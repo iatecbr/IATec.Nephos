@@ -58,7 +58,7 @@ Gathers the secondary actions of a screen or of an item in a floating menu that 
 - combines_with: nph-button, nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner
 - parents: a toolbar, a page header, a table row, a card
 - children: nph-icon, nph-avatar, nph-badge, nph-checkbox, nph-switch, nph-separator, nph-spinner
-- complements_block: page-header, app-launcher, footer-action-bar, document-viewer
+- complements_block: page-header, app-launcher, footer-action-bar, document-viewer, participant-list
 
 ## Accessibility
 

@@ -94,7 +94,8 @@
     "complements_block": [
       "empty-and-loading-states",
       "app-launcher",
-      "document-viewer"
+      "document-viewer",
+      "participant-list"
     ],
     "appears_in": []
   },

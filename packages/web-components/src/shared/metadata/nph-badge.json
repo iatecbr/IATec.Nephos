@@ -178,7 +178,8 @@
       "collapsible-option-group",
       "edit-panel",
       "ai-panel",
-      "app-grid"
+      "app-grid",
+      "participant-list"
     ],
     "appears_in": []
   },

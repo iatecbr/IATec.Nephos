@@ -291,7 +291,8 @@
       "page-header",
       "app-launcher",
       "footer-action-bar",
-      "document-viewer"
+      "document-viewer",
+      "participant-list"
     ],
     "appears_in": []
   },

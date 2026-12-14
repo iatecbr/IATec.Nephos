@@ -56,6 +56,7 @@ Gives the person a switch that turns a setting on or off, with an immediate effe
 
 - combines_with: nph-field
 - parents: settings list, table cell, nph-field
+- complements_block: participant-list
 
 ## Accessibility
 

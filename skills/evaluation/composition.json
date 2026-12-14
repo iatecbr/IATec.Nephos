@@ -149,7 +149,7 @@
           "nph-carousel"
         ]
       },
-      "answer": "Follow the document fields recipe: nph-document-viewer in the main area, nph-page-thumbnails beside it on a wide screen and below it on a narrow one, and nph-draggable-item-palette in a narrow panel beside it, with a click, Enter and Space as a way to insert besides dragging. The participant list and the field panel are other blocks that do not exist yet: return a GAP for them.",
+      "answer": "Follow the document fields recipe: nph-document-viewer in the main area, nph-page-thumbnails beside it on a wide screen and below it on a narrow one, and nph-draggable-item-palette in a narrow panel beside it, with a click, Enter and Space as a way to insert besides dragging. The participant list is another block, nph-participant-list, outside this recipe, and the field panel does not exist yet: return a GAP for the field panel.",
       "source": {
         "path": "fichas/blocos/draggable-item-palette.md",
         "quote": "Choosing the person: that is the participant list, another block."
