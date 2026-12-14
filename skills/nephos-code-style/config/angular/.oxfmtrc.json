@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "sortImports": {
+    "order": "asc",
+    "ignoreCase": true,
+    "newlinesBetween": true,
+    "customGroups": [
+      {
+        "groupName": "nephos-tokens",
+        "elementNamePattern": ["@iatec/nephos/*.css"]
+      },
+      {
+        "groupName": "nephos",
+        "elementNamePattern": ["@iatec/**"]
+      }
+    ],
+    "groups": [
+      "nephos-tokens",
+      "builtin",
+      "external",
+      "nephos",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      ["side_effect_style", "style"],
+      "unknown"
+    ]
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/coverage/**",
+    "**/.angular/**",
+    "**/node_modules/**",
+    "package-lock.json"
+  ],
+  "associations": [
+    {
+      "files": ["**/src/**/*.html"],
+      "language": "angular-html"
+    }
+  ],
+  "sortPackageJson": false
+}

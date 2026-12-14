@@ -250,24 +250,24 @@ describe('framework snippets', () => {
     assert.ok(mentions(withSnippet('vue', 'button-loading', ':loading="saving"', ':busy="saving"'), 'has no prop :busy'));
   });
 
-  it('reject an Angular input the directive does not have', () => {
+  it('reject an Angular input the component does not have', () => {
     assert.ok(mentions(withSnippet('angular', 'button-loading', '[loading]', '[busy]'), 'has no input [busy]'));
   });
 
-  it('reject an Angular output the directive does not have', () => {
+  it('reject an Angular output the component does not have', () => {
     assert.ok(mentions(withSnippet('angular', 'custom-event', '(nphChange)', '(nphChanged)'), 'has no output (nphChanged)'));
   });
 
-  it('reject an Angular directive that the entry point does not export', () => {
-    assert.ok(mentions(withSnippet('angular', 'button-text-slot', 'NphButtonDirective }', 'NphButtonsDirective }'), 'does not export NphButtonsDirective'));
+  it('reject an Angular component that the entry point does not export', () => {
+    assert.ok(mentions(withSnippet('angular', 'button-text-slot', 'NphButtonComponent }', 'NphButtonsComponent }'), 'does not export NphButtonsComponent'));
   });
 
   it('reject an Angular control binding without the control directive', () => {
     assert.ok(mentions(withSnippet('angular', 'form-binding', "import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';\n", ''), 'NphInputControlDirective is not imported'));
   });
 
-  it('reject an Angular tag whose directive is not imported', () => {
-    assert.ok(mentions(withSnippet('angular', 'field-error', "import { NphInputDirective } from '@iatec/nephos-angular/nph-input';\n", ''), 'its directive from @iatec/nephos-angular/nph-input is not imported'));
+  it('reject an Angular tag whose component is not imported', () => {
+    assert.ok(mentions(withSnippet('angular', 'field-error', "import { NphInputComponent } from '@iatec/nephos-angular/nph-input';\n", ''), 'its component from @iatec/nephos-angular/nph-input is not imported'));
   });
 
   it('reject a service that its entry point does not export', () => {
@@ -287,7 +287,7 @@ describe('framework snippets', () => {
 
 describe('the reading helpers', () => {
   it('accept the input of an attribute directive of the package only when its class is imported', () => {
-    const base = "import { NphDialogClose } from '@iatec/nephos-angular/dialog';\nimport { NphButtonDirective } from '@iatec/nephos-angular/nph-button';\n";
+    const base = "import { NphDialogClose } from '@iatec/nephos-angular/dialog';\nimport { NphButtonComponent } from '@iatec/nephos-angular/nph-button';\n";
     const template = '<nph-button [nphDialogClose]="user">Save</nph-button>';
     const withImport = change('framework-angular.json', (d) => {
       scenario(d, 'framework-angular-button-loading').snippet = `${base}const t = \`${template}\`;`;

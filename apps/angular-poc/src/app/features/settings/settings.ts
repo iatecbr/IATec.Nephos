@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, ErrorHandler, inject, signal } from '@angular/core';
 import { disabled, email, form, maxLength, max, min, pattern, required, submit, validate } from '@angular/forms/signals';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphSkeletonDirective } from '@iatec/nephos-angular/nph-skeleton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphSkeletonComponent } from '@iatec/nephos-angular/nph-skeleton';
 import { NphToastController } from '@iatec/nephos-angular/toast';
 import { injectMessages } from '../../core/messages/messages';
 import { ErrorState } from '../../shared/components/error-state';
@@ -27,7 +27,7 @@ const MIN_NAME_LENGTH = 3;
  */
 @Component({
   selector: 'app-settings',
-  imports: [AppearanceSection, ErrorState, NotificationsSection, NphButtonDirective, NphSkeletonDirective, PageHeader, ProfileSection],
+  imports: [AppearanceSection, ErrorState, NotificationsSection, NphButtonComponent, NphSkeletonComponent, PageHeader, ProfileSection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-header [heading]="messages.navigation.settings" [description]="messages.pages.settingsDescription" />

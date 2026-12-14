@@ -10,7 +10,7 @@ import { dirname, join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
-import { blockTags, directivePath, generateAll, manifestTags, readBreakpoints, renderBreakpoints } from './generate.mjs';
+import { blockTags, componentPath, generateAll, manifestTags, readBreakpoints, renderBreakpoints } from './generate.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repositoryRoot = join(packageRoot, '..', '..');
@@ -67,12 +67,12 @@ describe('the directives of the elements', () => {
     assert.ok(tags.length > 0);
     const blocks = new Set(blockTags());
     for (const tag of tags) {
-      assert.ok(existsSync(join(packageRoot, directivePath(tag, blocks))), `${tag} has no generated directive`);
+      assert.ok(existsSync(join(packageRoot, componentPath(tag, blocks))), `${tag} has no generated directive`);
     }
     /* The directives of the components sit in `<tag>/`, and those of the blocks in `blocs/<tag>/` (DSA-163). */
     const foldersIn = (root) =>
       readdirSync(root, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.directive.ts`)))
+        .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, `${entry.name}.component.ts`)))
         .map((entry) => entry.name);
     const folders = [...foldersIn(packageRoot), ...foldersIn(join(packageRoot, 'blocs'))].sort();
     assert.deepEqual(folders, tags);

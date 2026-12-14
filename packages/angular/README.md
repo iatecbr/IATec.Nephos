@@ -64,27 +64,27 @@ feature that configures it fails in development with a message that names what i
 
 ## Entry points
 
-Each element has its own entry point, `@iatec/nephos-angular/<tag>`, which exports its directives and registers the element: it
+Each element has its own entry point, `@iatec/nephos-angular/<tag>`, which exports its component and registers the element: it
 imports `@iatec/nephos/<tag>` and no other element. The primary entry point, `@iatec/nephos-angular`, exports `provideNephos`, `withLabels`,
 `NphPlatform` and types, and registers no element. The services have their own: `/router`, `/toast` and `/dialog`.
 
 ```ts
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
 import { provideNephos } from '@iatec/nephos-angular';
 ```
 
 ## Elements
 
-Import the directive of the element in the component that uses it. It gives the inputs and the outputs, and it registers the element:
+Import the component of the element in the component that uses it. It gives the inputs and the outputs, and it registers the element:
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary" [loading]="saving()">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -98,26 +98,27 @@ export class Example {
 
 - **Inputs** are the properties of the element, with its types: `strictTemplates` rejects a value the element does not take. A boolean input
   accepts the attribute with no value (`<nph-button disabled />`). An input that is not bound writes nothing, so the default of the element and a static
-  attribute stay.
+  attribute stay. The value reaches the element when Angular binds it, with no signal and no `effect` in between, and reading the input on the instance
+  (`#save="nphButton"`, then `save.severity`) gives the property of the element.
 - **Outputs** are the `nph-` events, in camelCase: `nph-change` is `(nphChange)`, and `$event` is the `CustomEvent` with its `detail` typed. A native event
   (`click`, `change`, `input`) stays a native event: `(click)` and `(change)` listen to it as on any element.
 - **`exportAs`** is the name of the element in camelCase (`#toggle="nphTogglebutton"`), and `element` gives the custom element itself.
 - There is **no barrel**: an application that uses `nph-button` does not load the rich text editor and the Lexical it bundles.
-- The elements are used with no `CUSTOM_ELEMENTS_SCHEMA`: the directives declare their tags.
+- The elements are used with no `CUSTOM_ELEMENTS_SCHEMA`: the components declare their tags.
 
 ## Forms
 
 An element that takes part in a form has a **control** directive, `Nph<Element>ControlDirective`, in the entry point of the element. It answers to
-`[formField]` (Signal Forms), `formControl`, `formControlName` and `ngModel`; with none of them the plain directive applies. Import the control, and
+`[formField]` (Signal Forms), `formControl`, `formControlName` and `ngModel`; with none of them the plain component applies. Import the control, and
 the forms directive that goes with it:
 
 ```ts
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="firstError()">
       <nph-input type="email" [formField]="profile.email" />
@@ -154,17 +155,17 @@ export class Profile {
 
 ## `@defer`
 
-A component in a `@defer` block brings its elements with it. Import the directive in that component, in a file of its own, and the
+A component in a `@defer` block brings its elements with it. Import the component of the element in that component, in a file of its own, and the
 element is registered when the block loads, not with the first screen:
 
 ```ts
 // notes.ts
 import { Component } from '@angular/core';
-import { NphTextareaDirective } from '@iatec/nephos-angular/nph-textarea';
+import { NphTextareaComponent } from '@iatec/nephos-angular/nph-textarea';
 
 @Component({
   selector: 'app-notes',
-  imports: [NphTextareaDirective],
+  imports: [NphTextareaComponent],
   template: `<nph-textarea label="Notes" />`,
 })
 export class Notes {}
@@ -183,9 +184,9 @@ A route with `loadComponent` works the same way.
 **Define the element before a router directive reads it.** `routerLink` decides once, when it is created, whether its host is a
 link: it asks `customElements.get(tag)` whether the element observes `href`. On an element that is not defined yet, it still
 navigates on a click, but it writes `tabindex="0"` on the host and never `href`, so the element draws no link and a click with
-Ctrl or a middle click does not open a new tab. Importing the directive of the element in the component that uses it, as above, defines
+Ctrl or a middle click does not open a new tab. Importing the component of the element in the component that uses it, as above, defines
 the element before `routerLink` is created. Do not use `routerLink` on an element of the library with `CUSTOM_ELEMENTS_SCHEMA` and
-no directive.
+no component.
 
 ## Routes
 The native `routerLink`, `routerLinkActive` and `isActive()` stay the way to use routes. `nph-card` and `nph-hover-card` take a

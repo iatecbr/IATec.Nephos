@@ -2,98 +2,98 @@
 
 # Elements in Angular
 
-Every element and block of `@iatec/nephos-angular`. Import the directive from the entry point of the element. An output is the `nph-` event in camelCase. An element with a control directive takes `[formField]`, `formControl`, `formControlName` and `ngModel`; the form column says what the control holds. A native event (`click`, `input`, `change`) is listened to as on any element.
+Every element and block of `@iatec/nephos-angular`. Import the component from the entry point of the element. An output is the `nph-` event in camelCase. An element with a control directive takes `[formField]`, `formControl`, `formControlName` and `ngModel`; the form column says what the control holds. A native event (`click`, `input`, `change`) is listened to as on any element.
 
-| Tag | Entry point | Directive | Outputs | Control directive | Form |
+| Tag | Entry point | Component | Outputs | Control directive | Form |
 | --- | --- | --- | --- | --- | --- |
-| `nph-accordion` | `@iatec/nephos-angular/nph-accordion` | `NphAccordionDirective` |  |  |  |
-| `nph-accordion-item` | `@iatec/nephos-angular/nph-accordion-item` | `NphAccordionItemDirective` | `nphToggle` |  |  |
-| `nph-action-result` | `@iatec/nephos-angular/nph-action-result` | `NphActionResultDirective` |  |  |  |
-| `nph-ai-panel` | `@iatec/nephos-angular/nph-ai-panel` | `NphAiPanelDirective` | `nphClose`, `nphCopy`, `nphRegenerate`, `nphRetry` |  |  |
-| `nph-app-grid` | `@iatec/nephos-angular/nph-app-grid` | `NphAppGridDirective` | `nphFilterClear` |  |  |
-| `nph-app-launcher` | `@iatec/nephos-angular/nph-app-launcher` | `NphAppLauncherDirective` |  |  |  |
-| `nph-avatar` | `@iatec/nephos-angular/nph-avatar` | `NphAvatarDirective` |  |  |  |
-| `nph-avatar-stack` | `@iatec/nephos-angular/nph-avatar-stack` | `NphAvatarStackDirective` |  |  |  |
-| `nph-badge` | `@iatec/nephos-angular/nph-badge` | `NphBadgeDirective` |  |  |  |
-| `nph-breadcrumb` | `@iatec/nephos-angular/nph-breadcrumb` | `NphBreadcrumbDirective` |  |  |  |
-| `nph-button` | `@iatec/nephos-angular/nph-button` | `NphButtonDirective` |  |  |  |
-| `nph-calendar` | `@iatec/nephos-angular/nph-calendar` | `NphCalendarDirective` | `nphMonthChange`, `nphPick` |  |  |
-| `nph-card` | `@iatec/nephos-angular/nph-card` | `NphCardDirective` |  |  |  |
-| `nph-carousel` | `@iatec/nephos-angular/nph-carousel` | `NphCarouselDirective` | `nphSlideChange` |  |  |
-| `nph-chart` | `@iatec/nephos-angular/nph-chart` | `NphChartDirective` | `nphRetry`, `nphSeriesVisibilityChange` |  |  |
-| `nph-checkbox` | `@iatec/nephos-angular/nph-checkbox` | `NphCheckboxDirective` | `checkedChange` | `NphCheckboxControlDirective` | checked: checked, value |
-| `nph-chip` | `@iatec/nephos-angular/nph-chip` | `NphChipDirective` | `nphRemove`, `nphSelectedChange` |  |  |
-| `nph-collapsible` | `@iatec/nephos-angular/nph-collapsible` | `NphCollapsibleDirective` | `nphToggle` |  |  |
-| `nph-collapsible-option-group` | `@iatec/nephos-angular/nph-collapsible-option-group` | `NphCollapsibleOptionGroupDirective` |  |  |  |
-| `nph-combobox` | `@iatec/nephos-angular/nph-combobox` | `NphComboboxDirective` | `nphCreate`, `nphSearch` | `NphComboboxControlDirective` | value: value |
-| `nph-command` | `@iatec/nephos-angular/nph-command` | `NphCommandDirective` | `nphRun`, `nphSearch` |  |  |
-| `nph-context-menu` | `@iatec/nephos-angular/nph-context-menu` | `NphContextMenuDirective` | `nphClose`, `nphItemSelect`, `nphOpen` |  |  |
-| `nph-data-table` | `@iatec/nephos-angular/nph-data-table` | `NphDataTableDirective` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |
-| `nph-date-picker` | `@iatec/nephos-angular/nph-date-picker` | `NphDatePickerDirective` |  | `NphDatePickerControlDirective` | value: value, start, end |
-| `nph-dialog` | `@iatec/nephos-angular/nph-dialog` | `NphDialogDirective` | `nphClose`, `nphOpenChange` |  |  |
-| `nph-document-upload` | `@iatec/nephos-angular/nph-document-upload` | `NphDocumentUploadDirective` |  |  |  |
-| `nph-document-viewer` | `@iatec/nephos-angular/nph-document-viewer` | `NphDocumentViewerDirective` | `nphViewerDownload`, `nphViewerFieldActivate`, `nphViewerFieldDrop`, `nphViewerPageChange`, `nphViewerZoomChange` |  |  |
-| `nph-draggable-item-palette` | `@iatec/nephos-angular/nph-draggable-item-palette` | `NphDraggableItemPaletteDirective` | `nphFieldInsert` |  |  |
-| `nph-dropdown-menu` | `@iatec/nephos-angular/nph-dropdown-menu` | `NphDropdownMenuDirective` | `nphItemSelect` |  |  |
-| `nph-edit-panel` | `@iatec/nephos-angular/nph-edit-panel` | `NphEditPanelDirective` | `nphBack`, `nphClose`, `nphSave`, `nphTertiary` |  |  |
-| `nph-empty` | `@iatec/nephos-angular/nph-empty` | `NphEmptyDirective` |  |  |  |
-| `nph-empty-and-loading-states` | `@iatec/nephos-angular/nph-empty-and-loading-states` | `NphEmptyAndLoadingStatesDirective` | `nphFilterClear` |  |  |
-| `nph-field` | `@iatec/nephos-angular/nph-field` | `NphFieldDirective` |  |  |  |
-| `nph-file-upload` | `@iatec/nephos-angular/nph-file-upload` | `NphFileUploadDirective` | `nphFileUploadAdd` |  |  |
-| `nph-file-upload-item` | `@iatec/nephos-angular/nph-file-upload-item` | `NphFileUploadItemDirective` | `nphFileUploadRemove`, `nphFileUploadRetry` |  |  |
-| `nph-filter-bar` | `@iatec/nephos-angular/nph-filter-bar` | `NphFilterBarDirective` | `nphFilterApply`, `nphFilterCancel`, `nphFilterClear`, `nphFilterOpenChange`, `nphFilterRemove`, `nphFilterSearch` |  |  |
-| `nph-folder-picker` | `@iatec/nephos-angular/nph-folder-picker` | `NphFolderPickerDirective` | `nphFolderPickerChoose`, `nphFolderPickerClose`, `nphFolderPickerConfirm`, `nphFolderPickerCreate`, `nphFolderPickerEntity`, `nphFolderPickerLoad`, `nphFolderPickerRetry`, `nphFolderPickerSearch` |  |  |
-| `nph-footer-action-bar` | `@iatec/nephos-angular/nph-footer-action-bar` | `NphFooterActionBarDirective` |  |  |  |
-| `nph-form-section` | `@iatec/nephos-angular/nph-form-section` | `NphFormSectionDirective` |  |  |  |
-| `nph-hover-card` | `@iatec/nephos-angular/nph-hover-card` | `NphHoverCardDirective` |  |  |  |
-| `nph-icon` | `@iatec/nephos-angular/nph-icon` | `NphIconDirective` |  |  |  |
-| `nph-image` | `@iatec/nephos-angular/nph-image` | `NphImageDirective` |  |  |  |
-| `nph-input` | `@iatec/nephos-angular/nph-input` | `NphInputDirective` |  | `NphInputControlDirective` | value: value |
-| `nph-input-otp` | `@iatec/nephos-angular/nph-input-otp` | `NphInputOtpDirective` |  | `NphInputOtpControlDirective` | value: value |
-| `nph-kbd` | `@iatec/nephos-angular/nph-kbd` | `NphKbdDirective` |  |  |  |
-| `nph-label` | `@iatec/nephos-angular/nph-label` | `NphLabelDirective` |  |  |  |
-| `nph-menubar` | `@iatec/nephos-angular/nph-menubar` | `NphMenubarDirective` | `nphItemSelect` |  |  |
-| `nph-multi-combobox` | `@iatec/nephos-angular/nph-multi-combobox` | `NphMultiComboboxDirective` |  | `NphMultiComboboxControlDirective` | value: value |
-| `nph-navigation-menu` | `@iatec/nephos-angular/nph-navigation-menu` | `NphNavigationMenuDirective` |  |  |  |
-| `nph-notification` | `@iatec/nephos-angular/nph-notification` | `NphNotificationDirective` | `nphAction`, `nphClose` |  |  |
-| `nph-option` | `@iatec/nephos-angular/nph-option` | `NphOptionDirective` |  |  |  |
-| `nph-page-header` | `@iatec/nephos-angular/nph-page-header` | `NphPageHeaderDirective` |  |  |  |
-| `nph-page-thumbnails` | `@iatec/nephos-angular/nph-page-thumbnails` | `NphPageThumbnailsDirective` | `nphThumbnailChange` |  |  |
-| `nph-paginated-table` | `@iatec/nephos-angular/nph-paginated-table` | `NphPaginatedTableDirective` | `nphAction`, `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphSelectionChange`, `nphSortChange` |  |  |
-| `nph-pagination` | `@iatec/nephos-angular/nph-pagination` | `NphPaginationDirective` | `nphPageChange` |  |  |
-| `nph-participant-list` | `@iatec/nephos-angular/nph-participant-list` | `NphParticipantListDirective` | `nphParticipantListAdd`, `nphParticipantListChange`, `nphParticipantListOrder`, `nphParticipantListRemove`, `nphParticipantListReorder`, `nphParticipantListRestore`, `nphParticipantListRetry`, `nphParticipantListSearch` |  |  |
-| `nph-popconfirm` | `@iatec/nephos-angular/nph-popconfirm` | `NphPopconfirmDirective` | `nphCancel`, `nphConfirm` |  |  |
-| `nph-popover` | `@iatec/nephos-angular/nph-popover` | `NphPopoverDirective` | `nphClose` |  |  |
-| `nph-progress` | `@iatec/nephos-angular/nph-progress` | `NphProgressDirective` |  |  |  |
-| `nph-radio` | `@iatec/nephos-angular/nph-radio` | `NphRadioDirective`, `NphRadioGroupDirective` |  |  | group: checked, value |
-| `nph-resizable` | `@iatec/nephos-angular/nph-resizable` | `NphResizableDirective` | `nphResize` |  |  |
-| `nph-rich-option` | `@iatec/nephos-angular/nph-rich-option` | `NphRichOptionDirective` | `checkedChange` | `NphRichOptionControlDirective` | checked: checked, value |
-| `nph-rich-text-editor` | `@iatec/nephos-angular/nph-rich-text-editor` | `NphRichTextEditorDirective` |  | `NphRichTextEditorControlDirective` | value: value |
-| `nph-scheduler` | `@iatec/nephos-angular/nph-scheduler` | `NphSchedulerDirective` | `nphCalendarToggle`, `nphDateChange`, `nphDayClick`, `nphEventClick`, `nphEventClose`, `nphFilterClick`, `nphFilterSelect`, `nphNewEvent`, `nphSidePanelChange`, `nphViewChange` |  |  |
-| `nph-select` | `@iatec/nephos-angular/nph-select` | `NphSelectDirective` |  | `NphSelectControlDirective` | value: value |
-| `nph-separator` | `@iatec/nephos-angular/nph-separator` | `NphSeparatorDirective` |  |  |  |
-| `nph-sidebar` | `@iatec/nephos-angular/nph-sidebar` | `NphSidebarDirective` | `nphClose`, `nphCornerAction`, `nphGroupToggle`, `nphItemSelect`, `nphModeChange`, `nphSearchChange` |  |  |
-| `nph-sidebar-item` | `@iatec/nephos-angular/nph-sidebar-item` | `NphSidebarItemDirective` | `nphItemSelect`, `nphToggle` |  |  |
-| `nph-sidebar-rail-button` | `@iatec/nephos-angular/nph-sidebar-rail-button` | `NphSidebarRailButtonDirective` | `nphToggle` |  |  |
-| `nph-sidebar-subitem` | `@iatec/nephos-angular/nph-sidebar-subitem` | `NphSidebarSubitemDirective` | `nphToggle` |  |  |
-| `nph-skeleton` | `@iatec/nephos-angular/nph-skeleton` | `NphSkeletonDirective` |  |  |  |
-| `nph-slider` | `@iatec/nephos-angular/nph-slider` | `NphSliderDirective` |  | `NphSliderControlDirective` | value: value, start, end |
-| `nph-spinner` | `@iatec/nephos-angular/nph-spinner` | `NphSpinnerDirective` |  |  |  |
-| `nph-split-button` | `@iatec/nephos-angular/nph-split-button` | `NphSplitButtonDirective` | `nphItemSelect`, `nphMainAction` |  |  |
-| `nph-stepper` | `@iatec/nephos-angular/nph-stepper` | `NphStepperDirective` | `nphStepSelect` |  |  |
-| `nph-summary-row-with-action` | `@iatec/nephos-angular/nph-summary-row-with-action` | `NphSummaryRowWithActionDirective` | `nphSummaryRowToggle` |  |  |
-| `nph-switch` | `@iatec/nephos-angular/nph-switch` | `NphSwitchDirective` |  |  | not a form control |
-| `nph-table` | `@iatec/nephos-angular/nph-table` | `NphTableDirective` | `nphRowAction`, `nphRowToggle` |  |  |
-| `nph-tabs` | `@iatec/nephos-angular/nph-tabs` | `NphTabsDirective` | `nphTabChange` |  |  |
-| `nph-textarea` | `@iatec/nephos-angular/nph-textarea` | `NphTextareaDirective` |  | `NphTextareaControlDirective` | value: value |
-| `nph-timeline` | `@iatec/nephos-angular/nph-timeline` | `NphTimelineDirective` | `nphTimelineAction`, `nphTimelineMore` |  |  |
-| `nph-toast-region` | `@iatec/nephos-angular/nph-toast-region` | `NphToastRegionDirective` |  |  |  |
-| `nph-toggle-group` | `@iatec/nephos-angular/nph-toggle-group` | `NphToggleGroupDirective` | `nphValueChange` |  | not a form control |
-| `nph-togglebutton` | `@iatec/nephos-angular/nph-togglebutton` | `NphTogglebuttonDirective` | `nphChange` |  | not a form control |
-| `nph-toolbar` | `@iatec/nephos-angular/nph-toolbar` | `NphToolbarDirective` |  |  |  |
-| `nph-tooltip` | `@iatec/nephos-angular/nph-tooltip` | `NphTooltipDirective` |  |  |  |
-| `nph-top-bar` | `@iatec/nephos-angular/nph-top-bar` | `NphTopBarDirective` | `nphTopBarMenu` |  |  |
-| `nph-tree` | `@iatec/nephos-angular/nph-tree` | `NphTreeDirective` | `nphTreeCheck`, `nphTreeLoad`, `nphTreeSelect`, `nphTreeToggle` |  |  |
-| `nph-tree-select` | `@iatec/nephos-angular/nph-tree-select` | `NphTreeSelectDirective` | `nphTreeLoad`, `nphTreeToggle` | `NphTreeSelectControlDirective` | value: value, values |
-| `nph-tree-table` | `@iatec/nephos-angular/nph-tree-table` | `NphTreeTableDirective` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowLoad`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |
-| `nph-validation-checklist` | `@iatec/nephos-angular/nph-validation-checklist` | `NphValidationChecklistDirective` |  |  |  |
+| `nph-accordion` | `@iatec/nephos-angular/nph-accordion` | `NphAccordionComponent` |  |  |  |
+| `nph-accordion-item` | `@iatec/nephos-angular/nph-accordion-item` | `NphAccordionItemComponent` | `nphToggle` |  |  |
+| `nph-action-result` | `@iatec/nephos-angular/nph-action-result` | `NphActionResultComponent` |  |  |  |
+| `nph-ai-panel` | `@iatec/nephos-angular/nph-ai-panel` | `NphAiPanelComponent` | `nphClose`, `nphCopy`, `nphRegenerate`, `nphRetry` |  |  |
+| `nph-app-grid` | `@iatec/nephos-angular/nph-app-grid` | `NphAppGridComponent` | `nphFilterClear` |  |  |
+| `nph-app-launcher` | `@iatec/nephos-angular/nph-app-launcher` | `NphAppLauncherComponent` |  |  |  |
+| `nph-avatar` | `@iatec/nephos-angular/nph-avatar` | `NphAvatarComponent` |  |  |  |
+| `nph-avatar-stack` | `@iatec/nephos-angular/nph-avatar-stack` | `NphAvatarStackComponent` |  |  |  |
+| `nph-badge` | `@iatec/nephos-angular/nph-badge` | `NphBadgeComponent` |  |  |  |
+| `nph-breadcrumb` | `@iatec/nephos-angular/nph-breadcrumb` | `NphBreadcrumbComponent` |  |  |  |
+| `nph-button` | `@iatec/nephos-angular/nph-button` | `NphButtonComponent` |  |  |  |
+| `nph-calendar` | `@iatec/nephos-angular/nph-calendar` | `NphCalendarComponent` | `nphMonthChange`, `nphPick` |  |  |
+| `nph-card` | `@iatec/nephos-angular/nph-card` | `NphCardComponent` |  |  |  |
+| `nph-carousel` | `@iatec/nephos-angular/nph-carousel` | `NphCarouselComponent` | `nphSlideChange` |  |  |
+| `nph-chart` | `@iatec/nephos-angular/nph-chart` | `NphChartComponent` | `nphRetry`, `nphSeriesVisibilityChange` |  |  |
+| `nph-checkbox` | `@iatec/nephos-angular/nph-checkbox` | `NphCheckboxComponent` | `checkedChange` | `NphCheckboxControlDirective` | checked: checked, value |
+| `nph-chip` | `@iatec/nephos-angular/nph-chip` | `NphChipComponent` | `nphRemove`, `nphSelectedChange` |  |  |
+| `nph-collapsible` | `@iatec/nephos-angular/nph-collapsible` | `NphCollapsibleComponent` | `nphToggle` |  |  |
+| `nph-collapsible-option-group` | `@iatec/nephos-angular/nph-collapsible-option-group` | `NphCollapsibleOptionGroupComponent` |  |  |  |
+| `nph-combobox` | `@iatec/nephos-angular/nph-combobox` | `NphComboboxComponent` | `nphCreate`, `nphSearch` | `NphComboboxControlDirective` | value: value |
+| `nph-command` | `@iatec/nephos-angular/nph-command` | `NphCommandComponent` | `nphRun`, `nphSearch` |  |  |
+| `nph-context-menu` | `@iatec/nephos-angular/nph-context-menu` | `NphContextMenuComponent` | `nphClose`, `nphItemSelect`, `nphOpen` |  |  |
+| `nph-data-table` | `@iatec/nephos-angular/nph-data-table` | `NphDataTableComponent` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |
+| `nph-date-picker` | `@iatec/nephos-angular/nph-date-picker` | `NphDatePickerComponent` |  | `NphDatePickerControlDirective` | value: value, start, end |
+| `nph-dialog` | `@iatec/nephos-angular/nph-dialog` | `NphDialogComponent` | `nphClose`, `nphOpenChange` |  |  |
+| `nph-document-upload` | `@iatec/nephos-angular/nph-document-upload` | `NphDocumentUploadComponent` |  |  |  |
+| `nph-document-viewer` | `@iatec/nephos-angular/nph-document-viewer` | `NphDocumentViewerComponent` | `nphViewerDownload`, `nphViewerFieldActivate`, `nphViewerFieldDrop`, `nphViewerPageChange`, `nphViewerZoomChange` |  |  |
+| `nph-draggable-item-palette` | `@iatec/nephos-angular/nph-draggable-item-palette` | `NphDraggableItemPaletteComponent` | `nphFieldInsert` |  |  |
+| `nph-dropdown-menu` | `@iatec/nephos-angular/nph-dropdown-menu` | `NphDropdownMenuComponent` | `nphItemSelect` |  |  |
+| `nph-edit-panel` | `@iatec/nephos-angular/nph-edit-panel` | `NphEditPanelComponent` | `nphBack`, `nphClose`, `nphSave`, `nphTertiary` |  |  |
+| `nph-empty` | `@iatec/nephos-angular/nph-empty` | `NphEmptyComponent` |  |  |  |
+| `nph-empty-and-loading-states` | `@iatec/nephos-angular/nph-empty-and-loading-states` | `NphEmptyAndLoadingStatesComponent` | `nphFilterClear` |  |  |
+| `nph-field` | `@iatec/nephos-angular/nph-field` | `NphFieldComponent` |  |  |  |
+| `nph-file-upload` | `@iatec/nephos-angular/nph-file-upload` | `NphFileUploadComponent` | `nphFileUploadAdd` |  |  |
+| `nph-file-upload-item` | `@iatec/nephos-angular/nph-file-upload-item` | `NphFileUploadItemComponent` | `nphFileUploadRemove`, `nphFileUploadRetry` |  |  |
+| `nph-filter-bar` | `@iatec/nephos-angular/nph-filter-bar` | `NphFilterBarComponent` | `nphFilterApply`, `nphFilterCancel`, `nphFilterClear`, `nphFilterOpenChange`, `nphFilterRemove`, `nphFilterSearch` |  |  |
+| `nph-folder-picker` | `@iatec/nephos-angular/nph-folder-picker` | `NphFolderPickerComponent` | `nphFolderPickerChoose`, `nphFolderPickerClose`, `nphFolderPickerConfirm`, `nphFolderPickerCreate`, `nphFolderPickerEntity`, `nphFolderPickerLoad`, `nphFolderPickerRetry`, `nphFolderPickerSearch` |  |  |
+| `nph-footer-action-bar` | `@iatec/nephos-angular/nph-footer-action-bar` | `NphFooterActionBarComponent` |  |  |  |
+| `nph-form-section` | `@iatec/nephos-angular/nph-form-section` | `NphFormSectionComponent` |  |  |  |
+| `nph-hover-card` | `@iatec/nephos-angular/nph-hover-card` | `NphHoverCardComponent` |  |  |  |
+| `nph-icon` | `@iatec/nephos-angular/nph-icon` | `NphIconComponent` |  |  |  |
+| `nph-image` | `@iatec/nephos-angular/nph-image` | `NphImageComponent` |  |  |  |
+| `nph-input` | `@iatec/nephos-angular/nph-input` | `NphInputComponent` |  | `NphInputControlDirective` | value: value |
+| `nph-input-otp` | `@iatec/nephos-angular/nph-input-otp` | `NphInputOtpComponent` |  | `NphInputOtpControlDirective` | value: value |
+| `nph-kbd` | `@iatec/nephos-angular/nph-kbd` | `NphKbdComponent` |  |  |  |
+| `nph-label` | `@iatec/nephos-angular/nph-label` | `NphLabelComponent` |  |  |  |
+| `nph-menubar` | `@iatec/nephos-angular/nph-menubar` | `NphMenubarComponent` | `nphItemSelect` |  |  |
+| `nph-multi-combobox` | `@iatec/nephos-angular/nph-multi-combobox` | `NphMultiComboboxComponent` |  | `NphMultiComboboxControlDirective` | value: value |
+| `nph-navigation-menu` | `@iatec/nephos-angular/nph-navigation-menu` | `NphNavigationMenuComponent` |  |  |  |
+| `nph-notification` | `@iatec/nephos-angular/nph-notification` | `NphNotificationComponent` | `nphAction`, `nphClose` |  |  |
+| `nph-option` | `@iatec/nephos-angular/nph-option` | `NphOptionComponent` |  |  |  |
+| `nph-page-header` | `@iatec/nephos-angular/nph-page-header` | `NphPageHeaderComponent` |  |  |  |
+| `nph-page-thumbnails` | `@iatec/nephos-angular/nph-page-thumbnails` | `NphPageThumbnailsComponent` | `nphThumbnailChange` |  |  |
+| `nph-paginated-table` | `@iatec/nephos-angular/nph-paginated-table` | `NphPaginatedTableComponent` | `nphAction`, `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphSelectionChange`, `nphSortChange` |  |  |
+| `nph-pagination` | `@iatec/nephos-angular/nph-pagination` | `NphPaginationComponent` | `nphPageChange` |  |  |
+| `nph-participant-list` | `@iatec/nephos-angular/nph-participant-list` | `NphParticipantListComponent` | `nphParticipantListAdd`, `nphParticipantListChange`, `nphParticipantListOrder`, `nphParticipantListRemove`, `nphParticipantListReorder`, `nphParticipantListRestore`, `nphParticipantListRetry`, `nphParticipantListSearch` |  |  |
+| `nph-popconfirm` | `@iatec/nephos-angular/nph-popconfirm` | `NphPopconfirmComponent` | `nphCancel`, `nphConfirm` |  |  |
+| `nph-popover` | `@iatec/nephos-angular/nph-popover` | `NphPopoverComponent` | `nphClose` |  |  |
+| `nph-progress` | `@iatec/nephos-angular/nph-progress` | `NphProgressComponent` |  |  |  |
+| `nph-radio` | `@iatec/nephos-angular/nph-radio` | `NphRadioComponent` |  |  | group: checked, value |
+| `nph-resizable` | `@iatec/nephos-angular/nph-resizable` | `NphResizableComponent` | `nphResize` |  |  |
+| `nph-rich-option` | `@iatec/nephos-angular/nph-rich-option` | `NphRichOptionComponent` | `checkedChange` | `NphRichOptionControlDirective` | checked: checked, value |
+| `nph-rich-text-editor` | `@iatec/nephos-angular/nph-rich-text-editor` | `NphRichTextEditorComponent` |  | `NphRichTextEditorControlDirective` | value: value |
+| `nph-scheduler` | `@iatec/nephos-angular/nph-scheduler` | `NphSchedulerComponent` | `nphCalendarToggle`, `nphDateChange`, `nphDayClick`, `nphEventClick`, `nphEventClose`, `nphFilterClick`, `nphFilterSelect`, `nphNewEvent`, `nphSidePanelChange`, `nphViewChange` |  |  |
+| `nph-select` | `@iatec/nephos-angular/nph-select` | `NphSelectComponent` |  | `NphSelectControlDirective` | value: value |
+| `nph-separator` | `@iatec/nephos-angular/nph-separator` | `NphSeparatorComponent` |  |  |  |
+| `nph-sidebar` | `@iatec/nephos-angular/nph-sidebar` | `NphSidebarComponent` | `nphClose`, `nphCornerAction`, `nphGroupToggle`, `nphItemSelect`, `nphModeChange`, `nphSearchChange` |  |  |
+| `nph-sidebar-item` | `@iatec/nephos-angular/nph-sidebar-item` | `NphSidebarItemComponent` | `nphItemSelect`, `nphToggle` |  |  |
+| `nph-sidebar-rail-button` | `@iatec/nephos-angular/nph-sidebar-rail-button` | `NphSidebarRailButtonComponent` | `nphToggle` |  |  |
+| `nph-sidebar-subitem` | `@iatec/nephos-angular/nph-sidebar-subitem` | `NphSidebarSubitemComponent` | `nphToggle` |  |  |
+| `nph-skeleton` | `@iatec/nephos-angular/nph-skeleton` | `NphSkeletonComponent` |  |  |  |
+| `nph-slider` | `@iatec/nephos-angular/nph-slider` | `NphSliderComponent` |  | `NphSliderControlDirective` | value: value, start, end |
+| `nph-spinner` | `@iatec/nephos-angular/nph-spinner` | `NphSpinnerComponent` |  |  |  |
+| `nph-split-button` | `@iatec/nephos-angular/nph-split-button` | `NphSplitButtonComponent` | `nphItemSelect`, `nphMainAction` |  |  |
+| `nph-stepper` | `@iatec/nephos-angular/nph-stepper` | `NphStepperComponent` | `nphStepSelect` |  |  |
+| `nph-summary-row-with-action` | `@iatec/nephos-angular/nph-summary-row-with-action` | `NphSummaryRowWithActionComponent` | `nphSummaryRowToggle` |  |  |
+| `nph-switch` | `@iatec/nephos-angular/nph-switch` | `NphSwitchComponent` |  |  | not a form control |
+| `nph-table` | `@iatec/nephos-angular/nph-table` | `NphTableComponent` | `nphRowAction`, `nphRowToggle` |  |  |
+| `nph-tabs` | `@iatec/nephos-angular/nph-tabs` | `NphTabsComponent` | `nphTabChange` |  |  |
+| `nph-textarea` | `@iatec/nephos-angular/nph-textarea` | `NphTextareaComponent` |  | `NphTextareaControlDirective` | value: value |
+| `nph-timeline` | `@iatec/nephos-angular/nph-timeline` | `NphTimelineComponent` | `nphTimelineAction`, `nphTimelineMore` |  |  |
+| `nph-toast-region` | `@iatec/nephos-angular/nph-toast-region` | `NphToastRegionComponent` |  |  |  |
+| `nph-toggle-group` | `@iatec/nephos-angular/nph-toggle-group` | `NphToggleGroupComponent` | `nphValueChange` |  | not a form control |
+| `nph-togglebutton` | `@iatec/nephos-angular/nph-togglebutton` | `NphTogglebuttonComponent` | `nphChange` |  | not a form control |
+| `nph-toolbar` | `@iatec/nephos-angular/nph-toolbar` | `NphToolbarComponent` |  |  |  |
+| `nph-tooltip` | `@iatec/nephos-angular/nph-tooltip` | `NphTooltipComponent` |  |  |  |
+| `nph-top-bar` | `@iatec/nephos-angular/nph-top-bar` | `NphTopBarComponent` | `nphTopBarMenu` |  |  |
+| `nph-tree` | `@iatec/nephos-angular/nph-tree` | `NphTreeComponent` | `nphTreeCheck`, `nphTreeLoad`, `nphTreeSelect`, `nphTreeToggle` |  |  |
+| `nph-tree-select` | `@iatec/nephos-angular/nph-tree-select` | `NphTreeSelectComponent` | `nphTreeLoad`, `nphTreeToggle` | `NphTreeSelectControlDirective` | value: value, values |
+| `nph-tree-table` | `@iatec/nephos-angular/nph-tree-table` | `NphTreeTableComponent` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowLoad`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |
+| `nph-validation-checklist` | `@iatec/nephos-angular/nph-validation-checklist` | `NphValidationChecklistComponent` |  |  |  |

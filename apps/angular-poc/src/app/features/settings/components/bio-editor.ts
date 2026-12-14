@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphRichTextEditorControlDirective } from '@iatec/nephos-angular/nph-rich-text-editor';
 import { injectMessages } from '../../../core/messages/messages';
 import { fieldMessage } from '../../../shared/forms/field-message';
@@ -11,7 +11,7 @@ import { fieldMessage } from '../../../shared/forms/field-message';
  */
 @Component({
   selector: 'app-bio-editor',
-  imports: [FormField, NphFieldDirective, NphRichTextEditorControlDirective],
+  imports: [FormField, NphFieldComponent, NphRichTextEditorControlDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nph-field [label]="messages.settings.profile.bio" [error]="message()">

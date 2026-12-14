@@ -1,15 +1,15 @@
 import { CurrencyPipe, DecimalPipe, PercentPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { NphBadgeDirective } from '@iatec/nephos-angular/nph-badge';
-import { NphCardDirective } from '@iatec/nephos-angular/nph-card';
-import { NphProgressDirective } from '@iatec/nephos-angular/nph-progress';
+import { NphBadgeComponent } from '@iatec/nephos-angular/nph-badge';
+import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
+import { NphProgressComponent } from '@iatec/nephos-angular/nph-progress';
 import type { NphBadgeSeverity } from '@iatec/nephos/nph-badge';
 import { injectMessages } from '../../../core/messages/messages';
 import type { Kpi } from '../dashboard.model';
 /** One indicator: its name, its value, how much it changed and how far it is from the goal. */
 @Component({
   selector: 'app-kpi-card',
-  imports: [NphBadgeDirective, NphCardDirective, NphProgressDirective],
+  imports: [NphBadgeComponent, NphCardComponent, NphProgressComponent],
   providers: [CurrencyPipe, DecimalPipe, PercentPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

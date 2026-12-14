@@ -18,7 +18,7 @@ This skill answers one question: in what order and in what places do the documen
 
 ## The shell and the grid (`design.md` §2f)
 
-The shell belongs to the system: the sidebar is 280 wide open and 64 collapsed (`layout/sidebar-expanded`, `layout/sidebar-collapsed`) and the top bar is 56 high (`layout/header-height`). No screen picks its own (A53). The screen starts inside the shell; this skill never draws the sidebar or the top bar, and no top bar block exists in the package yet.
+The shell belongs to the system: the sidebar is 256 wide open and 80 collapsed (`layout/sidebar-expanded`, `layout/sidebar-collapsed`) and the top bar is 56 high (`layout/header-height`). No screen picks its own (A53). The screen starts inside the shell; this skill never draws the sidebar or the top bar, which are the shell and the `nph-top-bar` block.
 
 - **Columns.** Twelve at every breakpoint (`layout/columns`, A49). If a composition does not fit, change how many columns a block occupies, never how many columns exist.
 - **Margin and gutter.** The page side margin is `layout/margin-compact` below 768 px, `layout/margin-default` from 768 to 1279 px and `layout/margin-wide` from 1280 px. The gutter is `layout/gutter`, always the same, and only aligns columns (A54). Space between items inside a column is a `space/stack` token, and between different subjects `space/section`.

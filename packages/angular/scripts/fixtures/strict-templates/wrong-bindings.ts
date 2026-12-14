@@ -5,15 +5,15 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Directive, model, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import type { NphTogglebuttonChangeDetail } from '@iatec/nephos/nph-togglebutton';
-import { NphButtonDirective } from '../../../nph-button/nph-button.directive';
-import { NphChipDirective } from '../../../nph-chip/nph-chip.directive';
-import { NphInputControlDirective } from '../../../nph-input/nph-input.directive';
-import { NphLabelDirective } from '../../../nph-label/nph-label.directive';
-import { NphTogglebuttonDirective } from '../../../nph-togglebutton/nph-togglebutton.directive';
+import { NphButtonComponent } from '../../../nph-button/nph-button.component';
+import { NphChipComponent } from '../../../nph-chip/nph-chip.component';
+import { NphInputControlDirective } from '../../../nph-input/nph-input.component';
+import { NphLabelComponent } from '../../../nph-label/nph-label.component';
+import { NphTogglebuttonComponent } from '../../../nph-togglebutton/nph-togglebutton.component';
 
 @Component({
   selector: 'wrong-severity',
-  imports: [NphButtonDirective],
+  imports: [NphButtonComponent],
   // expect: Type '"loud"' is not assignable
   template: `<nph-button text="Save" severity="loud" />`,
 })
@@ -21,7 +21,7 @@ export class WrongSeverity {}
 
 @Component({
   selector: 'wrong-size',
-  imports: [NphButtonDirective],
+  imports: [NphButtonComponent],
   // expect: Type '7' is not assignable
   template: `<nph-button text="Save" [size]="7" />`,
 })
@@ -29,7 +29,7 @@ export class WrongSize {}
 
 @Component({
   selector: 'wrong-detail',
-  imports: [NphTogglebuttonDirective],
+  imports: [NphTogglebuttonComponent],
   // expect: is not assignable to parameter of type 'string'
   template: `<nph-togglebutton label="Bold" (nphChange)="takesText($event)" />`,
 })
@@ -41,7 +41,7 @@ export class WrongDetail {
 
 @Component({
   selector: 'wrong-detail-field',
-  imports: [NphTogglebuttonDirective],
+  imports: [NphTogglebuttonComponent],
   // expect: Property 'value' does not exist on type 'NphTogglebuttonChangeDetail'
   template: `<nph-togglebutton label="Bold" (nphChange)="last = $event.detail.value" />`,
 })
@@ -52,7 +52,7 @@ export class WrongDetailField {
 
 @Component({
   selector: 'unknown-binding',
-  imports: [NphButtonDirective],
+  imports: [NphButtonComponent],
   // expect: Can't bind to 'tone' since it isn't a known property of 'nph-button'
   template: `<nph-button text="Save" [tone]="'red'" />`,
 })
@@ -60,7 +60,7 @@ export class UnknownBinding {}
 
 @Component({
   selector: 'wrong-for',
-  imports: [NphLabelDirective],
+  imports: [NphLabelComponent],
   // expect: Type 'number' is not assignable to type 'string'
   template: `<nph-label text="Name" [for]="7" />`,
 })
@@ -68,7 +68,7 @@ export class WrongFor {}
 
 @Component({
   selector: 'html-for',
-  imports: [NphLabelDirective],
+  imports: [NphLabelComponent],
   // expect: Can't bind to 'htmlFor' since it isn't a known property of 'nph-label'
   template: `<nph-label text="Name" [htmlFor]="'name'" />`,
 })
@@ -76,7 +76,7 @@ export class HtmlFor {}
 
 @Component({
   selector: 'wrong-readonly',
-  imports: [NphChipDirective],
+  imports: [NphChipComponent],
   // expect: Can't bind to 'readOnly' since it isn't a known property of 'nph-chip'
   template: `<nph-chip text="Tag" [readOnly]="true" />`,
 })

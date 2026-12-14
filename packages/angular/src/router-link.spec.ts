@@ -6,13 +6,13 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, RouterLink } from '@angular/router';
-import { NphSidebarItemDirective } from '../nph-sidebar-item/nph-sidebar-item.directive';
+import { NphSidebarItemComponent } from '../nph-sidebar-item/nph-sidebar-item.component';
 
 /** A custom element with `href`, the shape of a link of the library, that the test defines after the template is created. */
 const LATE = 'nph-test-late-link';
 
 @Component({
-  imports: [NphSidebarItemDirective, RouterLink],
+  imports: [NphSidebarItemComponent, RouterLink],
   template: `<nph-sidebar-item text="Reports" routerLink="/reports" />`,
 })
 class DefinedLink {}

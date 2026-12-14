@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { GenerateError, outputName, renderDirective } from './generate.mjs';
+import { GenerateError, outputName, renderComponent } from './generate.mjs';
 import {
   CASE_PROFILES,
   controlInputs,
@@ -122,7 +122,7 @@ describe('controlInputs', () => {
   });
 });
 
-/** What `generateAll` gives `renderDirective` for one control of the table. */
+/** What `generateAll` gives `renderComponent` for one control of the table. */
 function render(tag, extra = {}) {
   const entry = table[tag];
   const shape = extra.shape ?? 'text';
@@ -130,15 +130,15 @@ function render(tag, extra = {}) {
     name,
     boolean: ['disabled', 'invalid', 'required'].includes(name),
   }));
-  return renderDirective({ tag, inputs, events: [], control: { entry, shape, valueType: 'string' } });
+  return renderComponent({ tag, inputs, events: [], control: { entry, shape, valueType: 'string' } });
 }
 
-describe('the directive of a control element', () => {
+describe('the component and the control of a control element', () => {
   const text = render('nph-input');
   const controlText = text.slice(text.indexOf('export class NphInputControlDirective'));
 
-  it('keeps the plain directive off an element with a forms directive', () => {
-    assert.match(text, /@Directive\(\{ selector: 'nph-input:not\(\[formField\]\):not\(\[formControl\]\):not\(\[formControlName\]\):not\(\[ngModel\]\)', exportAs: 'nphInput' \}\)/);
+  it('keeps the plain component off an element with a forms directive', () => {
+    assert.match(text, /@Component\(\{\n  selector: 'nph-input:not\(\[formField\]\):not\(\[formControl\]\):not\(\[formControlName\]\):not\(\[ngModel\]\)',\n  exportAs: 'nphInput',/);
     assert.match(text, /selector: 'nph-input\[formField\], nph-input\[formControl\], nph-input\[formControlName\], nph-input\[ngModel\]'/);
   });
 
@@ -148,11 +148,18 @@ describe('the directive of a control element', () => {
     assert.doesNotMatch(text, /ControlValueAccessor|NG_VALUE_ACCESSOR/);
   });
 
-  it('declares no invalid and no required in the control, and still has them in the plain directive', () => {
+  it('declares no invalid and no required in the control, and still has them in the plain component', () => {
     assert.doesNotMatch(controlText, /readonly invalid\b/);
     assert.doesNotMatch(controlText, /readonly required\b/);
     assert.doesNotMatch(controlText, /element\.invalid = /);
-    assert.match(text.slice(0, text.indexOf('export class NphInputControlDirective')), /readonly invalid: InputSignalWithTransform</);
+    assert.match(text.slice(0, text.indexOf('export class NphInputControlDirective')), /@Input\(\{ transform: booleanAttribute \}\)\n  set invalid\(/);
+  });
+  it('keeps as signals only the inputs the form writes, and writes every other input of the control with a setter', () => {
+    assert.match(controlText, /readonly name: InputSignal<NphInput\['name'\] \| undefined> = input<NphInput\['name'\]>\(\);/);
+    assert.match(controlText, /readonly disabled: InputSignalWithTransform</);
+    assert.match(controlText, /@Input\(\)\n  set label\(value: NphInput\['label'\] \| undefined\) \{ if \(value !== undefined\) this\.element\.label = value; \}/);
+    assert.doesNotMatch(controlText, /readonly label\b|element\.label = value;\n/);
+    assert.match(text, /import \{ afterNextRender, booleanAttribute, Component, DestroyRef, Directive, effect, ElementRef, inject, Input, input, type InputSignal, type InputSignalWithTransform, model, type ModelSignal, output, type OutputEmitterRef \} from '@angular\/core';/);
   });
 
   it('rises the value on input, and on focusout marks the element touched', () => {
@@ -190,7 +197,7 @@ describe('the directive of a control element', () => {
     const radio = render('nph-radio', { shape: 'group' });
     assert.match(radio, /export class NphRadioGroupDirective/);
     assert.match(radio, /\[nphRadioGroup\]\[formField\], \[nphRadioGroup\]\[formControl\], \[nphRadioGroup\]\[formControlName\], \[nphRadioGroup\]\[ngModel\]/);
-    assert.match(radio, /selector: 'nph-radio', exportAs: 'nphRadio'/);
+    assert.match(radio, /@Component\(\{\n  selector: 'nph-radio',\n  exportAs: 'nphRadio',/);
     assert.doesNotMatch(radio, /NphRadioControlDirective/);
   });
 

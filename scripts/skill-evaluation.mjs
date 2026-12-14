@@ -19,7 +19,7 @@
  *     consumer, and the sheet of a choice scenario is the sheet of a piece the scenario names;
  *   - every framework snippet uses only tags, props, events and imports that the package holds: the manifest
  *     `packages/web-components/dist/custom-elements.json`, the generated table of the package
- *     (`packages/<react|vue>/src/testing/elements-table.ts`) or the generated directives of the Angular package.
+ *     (`packages/<react|vue>/src/testing/elements-table.ts`) or the generated components of the Angular package.
  *
  * Usage (from the root):
  *   node scripts/skill-evaluation.mjs                run on `skills/evaluation/`; exit 1 on any problem
@@ -165,6 +165,8 @@ export function readAngular(root) {
     if (!tag) continue;
     const inputs = new Set();
     const outputs = new Set();
+    /* An input is a setter of the component (`@Input() set text(...)`), or a signal of the control that the form writes. */
+    for (const m of text.matchAll(/^\s+set (\w+)\(/gm)) inputs.add(m[1]);
     for (const m of text.matchAll(/readonly (\w+): (InputSignalWithTransform|InputSignal|ModelSignal|OutputEmitterRef)\b/g)) {
       if (m[2] === 'OutputEmitterRef') outputs.add(m[1]);
       else {
@@ -404,12 +406,12 @@ function checkAngular(snippet, ctx) {
   for (const tag of scanTags(snippet, /nph-[a-z][a-z0-9-]*/)) {
     const element = elements.get(tag.name);
     if (!element) {
-      problems.push(`<${tag.name}> has no directive in @iatec/nephos-angular`);
+      problems.push(`<${tag.name}> has no component in @iatec/nephos-angular`);
       continue;
     }
     const cls = pascal(tag.name);
     const ofTag = entries.get(`./${tag.name}`) ?? new Set();
-    if (![...directives].some((d) => ofTag.has(d) && d.endsWith('Directive'))) problems.push(`<${tag.name}> is used and its directive from @iatec/nephos-angular/${tag.name} is not imported`);
+    if (![...directives].some((d) => ofTag.has(d) && d.endsWith('Component') || d.endsWith('ControlDirective'))) problems.push(`<${tag.name}> is used and its component from @iatec/nephos-angular/${tag.name} is not imported`);
     const control = directives.has(`${cls}ControlDirective`);
     for (const raw of tag.attrs) {
       if (raw.startsWith('#') || raw.startsWith('*') || raw.startsWith('@') || raw.startsWith('i18n')) continue;
@@ -418,7 +420,7 @@ function checkAngular(snippet, ctx) {
       const output = /^\(([\w.:-]+)\)$/.exec(raw);
       if (output) {
         const event = output[1];
-        if (!DOM_EVENTS.has(event) && !element.outputs.has(event)) problems.push(`<${tag.name}> has no output ${raw}: it is not an output of its directive`);
+        if (!DOM_EVENTS.has(event) && !element.outputs.has(event)) problems.push(`<${tag.name}> has no output ${raw}: it is not an output of its component`);
         continue;
       }
       const name = bound ? bound[1] : input ? input[1] : raw;
@@ -431,7 +433,7 @@ function checkAngular(snippet, ctx) {
       }
       const camel = kebabToCamel(name);
       if (ambient.has(camel) || element.inputs.has(camel)) continue;
-      problems.push(`<${tag.name}> has no input ${raw}: it is not an input of its directive`);
+      problems.push(`<${tag.name}> has no input ${raw}: it is not an input of its component`);
     }
   }
   for (const m of snippet.matchAll(/(?<![\w$.])<(Nph[A-Z]\w*)\b/g)) problems.push(`<${m[1]}> is a React or Vue component, not an Angular one`);

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, model } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { NphDatePickerControlDirective } from '@iatec/nephos-angular/nph-date-picker';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
-import { NphOptionDirective } from '@iatec/nephos-angular/nph-option';
+import { NphOptionComponent } from '@iatec/nephos-angular/nph-option';
 import { NphSelectControlDirective } from '@iatec/nephos-angular/nph-select';
 import { injectMessages } from '../../../core/messages/messages';
 import type { OrderFilter } from '../order-filter.model';
@@ -14,7 +14,7 @@ import { ORDER_STATUSES } from '../order.model';
  */
 @Component({
   selector: 'app-orders-filters',
-  imports: [FormField, NphDatePickerControlDirective, NphInputControlDirective, NphOptionDirective, NphSelectControlDirective],
+  imports: [FormField, NphDatePickerControlDirective, NphInputControlDirective, NphOptionComponent, NphSelectControlDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="filters" role="search" [attr.aria-label]="messages.orders.filters.label">

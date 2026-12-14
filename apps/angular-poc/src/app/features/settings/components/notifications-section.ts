@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphCardDirective } from '@iatec/nephos-angular/nph-card';
+import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
 import { NphCheckboxControlDirective } from '@iatec/nephos-angular/nph-checkbox';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
-import { NphRadioDirective, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
+import { NphRadioComponent, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
 import { NphSliderControlDirective } from '@iatec/nephos-angular/nph-slider';
-import { NphSwitchDirective } from '@iatec/nephos-angular/nph-switch';
+import { NphSwitchComponent } from '@iatec/nephos-angular/nph-switch';
 import { fillMessage, injectMessages } from '../../../core/messages/messages';
 import { fieldMessage } from '../../../shared/forms/field-message';
 import { DIGESTS, type UserSettings } from '../user-settings.model';
@@ -19,13 +19,13 @@ import { DIGESTS, type UserSettings } from '../user-settings.model';
   selector: 'app-notifications-section',
   imports: [
     FormField,
-    NphCardDirective,
+    NphCardComponent,
     NphCheckboxControlDirective,
-    NphFieldDirective,
-    NphRadioDirective,
+    NphFieldComponent,
+    NphRadioComponent,
     NphRadioGroupDirective,
     NphSliderControlDirective,
-    NphSwitchDirective,
+    NphSwitchComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
