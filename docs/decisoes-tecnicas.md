@@ -11649,6 +11649,31 @@ decision). A linter for Angular and Vue templates. A skill for the code of the c
 **Open items.** The configuration pins an Oxfmt `0.x` release: raising the version is a change of this skill and is proved again with the examples. The index table at
 the top of this note has no row for P152; it is not added here.
 **Status.** Brought by `DSA-202` on 10/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Amendment of 14/12/2026 (proposal, this pull request): a summary per piece, a check of the neighbor rules, and a hook with no model.** *Conflict:* an agent that
+chooses between neighbors (button or split button, popover or popconfirm or dialog) opens the reference of each one, and a reference is the whole sheet: 91 files and
+1,093,256 bytes, 12,014 on average and 24,638 at most (`nph-card`), most of it the constraint of each API entry, the accessibility and the tables of the manifest, which
+choosing does not use. And the hook `review-skills-on-api-change` handed the review of the hand-written text to an agent, which does not give the same answer twice and
+cannot be tested. *Proposal:*
+1. **A summary beside each reference.** `skills/nephos-choose-component/references/summaries/components/<tag>.md` and `summaries/blocks/<name>.md`, written by the same
+   generator from the same sheet: what it solves, use when, do not use when, the cited pieces that do not exist, the invalid combinations, the variants, the relations,
+   the hints, and the API as name, type, values, requirement and default, with the slots and events of the manifest. It leaves out the constraint of each API entry, the
+   accessibility, the states and the manifest tables, and links the full reference at the top and at the end. They are 453,364 bytes together, 4,982 on average and 8,963 at
+   most. Nothing in them is written by hand, and `--check` fails when one is stale.
+2. **The links go to the summary.** The tree of `SKILL.md`, `index.md`, `blocks.md` and `usage-evidence.md` link the summary of each piece, and `SKILL.md` says to choose with
+   the summaries and to open the full reference before writing the tag. The generator fails when the skill leaves a summary out, as it did for the reference. The references
+   keep their paths, so the links of the recipes and of the other skills hold.
+3. **The neighbor rule is checked.** A line of the tree that names a neighbor (`Not for a file (nph-file-upload)`) fails when neither the sheet of the piece nor the sheet of the
+   neighbor names it, by its tag or in words ("the Form section block"). The rule of a line cannot be one the sheets do not hold. It is a check of what the text names,
+   not of what it means; whether a sentence is still true after a sheet changed is for a person.
+4. **The hook is a command.** `scripts/skill-impact.mjs` compares, with the last commit (or `--base <ref>`), the contract of each sheet (the fields a skill depends on, not the
+   constraint prose) and the public surface of each source (the keys of `static properties`, the events, the slots, parts and custom properties it declares), and prints the
+   lines of the hand-written text that name each piece that changed: the SKILL.md files, the recipes, the rules, the examples and `skills/evaluation`, never `references/`. It
+   prints nothing when no piece changed, and the same text for the same change. It does not read the file that was saved, because the documentation of the hooks does not
+   say what the payload of a file trigger holds (https://kiro.dev/docs/hooks.md, read on 14/12/2026). The fix of a line is still made by the agent or a person, with the text
+   of the hook as the list. `npm run skills:impact` runs it by hand, with `-- --base origin/v/5.0.0` for a whole pull request.
+**Out of scope.** Deciding whether a hand-written sentence is still true (a person does it, from the list). Running an agent against `skills/evaluation`. A summary for the
+design, token and framework references, which are already one file per topic.
+**Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
 ## P153 — The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146)
 
 **Technical conflict.** P147 item 14 and P151 item 14 keep `@iatec/nephos-react` and `@iatec/nephos-vue` `private: true`, outside the lockstep and outside the pack of the

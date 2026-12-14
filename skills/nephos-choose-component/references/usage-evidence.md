@@ -8,94 +8,94 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 
 | Piece | Used already | What the sheet says |
 | --- | --- | --- |
-| [`nph-accordion`](components/nph-accordion.md) | none | no screen consumes it yet |
-| [`nph-avatar-stack`](components/nph-avatar-stack.md) | none | none in code yet |
-| [`nph-avatar`](components/nph-avatar.md) | see text | nph-avatar-stack overlaps a group of them, in packages/web-components/src/components/nph-avatar-stack/; nph-select (DSA-29) will take it at the start of the trigger and of the option |
-| [`nph-badge`](components/nph-badge.md) | none | `pending` — no approved screen consumes the badge yet |
-| [`nph-breadcrumb`](components/nph-breadcrumb.md) | none | no screen consumes it yet |
-| [`nph-button`](components/nph-button.md) | none | pending — no approved screen consumes the button yet |
-| [`nph-calendar`](components/nph-calendar.md) | see text | the panel of nph-date-picker uses it; no other screen consumes it yet |
-| [`nph-card`](components/nph-card.md) | none | no screen consumes it yet; the accepted frame shows a summary with actions, a navigable collection, a detail block, a profile and a file |
-| [`nph-carousel`](components/nph-carousel.md) | none | none in code yet; the accepted frame shows an image gallery in peek, featured cards in several and a sequence with the counter |
-| [`nph-chart`](components/nph-chart.md) | none | none yet |
-| [`nph-checkbox`](components/nph-checkbox.md) | none | none yet |
-| [`nph-chip`](components/nph-chip.md) | see text | the mandatory examples of the nph-chip Docs page and of the Examples story |
-| [`nph-collapsible`](components/nph-collapsible.md) | none | no screen consumes it yet |
-| [`nph-combobox`](components/nph-combobox.md) | see text | the Examples section of the nph-combobox Docs page |
-| [`nph-command`](components/nph-command.md) | none | pending — no approved screen consumes the palette yet; the first consumer is the search of the side menu |
-| [`nph-context-menu`](components/nph-context-menu.md) | none | no screen consumes it yet |
-| [`nph-data-table`](components/nph-data-table.md) | see text | the mandatory examples of the nph-data-table Docs page and of the Examples story |
-| [`nph-date-picker`](components/nph-date-picker.md) | none | no screen consumes it yet |
-| [`nph-dialog`](components/nph-dialog.md) | none | pending — no approved screen consumes the dialog yet |
-| [`nph-dropdown-menu`](components/nph-dropdown-menu.md) | none | no screen consumes it yet |
-| [`nph-empty`](components/nph-empty.md) | none | none in code yet; the accepted board shows the nph-combobox list in state=vazio |
-| [`nph-field`](components/nph-field.md) | none | none in code yet |
-| [`nph-file-upload`](components/nph-file-upload.md) | none | no screen consumes it yet |
-| [`nph-hover-card`](components/nph-hover-card.md) | none | no screen consumes it yet |
-| [`nph-icon`](components/nph-icon.md) | see text | branch v/3.0.0, PR #6, merge 437dd60 |
-| [`nph-image`](components/nph-image.md) | see text | nph-table (planned) will take it for the thumbnail and the expanded item |
-| [`nph-input-otp`](components/nph-input-otp.md) | none | none in code yet |
-| [`nph-input`](components/nph-input.md) | see text | the Examples section of the nph-icon Docs page |
-| [`nph-kbd`](components/nph-kbd.md) | see text | nph-rich-option, through the option of showing a shortcut |
-| [`nph-label`](components/nph-label.md) | see text | branch v/3.0.0, PR #10, merge e231eba |
-| [`nph-menubar`](components/nph-menubar.md) | none | no screen consumes it yet |
-| [`nph-multi-combobox`](components/nph-multi-combobox.md) | see text | the Examples section of the nph-multi-combobox Docs page |
-| [`nph-navigation-menu`](components/nph-navigation-menu.md) | none | no screen consumes it yet |
-| [`nph-notification`](components/nph-notification.md) | see text | the mandatory examples of the nph-notification Examples story and Docs page: an error in a form area, an action confirmation and a task in progress |
-| [`nph-option`](components/nph-option.md) | see text | the Option section of the nph-select Docs page |
-| [`nph-pagination`](components/nph-pagination.md) | see text | the required examples of the nph-pagination Docs page and of the Examples story |
-| [`nph-popconfirm`](components/nph-popconfirm.md) | none | no screen consumes it yet |
-| [`nph-popover`](components/nph-popover.md) | none | no screen consumes it yet |
-| [`nph-progress`](components/nph-progress.md) | none | none in code yet; the accepted frame shows an upload in progress, a preparing with no percentage and a sign-up in steps |
-| [`nph-radio`](components/nph-radio.md) | none | none in code yet |
-| [`nph-resizable`](components/nph-resizable.md) | none | none in code yet; the accepted frame shows a list and reading pane, a nested group and a collapsed panel with skeleton content |
-| [`nph-rich-option`](components/nph-rich-option.md) | none | none in code yet |
-| [`nph-rich-text-editor`](components/nph-rich-text-editor.md) | none | none in code yet |
-| [`nph-scheduler`](components/nph-scheduler.md) | none | no screen consumes it yet |
-| [`nph-select`](components/nph-select.md) | see text | the Examples section of the nph-select Docs page |
-| [`nph-separator`](components/nph-separator.md) | none | none in code yet; the accepted frame shows menu, action bar and card |
-| [`nph-sidebar-item`](components/nph-sidebar-item.md) | see text | the required examples of the nph-sidebar-item Docs page and of the nph-sidebar Docs page |
-| [`nph-sidebar-rail-button`](components/nph-sidebar-rail-button.md) | see text | the Rail button section and the required examples of the nph-sidebar-item Docs page |
-| [`nph-sidebar-subitem`](components/nph-sidebar-subitem.md) | see text | the Subitem section and the required examples of the nph-sidebar-item Docs page |
-| [`nph-sidebar`](components/nph-sidebar.md) | see text | the required examples of the nph-sidebar Docs page |
-| [`nph-skeleton`](components/nph-skeleton.md) | none | none in code yet; the accepted frame shows a list of people, a card and a paragraph loading |
-| [`nph-slider`](components/nph-slider.md) | see text | the Examples section of the nph-slider Docs page |
-| [`nph-spinner`](components/nph-spinner.md) | see text | nph-button, in the `carregando` state, planned in Batch B |
-| [`nph-split-button`](components/nph-split-button.md) | none | none in code yet |
-| [`nph-stepper`](components/nph-stepper.md) | none | no screen consumes it yet |
-| [`nph-switch`](components/nph-switch.md) | see text | nph-dropdown-menu uses the small size in the switch slot of its item, without a label |
-| [`nph-table`](components/nph-table.md) | none | none yet |
-| [`nph-tabs`](components/nph-tabs.md) | none | no screen consumes it yet |
-| [`nph-textarea`](components/nph-textarea.md) | see text | the Examples section of the nph-textarea Docs page |
-| [`nph-timeline`](components/nph-timeline.md) | none | no screen consumes it yet; the accepted frame shows a declined approval process, a history by person with an action and a history by type of event |
-| [`nph-toast-region`](components/nph-toast-region.md) | see text | the three required examples of the nph-toast-region Examples story and the real region of the Live story |
-| [`nph-toggle-group`](components/nph-toggle-group.md) | none | none in code yet |
-| [`nph-togglebutton`](components/nph-togglebutton.md) | see text | nph-toggle-group (DSA-23, PR #92) is made of this piece and consumes nph-change |
-| [`nph-toolbar`](components/nph-toolbar.md) | see text | the mandatory examples of the nph-toolbar Docs page and of the Examples story |
-| [`nph-tooltip`](components/nph-tooltip.md) | see text | nph-label, through the info trigger |
-| [`nph-tree-select`](components/nph-tree-select.md) | see text | the Examples story of the nph-tree-select Validation page |
-| [`nph-tree-table`](components/nph-tree-table.md) | see text | the three required examples of the nph-tree-table Examples story |
-| [`nph-tree`](components/nph-tree.md) | none | no screen consumes it yet; the Tree Select and the Tree Table will |
-| [`nph-action-result`](blocks/action-result.md) | see text | Origin screens E5a, E5b, G7a and C3a cited by the Figma page were not seen; the approved mock is the root 1735:1477 accepted on 2026-12-02 |
-| [`nph-ai-panel`](blocks/ai-panel.md) | see text | The screens of the Signature prototype: the card of the send step, the button that opens it, the pop-up and the Manage menu |
-| [`nph-app-grid`](blocks/app-grid.md) | see text | Signature prototype (see the task DSA-195): the apps screen, A0 759:1664 and first delivery 1838:78559 |
-| [`nph-app-launcher`](blocks/app-launcher.md) | see text | The pop-up `Aplicações por área` of the Signature file, shown in the origin evidence 884:1988 of the blocks file |
-| [`nph-collapsible-option-group`](blocks/collapsible-option-group.md) | see text | The `Signatários` step of the first delivery of the Signature prototype (G-PD1, not approved yet); the approved mock is the design owner's acceptance of 2026-12-04 |
-| [`nph-dashboard-with-cards-and-charts`](blocks/dashboard-with-cards-and-charts.md) | see text | Report screen of a signature product prototype, a reference of function only (see the task DSA-200) |
-| [`nph-document-upload`](blocks/document-upload.md) | see text | The approved mock is the drawing accepted on page 7:10 of the blocks file; the Signature screens E1a, E2a, E2d and M1a are a reference of use |
-| [`nph-document-viewer`](blocks/document-viewer.md) | see text | The approved mock is the drawing accepted on page 1504:94843 of the blocks file; the screens G7, E4a and M4 of the Signature prototype are a reference of function |
-| [`nph-draggable-item-palette`](blocks/draggable-item-palette.md) | see text | The approved mock is the drawing accepted on page 7:16 of the blocks file; the screens E4a (1838:47679) and `todos os campos` (1838:50889) of the Signature prototype are a reference of function |
-| [`nph-edit-panel`](blocks/edit-panel.md) | see text | The screens of the first delivery of the Signature prototype, where a folder, a document type and its rules are edited in a side panel over the list |
-| [`nph-empty-and-loading-states`](blocks/empty-and-loading-states.md) | see text | A list of documents that fails to load, with and without the nph-data-table; a list that finds nothing for the filter |
-| [`nph-filter-bar`](blocks/filter-bar.md) | see text | The Signature `Gerenciar` screen proves the bar with the search and Filter; the panel, the strip and the states come from the approved mock |
-| [`nph-folder-picker`](blocks/folder-picker.md) | see text | Signature prototype: the send and manage screens (reference of use and function only) |
-| [`nph-footer-action-bar`](blocks/footer-action-bar.md) | see text | `Envio` flow steps, `Modelos` and `Configurações` forms (origin evidence 336:5152) |
-| [`nph-form-section`](blocks/form-section.md) | see text | The approved mock is the drawing accepted on page 2:7 of the blocks file (Pend. 7); the Signature screens E1a, E2a, C4, M1 and M5 are a reference of use |
-| [`nph-page-header`](blocks/page-header.md) | see text | Signature: Home and Manage use the title with no actions, Send document uses two |
-| [`nph-page-thumbnails`](blocks/page-thumbnails.md) | see text | The approved mock is the drawing accepted on page 7:18 of the blocks file; the screen E4a (937:5216) of the Signature prototype is a reference of function |
-| [`nph-paginated-table`](blocks/paginated-table.md) | see text | A list of documents to sign, with search, sort, row action and pages; the same list with no result for the search and with the load error |
-| [`nph-participant-list`](blocks/participant-list.md) | see text | Signature prototype: the signer step of the send and the share of a folder (reference of use and function only) |
-| [`nph-shell`](blocks/shell.md) | see text | Sketch by the design owner in the Nephos file `UuhW1qPkdkdQ6IAjOsxOua`, node `8119:21492` (screen `Enviar documento`): nph-sidebar, a top bar, a title, a form card and the action bar |
-| [`nph-summary-row-with-action`](blocks/summary-row-with-action.md) | see text | The approved mock is the drawing accepted on page 7:11 of the blocks file; the Signature screens E1a, E3b, E2a, E1c and the options screen are a reference of use; the Collapsible option group declares this row in requires (fichas/blocos/collapsible-option-group.md) |
-| [`nph-top-bar`](blocks/top-bar.md) | see text | Signature prototype `ZvznRQvsmolyCbpKvi1VPs`: screens E1b, G0, E5c and CF1 draw the top bar |
-| [`nph-validation-checklist`](blocks/validation-checklist.md) | see text | The approved mock is the drawing accepted on page 7:14 of the blocks file; the Signature screens E2a (937:4115) and M4 (1144:6736) are a reference of use |
+| [`nph-accordion`](summaries/components/nph-accordion.md) | none | no screen consumes it yet |
+| [`nph-avatar-stack`](summaries/components/nph-avatar-stack.md) | none | none in code yet |
+| [`nph-avatar`](summaries/components/nph-avatar.md) | see text | nph-avatar-stack overlaps a group of them, in packages/web-components/src/components/nph-avatar-stack/; nph-select (DSA-29) will take it at the start of the trigger and of the option |
+| [`nph-badge`](summaries/components/nph-badge.md) | none | `pending` — no approved screen consumes the badge yet |
+| [`nph-breadcrumb`](summaries/components/nph-breadcrumb.md) | none | no screen consumes it yet |
+| [`nph-button`](summaries/components/nph-button.md) | none | pending — no approved screen consumes the button yet |
+| [`nph-calendar`](summaries/components/nph-calendar.md) | see text | the panel of nph-date-picker uses it; no other screen consumes it yet |
+| [`nph-card`](summaries/components/nph-card.md) | none | no screen consumes it yet; the accepted frame shows a summary with actions, a navigable collection, a detail block, a profile and a file |
+| [`nph-carousel`](summaries/components/nph-carousel.md) | none | none in code yet; the accepted frame shows an image gallery in peek, featured cards in several and a sequence with the counter |
+| [`nph-chart`](summaries/components/nph-chart.md) | none | none yet |
+| [`nph-checkbox`](summaries/components/nph-checkbox.md) | none | none yet |
+| [`nph-chip`](summaries/components/nph-chip.md) | see text | the mandatory examples of the nph-chip Docs page and of the Examples story |
+| [`nph-collapsible`](summaries/components/nph-collapsible.md) | none | no screen consumes it yet |
+| [`nph-combobox`](summaries/components/nph-combobox.md) | see text | the Examples section of the nph-combobox Docs page |
+| [`nph-command`](summaries/components/nph-command.md) | none | pending — no approved screen consumes the palette yet; the first consumer is the search of the side menu |
+| [`nph-context-menu`](summaries/components/nph-context-menu.md) | none | no screen consumes it yet |
+| [`nph-data-table`](summaries/components/nph-data-table.md) | see text | the mandatory examples of the nph-data-table Docs page and of the Examples story |
+| [`nph-date-picker`](summaries/components/nph-date-picker.md) | none | no screen consumes it yet |
+| [`nph-dialog`](summaries/components/nph-dialog.md) | none | pending — no approved screen consumes the dialog yet |
+| [`nph-dropdown-menu`](summaries/components/nph-dropdown-menu.md) | none | no screen consumes it yet |
+| [`nph-empty`](summaries/components/nph-empty.md) | none | none in code yet; the accepted board shows the nph-combobox list in state=vazio |
+| [`nph-field`](summaries/components/nph-field.md) | none | none in code yet |
+| [`nph-file-upload`](summaries/components/nph-file-upload.md) | none | no screen consumes it yet |
+| [`nph-hover-card`](summaries/components/nph-hover-card.md) | none | no screen consumes it yet |
+| [`nph-icon`](summaries/components/nph-icon.md) | see text | branch v/3.0.0, PR #6, merge 437dd60 |
+| [`nph-image`](summaries/components/nph-image.md) | see text | nph-table (planned) will take it for the thumbnail and the expanded item |
+| [`nph-input-otp`](summaries/components/nph-input-otp.md) | none | none in code yet |
+| [`nph-input`](summaries/components/nph-input.md) | see text | the Examples section of the nph-icon Docs page |
+| [`nph-kbd`](summaries/components/nph-kbd.md) | see text | nph-rich-option, through the option of showing a shortcut |
+| [`nph-label`](summaries/components/nph-label.md) | see text | branch v/3.0.0, PR #10, merge e231eba |
+| [`nph-menubar`](summaries/components/nph-menubar.md) | none | no screen consumes it yet |
+| [`nph-multi-combobox`](summaries/components/nph-multi-combobox.md) | see text | the Examples section of the nph-multi-combobox Docs page |
+| [`nph-navigation-menu`](summaries/components/nph-navigation-menu.md) | none | no screen consumes it yet |
+| [`nph-notification`](summaries/components/nph-notification.md) | see text | the mandatory examples of the nph-notification Examples story and Docs page: an error in a form area, an action confirmation and a task in progress |
+| [`nph-option`](summaries/components/nph-option.md) | see text | the Option section of the nph-select Docs page |
+| [`nph-pagination`](summaries/components/nph-pagination.md) | see text | the required examples of the nph-pagination Docs page and of the Examples story |
+| [`nph-popconfirm`](summaries/components/nph-popconfirm.md) | none | no screen consumes it yet |
+| [`nph-popover`](summaries/components/nph-popover.md) | none | no screen consumes it yet |
+| [`nph-progress`](summaries/components/nph-progress.md) | none | none in code yet; the accepted frame shows an upload in progress, a preparing with no percentage and a sign-up in steps |
+| [`nph-radio`](summaries/components/nph-radio.md) | none | none in code yet |
+| [`nph-resizable`](summaries/components/nph-resizable.md) | none | none in code yet; the accepted frame shows a list and reading pane, a nested group and a collapsed panel with skeleton content |
+| [`nph-rich-option`](summaries/components/nph-rich-option.md) | none | none in code yet |
+| [`nph-rich-text-editor`](summaries/components/nph-rich-text-editor.md) | none | none in code yet |
+| [`nph-scheduler`](summaries/components/nph-scheduler.md) | none | no screen consumes it yet |
+| [`nph-select`](summaries/components/nph-select.md) | see text | the Examples section of the nph-select Docs page |
+| [`nph-separator`](summaries/components/nph-separator.md) | none | none in code yet; the accepted frame shows menu, action bar and card |
+| [`nph-sidebar-item`](summaries/components/nph-sidebar-item.md) | see text | the required examples of the nph-sidebar-item Docs page and of the nph-sidebar Docs page |
+| [`nph-sidebar-rail-button`](summaries/components/nph-sidebar-rail-button.md) | see text | the Rail button section and the required examples of the nph-sidebar-item Docs page |
+| [`nph-sidebar-subitem`](summaries/components/nph-sidebar-subitem.md) | see text | the Subitem section and the required examples of the nph-sidebar-item Docs page |
+| [`nph-sidebar`](summaries/components/nph-sidebar.md) | see text | the required examples of the nph-sidebar Docs page |
+| [`nph-skeleton`](summaries/components/nph-skeleton.md) | none | none in code yet; the accepted frame shows a list of people, a card and a paragraph loading |
+| [`nph-slider`](summaries/components/nph-slider.md) | see text | the Examples section of the nph-slider Docs page |
+| [`nph-spinner`](summaries/components/nph-spinner.md) | see text | nph-button, in the `carregando` state, planned in Batch B |
+| [`nph-split-button`](summaries/components/nph-split-button.md) | none | none in code yet |
+| [`nph-stepper`](summaries/components/nph-stepper.md) | none | no screen consumes it yet |
+| [`nph-switch`](summaries/components/nph-switch.md) | see text | nph-dropdown-menu uses the small size in the switch slot of its item, without a label |
+| [`nph-table`](summaries/components/nph-table.md) | none | none yet |
+| [`nph-tabs`](summaries/components/nph-tabs.md) | none | no screen consumes it yet |
+| [`nph-textarea`](summaries/components/nph-textarea.md) | see text | the Examples section of the nph-textarea Docs page |
+| [`nph-timeline`](summaries/components/nph-timeline.md) | none | no screen consumes it yet; the accepted frame shows a declined approval process, a history by person with an action and a history by type of event |
+| [`nph-toast-region`](summaries/components/nph-toast-region.md) | see text | the three required examples of the nph-toast-region Examples story and the real region of the Live story |
+| [`nph-toggle-group`](summaries/components/nph-toggle-group.md) | none | none in code yet |
+| [`nph-togglebutton`](summaries/components/nph-togglebutton.md) | see text | nph-toggle-group (DSA-23, PR #92) is made of this piece and consumes nph-change |
+| [`nph-toolbar`](summaries/components/nph-toolbar.md) | see text | the mandatory examples of the nph-toolbar Docs page and of the Examples story |
+| [`nph-tooltip`](summaries/components/nph-tooltip.md) | see text | nph-label, through the info trigger |
+| [`nph-tree-select`](summaries/components/nph-tree-select.md) | see text | the Examples story of the nph-tree-select Validation page |
+| [`nph-tree-table`](summaries/components/nph-tree-table.md) | see text | the three required examples of the nph-tree-table Examples story |
+| [`nph-tree`](summaries/components/nph-tree.md) | none | no screen consumes it yet; the Tree Select and the Tree Table will |
+| [`nph-action-result`](summaries/blocks/action-result.md) | see text | Origin screens E5a, E5b, G7a and C3a cited by the Figma page were not seen; the approved mock is the root 1735:1477 accepted on 2026-12-02 |
+| [`nph-ai-panel`](summaries/blocks/ai-panel.md) | see text | The screens of the Signature prototype: the card of the send step, the button that opens it, the pop-up and the Manage menu |
+| [`nph-app-grid`](summaries/blocks/app-grid.md) | see text | Signature prototype (see the task DSA-195): the apps screen, A0 759:1664 and first delivery 1838:78559 |
+| [`nph-app-launcher`](summaries/blocks/app-launcher.md) | see text | The pop-up `Aplicações por área` of the Signature file, shown in the origin evidence 884:1988 of the blocks file |
+| [`nph-collapsible-option-group`](summaries/blocks/collapsible-option-group.md) | see text | The `Signatários` step of the first delivery of the Signature prototype (G-PD1, not approved yet); the approved mock is the design owner's acceptance of 2026-12-04 |
+| [`nph-dashboard-with-cards-and-charts`](summaries/blocks/dashboard-with-cards-and-charts.md) | see text | Report screen of a signature product prototype, a reference of function only (see the task DSA-200) |
+| [`nph-document-upload`](summaries/blocks/document-upload.md) | see text | The approved mock is the drawing accepted on page 7:10 of the blocks file; the Signature screens E1a, E2a, E2d and M1a are a reference of use |
+| [`nph-document-viewer`](summaries/blocks/document-viewer.md) | see text | The approved mock is the drawing accepted on page 1504:94843 of the blocks file; the screens G7, E4a and M4 of the Signature prototype are a reference of function |
+| [`nph-draggable-item-palette`](summaries/blocks/draggable-item-palette.md) | see text | The approved mock is the drawing accepted on page 7:16 of the blocks file; the screens E4a (1838:47679) and `todos os campos` (1838:50889) of the Signature prototype are a reference of function |
+| [`nph-edit-panel`](summaries/blocks/edit-panel.md) | see text | The screens of the first delivery of the Signature prototype, where a folder, a document type and its rules are edited in a side panel over the list |
+| [`nph-empty-and-loading-states`](summaries/blocks/empty-and-loading-states.md) | see text | A list of documents that fails to load, with and without the nph-data-table; a list that finds nothing for the filter |
+| [`nph-filter-bar`](summaries/blocks/filter-bar.md) | see text | The Signature `Gerenciar` screen proves the bar with the search and Filter; the panel, the strip and the states come from the approved mock |
+| [`nph-folder-picker`](summaries/blocks/folder-picker.md) | see text | Signature prototype: the send and manage screens (reference of use and function only) |
+| [`nph-footer-action-bar`](summaries/blocks/footer-action-bar.md) | see text | `Envio` flow steps, `Modelos` and `Configurações` forms (origin evidence 336:5152) |
+| [`nph-form-section`](summaries/blocks/form-section.md) | see text | The approved mock is the drawing accepted on page 2:7 of the blocks file (Pend. 7); the Signature screens E1a, E2a, C4, M1 and M5 are a reference of use |
+| [`nph-page-header`](summaries/blocks/page-header.md) | see text | Signature: Home and Manage use the title with no actions, Send document uses two |
+| [`nph-page-thumbnails`](summaries/blocks/page-thumbnails.md) | see text | The approved mock is the drawing accepted on page 7:18 of the blocks file; the screen E4a (937:5216) of the Signature prototype is a reference of function |
+| [`nph-paginated-table`](summaries/blocks/paginated-table.md) | see text | A list of documents to sign, with search, sort, row action and pages; the same list with no result for the search and with the load error |
+| [`nph-participant-list`](summaries/blocks/participant-list.md) | see text | Signature prototype: the signer step of the send and the share of a folder (reference of use and function only) |
+| [`nph-shell`](summaries/blocks/shell.md) | see text | Sketch by the design owner in the Nephos file `UuhW1qPkdkdQ6IAjOsxOua`, node `8119:21492` (screen `Enviar documento`): nph-sidebar, a top bar, a title, a form card and the action bar |
+| [`nph-summary-row-with-action`](summaries/blocks/summary-row-with-action.md) | see text | The approved mock is the drawing accepted on page 7:11 of the blocks file; the Signature screens E1a, E3b, E2a, E1c and the options screen are a reference of use; the Collapsible option group declares this row in requires (fichas/blocos/collapsible-option-group.md) |
+| [`nph-top-bar`](summaries/blocks/top-bar.md) | see text | Signature prototype `ZvznRQvsmolyCbpKvi1VPs`: screens E1b, G0, E5c and CF1 draw the top bar |
+| [`nph-validation-checklist`](summaries/blocks/validation-checklist.md) | see text | The approved mock is the drawing accepted on page 7:14 of the blocks file; the Signature screens E2a (937:4115) and M4 (1144:6736) are a reference of use |

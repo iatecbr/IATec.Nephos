@@ -314,6 +314,9 @@ dictionaryDefinitions:
       - checkedness
       - commandfor
       - contenteditable
+      # The JSDoc tags of the Custom Elements Manifest that scripts/skill-impact-lib.mjs reads from a source.
+      - csspart
+      - cssprop
       - declaredly
       - describedby
       - dont
@@ -324,6 +327,8 @@ dictionaryDefinitions:
       - fieldset
       - fieldsets
       - flyout
+      # The git option the test of scripts/skill-impact.test.mjs turns off in its temporary repository.
+      - gpgsign
       # The Azure Pipelines logging command (scripts/in-private-netns.mjs).
       - logissue
       # A wide dropdown panel (DSA-162).
