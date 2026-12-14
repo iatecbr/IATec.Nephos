@@ -39,7 +39,7 @@ states:
 When the change requires a pull request, put the independent and
 already-validated items in the same PR, with one commit per item. Commit when
 you reach a state that works, not at the end of the day. A visual change
-includes a verifiable comparison; a code change includes the applicable tests.
+includes a verifiable comparison; a code change includes the applicable tests and a passing `npm run lint`.
 
 Whoever executes prepares the branch, the commits and the pull request.
 Copilot reviews and Elvys or Helielton merges, under the pull request rules

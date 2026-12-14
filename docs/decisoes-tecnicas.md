@@ -107,6 +107,7 @@ P62.4 subsection for the detail).
 | **P149** | `nph-button`: the text in the default slot, and the `text` property deprecated (amends P68) | 03/12/2026 | Medium. Every consumer of the button writes its text; the property stays for one release candidate so a consumer moves at its own pace, and removing it later breaks the consumer that did not move | Brought by `DSA-166`. Reviewed in the pull request that brings it |
 | **P151** | The Vue package `@iatec/nephos-vue`: wrappers made by a runtime of the package, `v-model` from a table of its own, the plugin and the composables of the platform (extends P144, P146, P147 and P150) | 07/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the table of `v-model` or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-179`. Reviewed in the pull request that brings it |
 | **P153** | The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146) | 08/12/2026 | Medium. The names and the exact peer are what a consumer writes in a lockfile; a version in the feed can never be replaced, so the first `rc` of each package fixes its content for good | Brought by `DSA-197`. Reviewed in the pull request that brings it; the merge is the approval |
+| **P154** | Oxlint runs on this repository, with its own configuration and a count of its warnings (amends the out-of-scope item of the amendment of DSA-202 to P152; extends P75) | 14/12/2026 | Low. A linter that fails the pipeline on an error, and on a rule that reports more than `scripts/lint-baseline.json`; it changes no component and no package | Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -11649,6 +11650,7 @@ decision). A linter for Angular and Vue templates. A skill for the code of the c
 **Open items.** The configuration pins an Oxfmt `0.x` release: raising the version is a change of this skill and is proved again with the examples. The index table at
 the top of this note has no row for P152; it is not added here.
 **Status.** Brought by `DSA-202` on 10/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
+**Annotation of 14/12/2026 (P154).** "Running Oxc on this repository" in the out-of-scope list above is superseded by P154 for Oxlint, which now runs on the repository; the formatter, Oxfmt, still does not. The text above stays as it was written.
 **Amendment of 14/12/2026 (proposal, this pull request): a summary per piece, a check of the neighbor rules, and a hook with no model.** *Conflict:* an agent that
 chooses between neighbors (button or split button, popover or popconfirm or dialog) opens the reference of each one, and a reference is the whole sheet: 91 files and
 1,093,256 bytes, 12,014 on average and 24,638 at most (`nph-card`), most of it the constraint of each API entry, the accessibility and the tables of the manifest, which
@@ -11705,6 +11707,39 @@ from the same feed with the same version, so the three framework packages differ
 **Status.** Brought by `DSA-197` on 08/12/2026. Reviewed in the pull request that brings it; the merge is the approval. The first publication of each package is checked in the
 feed after the tag (`npm view <package> dist-tags`), as `docs/release.md` says; until that check has evidence, the item stays open.
 
+## P154 — Oxlint runs on this repository, with its own configuration and a count of its warnings (amends the out-of-scope item of the amendment of DSA-202 to P152; extends P75)
+**Technical conflict.** The skill `nephos-code-style` (DSA-202) ships a configuration of Oxlint for the application of a consumer, and left "running Oxc on this repository" out of
+scope; `AGENTS.md` said the tools run on none of its code. The repository has more than 1,200 files, four packages, three proof applications and 40 scripts, and nothing reads
+them but `tsc` and their own tests. The first run of the rules of the skill, with no change, gave 40,466 reports. Most of them were type-aware rules on tests and on
+JavaScript, or style rules the code never followed; the ones left were real: five promises nobody awaited (`document.fonts?.ready.then(...)` in five components), a function nobody
+called, a parameter passed through three functions to be read by a `void index` that never ran, two `!` where a narrowing was possible, a cycle between two scripts of the Angular
+generator, and a `while` that waits for a dialog another component closes with no word on why.
+**Decision.** Brought by the pull request of this note, at the request of the code owners.
+1. **What runs.** `oxlint` 1.97.0 and `oxlint-tsgolint` 7.0.2009, pinned in the `devDependencies` of the root, the versions the skill proves. Linter only: Oxfmt is not adopted, because
+   it would rewrite every file of the repository in one commit. `npm install` needs `--legacy-peer-deps` the first time, because `oxlint` declares an optional peer `vite-plus` whose
+   own peer on `@vitest/browser-playwright` the root does not meet; the lockfile it wrote installs with `npm ci`.
+2. **Its own configuration.** `.oxlintrc.json` at the root is the configuration of the skill with the differences listed in the file, each with its reason: no limit of 300 lines a
+   file; `curly`, `import/no-unassigned-import`, `unbound-method` (Lit binds `this` in `@click=${this.onClick}`), `consistent-return` and `import/default` (the `?raw` of Vite) off;
+   `eqeqeq` accepts `x == null`; tests, stories and demos, JavaScript and scripts have the overrides their code needs. The generated files are ignored: the tokens, the wrappers of the
+   three packages and the references of the skills.
+3. **Errors and warnings.** What the skill lists by name is an error, as in the skill. A rule the skill has at error, and the repository breaks in many places (`max-depth`,
+   `max-lines-per-function`, `no-nested-ternary`, `prefer-template`, `promise/prefer-await-to-then`, `no-array-for-each`, `no-array-sort`, `require-await`), is a warning here, and so is each rule
+   that only the three categories turn on and that is no bug (`no-shadow`, `no-unnecessary-type-assertion` and thirty more). The result is 0 errors and 2,389 warnings in 45 rules.
+   A rule goes back to `error` when its count reaches 0.
+4. **The count of the warnings.** `scripts/lint-baseline.json` holds how many warnings each rule reports, with the versions of the tools that counted them. `npm run lint:ratchet`
+   fails on an error, on a rule that reports more than the baseline and on a rule the baseline does not have; it refuses to count before the four packages are built, because the type-aware
+   rules read their declaration files and the count without them is another one (2,732 and 2,378 warnings). `npm run lint:ratchet -- --update` writes a lower baseline, and never a
+   higher one without `--allow-increase`, which a new rule or a new version of the tools needs.
+5. **What the first run changed in the code.** Only what a rule found and a line fixes: the five promises get `void`; the dead function of `scripts/skill-evaluation.mjs` and the unused
+   parameter of `nph-participant-list` go away; `position.ts` takes `along` and `fit` as arguments instead of `!`; `GenerateError`, `inputDeclaration` and `inputSetter` of the Angular
+   generator move to `packages/angular/scripts/render-inputs.mjs`, so `generate.mjs` and `form-control-render.mjs` stop importing each other; the loop of `nph-shell`, the `x = x` of a test
+   and one import type say why in a `// oxlint-disable-next-line ... -- reason`; and `apps/angular-poc` names the `rootDir` of its two `tsconfig` files, which the type-aware rules
+   require. No component changes its behavior.
+6. **Where it runs.** `npm run lint` and `npm run test:lint` in the repository checks of `azure-pipelines.yml`, with `typecheck` and the naming proof; `npm run lint:ratchet` at the end of the
+   Test job, after every build. `npm run lint:fix` applies the safe fixes of Oxlint.
+**Out of scope.** A formatter. Raising a warning to an error, which each pull request that brings a count to 0 does for its rule. Fixing the 2,389 warnings. Linting the generated
+files and the templates of Angular and Vue, which Oxlint does not read. A rule of its own for Lit.
+**Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 

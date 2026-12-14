@@ -152,6 +152,8 @@ Before analyzing, proposing, editing or implementing:
   components into Nephos deliverables.
 - Record the date, owner, evidence source, changed decision and synchronized
   documents on completion.
+- Code is linted with Oxlint (P154). `npm run lint` exits 0, and, after the builds, `npm run lint:ratchet` reports no rule above `scripts/lint-baseline.json`. A new
+  warning is fixed, and not added to the baseline; `// oxlint-disable-next-line <rule> -- <reason>` always says why, and a directive that disables nothing fails.
 - Language: code (names, technical file names, comments, messages and test
   descriptions), sheets, the documentation of this repository and Storybook in
   English; Figma and the vault in Portuguese; commit, pull request and comment
@@ -297,6 +299,7 @@ read the documentation for that version.
 | `rxjs` and `tslib` (`devDependencies`, for `packages/angular`) | ^7.8.2 and ^2.9.1 |
 | `@fontsource/noto-sans` and `@fontsource/ibm-plex-mono` | ^5.3.0 |
 | `cspell` | ^10.4.0 |
+| `oxlint` and `oxlint-tsgolint` (`devDependencies` of the root, pinned, P154) | 1.97.0 and 7.0.2009 |
 
 Validated environment: Node 24.18.0 and npm 11.16.0. The package manager is
 **npm**. When this table and `package.json` diverge, `package.json` wins — and
@@ -354,8 +357,8 @@ overlay host, the toast and dialog services and the composables of the platform.
 P152 records the agent skills: the source is `skills/<name>/` at the root, written in English, with the per-component, per-block and token content generated
 from the sheets, the manifest and the token sources into `skills/*/references/` (never edited by hand); they stay at the root of the repository and are not
 inside `@iatec/nephos` (amendment of DSA-190), with no package of their own. The generator and the skills themselves are DSA-181 to DSA-191. The skill
-`nephos-code-style` (amendment of DSA-202) is written by hand and ships the configuration of Oxfmt and Oxlint for a project that uses Nephos; those tools are the
-consumer's, not this repository's: they are not a dependency here and run on none of its code.
+`nephos-code-style` (amendment of DSA-202) is written by hand and ships the configuration of Oxfmt and Oxlint for a project that uses Nephos. Oxlint also runs on this
+repository (P154), with its own `.oxlintrc.json` and the count of its warnings in `scripts/lint-baseline.json`; Oxfmt does not: it is not a dependency here and formats none of its code.
 
 The technical tokens live in `packages/web-components/src/tokens/source/*.tokens.json`, in the layers
 `core`, `theme` and `semantic`, with the generated CSS in
