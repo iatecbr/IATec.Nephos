@@ -103,7 +103,8 @@
       "summary-row-with-action",
       "ai-panel",
       "document-viewer",
-      "shell"
+      "shell",
+      "participant-list"
     ],
     "appears_in": []
   },

@@ -85,6 +85,10 @@
       "types": "./dist/blocs/nph-paginated-table/nph-paginated-table.d.ts",
       "import": "./dist/blocs/nph-paginated-table/nph-paginated-table.js"
     },
+    "./nph-participant-list": {
+      "types": "./dist/blocs/nph-participant-list/nph-participant-list.d.ts",
+      "import": "./dist/blocs/nph-participant-list/nph-participant-list.js"
+    },
     "./nph-shell": {
       "types": "./dist/blocs/nph-shell/nph-shell.d.ts",
       "import": "./dist/blocs/nph-shell/nph-shell.js"
