@@ -114,15 +114,22 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
   options.prepare?.();
   const { width, height } = surface.getBoundingClientRect();
 
-  const alongMiddleware = (): Middleware => ({
+  const alongMiddleware = (along: NonNullable<typeof options.along>): Middleware => ({
     name: 'along',
     async fn({ x, y, placement: current, rects, elements }) {
       const side = sideOf(current);
       const rtl = (await platform.isRTL?.(elements.floating)) ?? false;
-      const value = options.along!({ anchor: rects.reference, width: rects.floating.width, height: rects.floating.height, side, rtl });
+      const value = along({ anchor: rects.reference, width: rects.floating.width, height: rects.floating.height, side, rtl });
       return side === 'top' || side === 'bottom' ? { x: value, y } : { x, y: value };
     },
   });
+  const fitMiddleware = (fit: NonNullable<typeof options.fit>): Middleware =>
+    size({
+      padding: options.padding ?? 0,
+      apply({ availableHeight, rects, placement: current }) {
+        fit({ room: availableHeight, height: rects.floating.height, side: sideOf(current) });
+      },
+    });
   /* Remembers where the surface sits before the window moves it, for `keepClear`. */
   const marked: { x: number; y: number } = { x: 0, y: 0 };
   const mark = (): Middleware => ({
@@ -159,17 +166,8 @@ export async function position(anchor: Anchor, surface: HTMLElement, options: Po
     middleware: [
       offset(({ placement: current }) => gap(sideOf(current))),
       flip({ crossAxis: options.flipAlong === true, fallbackPlacements: fallbacks, fallbackStrategy: 'bestFit', padding: options.padding ?? 0 }),
-      ...(options.fit
-        ? [
-            size({
-              padding: options.padding ?? 0,
-              apply({ availableHeight, rects, placement: current }) {
-                options.fit!({ room: availableHeight, height: rects.floating.height, side: sideOf(current) });
-              },
-            }),
-          ]
-        : []),
-      ...(options.along ? [alongMiddleware()] : []),
+      ...(options.fit ? [fitMiddleware(options.fit)] : []),
+      ...(options.along ? [alongMiddleware(options.along)] : []),
       ...(options.keepClear ? [mark()] : []),
       shift({ crossAxis: true, padding: options.padding ?? 0 }),
       ...(options.keepClear ? [clear()] : []),

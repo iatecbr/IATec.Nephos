@@ -290,6 +290,8 @@ stages:
           - bash: |
               set -euo pipefail
               npm run typecheck
+              npm run lint
+              npm run test:lint
               npm run test:naming
               npm run test:operacao
               npm run test:i18n
@@ -447,6 +449,13 @@ stages:
               npm run generate:skills:check
               npm run evaluate:skills
             displayName: Agent skill references (check)
+            workingDirectory: $(Build.SourcesDirectory)
+          # Oxlint (P154): `npm run lint` fails on an error in the repository checks, and this step on a rule with more warnings than scripts/lint-baseline.json.
+          # The type-aware rules read the declaration files of the packages, so the count is made here, after every build of the job.
+          - bash: |
+              set -euo pipefail
+              npm run lint:ratchet
+            displayName: Lint warnings (ratchet)
             workingDirectory: $(Build.SourcesDirectory)
 
           - task: CmdLine@2

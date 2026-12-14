@@ -227,7 +227,10 @@ export class NphShell extends LitElement {
     await sidebar?.updateComplete;
     const dialog = sidebar?.shadowRoot?.querySelector('dialog') ?? null;
     const limit = performance.now() + CLOSE_WAIT;
+    /* The sidebar closes its dialog on its own: wait for it one frame at a time, up to the limit. */
+    // oxlint-disable-next-line no-unmodified-loop-condition -- the dialog is closed by another component
     while (dialog?.open === true && performance.now() < limit) {
+      // oxlint-disable-next-line no-await-in-loop -- one frame per turn: the turns cannot run together
       await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     }
     const bar = this.child('top') as TopBarLike | null;

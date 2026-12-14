@@ -44,7 +44,7 @@ export function useAsync<T>(load: () => Promise<T>, inputs: readonly unknown[]):
     return () => {
       current = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `inputs` is the list of what the latest `load` reads.
+    /* `inputs` is the list of what the latest `load` reads. */
   }, [...inputs, version]);
   const reload = useCallback(() => setVersion((value) => value + 1), []);
   return { ...state, reload };

@@ -772,7 +772,7 @@ export class NphParticipantList extends LitElement {
     </span>`;
   }
   /** The access of the phone: the written access in a button with the arrow, and the menu of accesses and `Remover`. */
-  private renderPhoneAccess(p: NphParticipant, index: number): TemplateResult {
+  private renderPhoneAccess(p: NphParticipant): TemplateResult {
     const t = this.t;
     const choices = this.optionsOf('access');
     const current = p.access ?? '';
@@ -813,15 +813,14 @@ export class NphParticipantList extends LitElement {
         }}
       ></nph-dropdown-menu>
     </span>`;
-    void index;
   }
   private renderFixedAccess(p: NphParticipant, text: string): TemplateResult {
     return html`<span class="field fixed-access" data-field="access"
       >${p.fixed === true ? html`<nph-icon name="lock" size="sm"></nph-icon>` : nothing}<span class="value">${text}</span></span
     >`;
   }
-  private renderFields(p: NphParticipant, index: number): TemplateResult | typeof nothing {
-    if (this.layout === 'compact') return this.renderPhoneAccess(p, index);
+  private renderFields(p: NphParticipant): TemplateResult | typeof nothing {
+    if (this.layout === 'compact') return this.renderPhoneAccess(p);
     if (p.fixed === true) return this.renderFixedAccess(p, p.accessText ?? '');
     return html`${this.fields().map((field) => this.renderSelect(p, field))}`;
   }
@@ -843,16 +842,16 @@ export class NphParticipantList extends LitElement {
     if (layout === 'card') {
       return html`<li class="row card" data-row=${attrs['data-row'] as string} ?data-active=${attrs['data-active']} ?data-dragging=${attrs['data-dragging']} data-drop=${attrs['data-drop'] as string} data-folded=${folded ? '' : nothing}>
         <div class="top">${lead}${this.renderPerson(p, folded)}${this.renderMenu(p, index)}</div>
-        ${folded ? nothing : html`<div class="fields">${this.renderFields(p, index)}</div>`}
+        ${folded ? nothing : html`<div class="fields">${this.renderFields(p)}</div>`}
       </li>`;
     }
     if (layout === 'compact') {
       return html`<li class="row compact" data-row=${attrs['data-row'] as string} ?data-active=${attrs['data-active']} data-drop="">
-        <span class="lead">${this.renderAvatar(p)}</span>${this.renderPerson(p, false)}${this.renderFields(p, index)}
+        <span class="lead">${this.renderAvatar(p)}</span>${this.renderPerson(p, false)}${this.renderFields(p)}
       </li>`;
     }
     return html`<li class="row grid" data-row=${attrs['data-row'] as string} ?data-active=${attrs['data-active']} ?data-dragging=${attrs['data-dragging']} data-drop=${attrs['data-drop'] as string}>
-      ${lead}${this.renderPerson(p, false)}${this.renderFields(p, index)}${this.renderMenu(p, index)}
+      ${lead}${this.renderPerson(p, false)}${this.renderFields(p)}${this.renderMenu(p, index)}
     </li>`;
   }
   private renderLabels(): TemplateResult | typeof nothing {

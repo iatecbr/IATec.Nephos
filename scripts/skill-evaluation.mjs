@@ -106,13 +106,6 @@ export function loadCatalog(root) {
   return { components, blocks, tags: new Set([...components, ...blocks]), elements, tokens };
 }
 
-/** The attributes and properties the manifest declares for a tag, as camelCase names. */
-function manifestNames(element) {
-  const names = new Set();
-  for (const a of element.attributes ?? []) names.add(kebabToCamel(a.name));
-  for (const m of element.members ?? []) if (m.kind === 'field') names.add(m.name);
-  return names;
-}
 
 /** Reads the generated table of React or Vue: the tag, its inputs, its `nph-` events, its native events and its models. */
 export function readElementsTable(root, framework) {
