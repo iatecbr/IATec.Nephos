@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphCardDirective } from '@iatec/nephos-angular/nph-card';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
-import { NphOptionDirective } from '@iatec/nephos-angular/nph-option';
-import { NphRadioDirective, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
+import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
+import { NphOptionComponent } from '@iatec/nephos-angular/nph-option';
+import { NphRadioComponent, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
 import { NphSelectControlDirective } from '@iatec/nephos-angular/nph-select';
 import { injectMessages } from '../../../core/messages/messages';
 import { fieldMessage } from '../../../shared/forms/field-message';
@@ -12,7 +12,7 @@ import { BRANDS, COLOR_SCHEMES, type UserSettings } from '../user-settings.model
 /** The appearance: the brand and the color scheme. The page applies them to the document as soon as they change. */
 @Component({
   selector: 'app-appearance-section',
-  imports: [FormField, NphCardDirective, NphFieldDirective, NphOptionDirective, NphRadioDirective, NphRadioGroupDirective, NphSelectControlDirective],
+  imports: [FormField, NphCardComponent, NphFieldComponent, NphOptionComponent, NphRadioComponent, NphRadioGroupDirective, NphSelectControlDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nph-card

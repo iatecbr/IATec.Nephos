@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   angularFormControls,
   angularRouterLinkList,
-  directiveElements,
+  componentElements,
   elementEntryPoints,
   manifestMembers,
   read,
@@ -25,9 +25,9 @@ const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const angularRoot = join(packageRoot, '..', 'angular');
 /* The blocks sit in `src/blocs` here and in `blocs/` there (DSA-163); the components in `src/elements` and at the package root. */
 const reactElements = wrapperElements(packageRoot);
-const angularElements = directiveElements(angularRoot);
+const angularElements = componentElements(angularRoot);
 describe('the elements', () => {
-  it('are the same ones the Angular package has a directive for', () => {
+  it('are the same ones the Angular package has a component for', () => {
     assert.deepEqual(reactElements, angularElements);
   });
   it('have the same entry points as the Angular package, one per element', () => {

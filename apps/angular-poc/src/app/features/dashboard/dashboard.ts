@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { NphCardDirective } from '@iatec/nephos-angular/nph-card';
-import { NphNotificationDirective } from '@iatec/nephos-angular/nph-notification';
-import { NphSkeletonDirective } from '@iatec/nephos-angular/nph-skeleton';
+import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
+import { NphNotificationComponent } from '@iatec/nephos-angular/nph-notification';
+import { NphSkeletonComponent } from '@iatec/nephos-angular/nph-skeleton';
 import { injectMessages } from '../../core/messages/messages';
 import { EmptyState } from '../../shared/components/empty-state';
 import { ErrorState } from '../../shared/components/error-state';
@@ -24,9 +24,9 @@ type DashboardView = 'loading' | 'error' | 'empty' | 'ready';
     EmptyState,
     ErrorState,
     KpiCard,
-    NphCardDirective,
-    NphNotificationDirective,
-    NphSkeletonDirective,
+    NphCardComponent,
+    NphNotificationComponent,
+    NphSkeletonComponent,
     PageHeader,
     PeriodTabs,
     RevenueChart,

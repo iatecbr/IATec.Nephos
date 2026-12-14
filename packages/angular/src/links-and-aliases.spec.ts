@@ -11,14 +11,14 @@ import type { NphChip } from '@iatec/nephos/nph-chip';
 import type { NphHoverCard } from '@iatec/nephos/nph-hover-card';
 import type { NphLabel } from '@iatec/nephos/nph-label';
 import type { NphTooltip } from '@iatec/nephos/nph-tooltip';
-import { NphCardDirective } from '../nph-card/nph-card.directive';
-import { NphChipDirective } from '../nph-chip/nph-chip.directive';
-import { NphHoverCardDirective } from '../nph-hover-card/nph-hover-card.directive';
-import { NphLabelDirective } from '../nph-label/nph-label.directive';
-import { NphTooltipDirective } from '../nph-tooltip/nph-tooltip.directive';
+import { NphCardComponent } from '../nph-card/nph-card.component';
+import { NphChipComponent } from '../nph-chip/nph-chip.component';
+import { NphHoverCardComponent } from '../nph-hover-card/nph-hover-card.component';
+import { NphLabelComponent } from '../nph-label/nph-label.component';
+import { NphTooltipComponent } from '../nph-tooltip/nph-tooltip.component';
 
 @Component({
-  imports: [NphLabelDirective, NphTooltipDirective, NphChipDirective],
+  imports: [NphLabelComponent, NphTooltipComponent, NphChipComponent],
   template: `
     <nph-label text="Name" [for]="target" />
     <nph-tooltip text="Help" [for]="target" />
@@ -34,7 +34,7 @@ class Aliases {
 class Page {}
 
 @Component({
-  imports: [NphCardDirective, NphHoverCardDirective, RouterLink, RouterLinkActive],
+  imports: [NphCardComponent, NphHoverCardComponent, RouterLink, RouterLinkActive],
   template: `
     <nph-card id="card" type="clickable" heading="Orders" routerLink="/orders" routerLinkActive="active" />
     <nph-hover-card id="hover" heading="Orders" routerLink="/orders" routerLinkActive="active">Orders</nph-hover-card>

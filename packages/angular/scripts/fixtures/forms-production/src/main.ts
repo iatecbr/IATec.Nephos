@@ -15,7 +15,7 @@ import { booleanAttribute, Component, CUSTOM_ELEMENTS_SCHEMA, Directive, effect,
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { disabled, form, FormField } from '@angular/forms/signals';
-import { NphInputControlDirective } from '../../../../nph-input/nph-input.directive';
+import { NphInputControlDirective } from '../../../../nph-input/nph-input.component';
 import '@iatec/nephos/nph-input';
 import type { NphInput } from '@iatec/nephos/nph-input';
 

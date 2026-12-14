@@ -13,16 +13,16 @@ import { Component, inject, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, Router, RouterOutlet, withHashLocation } from '@angular/router';
 import '@iatec/nephos-angular/nph-badge';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import type { NphDialogDirective } from '@iatec/nephos-angular/nph-dialog';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import type { NphDialogComponent } from '@iatec/nephos-angular/nph-dialog';
 import { Notes } from './notes';
 
 /** Only the type of the directive is named: the entry point of `nph-dialog` is not loaded, and nothing registers it. */
-export type DialogTypeOnly = NphDialogDirective;
+export type DialogTypeOnly = NphDialogComponent;
 
 @Component({
   selector: 'app-root',
-  imports: [NphButtonDirective, Notes, RouterOutlet],
+  imports: [NphButtonComponent, Notes, RouterOutlet],
   template: `
     <nph-button text="Save" />
     @defer (when notes()) {

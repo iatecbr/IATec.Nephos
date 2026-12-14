@@ -509,7 +509,7 @@ function frameworkTextProblems(root, file, text, frameworks, known) {
   const angular = rows('angular');
   if (angular) {
     for (const [, name] of new Set([...text.matchAll(/\((nph[A-Z][A-Za-z0-9]*)\)/g)].map((m) => [m[0], m[1]]))) {
-      if (!angular.includes(`\`${name}\``)) problems.push(`${file}: names the output ${name}, which no Angular directive holds`);
+      if (!angular.includes(`\`${name}\``)) problems.push(`${file}: names the output ${name}, which no Angular component or control holds`);
     }
   }
   return problems;
