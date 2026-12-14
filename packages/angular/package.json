@@ -77,6 +77,7 @@
     "./nph-scheduler": "./nph-scheduler/nph-scheduler.component.ts",
     "./nph-select": "./nph-select/nph-select.component.ts",
     "./nph-separator": "./nph-separator/nph-separator.component.ts",
+    "./nph-shell": "./blocs/nph-shell/nph-shell.component.ts",
     "./nph-sidebar": "./nph-sidebar/nph-sidebar.component.ts",
     "./nph-sidebar-item": "./nph-sidebar-item/nph-sidebar-item.component.ts",
     "./nph-sidebar-rail-button": "./nph-sidebar-rail-button/nph-sidebar-rail-button.component.ts",
