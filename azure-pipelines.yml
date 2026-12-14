@@ -292,6 +292,7 @@ stages:
               npm run typecheck
               npm run lint
               npm run test:lint
+              npm run test:dev-skills
               npm run test:naming
               npm run test:operacao
               npm run test:i18n

@@ -42,6 +42,8 @@
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
     "lint:ratchet": "node scripts/lint-ratchet.mjs",
+    "audit:components": "node scripts/audit-component.mjs --all",
+    "test:dev-skills": "node --test scripts/pr-proof.test.mjs scripts/audit-component.test.mjs scripts/dev-skills.test.mjs",
     "test:lint": "node --test scripts/lint-ratchet.test.mjs",
     "typecheck": "tsc --noEmit && tsc --project packages/behaviors/tsconfig.core.json",
     "test:i18n": "node scripts/test-i18n.mjs",
