@@ -1,0 +1,171 @@
+// The linter of this repository (P154). Oxlint only, with no formatter. It starts from the configuration of the skill `nephos-code-style`
+// (`skills/nephos-code-style/config/angular/.oxlintrc.json`, the one a project that uses Nephos receives), and every difference is below, with its reason.
+// A rule at "error" fails `npm run lint`; one at "warn" is counted by `npm run lint:ratchet`, which fails when a count goes up (`scripts/lint-baseline.json`).
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc", "import", "unicorn", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2026": true
+  },
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "rules": {
+    // The rules of the skill, at the level of the skill.
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-else-return": "error",
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-await-in-loop": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/no-unsafe-assignment": "warn",
+    "typescript/no-unsafe-member-access": "warn",
+    "typescript/no-unsafe-call": "warn",
+    "typescript/no-unsafe-return": "warn",
+    "typescript/no-unsafe-argument": "warn",
+    "typescript/no-unsafe-type-assertion": "warn",
+    "import/no-default-export": "error",
+    "import/no-cycle": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase", "ignore": ["\\.d\\.ts$"] }],
+    "oxc/no-barrel-file": ["error", { "threshold": 0 }],
+
+    // Different from the skill. `eqeqeq` accepts `x == null`, the one comparison the code uses on purpose for "null or undefined".
+    // `max-lines` (300 lines a file) is not turned on: a component and its stories and tests are longer, and that is how P03 asks for them.
+    // `curly` is off: the code writes a single statement after `if` with no braces, 2,900 times, and the formatter of the project does not ask for them.
+    // `import/no-unassigned-import` is off: `import '@iatec/nephos/nph-button'` is how an element is registered.
+    // `unbound-method` is off: Lit binds `this` to the host in `@click=${this.onClick}`, so each of its 117 reports was a false one.
+    // `consistent-return` is off: TypeScript already has `noImplicitReturns`, and this rule does not know an exhaustive `switch`.
+    // `import/default` is off: it does not read the `?raw` suffix of Vite.
+    "curly": "off",
+    "import/no-unassigned-import": "off",
+    "typescript/unbound-method": "off",
+    "typescript/consistent-return": "off",
+    "import/default": "off",
+
+    // Warnings, where the skill has errors: the code was written before the rule, and a pull request must not fail on a file it did not write.
+    // The count is held by `npm run lint:ratchet`, and a rule goes back to "error" when its count reaches 0.
+    "max-depth": ["warn", 3],
+    "max-lines-per-function": ["warn", { "max": 50, "skipBlankLines": true, "skipComments": true, "IIFEs": true }],
+    "no-nested-ternary": "warn",
+    "prefer-template": "warn",
+    "promise/prefer-await-to-then": "warn",
+    "unicorn/no-array-for-each": "warn",
+    "unicorn/no-array-sort": "warn",
+    // `require-await`: the controllers of the three packages are `async getTop()` and `async create()` on purpose, whatever they hold, as in Ionic.
+    "typescript/require-await": "warn",
+
+    // Warnings, where the skill has errors only because it turns a whole category on. None of them is a bug.
+    "typescript/no-unnecessary-type-assertion": "warn",
+    "eslint/no-shadow": "warn",
+    "typescript/no-unnecessary-type-conversion": "warn",
+    "typescript/require-array-sort-compare": "warn",
+    "typescript/restrict-template-expressions": "warn",
+    "oxc/no-map-spread": "warn",
+    "typescript/no-unnecessary-type-parameters": "warn",
+    "eslint/no-underscore-dangle": "warn",
+    "typescript/no-unsafe-class-instance-assignment": "warn",
+    "unicorn/consistent-function-scoping": "warn",
+    "typescript/no-meaningless-void-operator": "warn",
+    "unicorn/prefer-set-has": "warn",
+    "unicorn/no-useless-spread": "warn",
+    "typescript/no-base-to-string": "warn",
+    "promise/always-return": "warn",
+    "unicorn/no-array-reverse": "warn",
+    "unicorn/prefer-string-starts-ends-with": "warn",
+    "eslint/no-control-regex": "warn",
+    "typescript/no-this-alias": "warn",
+    "typescript/no-extraneous-class": "warn",
+    "typescript/no-unnecessary-type-arguments": "warn",
+    "typescript/no-unnecessary-boolean-literal-compare": "warn",
+    "unicorn/prefer-array-find": "warn",
+    "typescript/no-misused-spread": "warn",
+    "typescript/no-unnecessary-template-expression": "warn",
+    "unicorn/no-useless-fallback-in-spread": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "unicorn/prefer-add-event-listener": "warn",
+    "eslint/no-useless-concat": "warn",
+    "typescript/await-thenable": "warn"
+  },
+  "overrides": [
+    {
+      // A framework or a tool reads the default export of these files.
+      "files": ["*.config.ts", "*.config.js", "*.config.mjs", "*.config.*.ts", "**/.storybook/**", "**/*.stories.ts", "**/*.stories.js", "scripts/cspell-exceptions.mjs", "apps/**"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // Tests, stories and demos: they cast, assert and await in sequence on purpose, and long `describe` blocks are how a suite is written.
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.test.mjs", "**/*.spec.ts", "**/*.stories.ts", "**/*.demo.ts", "**/testing/**"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "max-depth": "off",
+        "no-await-in-loop": "off",
+        "no-nested-ternary": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/no-array-sort": "off",
+        // `(element.shadowRoot?.querySelector('x') as HTMLElement).y` is safe, and the rule reads the cast as a hazard.
+        "eslint/no-unsafe-optional-chaining": "off",
+        "typescript/consistent-type-imports": "warn",
+        "import/namespace": "off"
+      }
+    },
+    {
+      // A JavaScript file has no types to be unsafe about.
+      "files": ["**/*.mjs", "**/*.js"],
+      "rules": {
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-type-assertion": "off"
+      }
+    },
+    {
+      // A script is a command: it prints, and its steps run in order.
+      "files": ["scripts/**", "packages/*/scripts/**", "apps/*/scripts/**"],
+      "rules": { "no-console": "off", "no-await-in-loop": "off" }
+    }
+  ],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/.angular/**",
+    "**/coverage/**",
+    "**/.vitest/**",
+    "storybook-static/**",
+    // Generated, never edited by hand: the tokens, the wrappers of the three packages and the references of the skills.
+    "packages/web-components/src/tokens/generated/**",
+    "packages/angular/nph-*/**",
+    "packages/angular/blocs/**",
+    "packages/react/src/elements/**",
+    "packages/react/src/blocs/**",
+    "packages/vue/src/elements/**",
+    "packages/vue/src/blocs/**",
+    "skills/*/references/**",
+    "**/*.d.ts",
+    "**/fixtures/**",
+    "docs/**"
+  ]
+}

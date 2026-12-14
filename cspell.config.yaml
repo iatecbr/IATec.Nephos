@@ -329,6 +329,8 @@ dictionaryDefinitions:
       - flyout
       # The git option the test of scripts/skill-impact.test.mjs turns off in its temporary repository.
       - gpgsign
+      # The type-aware engine that oxlint-tsgolint installs for Oxlint (P154).
+      - tsgolint
       # The Azure Pipelines logging command (scripts/in-private-netns.mjs).
       - logissue
       # A wide dropdown panel (DSA-162).
