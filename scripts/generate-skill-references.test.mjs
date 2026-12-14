@@ -172,8 +172,8 @@ function seed() {
 /** The two skills of the fixture, each with a link to every reference the generator writes for it. */
 function seedSkills() {
   const choose = [
-    ...['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload'].map((t) => `[${t}](references/components/${t}.md)`),
-    '[nph-page-header](references/blocks/page-header.md)',
+    ...['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload'].map((t) => `[${t}](references/summaries/components/${t}.md)`),
+    '[nph-page-header](references/summaries/blocks/page-header.md)',
     '[blocks](references/blocks.md)',
     '[evidence](references/usage-evidence.md)',
     '[index](references/index.md)',
@@ -229,6 +229,57 @@ describe('the references', () => {
   });
 });
 
+describe('the summaries', () => {
+  const summary = (tag) => read(`${REFERENCES_DIR}/summaries/components/${tag}.md`);
+  it('writes one summary per component and per block, beside the full reference', () => {
+    assert.equal(run(root, { log: quiet }), 0);
+    for (const f of ['components/nph-badge.md', 'components/nph-button.md', 'components/nph-accordion.md', 'blocks/page-header.md']) {
+      assert.ok(read(`${REFERENCES_DIR}/summaries/${f}`).length > 0, f);
+    }
+  });
+  it('carries what is needed to choose the piece, copied from the sheet', () => {
+    run(root, { log: quiet });
+    const text = summary('nph-badge');
+    assert.match(text, /^# nph-badge \(summary\)$/m);
+    assert.match(text, /Import: `@iatec\/nephos\/nph-badge`/);
+    assert.match(text, /^## What it solves\n\nLabels the state of an item\.$/m);
+    assert.match(text, /^- To label a state\.$/m);
+    assert.match(text, /^- As a button: use nph-button\.$/m);
+    assert.match(text, /^- `emphasis` \(axis appearance\): solid for weight, light for calm\.$/m);
+    assert.match(text, /^- combines_with: nph-button$/m);
+    assert.match(text, /^- Use it for a state\.$/m);
+  });
+  it('lists the API without its constraint, and says where the constraint is', () => {
+    run(root, { log: quiet });
+    const text = summary('nph-badge');
+    assert.match(text, /\| Name \| Type \| Values \| Required \| Default \|/);
+    assert.match(text, /\| `text` \| string \|  \| true \| empty \|/);
+    assert.doesNotMatch(text, /One or two words\./);
+    assert.doesNotMatch(text, /Accessibility|Text only\./);
+    assert.match(text, /Events \(manifest\): `nph-badge-change`\./);
+    assert.match(text, /\]\(\.\.\/\.\.\/components\/nph-badge\.md\)/);
+    assert.match(text, /Before you write the tag, open the \[full reference\]/);
+    assert.match(read(`${REFERENCES_DIR}/components/nph-badge.md`), /One or two words\./);
+  });
+  it('is shorter than the full reference', () => {
+    run(root, { log: quiet });
+    assert.ok(summary('nph-badge').length < read(`${REFERENCES_DIR}/components/nph-badge.md`).length);
+  });
+  it('links the summary, and not the full reference, from the index, the blocks and the evidence', () => {
+    run(root, { log: quiet });
+    assert.match(read(`${REFERENCES_DIR}/index.md`), /\[`nph-badge`\]\(summaries\/components\/nph-badge\.md\)/);
+    assert.match(read(`${REFERENCES_DIR}/index.md`), /\[`nph-page-header`\]\(summaries\/blocks\/page-header\.md\)/);
+    assert.match(read(`${REFERENCES_DIR}/blocks.md`), /\(summaries\/blocks\/page-header\.md\)/);
+    assert.match(read(`${REFERENCES_DIR}/usage-evidence.md`), /\(summaries\/components\/nph-badge\.md\)/);
+  });
+  it('--check fails when a sheet changes without regenerating, and when a summary is edited by hand', () => {
+    run(root, { log: quiet });
+    put(`${REFERENCES_DIR}/summaries/components/nph-button.md`, 'edited\n');
+    const messages = [];
+    assert.equal(run(root, { check: true, log: (m) => messages.push(m) }), 1);
+    assert.ok(messages.some((m) => m.includes('summaries/components/nph-button.md: stale')), messages.join('\n'));
+  });
+});
 describe('--check', () => {
   it('passes right after the generation', () => {
     run(root, { log: quiet });
@@ -518,7 +569,7 @@ describe('the blocks and the evidence of use', () => {
     put('fichas/blocos/page-header.md', BLOCK());
     run(root, { log: quiet });
     const text = read(`${REFERENCES_DIR}/blocks.md`);
-    assert.match(text, /\| \[`nph-page-header`\]\(blocks\/page-header\.md\) \| nph-button \| A listing screen\. \|/);
+    assert.match(text, /\| \[`nph-page-header`\]\(summaries\/blocks\/page-header\.md\) \| nph-button \| A listing screen\. \|/);
     assert.match(text, /not a recipe/);
   });
 
@@ -599,11 +650,40 @@ describe('the text written by hand', () => {
   });
 
   it('fails when the choice skill leaves a piece out', () => {
-    const text = read('skills/nephos-choose-component/SKILL.md').replace('[nph-button](references/components/nph-button.md)\n', '');
+    const text = read('skills/nephos-choose-component/SKILL.md').replace('[nph-button](references/summaries/components/nph-button.md)\n', '');
     put('skills/nephos-choose-component/SKILL.md', text);
-    fails(/does not link to the reference of nph-button/);
+    fails(/does not link to the summary of nph-button/);
   });
 
+  describe('the neighbor of a line of the tree', () => {
+    const withLine = (line) => {
+      const text = read('skills/nephos-choose-component/SKILL.md');
+      put('skills/nephos-choose-component/SKILL.md', `${text}\n${line}\n`);
+    };
+    const BADGE = '- [`nph-badge`](references/summaries/components/nph-badge.md):';
+    it('accepts a neighbor that the sheet of the piece names', () => {
+      withLine(`${BADGE} labels a state. Not as a button (\`nph-button\`).`);
+      run(root, { log: quiet });
+      assert.equal(run(root, { check: true, log: quiet }), 0);
+    });
+    it('accepts a neighbor that only the sheet of the neighbor names, and one named in words', () => {
+      put('fichas/nph-button.md', SHEET('nph-button', 'component', 'sources:\n  usage_evidence: "Not for a state: use nph-badge."\n'));
+      put('fichas/nph-badge.md', SHEET('nph-badge', 'component', 'sources:\n  usage_evidence: "The Page header block shows it."\n'));
+      withLine(`- [\`nph-button\`](references/summaries/components/nph-button.md): an action. Not for a state (\`nph-badge\`).`);
+      withLine(`${BADGE} labels a state, in the title (\`nph-page-header\`).`);
+      run(root, { log: quiet });
+      assert.equal(run(root, { check: true, log: quiet }), 0);
+    });
+    it('fails when neither sheet names the neighbor', () => {
+      withLine(`${BADGE} labels a state. Not for a file (\`nph-file-upload\`).`);
+      fails(/the line of nph-badge names nph-file-upload, which neither sheet names/);
+    });
+    it('does not hold a name that is not a piece with a sheet', () => {
+      withLine(`${BADGE} labels a state. Not for a row (\`nph-accordion-item\`).`);
+      run(root, { log: quiet });
+      assert.equal(run(root, { check: true, log: quiet }), 0);
+    });
+  });
   it('fails when the choice skill leaves out the blocks or the evidence', () => {
     const text = read('skills/nephos-choose-component/SKILL.md').replace('[blocks](references/blocks.md)\n', '').replace('[evidence](references/usage-evidence.md)\n', '');
     put('skills/nephos-choose-component/SKILL.md', text);
