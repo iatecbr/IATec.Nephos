@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=95ba0b092ee3ee40d75cfe00a929ec7bd0691f4f228d6ff867afe2290d006561 | status=rascunho -->
+<!-- i18n: lang=pt-BR | source=docs/consuming.md | source-sha256=70927b194e5ac88321b9eb8673bf887ca390baa8560d701b2804e870364ce45b | status=rascunho -->
 
 # Consumindo o Nephos
 
@@ -182,18 +182,18 @@ Uma feature informada duas vezes lança erro, e um serviço chamado sem a sua fe
 
 ### Elementos
 
-Cada elemento tem o seu ponto de entrada, `@iatec/nephos-angular/<tag>`. Importe a diretiva dele no componente que usa o elemento: ela dá
+Cada elemento tem o seu ponto de entrada, `@iatec/nephos-angular/<tag>`. Importe o componente dele no componente que usa o elemento: ela dá
 inputs e outputs tipados e registra o elemento, e o componente não precisa de `CUSTOM_ELEMENTS_SCHEMA`. O ponto de entrada principal não registra elemento nenhum, e
 não há barrel, então a aplicação carrega só o que importa.
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
-import { NphTogglebuttonDirective } from '@iatec/nephos-angular/nph-togglebutton';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
+import { NphTogglebuttonComponent } from '@iatec/nephos-angular/nph-togglebutton';
 
 @Component({
   selector: 'app-example',
-  imports: [NphButtonDirective, NphTogglebuttonDirective],
+  imports: [NphButtonComponent, NphTogglebuttonComponent],
   template: `
     <nph-button severity="primary">Save</nph-button>
     <nph-togglebutton text="Bold" [pressed]="bold()" (nphChange)="bold.set($event.detail.pressed)" />
@@ -217,12 +217,12 @@ Um elemento que participa de um formulário tem uma diretiva de controle, `Nph<E
 ```ts
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { NphFieldDirective } from '@iatec/nephos-angular/nph-field';
+import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 
 @Component({
   selector: 'app-profile',
-  imports: [FormField, NphFieldDirective, NphInputControlDirective],
+  imports: [FormField, NphFieldComponent, NphInputControlDirective],
   template: `
     <nph-field label="E-mail" required [error]="message()">
       <nph-input type="email" [formField]="profile.email" />
@@ -236,7 +236,7 @@ export class ProfileComponent {
 }
 ```
 
-`<nph-input formControlName="email" />` e `<nph-input [(ngModel)]="email" name="email" />` usam a mesma diretiva. O `nph-field` é dono de `required`, do rótulo e da
+`<nph-input formControlName="email" />` e `<nph-input [(ngModel)]="email" name="email" />` usam a mesma diretiva de controle. O `nph-field` é dono de `required`, do rótulo e da
 mensagem: o controle nunca escreve `invalid`, então entregue a mensagem ao `nph-field` a partir do estado do campo. `nph-switch`, `nph-toggle-group` e
 `nph-togglebutton` não são controles de formulário: ligue-os à mão, ou use o `nph-checkbox` para uma escolha que vai junto com o envio. O README do pacote lista todos os controles, os
 casos de intervalo e de grupo e o reset.
@@ -245,7 +245,7 @@ casos de intervalo e de grupo e o reset.
 
 O `routerLink`, o `routerLinkActive` e o `isActive()` nativos são o caminho para usar rotas. `nph-card` e `nph-hover-card` aceitam um `routerLink`. `nph-sidebar`, `nph-breadcrumb`
 e `nph-navigation-menu` desenham os links a partir de dados, então ative o `withRouterIntegration()` (acima): o clique passa então por `router.navigateByUrl`, com guards e resolvers, e a página
-não recarrega. Adicione o atributo `nphRouterLinks` a uma tabela para as células de link. Importe a diretiva de um elemento antes de criar um `routerLink` nele, ou o link
+não recarrega. Adicione o atributo `nphRouterLinks` a uma tabela para as células de link. Importe o componente de um elemento antes de criar um `routerLink` nele, ou o link
 não é desenhado como link; o README explica o porquê.
 
 ### Toasts e diálogos
@@ -268,7 +268,7 @@ As opções, o `canDismiss`, o rodapé e o resultado estão no README.
 
 ### Carregar sob demanda
 
-Um componente em um bloco `@defer`, ou atrás de `loadComponent`, leva os seus elementos junto: importe a diretiva nesse componente, e o elemento é registrado quando o
+Um componente em um bloco `@defer`, ou atrás de `loadComponent`, leva os seus elementos junto: importe o componente do elemento nesse componente, e o elemento é registrado quando o
 bloco carrega, não com a primeira tela.
 
 ### Limites

@@ -22,7 +22,7 @@ src/
 - `OnPush` is on, and the state is in signals.
 - The request is cancelled with `DestroyRef`. `requestSignal` is not named `signal`, which would hide the `signal` import (the linter rejects it).
 - `orders.api.ts` reads the response as `unknown` and checks it with type guards. It never casts it with `as`.
-- Named exports only, and each Nephos directive is imported from its own entry point.
+- Named exports only, and each Nephos component is imported from its own entry point.
 ## Files
 ### Shared by the three frameworks
 The model, the API function and the formatter have no framework in them, so they are the same in Angular, React and Vue (only the file name of the formatter changes).
@@ -104,7 +104,7 @@ import {
   signal,
 } from '@angular/core';
 
-import { NphButtonDirective } from '@iatec/nephos-angular/nph-button';
+import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
 
 import { formatPrice } from '../../shared/format-price';
 import { OrderStatusBadge } from './order-status-badge';
@@ -113,7 +113,7 @@ import { loadOrders } from './orders.api';
 
 @Component({
   selector: 'app-orders-list',
-  imports: [NphButtonDirective, OrderStatusBadge],
+  imports: [NphButtonComponent, OrderStatusBadge],
   templateUrl: './orders-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -192,7 +192,7 @@ export class OrdersList {
 ```ts
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-import { NphBadgeDirective } from '@iatec/nephos-angular/nph-badge';
+import { NphBadgeComponent } from '@iatec/nephos-angular/nph-badge';
 import type { NphBadgeSeverity } from '@iatec/nephos/nph-badge';
 
 import type { OrderStatus } from './order.model';
@@ -211,7 +211,7 @@ const STATUS_TEXT: Record<OrderStatus, string> = {
 
 @Component({
   selector: 'app-order-status-badge',
-  imports: [NphBadgeDirective],
+  imports: [NphBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<nph-badge [severity]="severity()" [text]="text()" />`,
 })
