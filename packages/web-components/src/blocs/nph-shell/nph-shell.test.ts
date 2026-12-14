@@ -265,6 +265,23 @@ describe('nph-shell screens and edges', () => {
     expect(box(part(phone.shell, '.column')).left - box(part(phone.shell, '.frame')).left).toBeCloseTo(px('--nph-layout-margin-compact'), 0);
     expect(box(part(phone.shell, '.frame')).right - box(part(phone.shell, '.column')).right).toBeCloseTo(px('--nph-layout-margin-compact'), 0);
   });
+  it('the top and bottom edges are shell/content-padding-block, compact on the phone (B1)', async () => {
+    const wide = await mount({ screen: 'wide' });
+    const frame = getComputedStyle(part(wide.shell, '.frame'));
+    expect(Number.parseFloat(frame.paddingTop)).toBeCloseTo(px('--nph-shell-content-padding-block'), 0);
+    expect(Number.parseFloat(frame.paddingBottom)).toBeCloseTo(px('--nph-shell-content-padding-block'), 0);
+    document.body.replaceChildren();
+    const phone = await mount({ screen: 'phone' });
+    const narrow = getComputedStyle(part(phone.shell, '.frame'));
+    expect(Number.parseFloat(narrow.paddingTop)).toBeCloseTo(px('--nph-shell-content-padding-block-compact'), 0);
+    expect(Number.parseFloat(narrow.paddingBottom)).toBeCloseTo(px('--nph-shell-content-padding-block-compact'), 0);
+  });
+  it('the top, the content and the action bar, and the page header and the card, are apart by shell/region-gap (DP-SH11)', async () => {
+    const { shell } = await mount({ screen: 'wide' });
+    expect(px('--nph-shell-region-gap')).toBe(24);
+    expect(Number.parseFloat(getComputedStyle(part(shell, '.column')).rowGap)).toBeCloseTo(px('--nph-shell-region-gap'), 0);
+    expect(Number.parseFloat(getComputedStyle(part(shell, '.main')).rowGap)).toBeCloseTo(px('--nph-shell-region-gap'), 0);
+  });
   it('a top-only page has layout/margin-default below 1280 px and layout/margin-wide from 1280 px', async () => {
     const narrow = await mount({ screen: 'medium', menu: 'top-only' });
     expect(box(part(narrow.shell, '.column')).left - box(part(narrow.shell, '.frame')).left).toBeCloseTo(px('--nph-layout-margin-default'), 0);
@@ -431,12 +448,12 @@ describe('nph-shell loading', () => {
     holder.remove();
     const ready = document.createElement('nph-page-header');
     ready.textContent = 'Send document';
-    const shellless = document.createElement('div');
-    shellless.append(ready);
-    document.body.append(shellless);
+    const bare = document.createElement('div');
+    bare.append(ready);
+    document.body.append(bare);
     await (ready as unknown as { updateComplete: Promise<unknown> }).updateComplete;
     const header = box(ready).height + Number.parseFloat(getComputedStyle(ready).marginBottom);
-    shellless.remove();
+    bare.remove();
     expect(reserved).toBeGreaterThan(0);
     expect(Math.abs(header - reserved)).toBeLessThanOrEqual(px('--nph-space-inline-tight'));
   });
@@ -655,6 +672,9 @@ describe('nph-shell css', () => {
         '--nph-layout-max-app',
         '--nph-radius-control',
         '--nph-select-background',
+        '--nph-shell-content-padding-block',
+        '--nph-shell-content-padding-block-compact',
+        '--nph-shell-region-gap',
         '--nph-space-inline',
         '--nph-space-inline-tight',
         '--nph-text-label-md-font-family',

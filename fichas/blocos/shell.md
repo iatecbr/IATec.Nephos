@@ -140,7 +140,7 @@ variants:
     do_not_combine_with: []
 states:
   ready:
-    token: "color/background-sunken, layout/margin-*, layout/gutter, layout/header-height, layout/max-app"
+    token: "color/background-sunken, layout/margin-*, shell/content-padding-block, shell/region-gap, layout/gutter, layout/header-height, layout/max-app"
     changes_for_user: "The frame shows the menu, the top, the content and the action bar."
   loading:
     token: "the tokens of nph-sidebar (loading) and nph-skeleton, by instance"
@@ -153,7 +153,7 @@ business_rules:
   - "The regions: the menu is the navigation region, named by nph-sidebar; the top is the banner; the content and the action bar are the main region."
   - "The content scrolls in its own area; the menu, the top and the action bar stay in place. The action bar sits below the scrolling area, so it never covers a focused field and needs no scroll-padding."
   - "Above layout/max-app the side menu stays at the start edge and the column beside it stops at that width and is centered in the space left (DP-SH18, provisional)."
-  - "The edges: layout/margin-default with a side menu from 768 px, layout/margin-wide on a top-only page from 1280 px, layout/margin-compact below 768 px; layout/gutter between the menu and the column and, provisional, between the top, the content and the action bar (DP-SH11)."
+  - "The edges: layout/margin-default with a side menu from 768 px, layout/margin-wide on a top-only page from 1280 px, layout/margin-compact below 768 px; shell/content-padding-block at the top and the bottom (compact below 768 px); layout/gutter between the menu and the column and shell/region-gap between the top, the content and the action bar (DP-SH11)."
   - "The Shell owns mode, open, loading, background and hide-corner-button of nph-sidebar, phone and menu-open of nph-top-bar, and background of nph-footer-action-bar: the page does not set them."
   - "The drawer is the modal dialog of nph-sidebar: the focus goes in, Tab is trapped, Esc, the X or a click on the dim background close it, and the focus returns to the menu button of the Top bar."
   - "The block imports no other block: the page imports the Top bar and the Footer action bar it slots."
@@ -164,7 +164,10 @@ tokens:
   edges_with_side_menu: layout/margin-default
   edges_top_only_wide: layout/margin-wide
   edges_phone: layout/margin-compact
-  between_areas: layout/gutter
+  top_and_bottom_edges: shell/content-padding-block
+  top_and_bottom_edges_phone: shell/content-padding-block-compact
+  between_menu_and_column: layout/gutter
+  between_areas: shell/region-gap
   top_area_height: layout/header-height
   maximum_width: layout/max-app
   skip_link_surface: color/card
@@ -229,7 +232,7 @@ sources:
   design_md: "design.md, section 9, color/background-sunken, layout/margin-default, layout/margin-wide, layout/margin-compact, layout/gutter, layout/header-height, layout/max-app, layout/sidebar-expanded, layout/sidebar-collapsed, control/height-large and the breakpoints md and lg"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-12-08, task DSA-201; pending decisions DP-SH8 to DP-SH18"
   tests: "packages/web-components/src/blocs/nph-shell/nph-shell.test.ts"
-  usage_evidence: "Sketch by the design owner in the Nephos file UuhW1qPkdkdQ6IAjOsxOua, node 8119:21492 (screen `Enviar documento`): nph-sidebar, a top bar, a title, a form card and the action bar"
+  usage_evidence: "Sketch by the design owner in the Nephos file `UuhW1qPkdkdQ6IAjOsxOua`, node `8119:21492` (screen `Enviar documento`): nph-sidebar, a top bar, a title, a form card and the action bar"
   storybook: "packages/web-components/src/blocs/nph-shell/nph-shell.stories.ts"
   figma: "Blocks file `gG4zrwvSBFOJQfZ1pC71jb`, page 2:13, Root 2819:7724, documentation 2823:14049, Annex 2823:23475 and COMPONENT_SET 2819:10121"
 ---
@@ -287,8 +290,9 @@ behavior until the deciders answer; a change goes back to this spec.
   of the Page header title, so the card does not move.
 - **DP-SH10, route change:** `changeRoute(title)` sets `document.title` and calls `focusTitle()` of the Page header;
   no live region.
-- **DP-SH11, vertical gaps:** `layout/gutter` (24) between the top, the content and the action bar, until the design
-  owner decides. It breaks the grid rule of `design.md` (the gutter separates columns); the block creates no token.
+- **DP-SH11, vertical gaps:** decided by the design owner, option 3: `shell/region-gap`, on `core/space/600` (24),
+  between the top, the content and the action bar and between the page header and the card. `layout/gutter` stays
+  only between the menu and the column.
 - **DP-SH12, entity selector:** inside the top area the Shell redefines `--nph-select-background` to
   `color/background-sunken`, the way `nph-sidebar` redefines the tokens of what it holds, with no new token. The Top
   bar on its own page keeps `select/background`.
@@ -309,8 +313,7 @@ scroll-padding (F-PD4); both placements keep the drawing. The bar sits outside t
 screen wires Save and Send to its form, for example through the `form` attribute of the button, and handles Enter
 itself (F-PD10).
 **Unconfirmed in code:** the width of the top-only page on the phone is outside the drawn matrix; the top bar then
-keeps its menu button, which opens nothing, so the page leaves `menu-label` out of the Top bar. The vertical edges of
-the frame (top and bottom) take the same value as the side edges, because Figma gives no other.
+keeps its menu button, which opens nothing, so the page leaves `menu-label` out of the Top bar.
 ## Accessibility
 | Criterion | Rule |
 |---|---|
@@ -344,14 +347,17 @@ full-page error and not the login.
 | Edges with a side menu, from 768 px | `layout/margin-default` |
 | Side edges of a top-only page, from 1280 px | `layout/margin-wide` |
 | Edges below 768 px | `layout/margin-compact` |
-| Between the menu and the content; between the top, the content and the action bar (provisional) | `layout/gutter` |
+| Top and bottom edges; below 768 px | `shell/content-padding-block`; `shell/content-padding-block-compact` |
+| Between the menu and the content | `layout/gutter` |
+| Between the top, the content and the action bar; between the page header and the card | `shell/region-gap` |
 | Height of the top area | `layout/header-height` |
 | Maximum width of the column | `layout/max-app` |
 | Menu width, open and collapsed | `layout/sidebar-expanded`, `layout/sidebar-collapsed`, by `nph-sidebar` |
 | Skip link | `color/card`, `color/foreground`, `text/label-md`, `space/inline`, `space/inline-tight`, `radius/control`, `focus/border`, `focus/halo`, `focus/ring-width`, `border/width` |
 | Buttons of the action bar on the phone | `control/height-large` |
-**Usage restrictions:** the block has no token layer (rule T9) and creates no token; `color/background-sunken` is
-the new semantic token of this task. It redefines two existing custom properties inside its own areas
+**Usage restrictions:** the block's token layer is `shell/region-gap`, `shell/content-padding-block` and
+`shell/content-padding-block-compact`, created by the design owner (B1 and DP-SH11, rule T9); it creates no other.
+`color/background-sunken` is the new semantic token of this task. It redefines two existing custom properties inside its own areas
 (`--nph-select-background` in the top, `--nph-control-height-default` in the actions area). The pieces bring their own
 tokens by instance.
 **AI hints:**

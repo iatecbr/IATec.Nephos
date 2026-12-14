@@ -2,7 +2,8 @@
  * Internal style of `nph-shell`.
  *
  * Classes and selectors here are NOT public API (P02). The block exposes no `::part` and declares
- * no custom property of its own: it has no token layer (DSA-201, rule T9). It redefines two
+ * no custom property of its own. Its token layer, created by the design owner (B1 and DP-SH11 of
+ * DSA-201, rule T9), is `shell/region-gap` and `shell/content-padding-block(-compact)`. It redefines two
  * existing custom properties inside its own areas, as `nph-sidebar` does for what it holds: the
  * background of the entity selector of the top (DP-SH12) and the default control height of the
  * action bar on the phone (DP-SH14).
@@ -27,19 +28,24 @@
 :host([hidden]) {
   display: none;
 }
-/* The page background, behind everything, and the edges of the screen (`layout/margin-*`). */
+/*
+ * The page background, behind everything, and the edges of the screen: `layout/margin-*` at the
+ * sides, `shell/content-padding-block(-compact)` at the top and the bottom (B1).
+ */
 .frame {
   position: relative;
   box-sizing: border-box;
   display: flex;
   gap: var(--nph-layout-gutter);
   block-size: 100%;
-  padding: var(--nph-layout-margin-default);
+  padding-block: var(--nph-shell-content-padding-block);
+  padding-inline: var(--nph-layout-margin-default);
   background-color: var(--nph-color-background-sunken);
   color: var(--nph-color-foreground);
 }
 .frame[data-screen='phone'] {
-  padding: var(--nph-layout-margin-compact);
+  padding-block: var(--nph-shell-content-padding-block-compact);
+  padding-inline: var(--nph-layout-margin-compact);
 }
 /* A top-only page from 1280 px has wide side edges. */
 @container (width >= 80rem) {
@@ -96,7 +102,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: var(--nph-layout-gutter);
+  gap: var(--nph-shell-region-gap);
   min-block-size: 0;
   min-inline-size: 0;
   max-inline-size: var(--nph-layout-max-app);
@@ -122,7 +128,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: var(--nph-layout-gutter);
+  gap: var(--nph-shell-region-gap);
   min-block-size: 0;
   outline: none;
 }
