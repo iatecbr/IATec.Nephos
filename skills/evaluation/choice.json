@@ -1108,6 +1108,23 @@
         "path": "fichas/blocos/folder-picker.md",
         "quote": "To choose a target folder among many, three levels deep or more, without leaving the screen: the tree shows where each folder lives."
       }
+    },
+    {
+      "id": "choice-66",
+      "request": "The frame of every working screen: a side menu, a top bar, a content area that scrolls on its own and an action bar at the bottom.",
+      "expected": {
+        "choose": [
+          "nph-shell"
+        ],
+        "reject": [
+          "nph-sidebar"
+        ]
+      },
+      "answer": "Use the Shell block, nph-shell, with the nph-sidebar, the nph-top-bar and the nph-footer-action-bar in its slots.",
+      "source": {
+        "path": "fichas/blocos/shell.md",
+        "quote": "On every working screen of the product with the product navigation: list, form, detail and dashboard."
+      }
     }
   ]
 }

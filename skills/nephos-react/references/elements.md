@@ -71,6 +71,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-scheduler` | `@iatec/nephos-react/nph-scheduler` | `NphScheduler` | `onNphCalendarToggle`, `onNphDateChange`, `onNphDayClick`, `onNphEventClick`, `onNphEventClose`, `onNphFilterClick`, `onNphFilterSelect`, `onNphNewEvent`, `onNphSidePanelChange`, `onNphViewChange` |  |  |
 | `nph-select` | `@iatec/nephos-react/nph-select` | `NphSelect` |  | `value` |  |
 | `nph-separator` | `@iatec/nephos-react/nph-separator` | `NphSeparator` |  |  |  |
+| `nph-shell` | `@iatec/nephos-react/nph-shell` | `NphShell` | `onNphMenuChange` |  |  |
 | `nph-sidebar` | `@iatec/nephos-react/nph-sidebar` | `NphSidebar` | `onNphClose`, `onNphCornerAction`, `onNphGroupToggle`, `onNphItemSelect`, `onNphModeChange`, `onNphSearchChange` |  |  |
 | `nph-sidebar-item` | `@iatec/nephos-react/nph-sidebar-item` | `NphSidebarItem` | `onNphItemSelect`, `onNphToggle` |  |  |
 | `nph-sidebar-rail-button` | `@iatec/nephos-react/nph-sidebar-rail-button` | `NphSidebarRailButton` | `onNphToggle` |  |  |

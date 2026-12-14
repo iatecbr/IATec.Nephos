@@ -68,6 +68,7 @@ import { NphRichTextEditor } from '../elements/nph-rich-text-editor/nph-rich-tex
 import { NphScheduler } from '../elements/nph-scheduler/nph-scheduler.js';
 import { NphSelect } from '../elements/nph-select/nph-select.js';
 import { NphSeparator } from '../elements/nph-separator/nph-separator.js';
+import { NphShell } from '../blocs/nph-shell/nph-shell.js';
 import { NphSidebar } from '../elements/nph-sidebar/nph-sidebar.js';
 import { NphSidebarItem } from '../elements/nph-sidebar-item/nph-sidebar-item.js';
 import { NphSidebarRailButton } from '../elements/nph-sidebar-rail-button/nph-sidebar-rail-button.js';
@@ -560,6 +561,13 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['orientation' as const satisfies keyof ComponentProps<typeof NphSeparator>],
     events: [],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphSeparator>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphSeparator>, name: 'input' }],
+  },
+  {
+    tag: 'nph-shell',
+    Component: NphShell,
+    inputs: ['menu' as const satisfies keyof ComponentProps<typeof NphShell>, 'screen' as const satisfies keyof ComponentProps<typeof NphShell>, 'loading' as const satisfies keyof ComponentProps<typeof NphShell>, 'skipLabel' as const satisfies keyof ComponentProps<typeof NphShell>],
+    events: [{ prop: 'onNphMenuChange' as const satisfies keyof ComponentProps<typeof NphShell>, name: 'nph-menu-change' }],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphShell>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphShell>, name: 'input' }],
   },
   {
     tag: 'nph-sidebar',
