@@ -249,7 +249,7 @@ export class NphCarousel extends LitElement {
     this.childObserver.observe(this, { childList: true });
     this.resizeObserver = new ResizeObserver(() => this.onResize());
     /* The font changes the width of the text once it loads. */
-    document.fonts?.ready.then(() => this.onResize());
+    void document.fonts?.ready.then(() => this.onResize());
     this.directionObserver = new MutationObserver(() => this.requestUpdate());
     for (let node: Element | null = this; node !== null; node = this.parentOf(node)) {
       this.directionObserver.observe(node, { attributes: true, attributeFilter: ['dir'] });

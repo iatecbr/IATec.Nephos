@@ -16,7 +16,7 @@
  * - The value rises on `input` when the element fires it and on `change` otherwise.
  * - Each file is self-contained: an entry point imports its own `@iatec/nephos/<tag>` and nothing else of the library (DSA-149).
  */
-import { GenerateError, inputDeclaration, inputSetter } from './generate.mjs';
+import { GenerateError, inputDeclaration, inputSetter } from './render-inputs.mjs';
 
 /** The forms directives a control answers to, in the order of the selector. */
 export const FORM_DIRECTIVES = ['formField', 'formControl', 'formControlName', 'ngModel'];

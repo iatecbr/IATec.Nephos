@@ -127,7 +127,13 @@ export function collapsedTrail(texts: ExampleTexts, { icons = false, open = fals
       collapsed
       label=${texts.navLabel}
       ellipsis-label=${texts.ellipsisLabel}
-      ${ref(open ? openHiddenLevels : undefined)}
+      ${ref(
+        open
+          ? (element) => {
+              void openHiddenLevels(element);
+            }
+          : undefined,
+      )}
     ></nph-breadcrumb>
   </div>`;
 }

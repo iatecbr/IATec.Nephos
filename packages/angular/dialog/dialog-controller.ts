@@ -1,5 +1,5 @@
 import { ApplicationRef, DestroyRef, EnvironmentInjector, ErrorHandler, Injectable, Injector, inject, signal, type Signal } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Subject, type Observable } from 'rxjs';
 import { NPH_LABELS, mergeDefaults, readLabel } from '@iatec/nephos-angular';
 import type { NphDialog } from '@iatec/nephos/nph-dialog';
 import { NPH_DIALOG_DEFAULTS, type NphDialogOptions, type NphDialogSurface } from './dialog-options';

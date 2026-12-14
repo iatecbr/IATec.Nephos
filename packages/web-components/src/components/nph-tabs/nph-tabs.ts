@@ -238,7 +238,7 @@ export class NphTabs extends LitElement {
     super.connectedCallback();
     this.resizeObserver = new ResizeObserver(() => this.measure());
     /* The font changes the width of the text once it loads. */
-    document.fonts?.ready.then(() => this.measure());
+    void document.fonts?.ready.then(() => this.measure());
     this.directionObserver = new MutationObserver(() => this.measure());
     for (let node: Element | null = this; node !== null; node = this.parentOf(node)) {
       this.directionObserver.observe(node, { attributes: true, attributeFilter: ['dir'] });

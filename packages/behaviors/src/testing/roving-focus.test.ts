@@ -36,7 +36,7 @@ function mountSet(count: number, options: NextIndexOptions & { breakage?: Breaka
     if (breakage === 'no-home-end' && (key === 'Home' || key === 'End')) return;
     if (breakage === 'vertical-too' && key === 'ArrowDown') key = 'ArrowRight';
     const rtl = breakage === 'no-rtl' ? false : isRTL(group);
-    let next = nextIndex(count, from, { key }, { ...options, rtl: options.rtl ?? rtl });
+    const next = nextIndex(count, from, { key }, { ...options, rtl: options.rtl ?? rtl });
     if (next === undefined) return;
     event.preventDefault();
     /* An arrow that would jump from one end to the other stays where it is. */

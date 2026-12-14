@@ -1013,6 +1013,7 @@ describe('the clear button', () => {
     document.body.append(form);
     const element = await mount('label="Country" name="country" value="peru"', countries(), form);
     await type(element, 'Bra');
+    // oxlint-disable-next-line no-self-assign -- the setter has to run again with the value it already holds
     element.value = element.value;
     await settle();
     expect(field(element).value).toBe('Peru');

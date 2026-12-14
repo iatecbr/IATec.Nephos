@@ -266,7 +266,7 @@ export class NphTree extends LitElement {
     super.connectedCallback();
     this.resizeObserver = new ResizeObserver(() => this.measure());
     /* The font changes the width of the text once it loads. */
-    document.fonts?.ready.then(() => this.measure());
+    void document.fonts?.ready.then(() => this.measure());
     /* A tree moved to another place observes its labels again: the observer was disconnected when it
        left, and only an update installs it. */
     if (this.hasUpdated) this.requestUpdate();
