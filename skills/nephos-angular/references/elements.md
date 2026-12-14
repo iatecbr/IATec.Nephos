@@ -28,6 +28,7 @@ Every element and block of `@iatec/nephos-angular`. Import the component from th
 | `nph-combobox` | `@iatec/nephos-angular/nph-combobox` | `NphComboboxComponent` | `nphCreate`, `nphSearch` | `NphComboboxControlDirective` | value: value |
 | `nph-command` | `@iatec/nephos-angular/nph-command` | `NphCommandComponent` | `nphRun`, `nphSearch` |  |  |
 | `nph-context-menu` | `@iatec/nephos-angular/nph-context-menu` | `NphContextMenuComponent` | `nphClose`, `nphItemSelect`, `nphOpen` |  |  |
+| `nph-dashboard-with-cards-and-charts` | `@iatec/nephos-angular/nph-dashboard-with-cards-and-charts` | `NphDashboardWithCardsAndChartsComponent` | `nphPeriodChange`, `nphRetry` |  |  |
 | `nph-data-table` | `@iatec/nephos-angular/nph-data-table` | `NphDataTableComponent` | `nphFilterClear`, `nphPageChange`, `nphRowAction`, `nphRowSwitch`, `nphRowToggle`, `nphSelectionChange`, `nphSortChange` |  |  |
 | `nph-date-picker` | `@iatec/nephos-angular/nph-date-picker` | `NphDatePickerComponent` |  | `NphDatePickerControlDirective` | value: value, start, end |
 | `nph-dialog` | `@iatec/nephos-angular/nph-dialog` | `NphDialogComponent` | `nphClose`, `nphOpenChange` |  |  |

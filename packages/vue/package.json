@@ -37,6 +37,10 @@
       "types": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.d.ts",
       "import": "./dist/blocs/nph-collapsible-option-group/nph-collapsible-option-group.js"
     },
+    "./nph-dashboard-with-cards-and-charts": {
+      "types": "./dist/blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.d.ts",
+      "import": "./dist/blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.js"
+    },
     "./nph-document-upload": {
       "types": "./dist/blocs/nph-document-upload/nph-document-upload.d.ts",
       "import": "./dist/blocs/nph-document-upload/nph-document-upload.js"

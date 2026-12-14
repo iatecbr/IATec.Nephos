@@ -411,7 +411,7 @@ relations:
     - "nph-icon, nph-separator and nph-skeleton, drawn by the card"
     - "nph-image, nph-avatar, nph-badge, nph-button, slotted by the consumer, the icon-only one included"
     - "free content in the default slot"
-  complements_block: [action-result, ai-panel, app-grid, draggable-item-palette]
+  complements_block: [action-result, ai-panel, app-grid, draggable-item-palette, dashboard-with-cards-and-charts]
   appears_in:
     - "a summary of a record with actions, in the base type"
     - "a navigable collection, in the clickable type with media at the top"
@@ -607,7 +607,7 @@ collection the parent is a `ul` with one `li` per card, the consumer's.
 `nph-avatar`, `nph-badge` and `nph-button`, the icon-only one included, slotted by the consumer; and free
 content in the default slot, never a card.
 
-**Which block this piece complements:** `action-result`, which uses the base elevated card with the start icon by status and the title that wraps, and `ai-panel`, which uses the elevated section card with the badge in the status slot, the notice as the description, the detection line in the default slot, the pairs in `items` and its actions in the footer, and `draggable-item-palette`, which uses the base outlined compact card as its surface, with the notice and the groups in the default slot, the title as the heading that wraps and the marker in the leading slot. It is also used by `app-grid`, for each app: a clickable outlined or elevated card with the start logo or icon, the badge in the status slot, the optional body and footer, and `description-lines` set to 2 on the phone screen.
+**Which block this piece complements:** `dashboard-with-cards-and-charts`, for the outlined compact indicator cards and the outlined chart cards with heading level 2, and `action-result`, which uses the base elevated card with the start icon by status and the title that wraps, and `ai-panel`, which uses the elevated section card with the badge in the status slot, the notice as the description, the detection line in the default slot, the pairs in `items` and its actions in the footer, and `draggable-item-palette`, which uses the base outlined compact card as its surface, with the notice and the groups in the default slot, the title as the heading that wraps and the marker in the leading slot. It is also used by `app-grid`, for each app: a clickable outlined or elevated card with the start logo or icon, the badge in the status slot, the optional body and footer, and `description-lines` set to 2 on the phone screen.
 
 **Appears in the layouts:** a summary of a record with actions, a navigable collection, a detail
 block in a panel, a profile and a file. None in a layout yet.

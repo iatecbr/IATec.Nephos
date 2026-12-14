@@ -153,7 +153,7 @@ relations:
     - "actions none, two, or More actions with the primary"
     - "layout side by side, or stacked below 768 px"
     - "subtitle and status present or absent, which makes the item header"
-  layout_context: "L2 Listing, above the filter bar, the table with pagination and the empty and loading states; L3 Dashboard; L4 Step flow; L8 Detail, L9 Form and settings and L10 Reports as proposals."
+  layout_context: "L2 Listing, above the filter bar, the table with pagination and the empty and loading states; L3 Dashboard; L4 Step flow; L8 Detail, L9 Form and settings and L10 Reports as proposals. It opens the Dashboard with cards and charts layout (DSA-200), in its header slot."
   composition_goal: "Give the page a name and gather the actions that apply to the whole page."
 anti_patterns:
   - "Putting two h1 on a page."

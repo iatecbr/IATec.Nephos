@@ -397,6 +397,7 @@
       "document-viewer",
       "top-bar",
       "folder-picker",
+      "dashboard-with-cards-and-charts",
       "participant-list"
     ],
     "appears_in": []

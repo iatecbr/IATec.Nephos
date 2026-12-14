@@ -1128,6 +1128,23 @@
     },
     {
       "id": "choice-67",
+      "request": "A report page for one period with indicator cards, two charts, a period selector for the whole page and a table of the period below.",
+      "expected": {
+        "choose": [
+          "nph-dashboard-with-cards-and-charts"
+        ],
+        "reject": [
+          "nph-card"
+        ]
+      },
+      "answer": "Use the Dashboard with cards and charts block, nph-dashboard-with-cards-and-charts.",
+      "source": {
+        "path": "fichas/blocos/dashboard-with-cards-and-charts.md",
+        "quote": "A report or follow-up screen: usage, billing, storage use, progress of a process."
+      }
+    },
+    {
+      "id": "choice-68",
       "request": "The list of who signs a document and in which order, with an add field, the role of each person and a way to move people up and down.",
       "expected": {
         "choose": [
