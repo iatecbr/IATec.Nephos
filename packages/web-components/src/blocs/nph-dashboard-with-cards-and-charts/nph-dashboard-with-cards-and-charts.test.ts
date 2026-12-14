@@ -641,12 +641,11 @@ describe('token contract of the CSS', () => {
     expect(declared).toEqual(['--_ring-room']);
   });
 
-  it('has no literal design value but the two breakpoints, the 220 px minimum and the half turn of the arrow', () => {
+  it('has no literal design value but the two breakpoints and the half turn of the arrow', () => {
     expect(cssWithoutComments).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     expect(cssWithoutComments).not.toMatch(/\b(rgb|rgba|hsl|hsla)\(/i);
     const withoutAllowed = cssWithoutComments
       .replace(/@container \(width [<>=]+ (48|64)rem\)/g, '')
-      .replaceAll('13.75rem', '')
       .replaceAll('0.5turn', '')
       .replaceAll('inset(50%)', '')
       .replaceAll('100%', '');
@@ -655,8 +654,10 @@ describe('token contract of the CSS', () => {
     expect([...cssWithoutComments.matchAll(/@container \(width [<>=]+ (\d+)rem\)/g)].map((match) => match[1]).sort()).toEqual(['48', '48', '64']);
   });
 
-  it('the 220 px minimum is 13.75rem at the 16 px root of the tokens', () => {
-    expect(13.75 * 16).toBe(220);
-    expect(cssWithoutComments).toContain('flex: 1 1 13.75rem');
+  it('takes the 220 px minimum of an indicator from dashboard/indicator-min-width', () => {
+    expect(tokensCss).toContain('--nph-dashboard-indicator-min-width: var(--nph-core-layout-width-indicator-min)');
+    expect(tokensCss).toContain('--nph-core-layout-width-indicator-min: 13.75rem');
+    expect(cssWithoutComments).toContain('flex: 1 1 var(--nph-dashboard-indicator-min-width)');
+    expect(cssWithoutComments).not.toContain('13.75rem');
   });
 });

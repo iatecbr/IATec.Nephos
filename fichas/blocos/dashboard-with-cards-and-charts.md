@@ -203,6 +203,7 @@ business_rules:
   - "The block loads nothing: the page gives the data, sets the states and listens to nph-period-change and nph-retry."
 domain_errors: []
 tokens:
+  indicator_min_width: dashboard/indicator-min-width
   between_bands: space/section
   between_cards: space/stack
   table_title_to_description: space/stack-tight
@@ -331,8 +332,8 @@ provisional behavior until the deciders answer:
 - The level of the headings is 2 for every card and for the table section (PC-PD5).
 - Titles keep one line with an ellipsis on the wide and medium screens and wrap on the phone through `wrap-heading`,
   with the full title in the DOM; the two line limit waits for the property of `nph-card` (PC-PD6).
-- The limits are measured on the container, and the minimum of 220 px is written as `13.75rem` because no token holds
-  it (PC-PD7).
+- The limits are measured on the container (PC-PD7), and the minimum of 220 px is the token
+  `dashboard/indicator-min-width` (B1 closed).
 - The piece keeps the block path and its folder among the blocks (PC-PD8).
 - The indicator draws its highlight with the `chart/highlight-gap` and `chart/delta-*` tokens until `nph-chart` offers
   the highlight-only use (PC-PD9).
@@ -362,6 +363,7 @@ A change goes back to this spec.
 ## Tokens, intent and AI hints
 | Part | Token |
 |---|---|
+| Minimum width of an indicator on the wide screen | `dashboard/indicator-min-width` |
 | Between the bands of the page | `space/section` |
 | Between the cards | `space/stack` |
 | Table title to its description | `space/stack-tight` |
@@ -371,10 +373,9 @@ A change goes back to this spec.
 | Highlight of the indicator | `chart/highlight-gap`, `chart/delta-gap`, `chart/delta-icon-size`, `chart/delta-icon-positive`, `chart/delta-icon-negative`, `chart/delta-icon-neutral`, `chart/foreground`, `chart/label-foreground`, `text/heading-lg`, `text/label-sm`, `text/caption` |
 | Error of an indicator | `chart/error-icon-foreground`, `chart/error-gap`, `chart/error-stack-gap`, `text/body-md` |
 | Room of the focus ring | `card/border-width`, `border/width`, `focus/ring-width` |
-**Usage restrictions:** the layout has no token layer of its own and creates no token. The cards, the chart, the
-select, the button and the table bring their own tokens by instance. The 220 px minimum of an indicator, the
-`13.75rem` of the CSS, has no token, and none is invented: it stays a written measure with the breakpoints until
-the owner decides.
+**Usage restrictions:** the layout's own token layer is one semantic token, `dashboard/indicator-min-width`, the
+220 px minimum of an indicator, created by the design owner (B1 of DSA-200); it creates no other. The cards, the
+chart, the select, the button and the table bring their own tokens by instance.
 **AI hints:** see the YAML.
 ## Examples
 **Recommended case:** the consumption report on the wide screen. One period for the page, the indicators in one row,

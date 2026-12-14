@@ -9,9 +9,8 @@
  * No literal design value goes in here. The written quantities are box relations (`0`, `1`, `1fr`,
  * `100%`, `-1`), the number of columns of each screen, the breakpoints of `design.md` (`md` 768 and `lg`
  * 1024 px), which a container query cannot take from a custom property, so they are written as `48rem`
- * and `64rem` as the other blocks do (P87), and the 220 px minimum of an indicator on the wide screen
- * (`13.75rem`, PC-PD7). No token holds that minimum and none is invented: it stays a written measure
- * until the owner decides whether it becomes one (pending item of the spec).
+ * and `64rem` as the other blocks do (P87). The 220 px minimum of an indicator on the wide screen is the
+ * token `dashboard/indicator-min-width` (B1 of DSA-200).
  */
 
 /* Invalid input takes up no space: no visual fallback. */
@@ -289,7 +288,7 @@
   }
 
   .indicators > li {
-    flex: 1 1 13.75rem;
+    flex: 1 1 var(--nph-dashboard-indicator-min-width);
   }
 
   /* The charts go half and half; a chart card alone takes the row. */
