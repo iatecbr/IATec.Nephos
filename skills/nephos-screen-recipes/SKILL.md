@@ -54,4 +54,4 @@ The page header sheet cites layouts named `L2 Listing`, `L3 Dashboard`, `L4 Step
 
 ## What this skill does not cover
 
-A dashboard, a detail page, a report, a login, a settings hub, a wizard with several screens and a mobile-only layout have no recipe, because no sheet or story composes them. Do not borrow a recipe for them: return a `GAP`.
+A detail page, a login, a settings hub, a wizard with several screens and a mobile-only layout have no recipe, because no sheet or story composes them. Do not borrow a recipe for them: return a `GAP`. The report page with indicator cards, charts and a table of one period is not one of them: it is the block `nph-dashboard-with-cards-and-charts`, one element with the Page header in its `header` slot and the Paginated table in its `table` slot.

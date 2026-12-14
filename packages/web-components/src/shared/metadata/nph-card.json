@@ -384,7 +384,8 @@
       "action-result",
       "ai-panel",
       "app-grid",
-      "draggable-item-palette"
+      "draggable-item-palette",
+      "dashboard-with-cards-and-charts"
     ],
     "appears_in": [
       "a summary of a record with actions, in the base type",

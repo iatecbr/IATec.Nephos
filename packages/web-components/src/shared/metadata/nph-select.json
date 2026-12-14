@@ -256,7 +256,8 @@
     "complements_block": [
       "document-upload",
       "top-bar",
-      "folder-picker"
+      "folder-picker",
+      "dashboard-with-cards-and-charts"
     ],
     "appears_in": []
   },

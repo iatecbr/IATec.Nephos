@@ -385,7 +385,9 @@
       "nph-empty",
       "nph-icon"
     ],
-    "complements_block": [],
+    "complements_block": [
+      "dashboard-with-cards-and-charts"
+    ],
     "appears_in": [
       "dashboard",
       "report"

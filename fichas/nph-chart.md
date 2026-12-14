@@ -212,7 +212,7 @@ relations:
   combines_with: [nph-card, nph-toggle-group, nph-select, nph-button, nph-table, nph-skeleton, nph-empty, nph-icon]
   parents: ["nph-card"]
   children: [nph-button, nph-table, nph-skeleton, nph-empty, nph-icon]
-  complements_block: []
+  complements_block: [dashboard-with-cards-and-charts]
   appears_in: ["dashboard", "report"]
 anti_patterns:
   - "Painting the series by the situation."
@@ -295,7 +295,7 @@ sources:
 
 **What is the parent:** the `nph-card`. **What is the child:** the buttons, the table, the skeleton, the empty and the icons it draws.
 
-**Which block this piece complements:** none. **Appears in layouts:** dashboards and reports.
+**Which block this piece complements:** `dashboard-with-cards-and-charts`, for the charts of its chart cards, `Ver como tabela` and the states with the card header in view. **Appears in layouts:** dashboards and reports.
 
 ## Tokens, intent and AI hints
 

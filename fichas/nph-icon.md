@@ -108,7 +108,7 @@ relations:
   combines_with: [nph-button, nph-spinner, nph-input]
   parents: [nph-button, "the controls that contain it"]
   children: []
-  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar, app-grid]
+  complements_block: [app-launcher, action-result, summary-row-with-action, document-upload, page-thumbnails, draggable-item-palette, document-viewer, top-bar, app-grid, dashboard-with-cards-and-charts]
   appears_in: [pending]
 
 anti_patterns:
@@ -225,7 +225,7 @@ draw an icon of this core.
 
 **Which block it complements:** `app-launcher`, for the symbol of each app, the check of the current app and It is also used by `document-viewer`, for the icons of the bar, the check of the signed box and the tag icon, and by `top-bar`, for `globe`, `bell`, `grid-2` and `bars`, and by `app-grid`, for the decorative icon of each area and the icon of the start of a card that has no logo.
 the arrow of the footer link, `action-result`, for the solid status icon of the start of the result, through `nph-card`,
-`summary-row-with-action`, for the decorative start icon of the row, `document-upload`, for the icons of the zone and the item, `page-thumbnails`, for the icon of the empty and error photo, through `nph-image`, and `draggable-item-palette`, for the grip, the notice icon and the icon of each field type inside `nph-button` (five of them, `calendar-check`, `input-text`, `hashtag`, `id-card` and `square-check`, enter the core with that block, DSA-173).
+`summary-row-with-action`, for the decorative start icon of the row, `document-upload`, for the icons of the zone and the item, `page-thumbnails`, for the icon of the empty and error photo, through `nph-image`, and `draggable-item-palette`, for the grip, the notice icon and the icon of each field type inside `nph-button` (five of them, `calendar-check`, `input-text`, `hashtag`, `id-card` and `square-check`, enter the core with that block, DSA-173). It is also used by `dashboard-with-cards-and-charts`, for the arrow of the change and the error icon of an indicator.
 
 **Appears in layouts:** `pending`: no layout has been extracted yet.
 

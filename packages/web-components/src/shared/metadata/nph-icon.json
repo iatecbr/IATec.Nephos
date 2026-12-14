@@ -132,7 +132,8 @@
       "draggable-item-palette",
       "document-viewer",
       "top-bar",
-      "app-grid"
+      "app-grid",
+      "dashboard-with-cards-and-charts"
     ],
     "appears_in": [
       "pending"

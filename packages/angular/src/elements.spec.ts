@@ -26,6 +26,7 @@ import { NphCollapsibleOptionGroupComponent } from '../blocs/nph-collapsible-opt
 import { NphComboboxComponent } from '../nph-combobox/nph-combobox.component';
 import { NphCommandComponent } from '../nph-command/nph-command.component';
 import { NphContextMenuComponent } from '../nph-context-menu/nph-context-menu.component';
+import { NphDashboardWithCardsAndChartsComponent } from '../blocs/nph-dashboard-with-cards-and-charts/nph-dashboard-with-cards-and-charts.component';
 import { NphDataTableComponent } from '../nph-data-table/nph-data-table.component';
 import { NphDatePickerComponent } from '../nph-date-picker/nph-date-picker.component';
 import { NphDialogComponent } from '../nph-dialog/nph-dialog.component';
@@ -270,6 +271,14 @@ class NphCommandHost {
   template: `<nph-context-menu [for]="undefined" [open]="undefined" [items]="undefined" [size]="undefined" [label]="undefined" [openSubmenu]="undefined" (nphOpen)="record($event)" (nphClose)="record($event)" (nphItemSelect)="record($event)" />`,
 })
 class NphContextMenuHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphDashboardWithCardsAndChartsComponent],
+  template: `<nph-dashboard-with-cards-and-charts [periods]="undefined" [period]="undefined" [periodLabel]="undefined" [updatedText]="undefined" [indicators]="undefined" [charts]="undefined" [chartTexts]="undefined" [locale]="undefined" [indicatorsLabel]="undefined" [chartsLabel]="undefined" [loadingLabel]="undefined" [errorText]="undefined" [retryLabel]="undefined" [tableTitle]="undefined" [tableDescription]="undefined" (nphPeriodChange)="record($event)" (nphRetry)="record($event)" />`,
+})
+class NphDashboardWithCardsAndChartsHost {
   record(_event: CustomEvent<unknown>): void {}
 }
 
@@ -848,6 +857,7 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-combobox', NphComboboxHost, NphComboboxComponent],
   ['nph-command', NphCommandHost, NphCommandComponent],
   ['nph-context-menu', NphContextMenuHost, NphContextMenuComponent],
+  ['nph-dashboard-with-cards-and-charts', NphDashboardWithCardsAndChartsHost, NphDashboardWithCardsAndChartsComponent],
   ['nph-data-table', NphDataTableHost, NphDataTableComponent],
   ['nph-date-picker', NphDatePickerHost, NphDatePickerComponent],
   ['nph-dialog', NphDialogHost, NphDialogComponent],

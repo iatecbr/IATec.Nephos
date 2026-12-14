@@ -384,7 +384,7 @@ relations:
     - "the signers column with the count of the others"
     - "the size, default or large"
     - "the width of the table area, which chooses the footer"
-  layout_context: "The listing page, together with the Empty and loading states block, whose error configuration it uses. The Filter bar block can fill the slot toolbar and the Bulk action bar block the slot bulk. Inside a card is not decided (T-PD6)."
+  layout_context: "The listing page, together with the Empty and loading states block, whose error configuration it uses. The Filter bar block can fill the slot toolbar and the Bulk action bar block the slot bulk. Inside a card is not decided (T-PD6). It closes the Dashboard with cards and charts layout (DSA-200), in its table slot, on the wide and medium screens."
   composition_goal: "The person finds the record, reads its status and acts without leaving the list."
 anti_patterns:
   - "Leaving a search with no result with a blank body."

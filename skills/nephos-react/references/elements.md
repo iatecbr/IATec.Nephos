@@ -28,6 +28,7 @@ Every element and block of `@iatec/nephos-react` (release candidate, private fee
 | `nph-combobox` | `@iatec/nephos-react/nph-combobox` | `NphCombobox` | `onNphCreate`, `onNphSearch` | `value` |  |
 | `nph-command` | `@iatec/nephos-react/nph-command` | `NphCommand` | `onNphRun`, `onNphSearch` |  |  |
 | `nph-context-menu` | `@iatec/nephos-react/nph-context-menu` | `NphContextMenu` | `onNphClose`, `onNphItemSelect`, `onNphOpen` |  |  |
+| `nph-dashboard-with-cards-and-charts` | `@iatec/nephos-react/nph-dashboard-with-cards-and-charts` | `NphDashboardWithCardsAndCharts` | `onNphPeriodChange`, `onNphRetry` |  |  |
 | `nph-data-table` | `@iatec/nephos-react/nph-data-table` | `NphDataTable` | `onNphFilterClear`, `onNphPageChange`, `onNphRowAction`, `onNphRowSwitch`, `onNphRowToggle`, `onNphSelectionChange`, `onNphSortChange` |  |  |
 | `nph-date-picker` | `@iatec/nephos-react/nph-date-picker` | `NphDatePicker` |  | `value`, `start`, `end` |  |
 | `nph-dialog` | `@iatec/nephos-react/nph-dialog` | `NphDialog` | `onNphClose`, `onNphOpenChange` |  |  |
