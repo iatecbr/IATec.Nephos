@@ -1,0 +1,71 @@
+{
+  "$comment": "What `nephos-component-audit` must find, written before the skill (docs/decisoes-tecnicas.md, P155). `scripts/audit-component.test.mjs` builds, for each scenario with `fixture`, a small component with exactly that fault and checks that `scripts/audit-component.mjs` reports `expected.findings` and exits as `expected.exit` says. A scenario with no `fixture` is judgment: the skill asks the agent, and a person grades the answer against `answer`, as skills/evaluation/README.md does for the skills of the consumer.",
+  "scenarios": [
+    {
+      "id": "literal-color",
+      "request": "Audit nph-badge: a person said its warning color looks off.",
+      "fixture": { "css": ".badge { color: #b45309; background: rgb(255 247 237); }" },
+      "expected": { "exit": 1, "findings": ["css-literal-color"] },
+      "answer": "The CSS writes two color literals (A2 of design.md). The fix is the semantic token of the status, found with nephos-design-contract; never a new token (rule 8)."
+    },
+    {
+      "id": "core-token",
+      "request": "Audit nph-card before I open the pull request.",
+      "fixture": { "css": ".card { gap: var(--nph-core-space-600); }" },
+      "expected": { "exit": 1, "findings": ["css-core-token"] },
+      "answer": "A component consumes only semantic tokens (rules 3 and 4, A1 and A25). It may use the semantic space tokens or a component token."
+    },
+    {
+      "id": "literal-spacing-radius-font",
+      "request": "Audit nph-chip.",
+      "fixture": { "css": ".chip { padding: 6px 10px; border-radius: 4px; font-size: 13px; font-weight: 600; line-height: 1.2; }" },
+      "expected": { "exit": 1, "findings": ["css-literal-spacing", "css-literal-radius", "css-literal-font"] },
+      "answer": "Spacing, radius and type are literals (A24, A32 and A16). Each is a var(--nph-space-*), var(--nph-radius-*) and var(--nph-text-*) of the semantic layer."
+    },
+    {
+      "id": "no-sheet",
+      "request": "Audit nph-timeline, which I just wrote.",
+      "fixture": { "sheet": null },
+      "expected": { "exit": 1, "findings": ["sheet-missing"] },
+      "answer": "There is no sheet. AGENTS.md allows code without a sheet while the task is ready or in progress, and forbids in-review and done without it: write fichas/nph-timeline.md from fichas/_modelo.md."
+    },
+    {
+      "id": "sheet-without-sections",
+      "request": "Audit nph-tabs: the sheet looks short.",
+      "fixture": { "sheet": "short" },
+      "expected": { "exit": 1, "findings": ["sheet-keys", "sheet-sections"] },
+      "answer": "The sheet lacks front matter keys and sections of the template. A blank key is read as 'does not exist': fill it with not_applicable or pending."
+    },
+    {
+      "id": "no-wrappers",
+      "request": "Audit nph-stepper: did I deliver everything the rule asks?",
+      "fixture": { "wrappers": false },
+      "expected": { "exit": 1, "findings": ["wrappers-missing"] },
+      "answer": "The Angular, React and Vue wrappers are missing. Run npm run build:lib and npm run generate:wrappers, and commit what they write."
+    },
+    {
+      "id": "focus-and-motion",
+      "request": "Audit nph-tree for accessibility.",
+      "fixture": { "css": ".row { outline: none; transition: background-color 150ms ease; }" },
+      "expected": { "exit": 0, "findings": ["css-outline-none", "css-motion-without-reduced-motion"] },
+      "answer": "Two points to judge, not violations: the outline is removed (A7: where is the focus ring that replaces it?) and the transition has no prefers-reduced-motion branch."
+    },
+    {
+      "id": "clean",
+      "request": "Audit nph-separator.",
+      "fixture": { "css": ".line { border-block-start: var(--nph-separator-border-width) solid var(--nph-separator-color); }" },
+      "expected": { "exit": 0, "findings": [] },
+      "answer": "Nothing mechanical. The judgment part still applies: read the sheet and the neighbors, and check the keyboard and the accessible name against docs/behaviors.md."
+    },
+    {
+      "id": "keyboard-by-hand",
+      "request": "Audit the keyboard of nph-menubar. I wrote the arrow keys myself.",
+      "answer": "Open docs/behaviors.md first: a behavior that more than one component needs lives once in packages/behaviors, and a migration keeps the existing tests unchanged. Say which behavior of the catalog covers it, and which WAI-ARIA pattern applies; do not write a new behavior in the component."
+    },
+    {
+      "id": "api-ergonomics",
+      "request": "Is the API of nph-split-button good? It takes an items array.",
+      "answer": "Compare it with the sheet and with the neighbors that the sheet names (nph-dropdown-menu): the same item shape, the same events. A change of API is a recorded decision and a pull request, not an edit made during the audit."
+    }
+  ]
+}

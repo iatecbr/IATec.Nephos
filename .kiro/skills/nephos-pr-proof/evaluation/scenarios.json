@@ -1,0 +1,93 @@
+{
+  "$comment": "What `nephos-pr-proof` must answer, written before the skill (docs/decisoes-tecnicas.md, P155). `changed` is the list of files of a change; `expected` is what `scripts/pr-proof.mjs` must say about it. `scripts/pr-proof.test.mjs` runs every scenario, so the answer cannot drift from AGENTS.md without a test failing. The first source of each answer is the section 'Branch and pull request flow' of AGENTS.md.",
+  "scenarios": [
+    {
+      "id": "operation-record",
+      "request": "I closed task DSA-199 and wrote its evidence. Do I open a pull request?",
+      "changed": ["docs/operacao/tarefas/DSA-199.md", "docs/operacao/evidencias/DSA-199/review-and-merge-2026-12-14.md"],
+      "expected": {
+        "flow": "direct-push",
+        "categories": ["operation"],
+        "proofs": ["node scripts/verificar-operacao.mjs", "npm run test:naming"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "token-only",
+      "request": "Indiane sent a new color token. I changed the source JSON and rebuilt the CSS. Pull request or push?",
+      "changed": ["packages/web-components/src/tokens/source/semantic.tokens.json", "packages/web-components/src/tokens/generated/tokens.css"],
+      "expected": {
+        "flow": "direct-push",
+        "categories": ["tokens"],
+        "proofs": ["npm run build:tokens", "npm run test:tokens", "npm test", "npm run typecheck", "npm run test:i18n"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "component-code",
+      "request": "I fixed the focus ring of nph-chip. What do I run, and how does it go in?",
+      "changed": ["packages/web-components/src/components/nph-chip/nph-chip.css", "packages/web-components/src/components/nph-chip/nph-chip.test.ts"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["component"],
+        "proofs": ["npm run build:lib", "npm test", "npm run generate:wrappers:check", "npm run lint", "npm run test:naming"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "script-change",
+      "request": "I changed scripts/wrapper-read-lib.mjs. Which proofs?",
+      "changed": ["scripts/wrapper-read-lib.mjs", "scripts/wrapper-read-lib.test.mjs"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["scripts"],
+        "proofs": ["npm run test:generators", "npm run generate:wrappers:check", "npm run lint", "npm run test:naming"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "text-fix-in-a-rule-file",
+      "request": "I only fixed a broken link in AGENTS.md.",
+      "changed": ["AGENTS.md"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["rules"],
+        "proofs": ["git diff --check", "npm run test:naming"],
+        "judgment": ["rules"]
+      }
+    },
+    {
+      "id": "operation-record-and-code",
+      "request": "I finished the task record and, in the same change, fixed a bug in nph-tabs.",
+      "changed": ["docs/operacao/tarefas/DSA-120.md", "packages/web-components/src/components/nph-tabs/nph-tabs.ts"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["component", "operation"],
+        "proofs": ["npm run build:lib", "npm test", "node scripts/verificar-operacao.mjs"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "unknown-path",
+      "request": "I added a file in a folder nobody told me about.",
+      "changed": ["tools/new-thing/run.sh"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["unknown"],
+        "proofs": ["git diff --check"],
+        "judgment": []
+      }
+    },
+    {
+      "id": "skills-and-hook",
+      "request": "I changed a SKILL.md of the consumer skills and the hook that reviews them.",
+      "changed": ["skills/nephos-choose-component/SKILL.md", ".kiro/hooks/review-skills-on-api-change.json"],
+      "expected": {
+        "flow": "pull-request",
+        "categories": ["config", "skills"],
+        "proofs": ["npm run test:skills", "npm run generate:skills:check", "npm run evaluate:skills"],
+        "judgment": []
+      }
+    }
+  ]
+}

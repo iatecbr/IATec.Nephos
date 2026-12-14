@@ -1,0 +1,15 @@
+{
+  "$comment": "A violation of `scripts/audit-component.mjs` that a decision allows. Each entry names the piece, the code of the finding and where the exception is recorded, so that it leaves with the debt. An entry that matches no finding fails `--all`.",
+  "exceptions": [
+    {
+      "tag": "nph-form-section",
+      "code": "css-core-token",
+      "reason": "the gap uses --nph-core-space-600 until the token form-section/gap exists: a declared exception to A24 and A25 (DSA-175), written in nph-form-section.css and in fichas/blocos/form-section.md"
+    },
+    {
+      "tag": "nph-participant-list",
+      "code": "css-literal-spacing",
+      "reason": "the 12, 2 and 6 px of the drawing are literal until LP-PD10 is decided (DSA-199): each has a comment in nph-participant-list.css and literal_until_decided in fichas/blocos/participant-list.md"
+    }
+  ]
+}

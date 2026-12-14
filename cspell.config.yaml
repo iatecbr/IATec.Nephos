@@ -21,6 +21,7 @@ files:
   - '.storybook/**/*.{js,json,html}'
   - 'scripts/**/*.{mjs,json}'
   - 'fichas/**/*.md'
+  - '.kiro/skills/**/*.{md,json}'
   - 'docs/**/*.md'
   - 'packages/*/assets/**/*.md'
   - '{README,AGENTS,CLAUDE,GOVERNANCA,contributing,design}.md'
@@ -316,6 +317,14 @@ dictionaryDefinitions:
       - contenteditable
       # The JSDoc tags of the Custom Elements Manifest that scripts/skill-impact-lib.mjs reads from a source.
       - csspart
+      # CSS units and color functions that scripts/audit-component-lib.mjs looks for in a stylesheet.
+      - currentcolor
+      - oklab
+      - oklch
+      - vmax
+      - vmin
+      # The product that reads .kiro/skills/ and .kiro/hooks/ (P155).
+      - Kiro
       - cssprop
       - declaredly
       - describedby
