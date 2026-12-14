@@ -108,6 +108,7 @@ P62.4 subsection for the detail).
 | **P151** | The Vue package `@iatec/nephos-vue`: wrappers made by a runtime of the package, `v-model` from a table of its own, the plugin and the composables of the platform (extends P144, P146, P147 and P150) | 07/12/2026 | Medium. Nothing consumes the package yet; changing the names, the entry points, the table of `v-model` or the rule for events after the first application uses them requires redoing every consumer | Brought by `DSA-179`. Reviewed in the pull request that brings it |
 | **P153** | The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146) | 08/12/2026 | Medium. The names and the exact peer are what a consumer writes in a lockfile; a version in the feed can never be replaced, so the first `rc` of each package fixes its content for good | Brought by `DSA-197`. Reviewed in the pull request that brings it; the merge is the approval |
 | **P154** | Oxlint runs on this repository, with its own configuration and a count of its warnings (amends the out-of-scope item of the amendment of DSA-202 to P152; extends P75) | 14/12/2026 | Low. A linter that fails the pipeline on an error, and on a rule that reports more than `scripts/lint-baseline.json`; it changes no component and no package | Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval |
+| **P155** | Two skills for whoever changes this repository, in `.kiro/skills/`, each with a script and scenarios written first (extends P152 and P154) | 14/12/2026 | Low. Text and scripts that read the repository and write nothing; they change no component and no package | Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -11651,6 +11652,7 @@ decision). A linter for Angular and Vue templates. A skill for the code of the c
 the top of this note has no row for P152; it is not added here.
 **Status.** Brought by `DSA-202` on 10/12/2026. Reviewed in the pull request that brings it; the merge is the approval.
 **Annotation of 14/12/2026 (P154).** "Running Oxc on this repository" in the out-of-scope list above is superseded by P154 for Oxlint, which now runs on the repository; the formatter, Oxfmt, still does not. The text above stays as it was written.
+**Annotation of 14/12/2026 (P155).** "A skill for the code of the contributors of this repository" in the same list is not done: P155 adds two skills for the process and the audit of the contributors, not a code-style one, and the code style of this repository is Oxlint (P154). The text above stays as it was written.
 **Amendment of 14/12/2026 (proposal, this pull request): a summary per piece, a check of the neighbor rules, and a hook with no model.** *Conflict:* an agent that
 chooses between neighbors (button or split button, popover or popconfirm or dialog) opens the reference of each one, and a reference is the whole sheet: 91 files and
 1,093,256 bytes, 12,014 on average and 24,638 at most (`nph-card`), most of it the constraint of each API entry, the accessibility and the tables of the manifest, which
@@ -11739,6 +11741,33 @@ generator, and a `while` that waits for a dialog another component closes with n
    Test job, after every build. `npm run lint:fix` applies the safe fixes of Oxlint.
 **Out of scope.** A formatter. Raising a warning to an error, which each pull request that brings a count to 0 does for its rule. Fixing the 2,389 warnings. Linting the generated
 files and the templates of Angular and Vue, which Oxlint does not read. A rule of its own for Lit.
+**Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
+## P155 — Two skills for whoever changes this repository, in `.kiro/skills/`, each with a script and scenarios written first (extends P152 and P154)
+**Technical conflict.** The rule of how a change goes in is in `AGENTS.md`: a table of what goes by push and what goes by pull request, the proofs of each, the review of Copilot
+and the rerun of the proofs on the final head. It has been broken twice in a way the base paid for (hotfixes #97 and #104), and an agent that reads the whole of `AGENTS.md` before every
+commit does not apply all of it. The audit of a component has the same shape: the rules are in `design.md`, the sheet, `docs/behaviors.md` and the tests, nothing runs them together, and
+most component tests already read their own CSS (`?raw`) for a literal, and no one reads every piece the same way, nor the sheet, the files and the wrappers beside it. The skills of P152 are for the consumer of Nephos and live in
+`skills/`; nothing was for whoever changes it.
+**Decision.** Brought in this pull request, at the request of the code owners.
+1. **Where they live.** `.kiro/skills/<name>/SKILL.md`, the place Kiro reads for a workspace (https://kiro.dev/docs/skills.md, read on 14/12/2026), beside `.kiro/hooks/`. They are not in
+   `skills/`, which is what a consumer takes from a clone, and are not shipped. `AGENTS.md` lists the folder among the places the agent may write.
+2. **Two skills.** `nephos-pr-proof` says whether a change goes by push or by pull request and what to run, and `nephos-component-audit` audits a component or a block and writes a report
+   with severity and `path:line`, editing nothing. Each follows the guidelines for authoring a skill (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices, read
+   on 14/12/2026): a description in the third person with what it does and when to use it, a `SKILL.md` under 500 lines, references one level deep, steps as a checklist, a script for what
+   is deterministic, and evaluation scenarios written before the text, at least three.
+3. **A script for what is deterministic.** `scripts/pr-proof.mjs` reads the changed files and prints their category, the flow and the proofs in order; the rule it encodes is tested against
+   the table of `AGENTS.md`, so it cannot say what the rule does not. What the table leaves to judgment (a text fix that changes no rule, a decision already approved) it names and does not
+   decide. `scripts/audit-component.mjs` checks the files of P03, the sheet and its keys and sections, the wrappers, and the CSS against A1, A2, A16, A24 and A32 and the removed focus and the
+   motion. A violation fails it, a check does not, and an exception a decision allows is in `scripts/audit-component-exceptions.json` with where it is recorded. Run on the repository it
+   finds 0 violations and 149 checks, with two exceptions applied (`nph-form-section`, DSA-175, and `nph-participant-list`, DSA-199); `nph-accordion-item` and `nph-file-upload-item` are read
+   through the sheet of their parent, as P152 says.
+4. **Scenarios first, and run.** `evaluation/scenarios.json` of each skill holds the requests and what is expected. The ones that can be decided by a script are run by `npm run
+   test:dev-skills`: 8 of the proofs and 8 of the audit. The ones that need judgment (the keyboard, the API) are graded by a person against the answer, as `skills/evaluation/README.md`
+   does. `scripts/dev-skills.test.mjs` also holds each skill to the format of Kiro and to the rules of authoring that a test can see, and that every command it names exists.
+5. **The language proof reads them.** `.kiro/skills` is in the documentation groups of `scripts/language-lib.mjs` and in the files of `cspell.config.yaml`, so what the skills say is
+   English and spelled like the rest of the documentation.
+**Out of scope.** The audit as a gate of the pipeline: it is `npm run audit:components`, a command, and a pull request that wants it in `azure-pipelines.yml` records it. Deciding for
+the person: the audit reports, the owners decide. Running an agent against the scenarios. Skills for the consumer (P152).
 **Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
