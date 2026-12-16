@@ -147,9 +147,16 @@ function rightClick(target: Element, x: number, y: number): MouseEvent {
   return event;
 }
 
-/** The enter transition is over: the panel is opaque and in its place. */
+/**
+ * The enter transition is over: the panel is opaque and in its place. The running transition is finished
+ * at once (`Animation.finish()` jumps to the end state the CSS declares) instead of waited for in real
+ * time, which cost the whole `motion/enter-duration` in each test that opens a panel.
+ */
 async function entered(menu: NphContextMenu, level = 0): Promise<void> {
   await vi.waitFor(() => {
+    for (const animation of panel(menu, level).getAnimations()) {
+      animation.finish();
+    }
     const style = getComputedStyle(panel(menu, level));
     expect(style.opacity).toBe('1');
     expect(style.translate).toBe('none');

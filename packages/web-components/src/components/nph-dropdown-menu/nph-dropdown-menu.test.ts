@@ -1196,7 +1196,13 @@ describe('anatomy, measures and colors', () => {
     const { menu } = await mount(entries, props);
     menu.open = true;
     await settle(menu);
-    await vi.waitFor(() => expect(getComputedStyle(panel(menu)).opacity).toBe('1'));
+    /* The running enter transition is finished at once (`Animation.finish()` jumps to the end state the CSS declares) instead of waited for in real time. */
+    await vi.waitFor(() => {
+      for (const animation of panel(menu).getAnimations()) {
+        animation.finish();
+      }
+      expect(getComputedStyle(panel(menu)).opacity).toBe('1');
+    });
     return menu;
   }
 
