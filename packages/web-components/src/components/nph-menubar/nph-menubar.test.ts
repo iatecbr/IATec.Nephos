@@ -194,9 +194,17 @@ function events(bar: NphMenubar): NphMenubarItemSelectDetail[] {
   return seen;
 }
 
-/** The enter transition is over: the panel is opaque and in its place. */
+/**
+ * The enter transition is over: the panel is opaque and in its place. The running transition is finished
+ * at once (`Animation.finish()` jumps to the end state the CSS declares) instead of waited for in real
+ * time, which cost the 300 ms of `motion/enter-duration` in each of the tests that open a panel. A test
+ * that asserts the motion itself reads the transition before it calls this helper.
+ */
 async function entered(bar: NphMenubar, level = 0): Promise<void> {
   await vi.waitFor(() => {
+    for (const animation of panel(bar, level).getAnimations()) {
+      animation.finish();
+    }
     const style = getComputedStyle(panel(bar, level));
     expect(style.opacity).toBe('1');
     expect(style.translate).toBe('none');

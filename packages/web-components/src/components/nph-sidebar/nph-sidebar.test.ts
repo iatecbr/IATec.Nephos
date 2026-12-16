@@ -123,11 +123,17 @@ async function tabTo(sidebar: NphSidebar, target: Element): Promise<void> {
 
 const pause = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** A panel is entered when its enter transition has finished. */
+/**
+ * A panel is entered when its enter transition has finished. The running transition is finished at once
+ * (`Animation.finish()` jumps to the end state the CSS declares) instead of waited for in real time.
+ */
 async function entered(sidebar: NphSidebar): Promise<void> {
   await settle(sidebar);
   await vi.waitFor(() => {
     for (const panel of flyouts(sidebar)) {
+      for (const animation of panel.getAnimations()) {
+        animation.finish();
+      }
       expect(getComputedStyle(panel).opacity).toBe('1');
       expect(getComputedStyle(panel).translate).toBe('none');
     }
