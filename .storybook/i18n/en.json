@@ -9790,7 +9790,7 @@
     "sourceRail": "nph-sidebar-rail-button spec sheet; docs/decisoes-tecnicas.md › P98 and P116",
     "sourceAccessibility": "Figma, documentation 2723:460; nph-sidebar-item.test.ts, nph-sidebar-subitem.test.ts and nph-sidebar-rail-button.test.ts",
     "matrixLabel": "type × state",
-    "description": "Use nph-sidebar-item inside nph-sidebar to move between the areas of the product. The item is the first-level line; the subitem is the second-level line, inside a group; the rail button shows only the icon when the menu is collapsed. It does not replace nph-panel-menu, which organizes the navigation inside the content, nor nph-dropdown-menu, which opens actions and choices.",
+    "description": "Use nph-sidebar-item inside nph-sidebar to move between the areas of the product. The item is the first-level line; the subitem is the second-level line, inside a group; the rail button shows only the icon when the menu is collapsed. It does not replace the panel menu (navigation=\"panel-menu\" in nph-sidebar), which organizes the navigation inside the content, nor nph-dropdown-menu, which opens actions and choices.",
     "whenToUseTitle": "When to use",
     "whenNotToUseTitle": "When not to use",
     "whenToUse": [
@@ -9805,7 +9805,7 @@
       "As an action button, such as save or delete: use nph-button.",
       "As a group for one page only: use type link.",
       "To choose an option or open actions in a menu: use nph-dropdown-menu.",
-      "To organize the navigation inside the content: use nph-panel-menu.",
+      "To organize the navigation inside the content: use nph-sidebar with navigation=\"panel-menu\" (the panel menu is a mode of nph-sidebar, not its own tag).",
       "With text in the counter: the counter shows a number only; for a short label, use nph-badge.",
       "With more actions as the only path to an action: on touch it does not appear."
     ],

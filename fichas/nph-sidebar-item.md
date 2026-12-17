@@ -17,7 +17,7 @@ do_not_use_when:
   - "As an action button, such as save or delete: use nph-button."
   - "As a group for one page only: use type link."
   - "To choose an option or open actions in a menu: use nph-dropdown-menu."
-  - "To organize the navigation inside the content: use nph-panel-menu."
+  - "To organize the navigation inside the content: use nph-sidebar with navigation=\"panel-menu\" (the panel menu is a mode of nph-sidebar, not its own tag)."
   - "With text in the counter: the counter shows a number only; for a short label, use nph-badge."
   - "With more actions as the only path to an action: on touch it does not appear."
 api:
@@ -273,7 +273,7 @@ uses `nph-sidebar-rail-button`.
 - **As an action button**, such as save or delete — use `nph-button`.
 - **As a group for one page only** — use `type="link"`.
 - **To choose an option or open actions in a menu** — use `nph-dropdown-menu`.
-- **To organize the navigation inside the content** — use `nph-panel-menu`.
+- **To organize the navigation inside the content** — use `nph-sidebar` with `navigation="panel-menu"` (the panel menu is a mode of `nph-sidebar`, not its own tag).
 - **With text in the counter** — the counter shows a number only; for a short label, use
   `nph-badge`.
 - **With more actions as the only path to an action** — on touch it does not appear.
