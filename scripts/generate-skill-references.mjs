@@ -78,7 +78,7 @@ export const NOT_IMPLEMENTED = {
   'nph-alert-dialog': 'deferred, not in the package (P87 and P146 item 13); use nph-dialog until it exists',
   'nph-link': 'does not exist; an action that navigates uses nph-button (fichas/blocos/action-result.md)',
   'nph-input-file': 'does not exist yet (DP-DU7 in fichas/blocos/document-upload.md); use nph-file-upload',
-  'nph-panel-menu': 'is not a piece of the package; fichas/nph-sidebar-item.md names it for navigation inside the content, and only `--nph-panel-menu-*` tokens exist',
+  'nph-panel-menu': 'is not a piece of the package; the panel menu is `navigation="panel-menu"` on nph-sidebar, and only `--nph-panel-menu-*` tokens exist',
 };
 
 /**

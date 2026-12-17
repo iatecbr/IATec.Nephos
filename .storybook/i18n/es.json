@@ -9790,7 +9790,7 @@
     "sourceRail": "ficha del nph-sidebar-rail-button; docs/decisoes-tecnicas.md › P98 y P116",
     "sourceAccessibility": "Figma, documentación 2723:460; nph-sidebar-item.test.ts, nph-sidebar-subitem.test.ts y nph-sidebar-rail-button.test.ts",
     "matrixLabel": "type × state",
-    "description": "Use nph-sidebar-item dentro de nph-sidebar para navegar entre las áreas del producto. El ítem es la línea de primer nivel; el subítem es la línea de segundo nivel, dentro de un grupo; el botón del riel muestra solo el ícono cuando el menú está contraído. No reemplaza a nph-panel-menu, que organiza la navegación dentro del contenido, ni a nph-dropdown-menu, que abre acciones y opciones.",
+    "description": "Use nph-sidebar-item dentro de nph-sidebar para navegar entre las áreas del producto. El ítem es la línea de primer nivel; el subítem es la línea de segundo nivel, dentro de un grupo; el botón del riel muestra solo el ícono cuando el menú está contraído. No reemplaza al panel menu (navigation=\"panel-menu\" en nph-sidebar), que organiza la navegación dentro del contenido, ni a nph-dropdown-menu, que abre acciones y opciones.",
     "whenToUseTitle": "Cuándo usar",
     "whenNotToUseTitle": "Cuándo no usar",
     "whenToUse": [
@@ -9805,7 +9805,7 @@
       "Como botón de acción, como guardar o eliminar: use nph-button.",
       "Como grupo de una sola página: use type link.",
       "Para elegir una opción o abrir acciones en un menú: use nph-dropdown-menu.",
-      "Para organizar la navegación dentro del contenido: use nph-panel-menu.",
+      "Para organizar la navegación dentro del contenido: use nph-sidebar con la navegación panel-menu (el panel menu es un modo de nph-sidebar, no una etiqueta propia).",
       "Con texto en el contador: el contador muestra solo un número; para una etiqueta corta, use nph-badge.",
       "Con más acciones como único camino a una acción: en el táctil no aparece."
     ],

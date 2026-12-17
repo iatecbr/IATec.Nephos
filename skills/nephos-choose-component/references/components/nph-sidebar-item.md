@@ -25,13 +25,9 @@ Leads the person to a page, or opens a group of pages, in a first-level line of 
 - As an action button, such as save or delete: use nph-button.
 - As a group for one page only: use type link.
 - To choose an option or open actions in a menu: use nph-dropdown-menu.
-- To organize the navigation inside the content: use nph-panel-menu.
+- To organize the navigation inside the content: use nph-sidebar with the panel-menu navigation (the panel menu is a mode of nph-sidebar, not its own tag).
 - With text in the counter: the counter shows a number only; for a short label, use nph-badge.
 - With more actions as the only path to an action: on touch it does not appear.
-
-## Cited pieces that do not exist
-
-- `nph-panel-menu` is not a piece of the package; fichas/nph-sidebar-item.md names it for navigation inside the content, and only `--nph-panel-menu-*` tokens exist. Never write this tag.
 
 ## API of the sheet
 
