@@ -29,10 +29,6 @@ Leads the person to a page, or opens a group of pages, in a first-level line of 
 - With text in the counter: the counter shows a number only; for a short label, use nph-badge.
 - With more actions as the only path to an action: on touch it does not appear.
 
-## Cited pieces that do not exist
-
-- `nph-panel-menu` is not a piece of the package; the panel menu is `navigation="panel-menu"` on nph-sidebar, and only `--nph-panel-menu-*` tokens exist. Never write this tag.
-
 ## API of the sheet
 
 | Name | Type | Values | Required | Default | Reflects | Constraint |
