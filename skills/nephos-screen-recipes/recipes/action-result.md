@@ -9,15 +9,11 @@ After an action the person made and waits an answer for, show one result: succes
 ## Blocks
 
 1. [`nph-action-result`](../../nephos-choose-component/references/blocks/action-result.md). Put it in the region of the page right after the action, or take the whole page. The `heading` says what happened, never a generic word such as `Sucesso`. In an error the text says whether the data was saved. Why: the person needs the result and the next step in one place.
-2. Its actions are `nph-button` pieces in its named slots: the secondary one first and the main one last, at most two. The label is a verb and an object, such as `Acompanhar documento`. A third action belongs to the follow-up screen. Write the action as an `nph-button` even when it goes to another page, as the sheet says; `nph-link` does not exist.
+2. Its actions are `nph-button` pieces in its named slots: the secondary one first and the main one last, at most two. The label is a verb and an object, such as `Acompanhar documento`. A third action belongs to the follow-up screen. An action that does something is an `nph-button`. An action that only goes to another page is a link of the router of the framework, never an `nph-button` (`design.md` A13); `nph-link` does not exist.
 3. Its order is an `nph-timeline` of the process type, only when the action created a queue of people or steps, such as signatures and approvals. Never in an error, because nothing was sent.
 4. [`nph-dialog`](../../nephos-choose-component/references/components/nph-dialog.md) is the container only for an error or a warning that asks for an answer. A success never goes in a modal.
 
 Neighbors that are not this recipe: a short message that goes away while the person stays on the same screen is an `nph-notification` or a toast; no data is `nph-empty`; an action still running is `nph-progress`; the system error page is not this block.
-
-## Open point of the sheets
-
-The action result sheet says an action that navigates is an `nph-button`, never `nph-link`. `design.md` A13 says navigation to another page is a link of the router of the framework, never a button. The two sources disagree and neither is closed. Follow the sheet in the slots of this block, wire the click to the router of the framework, and say that the point is open.
 
 ## Layout rules
 
@@ -45,7 +41,7 @@ The two actions stack at full width when they do not fit the footer, the main on
 - Two main actions in the footer.
 - A success in a modal.
 - The order in an error.
-- `nph-link` for an action that navigates: the sheet uses `nph-button`.
+- `nph-button` for an action that only navigates to another page: use a link of the router of the framework.
 
 ## Stories that show it
 
