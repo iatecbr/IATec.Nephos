@@ -99,7 +99,7 @@ api:
     required: false
     default: "none"
     reflects: false
-    constraint: "One nph-button, secondary solid, such as `Voltar para a lista`. Never a link: nph-link is not part of the system."
+    constraint: "One nph-button, secondary solid, for an action that does something, such as `Reenviar documento`. An action that only navigates to another page is a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist."
   slot-main:
     type: "slot main"
     required: false
@@ -207,7 +207,7 @@ anti_patterns:
   - "Two main actions in the footer."
   - "A success in a modal."
   - "The order in an error."
-  - "nph-link for an action that navigates: use nph-button."
+  - "nph-button for an action that only navigates to another page: use a link of the router of the framework (design.md A13)."
 sources:
   design_md: "design.md, section 9, space/stack-tight, space/stack-snug, space/section, layout/max-reading, status/success, status/warning, status/error and their surfaces"
   decision: "Acceptance of the Figma documentation by the design owner, 2026-12-02, task DSA-167; decisions R-PD11, R-PD13, R-PD19, R-PD20, R-PD22, R-PD23, R-PD24, R-PD27 and R-PD28, closed on 2026-12-04"
@@ -335,7 +335,7 @@ action tries again.
 - **Do not put two main actions in the footer** — one main, the other secondary.
 - **Do not put a success in a modal.**
 - **Do not show the order in an error.**
-- **Do not use `nph-link` for an action that navigates** — use `nph-button`.
+- **Do not use `nph-button` for an action that only navigates to another page** — use a link of the router of the framework (design.md A13). `nph-link` does not exist.
 
 ## Sources and decisions
 

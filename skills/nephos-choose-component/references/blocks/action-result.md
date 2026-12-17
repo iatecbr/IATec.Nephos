@@ -45,7 +45,7 @@ Shows the result of an action the person made on the screen: that it worked, wha
 | `open` | boolean |  | false | false | true | The modal is open. The block sets it to false when the person closes it. |
 | `close-label` | string |  | false | empty | false | The accessible name of the close button of the modal, already localized. The property is closeLabel. |
 | `slot` | default slot |  | false | none | false | The result text: one sentence that says what was saved, what is pending or what the person does now. It wraps and nothing is cut. |
-| `slot-secondary` | slot secondary |  | false | none | false | One nph-button, secondary solid, such as `Voltar para a lista`. Never a link: nph-link is not part of the system. |
+| `slot-secondary` | slot secondary |  | false | none | false | One nph-button, secondary solid, for an action that does something, such as `Reenviar documento`. An action that only navigates to another page is a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist. |
 | `slot-main` | slot main |  | false | none | false | One nph-button, primary solid, one only. It follows the created item (success), fixes the pending (warning) or tries again (error). |
 | `slot-order` | slot order |  | false | none | false | One nph-timeline, process type, with the whole list and no has-more (Pend. 16); the first item is the current one, at most one with aria-current. Ignored in an error, with console.warn in development. |
 | `focusTitle` | method |  | false | none | false | Moves the focus to the region, which the title names. The block calls it by itself only with replaces-content. |
