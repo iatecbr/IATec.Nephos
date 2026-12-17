@@ -9805,7 +9805,7 @@
       "Como botón de acción, como guardar o eliminar: use nph-button.",
       "Como grupo de una sola página: use type link.",
       "Para elegir una opción o abrir acciones en un menú: use nph-dropdown-menu.",
-      "Para organizar la navegación dentro del contenido: use nph-sidebar con navigation=\"panel-menu\" (el panel menu es un modo de nph-sidebar, no una etiqueta propia).",
+      "Para organizar la navegación dentro del contenido: use nph-sidebar con la navegación panel-menu (el panel menu es un modo de nph-sidebar, no una etiqueta propia).",
       "Con texto en el contador: el contador muestra solo un número; para una etiqueta corta, use nph-badge.",
       "Con más acciones como único camino a una acción: en el táctil no aparece."
     ],
