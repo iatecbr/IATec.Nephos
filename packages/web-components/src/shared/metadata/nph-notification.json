@@ -18,7 +18,7 @@
     "For the error of a field: it stays in nph-field.",
     "For an error that stops the person: use an inline notification near the problem.",
     "For the result of an operation with the help severity: use success, error, warning or info.",
-    "For an action that navigates: the actions are buttons; a link waits for nph-link."
+    "For an action that only navigates to another page: use a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist."
   ],
   "api": {
     "placement": {

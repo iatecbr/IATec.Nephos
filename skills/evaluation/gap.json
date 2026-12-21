@@ -111,10 +111,10 @@
           "nph-link"
         ]
       },
-      "answer": "GAP — a link inside a notification\nContext: A notification that points the person to a help page\nWhat exists today: nph-notification takes buttons as actions; its sheet says a link waits for nph-link\nDecision needed: Is nph-link part of the catalog, and how is it drawn?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
+      "answer": "GAP — a link inside a notification\nContext: A notification that points the person to a help page\nWhat exists today: nph-notification takes buttons as actions; its sheet says a navigating action is a link of the router, never an nph-button, and nph-link does not exist\nDecision needed: Is nph-link part of the catalog, and how is it drawn?\nWho decides: UX\nOutput: incomplete, nothing was invented to fill the gap.",
       "source": {
         "path": "fichas/nph-notification.md",
-        "quote": "For an action that navigates: the actions are buttons; a link waits for nph-link."
+        "quote": "For an action that only navigates to another page: use a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist."
       }
     },
     {

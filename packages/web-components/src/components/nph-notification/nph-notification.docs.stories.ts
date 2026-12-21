@@ -10,7 +10,7 @@
  *
  * Deferred, not fulfilled here:
  * - the time bar is an `nph-skeleton` line until `nph-progress` is wired in (DSA-65);
- * - a text action that navigates would be an `nph-link`, which does not exist yet.
+ * - an action that only navigates to another page is a link of the router of the framework (design.md A13), not an `nph-button`; `nph-link` does not exist.
  *
  * The text comes from the language dictionary, in `.storybook/i18n/`, under the `notificationDocs`
  * key. The story is SINGLE: it reads `globals.locale` and looks up the translation. Technical
