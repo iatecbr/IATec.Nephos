@@ -290,15 +290,15 @@ read the documentation for that version.
 | `vite` | ^8.2.2 |
 | `vitest` and `@vitest/browser-playwright` | ^5.0.5 |
 | `playwright` | ^1.62.1 |
-| `react`, `react-dom`, `@types/react` and `@types/react-dom` (`devDependencies` of the root, for `packages/react`, P147) | ^19.3.1, ^19.3.1, ^19.3.3 and ^19.3.0 |
+| `react`, `react-dom`, `@types/react` and `@types/react-dom` (`devDependencies` of the root, for `packages/react`, P147) | ^19.3.1, ^19.3.1, ^19.3.4 and ^19.3.0 |
 | `@lit/react` (`dependencies` of `packages/react`; also in the root `devDependencies`) | ^1.0.8 |
-| `react-router` and `@vitejs/plugin-react` (`devDependencies` of the root, for `apps/react-poc`, P147) | ^7.18.7 and ^6.3.1 |
-| `vue` (`devDependencies` of the root, for `packages/vue`; the peer of the package is `^3.5.0`, P151) | ^3.5.47 |
-| `vue-router`, `@vitejs/plugin-vue` and `vue-tsc` (`devDependencies` of the root, for `apps/vue-poc`, P151) | ^5.6.1, ^6.1.1 and ^3.4.1 |
+| `react-router` and `@vitejs/plugin-react` (`devDependencies` of the root, for `apps/react-poc`, P147) | ^7.18.8 and ^6.3.1 |
+| `vue` (`devDependencies` of the root, for `packages/vue`; the peer of the package is `^3.5.0`, P151) | ^3.5.48 |
+| `vue-router`, `@vitejs/plugin-vue` and `vue-tsc` (`devDependencies` of the root, for `apps/vue-poc`, P151) | ^5.7.6, ^6.1.2 and ^3.4.4 |
 | `lexical` and the `@lexical/*` packages (`devDependencies`, bundled into `nph-rich-text-editor`) | ^0.53.0 |
 | `d3-scale`, `d3-shape` and `d3-array` (`devDependencies`, bundled into `nph-chart`; types in `@types/d3-*`) | ^4.0.3, ^3.2.1 and ^3.2.5 |
 | `typescript` | ~6.0 |
-| `@angular/core`, `common`, `forms`, `router`, `cdk`, `platform-browser`, `compiler`, `compiler-cli`, `build` and `cli` (`devDependencies` of the root, for `packages/angular`, P146) | ^22.3.0 |
+| `@angular/core`, `common`, `forms`, `router`, `cdk`, `platform-browser`, `compiler`, `compiler-cli`, `build` and `cli` (`devDependencies` of the root, for `packages/angular`, P146) | ^22.3.4; `build` and `cli` ^22.3.2 |
 | `ng-packagr` | ^22.3.0 |
 | `rxjs` and `tslib` (`devDependencies`, for `packages/angular`) | ^7.8.2 and ^2.9.1 |
 | `@fontsource/noto-sans` and `@fontsource/ibm-plex-mono` | ^5.3.0 |
