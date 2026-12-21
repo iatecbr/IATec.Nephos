@@ -12240,7 +12240,7 @@
       "For the error of a field: it stays in nph-field.",
       "For an error that stops the person: use an inline notification near the problem.",
       "For the result of an operation with the help severity: use success, error, warning or info.",
-      "For an action that navigates: the actions are buttons; a link waits for nph-link."
+      "For an action that only navigates to another page: use a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist."
     ],
     "sourceFigma": "Figma, documentation of nph-notification (3442:10163)",
     "apiTitle": "API",
@@ -12465,7 +12465,7 @@
       "The icon comes only from nph-icon, in the color of the severity; on loading, the nph-spinner.",
       "Actions are nph-button at the size default: the main one in the type of the severity, solid, and the secondary one ghost.",
       "What needs an answer before going on is not a notification: it goes to the nph-dialog, while the alert dialog is deferred. A field error stays in nph-field.",
-      "The time bar is an nph-skeleton line until nph-progress is wired in; a text action that navigates waits for nph-link."
+      "The time bar is an nph-skeleton line until nph-progress is wired in; an action that only navigates to another page is a link of the router of the framework (design.md A13), not an nph-button."
     ],
     "examplesTitle": "Required examples",
     "exampleError": "Error in a form area: inline, with an action.",

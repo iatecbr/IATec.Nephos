@@ -20,7 +20,7 @@ do_not_use_when:
   - "For the error of a field: it stays in nph-field."
   - "For an error that stops the person: use an inline notification near the problem."
   - "For the result of an operation with the help severity: use success, error, warning or info."
-  - "For an action that navigates: the actions are buttons; a link waits for nph-link."
+  - "For an action that only navigates to another page: use a link of the router of the framework, never an nph-button (design.md A13); nph-link does not exist."
 api:
   placement:
     type: enum
@@ -344,7 +344,7 @@ error message of a field, which stays in `nph-field`. A toast lives in the `nph-
 - **For an error that stops the person** — use an inline notification near the problem.
 - **For the result of an operation with the help severity** — use success, error, warning or
   info.
-- **For an action that navigates** — the actions are buttons; a link waits for `nph-link`.
+- **For an action that only navigates to another page** — use a link of the router of the framework, never an `nph-button` (design.md A13); `nph-link` does not exist.
 
 ## Variants
 
@@ -494,7 +494,7 @@ for `toast`.
 **Left for later:**
 
 - The time bar is an `nph-skeleton` line, stopped, until `nph-progress` is approved and wired in.
-- An action that navigates would be an `nph-link`; until it exists, the actions are `nph-button`.
+- An action that only navigates to another page is a link of the router of the framework (design.md A13); `nph-link` does not exist, and the actions of the notification are `nph-button` only for an action that does something.
 - What needs an answer before going on is `nph-dialog` while the `nph-alert-dialog` is deferred; the piece uses neither.
 
 **Responsibility boundary:** the notification draws one message, announces it, keeps the time of
