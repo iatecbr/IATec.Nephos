@@ -63,8 +63,8 @@ describe('the dashboard page', () => {
   describe('empty', () => {
     it('shows the empty state and nothing of the data when there is neither indicator nor activity', async () => {
       const fixture = await start({ summary: () => Promise.resolve(EMPTY_SUMMARY) });
-      const empty = root(fixture).querySelector('app-empty-state nph-empty');
-      expect(empty?.getAttribute('heading') ?? (empty as unknown as { heading: string }).heading).toBe(messagesPtBr.dashboard.emptyHeading);
+      const empty = root(fixture).querySelector('nph-empty-and-loading-states') as unknown as { state: string; heading: string; description: string };
+      expect([empty.state, empty.heading, empty.description]).toEqual(['empty', messagesPtBr.dashboard.emptyHeading, messagesPtBr.dashboard.emptyDescription]);
       expect(root(fixture).querySelector('app-kpi-card')).toBeNull();
       expect(root(fixture).querySelector('nph-skeleton')).toBeNull();
     });
@@ -75,24 +75,28 @@ describe('the dashboard page', () => {
       const fixture = await start({
         summary: () => (++attempts === 1 ? Promise.reject(new Error('offline')) : memory.summary()),
       });
-      expect(root(fixture).querySelector('app-error-state')).not.toBeNull();
+      const failure = root(fixture).querySelector('nph-empty-and-loading-states') as unknown as { state: string; errorText: string; retryLabel: string };
+      expect([failure.state, failure.errorText, failure.retryLabel]).toEqual([
+        'error',
+        `${messagesPtBr.states.errorHeading}. ${messagesPtBr.states.errorDescription}`,
+        messagesPtBr.states.retry,
+      ]);
       expect(root(fixture).querySelector('app-kpi-card')).toBeNull();
-      root(fixture).querySelector<HTMLElement>('app-error-state nph-button')?.click();
+      root(fixture).querySelector('nph-empty-and-loading-states')?.dispatchEvent(new CustomEvent('nph-action', { detail: {}, bubbles: true }));
       await fixture.whenStable();
       expect(attempts).toBe(2);
-      expect(root(fixture).querySelector('app-error-state')).toBeNull();
+      expect(root(fixture).querySelector('nph-empty-and-loading-states')).toBeNull();
       expect(root(fixture).querySelectorAll('app-kpi-card').length).toBe(4);
     });
   });
   describe('success', () => {
     it('shows the four indicators, the revenue card and the activity history', async () => {
       const fixture = await start();
-      expect(root(fixture).querySelector('h1')?.textContent).toBe(messagesPtBr.navigation.dashboard);
+      expect(root(fixture).querySelector('nph-page-header')?.firstChild?.textContent?.trim()).toBe(messagesPtBr.navigation.dashboard);
       expect(root(fixture).querySelectorAll('app-kpi-card').length).toBe(4);
       expect(root(fixture).querySelector('app-activity-timeline nph-timeline')).not.toBeNull();
       expect(root(fixture).querySelector('app-period-tabs nph-tabs')).not.toBeNull();
-      expect(root(fixture).querySelector('app-error-state')).toBeNull();
-      expect(root(fixture).querySelector('app-empty-state')).toBeNull();
+      expect(root(fixture).querySelector('nph-empty-and-loading-states')).toBeNull();
     });
     it('keeps the chart out until its block is reached, then draws the default period', async () => {
       const fixture = await start();

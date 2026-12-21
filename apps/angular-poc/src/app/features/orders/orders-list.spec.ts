@@ -4,10 +4,12 @@
  * and the toasts are real elements, so the focus is the one the browser keeps.
  */
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import type { NphDataTable } from '@iatec/nephos/nph-data-table';
+import type { NphPaginatedTable } from '@iatec/nephos/nph-paginated-table';
 import type { NphDialog } from '@iatec/nephos/nph-dialog';
 import type { NphField } from '@iatec/nephos/nph-field';
 import type { NphPopconfirm } from '@iatec/nephos/nph-popconfirm';
+import type { NphFilterBar } from '@iatec/nephos/nph-filter-bar';
+import type { NphRadio } from '@iatec/nephos/nph-radio';
 import type { NphSelect } from '@iatec/nephos/nph-select';
 import type { NphDatePicker } from '@iatec/nephos/nph-date-picker';
 import { appConfig } from '../../app.config';
@@ -33,11 +35,21 @@ async function start(override: (memory: OrdersSource) => Partial<OrdersSource> =
 }
 
 const root = (fixture: ComponentFixture<OrdersList>): HTMLElement => fixture.nativeElement as HTMLElement;
-const table = (fixture: ComponentFixture<OrdersList>): NphDataTable => root(fixture).querySelector('nph-data-table') as NphDataTable;
+const table = (fixture: ComponentFixture<OrdersList>): NphPaginatedTable => root(fixture).querySelector('nph-paginated-table') as NphPaginatedTable;
 const createButton = (fixture: ComponentFixture<OrdersList>): HTMLElement => root(fixture).querySelector('#orders-create') as HTMLElement;
 const popconfirm = (fixture: ComponentFixture<OrdersList>): NphPopconfirm => root(fixture).querySelector('nph-popconfirm') as NphPopconfirm;
 const customers = (fixture: ComponentFixture<OrdersList>): unknown[] => table(fixture).rows.map((row) => row.cells['customer']);
 
+const filterBar = (fixture: ComponentFixture<OrdersList>): NphFilterBar => root(fixture).querySelector('nph-filter-bar') as NphFilterBar;
+/** The person types in the search of the filter bar, which fires `input` on its host. */
+function typeSearch(fixture: ComponentFixture<OrdersList>, text: string): void {
+  filterBar(fixture).value = text;
+  filterBar(fixture).dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+}
+/** The person presses Apply in the panel of the filter bar. */
+function applyFilters(fixture: ComponentFixture<OrdersList>): void {
+  filterBar(fixture).dispatchEvent(new CustomEvent('nph-filter-apply', { bubbles: true }));
+}
 /** The person focuses the button and presses it, as a click does. */
 function press(button: HTMLElement): void {
   button.focus();
@@ -76,7 +88,8 @@ describe('the orders page', () => {
   describe('the list', () => {
     it('shows the first page of orders with the total, sorted by the data and with the labels of the dictionary', async () => {
       const fixture = await start();
-      expect(root(fixture).querySelector('h1')?.textContent).toBe(messagesPtBr.navigation.orders);
+      expect(root(fixture).querySelector('nph-page-header')?.firstChild?.textContent?.trim()).toBe(messagesPtBr.navigation.orders);
+      expect(root(fixture).querySelector('nph-page-header [slot="subtitle"]')?.textContent).toBe(messagesPtBr.pages.ordersDescription);
       expect(table(fixture).rows.length).toBe(10);
       expect(table(fixture).totalItems).toBe(27);
       expect(table(fixture).rows[0]?.cells['number']).toBe('#1027');
@@ -244,9 +257,12 @@ describe('the orders page', () => {
     it('opens from the menu of the row and brings the focus back to it', async () => {
       const fixture = await start();
       await table(fixture).updateComplete;
-      const menuButton = table(fixture).shadowRoot?.querySelector<HTMLElement>('nph-button[icon-start="ellipsis-vertical"]') as HTMLElement;
+      /* The block draws the table of the components inside its own shadow root. */
+      const inner = table(fixture).shadowRoot?.querySelector('nph-data-table') as HTMLElement;
+      await (inner as unknown as { updateComplete: Promise<unknown> }).updateComplete;
+      const menuButton = inner.shadowRoot?.querySelector<HTMLElement>('nph-button[icon-start="ellipsis-vertical"]') as HTMLElement;
       expect(menuButton.getAttribute('label')).toBe(fillMessage(texts.table.actions, { name: String(table(fixture).rows[0]?.name) }));
-      const menu = table(fixture).shadowRoot?.querySelector('nph-dropdown-menu') as HTMLElement;
+      const menu = inner.shadowRoot?.querySelector('nph-dropdown-menu') as HTMLElement;
       press(menuButton);
       await vi.waitFor(() => expect(menu.shadowRoot?.querySelector('[role="menuitem"]')).not.toBeNull());
       const items = Array.from(menu.shadowRoot?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
@@ -282,7 +298,7 @@ describe('the orders page', () => {
       /* The toast controller loads its element on demand: the toast comes after the list changed. */
       await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: fillMessage(texts.toasts.trashedMany, { count: '2' }) }]));
       await vi.waitFor(() => expect(popconfirm(fixture).open).toBe(false));
-      expect(hasFocus(createButton(fixture))).toBe(true);
+      await vi.waitFor(() => expect(hasFocus(createButton(fixture))).toBe(true));
     });
 
     it('says "the order" for a single selection', async () => {
@@ -360,23 +376,31 @@ describe('the orders page', () => {
       table(fixture).dispatchEvent(new CustomEvent('nph-page-change', { detail: { page: 2, pageSize: 10 }, bubbles: true }));
       await fixture.whenStable();
       expect(table(fixture).page).toBe(2);
-      const search = root(fixture).querySelector('app-orders-filters nph-input') as HTMLElement;
-      typeInto(search, 'ada');
+      typeSearch(fixture, 'ada');
       await vi.waitFor(() => expect(table(fixture).totalItems).toBe(3));
       expect(table(fixture).page).toBe(1);
       expect(new Set(customers(fixture))).toEqual(new Set(['Ada Lovelace']));
-      typeInto(search, '');
-      choose(root(fixture).querySelector('app-orders-filters nph-select') as NphSelect, 'canceled');
+      typeSearch(fixture, '');
+      await fixture.whenStable();
+      /* The state waits in the panel until Apply. */
+      const canceled = Array.from(root(fixture).querySelectorAll<NphRadio>('app-orders-filters nph-radio')).find((radio) => radio.getAttribute('value') === 'canceled') as NphRadio;
+      canceled.checked = true;
+      canceled.dispatchEvent(new Event('change', { bubbles: true }));
+      await fixture.whenStable();
+      expect(table(fixture).totalItems).toBe(27);
+      applyFilters(fixture);
       await vi.waitFor(() => expect(table(fixture).totalItems).toBe(4));
       expect(table(fixture).rows.every((row) => (row.cells['status'] as { text: string }).text === texts.statuses.canceled)).toBe(true);
-      choose(root(fixture).querySelector('app-orders-filters nph-select') as NphSelect, 'all');
+      expect(filterBar(fixture).count).toBe(1);
+      filterBar(fixture).dispatchEvent(new CustomEvent('nph-filter-remove', { detail: { key: 'status' }, bubbles: true }));
+      await vi.waitFor(() => expect(table(fixture).totalItems).toBe(27));
       pickDate(root(fixture).querySelector('app-orders-filters nph-date-picker') as NphDatePicker, '2026-11-30');
+      applyFilters(fixture);
       await vi.waitFor(() => expect(table(fixture).totalItems).toBe(2));
     });
-
     it('says there is no result and offers to clear the filters, which brings the list back', async () => {
       const fixture = await start();
-      typeInto(root(fixture).querySelector('app-orders-filters nph-input') as HTMLElement, 'zzz');
+      typeSearch(fixture, 'zzz');
       await vi.waitFor(() => expect(table(fixture).emptyHeading).toBe(texts.table.noResultsHeading));
       expect(table(fixture).clearLabel).toBe(texts.table.clearFilters);
       table(fixture).dispatchEvent(new CustomEvent('nph-filter-clear', { bubbles: true }));
@@ -424,12 +448,13 @@ describe('the orders page', () => {
     it('shows the error with a retry that asks again and shows the list when it works', async () => {
       let attempts = 0;
       const fixture = await start((memory) => ({ list: (query) => (++attempts === 1 ? Promise.reject(new Error('offline')) : memory.list(query)) }));
-      expect(root(fixture).querySelector('app-error-state')).not.toBeNull();
-      expect(root(fixture).querySelector('nph-data-table')).toBeNull();
-      root(fixture).querySelector<HTMLElement>('app-error-state nph-button')?.click();
+      /* The table keeps its header and shows the error under it: the page has no error state of its own. */
+      expect(table(fixture).errorText).toBe(texts.table.errorText);
+      expect(table(fixture).retryLabel).toBe(messagesPtBr.states.retry);
+      table(fixture).dispatchEvent(new CustomEvent('nph-action', { detail: {}, bubbles: true }));
       await fixture.whenStable();
       expect(attempts).toBe(2);
-      expect(root(fixture).querySelector('app-error-state')).toBeNull();
+      expect(table(fixture).errorText).toBe('');
       expect(table(fixture).totalItems).toBe(27);
     });
   });

@@ -47,7 +47,7 @@ const slider = (fixture: ComponentFixture<Settings>): NphSlider => control(fixtu
 const brandSelect = (fixture: ComponentFixture<Settings>): NphSelect => control(fixture, texts.appearance.brand, 'nph-select');
 const radios = (fixture: ComponentFixture<Settings>, label: string): NphRadio[] => Array.from(field(fixture, label).querySelectorAll<NphRadio>('nph-radio'));
 const switches = (fixture: ComponentFixture<Settings>): NphSwitch[] => Array.from(root(fixture).querySelectorAll<NphSwitch>('nph-switch'));
-const buttons = (fixture: ComponentFixture<Settings>): HTMLElement[] => Array.from(root(fixture).querySelectorAll<HTMLElement>('.actions nph-button'));
+const buttons = (fixture: ComponentFixture<Settings>): HTMLElement[] => Array.from(root(fixture).querySelectorAll<HTMLElement>('nph-footer-action-bar nph-button'));
 const html = document.documentElement;
 
 /** Lets the form validate and Angular draw. */
@@ -68,12 +68,14 @@ describe('the settings page', () => {
       });
       const fixture = TestBed.createComponent(Settings);
       fixture.detectChanges();
-      expect(root(fixture).querySelector('section[aria-busy="true"]')?.getAttribute('aria-label')).toBe(texts.loading);
+      const loading = root(fixture).querySelector('nph-empty-and-loading-states') as unknown as { state: string; lines: number; loadingLabel: string };
+      expect([loading.state, loading.lines, loading.loadingLabel]).toEqual(['loading', 6, texts.loading]);
       expect(root(fixture).querySelector('form')).toBeNull();
+      expect(root(fixture).querySelector('nph-footer-action-bar')).toBeNull();
       answer.resolve(structuredClone(DEFAULT_SETTINGS));
       await settle(fixture);
-      expect(root(fixture).querySelector('[aria-busy="true"]')).toBeNull();
-      expect(Array.from(root(fixture).querySelectorAll('nph-card')).map((card) => (card as unknown as { heading: string }).heading)).toEqual([
+      expect(root(fixture).querySelector('nph-empty-and-loading-states')).toBeNull();
+      expect(Array.from(root(fixture).querySelectorAll('nph-form-section')).map((section) => (section as unknown as { heading: string }).heading)).toEqual([
         texts.profile.heading,
         texts.notifications.heading,
         texts.appearance.heading,
@@ -83,14 +85,33 @@ describe('the settings page', () => {
     it('shows the error with a retry that reads again and shows the form when it works', async () => {
       let attempts = 0;
       const fixture = await start((memory) => ({ load: () => (++attempts === 1 ? Promise.reject(new Error('offline')) : memory.load()) }));
-      expect(root(fixture).querySelector('app-error-state')).not.toBeNull();
+      const failure = root(fixture).querySelector('nph-empty-and-loading-states') as unknown as { state: string; errorText: string; retryLabel: string };
+      expect([failure.state, failure.errorText, failure.retryLabel]).toEqual([
+        'error',
+        `${messagesPtBr.states.errorHeading}. ${messagesPtBr.states.errorDescription}`,
+        messagesPtBr.states.retry,
+      ]);
       expect(root(fixture).querySelector('form')).toBeNull();
-      root(fixture).querySelector<HTMLElement>('app-error-state nph-button')?.click();
+      root(fixture).querySelector('nph-empty-and-loading-states')?.dispatchEvent(new CustomEvent('nph-action', { detail: {}, bubbles: true }));
       await settle(fixture);
       expect(attempts).toBe(2);
       expect(root(fixture).querySelector('form')).not.toBeNull();
     });
 
+    it('draws the title in the page header and the save bar as the action bar of the page, with its label and the status while it saves', async () => {
+      const answer = deferred<void>();
+      const fixture = await start(() => ({ save: () => answer.promise }));
+      expect(root(fixture).querySelector('nph-page-header')?.firstChild?.textContent?.trim()).toBe(messagesPtBr.navigation.settings);
+      const bar = root(fixture).querySelector('nph-footer-action-bar') as unknown as { label: string; status: string };
+      expect([bar.label, bar.status]).toEqual([texts.actions.label, '']);
+      expect(buttons(fixture).map((button) => button.getAttribute('slot'))).toEqual(['cancel', null]);
+      buttons(fixture)[1]?.click();
+      await settle(fixture);
+      expect(bar.status).toBe(texts.actions.saving);
+      answer.resolve();
+      await settle(fixture);
+      expect(bar.status).toBe('');
+    });
     it('starts the form from the settings that were loaded', async () => {
       const loaded: UserSettings = {
         profile: { name: 'Grace Hopper', email: 'grace@nephos.example', phone: '11 99999-0000', bio: '<p>Compiler.</p>' },

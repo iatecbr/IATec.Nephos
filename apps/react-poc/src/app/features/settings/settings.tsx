@@ -1,22 +1,25 @@
 import { useNphToast } from '@iatec/nephos-react';
 import { NphButton } from '@iatec/nephos-react/nph-button';
-import { NphCard } from '@iatec/nephos-react/nph-card';
 import { NphCheckbox } from '@iatec/nephos-react/nph-checkbox';
+import { NphEmptyAndLoadingStates } from '@iatec/nephos-react/nph-empty-and-loading-states';
 import { NphField } from '@iatec/nephos-react/nph-field';
+import { NphFooterActionBar } from '@iatec/nephos-react/nph-footer-action-bar';
+import { NphFormSection } from '@iatec/nephos-react/nph-form-section';
 import { NphInput } from '@iatec/nephos-react/nph-input';
 import { NphOption } from '@iatec/nephos-react/nph-option';
+import { NphPageHeader } from '@iatec/nephos-react/nph-page-header';
 import { NphRadio } from '@iatec/nephos-react/nph-radio';
 import { NphSelect } from '@iatec/nephos-react/nph-select';
-import { NphSkeleton } from '@iatec/nephos-react/nph-skeleton';
 import { NphSlider } from '@iatec/nephos-react/nph-slider';
 import { NphSwitch } from '@iatec/nephos-react/nph-switch';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { SIMULATED_LATENCY } from '../../core/data/simulated-latency';
 import { useAsync } from '../../core/data/use-async';
 import { fillMessage } from '../../core/messages/messages';
+import { useHostEvent } from '../../core/events/use-host-event';
 import { useMessages } from '../../core/messages/use-messages';
-import { ErrorState } from '../../shared/components/error-state';
-import { PageHeader } from '../../shared/components/page-header';
+import { useShellElement } from '../../core/layout/shell-element';
 import { createInMemorySettings, type SettingsSource } from './settings-data';
 import { applyTheme } from './theme';
 import { BRANDS, COLOR_SCHEMES, DIGESTS, MAX_DAILY_LIMIT, type UserSettings } from './user-settings.model';
@@ -31,24 +34,34 @@ const NOT_TOUCHED: ReadonlySet<string> = new Set();
 
 const fieldsStyle = { display: 'flex', flexDirection: 'column', gap: 'var(--nph-space-stack)' } as const;
 
+const descriptionStyle = {
+  margin: 0,
+  color: 'var(--nph-color-muted-foreground)',
+  fontSize: 'var(--nph-text-body-md-font-size)',
+  lineHeight: 'var(--nph-text-body-md-line-height)',
+} as const;
 function Section({ heading, description, children }: { readonly heading: string; readonly description: string; readonly children: ReactNode }) {
   return (
-    <NphCard heading={heading} headingLevel={2} description={description}>
-      <div style={fieldsStyle}>{children}</div>
-    </NphCard>
+    <NphFormSection heading={heading}>
+      <p style={descriptionStyle}>{description}</p>
+      {children}
+    </NphFormSection>
   );
 }
 
 /**
- * The settings: three sections in one form. An error shows in `nph-field` once the field was touched or a save was tried: that is a choice
+ * The settings, the form of the screen recipes: the page header, one `nph-form-section` per subject and the `nph-footer-action-bar` in the
+ * actions slot of the Shell, so Save stays in view while the form scrolls. Three sections in one form. An error shows in `nph-field` once the field was touched or a save was tried: that is a choice
  * of this application, not a rule of the library. The brand and the color scheme are written to `data-nph-brand` and `data-nph-color-scheme`
  * as they change, and the saved theme comes back when the changes are discarded.
  */
 export default function Settings({ source: given }: { readonly source?: SettingsSource }) {
   const messages = useMessages();
   const toasts = useNphToast();
+  const shell = useShellElement();
   const source = useMemo(() => given ?? createInMemorySettings(SIMULATED_LATENCY), [given]);
   const loaded = useAsync(() => source.load(), [source]);
+  const retry = useHostEvent<HTMLElement>('nph-action', loaded.reload);
   /* What is shown is derived: the settings read, or the ones last saved, with the person's edits over them. No effect copies one into the other
    * (rerender-derived-state-no-effect), so a reload that answers again cannot overwrite what is being typed. */
   const [savedOverride, setSaved] = useState<UserSettings | undefined>();
@@ -65,12 +78,22 @@ export default function Settings({ source: given }: { readonly source?: Settings
     if (brand !== undefined && colorScheme !== undefined) applyTheme({ brand, colorScheme });
   }, [brand, colorScheme]);
 
-  const header = <PageHeader heading={messages.navigation.settings} description={messages.pages.settingsDescription} />;
+  const header = (
+    <NphPageHeader>
+      {messages.navigation.settings}
+      <span slot="subtitle">{messages.pages.settingsDescription}</span>
+    </NphPageHeader>
+  );
   if (loaded.error !== undefined) {
     return (
       <>
         {header}
-        <ErrorState heading={messages.states.errorHeading} description={messages.states.errorDescription} retryText={messages.states.retry} onRetry={loaded.reload} />
+        <NphEmptyAndLoadingStates
+          state="error"
+          errorText={`${messages.states.errorHeading}. ${messages.states.errorDescription}`}
+          retryLabel={messages.states.retry}
+          ref={retry}
+        />
       </>
     );
   }
@@ -78,7 +101,7 @@ export default function Settings({ source: given }: { readonly source?: Settings
     return (
       <>
         {header}
-        <NphSkeleton shape="block" aria-label={messages.settings.loading} style={{ blockSize: 'var(--nph-chart-plot-height)' }} />
+        <NphEmptyAndLoadingStates state="loading" lines={6} loadingLabel={messages.settings.loading} />
       </>
     );
   }
@@ -120,12 +143,30 @@ export default function Settings({ source: given }: { readonly source?: Settings
     }
   }
 
+  const bar = (
+    <NphFooterActionBar slot="actions" label={messages.settings.actions.label} status={saving ? messages.settings.actions.saving : ''}>
+      <NphButton
+        slot="cancel"
+        severity="secondary"
+        disabled={saving}
+        onClick={() => {
+          setDraft(undefined);
+          setTouched(NOT_TOUCHED);
+        }}
+      >
+        {messages.settings.actions.reset}
+      </NphButton>
+      <NphButton iconStart="check" loading={saving} onClick={() => void save()}>
+        {messages.settings.actions.save}
+      </NphButton>
+    </NphFooterActionBar>
+  );
   return (
     <>
       {header}
       <form
         noValidate
-        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--nph-space-section)' }}
+        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--nph-space-section)', maxInlineSize: 'var(--nph-layout-max-app)' }}
         onSubmit={(event) => {
           event.preventDefault();
           void save();
@@ -206,21 +247,9 @@ export default function Settings({ source: given }: { readonly source?: Settings
           </NphField>
         </Section>
 
-        <div style={{ display: 'flex', gap: 'var(--nph-space-inline)', justifyContent: 'flex-end' }}>
-          <NphButton
-            severity="secondary"
-            emphasis="outline"
-            disabled={saving}
-            onClick={() => {
-              setDraft(undefined);
-              setTouched(NOT_TOUCHED);
-            }}
-          >
-            {messages.settings.actions.reset}
-          </NphButton>
-          <NphButton loading={saving} onClick={() => void save()}>{messages.settings.actions.save}</NphButton>
-        </div>
       </form>
+      {/* The bar goes in the actions slot of the Shell; outside the frame, as in a test, it stays at the end of the page. */}
+      {shell ? createPortal(bar, shell) : bar}
     </>
   );
 }

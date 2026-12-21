@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
+import { NphEmptyAndLoadingStatesComponent } from '@iatec/nephos-angular/nph-empty-and-loading-states';
 import { NphNotificationComponent } from '@iatec/nephos-angular/nph-notification';
+import { NphPageHeaderComponent } from '@iatec/nephos-angular/nph-page-header';
 import { NphSkeletonComponent } from '@iatec/nephos-angular/nph-skeleton';
 import { injectMessages } from '../../core/messages/messages';
-import { EmptyState } from '../../shared/components/empty-state';
-import { ErrorState } from '../../shared/components/error-state';
-import { PageHeader } from '../../shared/components/page-header';
 import { ActivityTimeline } from './components/activity-timeline';
 import { KpiCard } from './components/kpi-card';
 import { PeriodTabs } from './components/period-tabs';
@@ -21,20 +20,22 @@ type DashboardView = 'loading' | 'error' | 'empty' | 'ready';
   selector: 'app-dashboard',
   imports: [
     ActivityTimeline,
-    EmptyState,
-    ErrorState,
     KpiCard,
     NphCardComponent,
+    NphEmptyAndLoadingStatesComponent,
     NphNotificationComponent,
+    NphPageHeaderComponent,
     NphSkeletonComponent,
-    PageHeader,
     PeriodTabs,
     RevenueChart,
   ],
   providers: [DashboardData],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-page-header [heading]="messages.navigation.dashboard" [description]="messages.pages.dashboardDescription" />
+    <nph-page-header>
+      {{ messages.navigation.dashboard }}
+      <span slot="subtitle">{{ messages.pages.dashboardDescription }}</span>
+    </nph-page-header>
     @switch (view()) {
       @case ('loading') {
         <section class="skeleton" aria-busy="true" [attr.aria-label]="messages.dashboard.loading">
@@ -50,15 +51,15 @@ type DashboardView = 'loading' | 'error' | 'empty' | 'ready';
         </section>
       }
       @case ('error') {
-        <app-error-state
-          [heading]="messages.states.errorHeading"
-          [description]="messages.states.errorDescription"
-          [retryText]="messages.states.retry"
-          (retry)="data.summary.reload()"
+        <nph-empty-and-loading-states
+          state="error"
+          [errorText]="errorText"
+          [retryLabel]="messages.states.retry"
+          (nph-action)="data.summary.reload()"
         />
       }
       @case ('empty') {
-        <app-empty-state [heading]="messages.dashboard.emptyHeading" [description]="messages.dashboard.emptyDescription" />
+        <nph-empty-and-loading-states state="empty" [heading]="messages.dashboard.emptyHeading" [description]="messages.dashboard.emptyDescription" />
       }
       @case ('ready') {
         <div class="kpis">
@@ -100,9 +101,6 @@ type DashboardView = 'loading' | 'error' | 'empty' | 'ready';
     :host {
       display: block;
     }
-    app-page-header {
-      margin-block-end: var(--nph-space-section);
-    }
     .skeleton {
       display: flex;
       flex-direction: column;
@@ -139,6 +137,7 @@ export class Dashboard {
   protected readonly messages = injectMessages();
   protected readonly data = inject(DashboardData, { self: true });
   protected readonly placeholders = [0, 1, 2, 3];
+  protected readonly errorText = `${this.messages.states.errorHeading}. ${this.messages.states.errorDescription}`;
   protected readonly view = computed<DashboardView>(() => {
     const { summary } = this.data;
     if (summary.isLoading()) {

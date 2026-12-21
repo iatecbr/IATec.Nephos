@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { NphCard } from '@iatec/nephos-vue/nph-card';
+import { NphEmptyAndLoadingStates } from '@iatec/nephos-vue/nph-empty-and-loading-states';
 import { NphNotification } from '@iatec/nephos-vue/nph-notification';
+import { NphPageHeader } from '@iatec/nephos-vue/nph-page-header';
 import { NphSkeleton } from '@iatec/nephos-vue/nph-skeleton';
 import { computed, ref } from 'vue';
 import { SIMULATED_LATENCY } from '../../core/data/simulated-latency';
 import { useAsync } from '../../core/data/use-async';
 import { useMessages } from '../../core/messages/use-messages';
-import EmptyState from '../../shared/components/empty-state.vue';
-import ErrorState from '../../shared/components/error-state.vue';
-import PageHeader from '../../shared/components/page-header.vue';
 import ActivityTimeline from './activity-timeline.vue';
 import { createInMemorySource, type DashboardSource } from './dashboard-data';
 import type { DashboardPeriod } from './dashboard.model';
@@ -33,7 +32,10 @@ const isEmpty = computed(() => {
 </script>
 
 <template>
-  <PageHeader :heading="messages.navigation.dashboard" :description="messages.pages.dashboardDescription" />
+  <NphPageHeader>
+    {{ messages.navigation.dashboard }}
+    <span slot="subtitle">{{ messages.pages.dashboardDescription }}</span>
+  </NphPageHeader>
   <section v-if="summary.loading.value && summary.value.value === undefined" class="loading" aria-busy="true" :aria-label="messages.dashboard.loading">
     <div class="kpis loading-kpis">
       <NphSkeleton v-for="placeholder in PLACEHOLDERS" :key="placeholder" shape="block" class="sparkline" />
@@ -43,14 +45,14 @@ const isEmpty = computed(() => {
       <NphSkeleton shape="block" class="plot" />
     </div>
   </section>
-  <ErrorState
+  <NphEmptyAndLoadingStates
     v-else-if="summary.error.value !== undefined"
-    :heading="messages.states.errorHeading"
-    :description="messages.states.errorDescription"
-    :retry-text="messages.states.retry"
-    @retry="summary.reload"
+    state="error"
+    :error-text="`${messages.states.errorHeading}. ${messages.states.errorDescription}`"
+    :retry-label="messages.states.retry"
+    @nph-action="summary.reload"
   />
-  <EmptyState v-else-if="isEmpty" :heading="messages.dashboard.emptyHeading" :description="messages.dashboard.emptyDescription" />
+  <NphEmptyAndLoadingStates v-else-if="isEmpty" state="empty" :heading="messages.dashboard.emptyHeading" :description="messages.dashboard.emptyDescription" />
   <template v-else-if="summary.value.value">
     <div class="kpis">
       <KpiCard v-for="kpi in summary.value.value.kpis" :key="kpi.id" :kpi="kpi" />

@@ -16,6 +16,11 @@ export const routes: Routes = [
     loadChildren: () => import('./features/orders/orders.routes'),
   },
   {
+    path: 'finance',
+    title: () => inject(MESSAGES).navigation.finance,
+    loadChildren: () => import('./features/finance/finance.routes'),
+  },
+  {
     path: 'settings',
     title: () => inject(MESSAGES).navigation.settings,
     loadChildren: () => import('./features/settings/settings.routes'),

@@ -32,10 +32,11 @@ const fields = (fixture: ComponentFixture<Host>): NphField[] => Array.from(fixtu
 const inputs = (fixture: ComponentFixture<Host>): NphInput[] => Array.from(fixture.nativeElement.querySelectorAll('nph-input'));
 
 describe('the profile section', () => {
-  it('is a card named by the dictionary', async () => {
+  it('is a form section named by the dictionary', async () => {
     const fixture = await render();
-    const card = fixture.nativeElement.querySelector('nph-card') as unknown as { heading: string; description: string; headingLevel: number };
-    expect([card.heading, card.description, card.headingLevel]).toEqual([texts.heading, texts.description, 2]);
+    const section = fixture.nativeElement.querySelector('nph-form-section') as unknown as { heading: string };
+    expect(section.heading).toBe(texts.heading);
+    expect(fixture.nativeElement.querySelector('nph-form-section > p.description')?.textContent).toBe(texts.description);
   });
 
   it('has name and e-mail as required fields and the phone as optional, with its help', async () => {

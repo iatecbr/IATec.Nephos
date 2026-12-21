@@ -1,11 +1,10 @@
 import { useNphDialog, useNphOpenDialogs, useNphToast } from '@iatec/nephos-react';
+import { NphPageHeader } from '@iatec/nephos-react/nph-page-header';
 import { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { SIMULATED_LATENCY } from '../../core/data/simulated-latency';
 import { useAsync } from '../../core/data/use-async';
 import { fillMessage } from '../../core/messages/messages';
 import { useMessages } from '../../core/messages/use-messages';
-import { ErrorState } from '../../shared/components/error-state';
-import { PageHeader } from '../../shared/components/page-header';
 import { OrderFormDialog, type OrderFormDialogData } from './order-form-dialog';
 import { EMPTY_ORDER_FILTER, NO_ORDER_SORT, hasActiveFilter, type OrderFilter, type OrderSort } from './order-filter.model';
 import type { Order, OrderDraft } from './order.model';
@@ -102,53 +101,56 @@ export default function OrdersList({ source: given }: { readonly source?: Orders
     }
   };
 
+  const backToFirstPage = () => setPaging((current) => ({ ...current, page: 1 }));
   return (
-    <div>
-      <PageHeader heading={messages.navigation.orders} description={messages.pages.ordersDescription} />
-      <div style={{ marginBlockEnd: 'var(--nph-space-stack)' }}>
+    /* The listing recipe: one column that stops at layout/max-app. The page header owns the space below it; the filter bar and the table are
+     * two subjects, space/section apart. */
+    <div style={{ maxInlineSize: 'var(--nph-layout-max-app)' }}>
+      <NphPageHeader>
+        {messages.navigation.orders}
+        <span slot="subtitle">{messages.pages.ordersDescription}</span>
+      </NphPageHeader>
+      <div style={{ marginBlockEnd: 'var(--nph-space-section)' }}>
         <OrdersFilters
           filter={filter}
+          total={total}
           onFilterChange={(next) => {
             setFilter(next);
-            setPaging((current) => ({ ...current, page: 1 }));
+            backToFirstPage();
           }}
         />
       </div>
-      {list.error !== undefined ? (
-        <ErrorState heading={messages.states.errorHeading} description={messages.states.errorDescription} retryText={messages.states.retry} onRetry={list.reload} />
-      ) : (
-        <div aria-busy={list.loading}>
-          <OrdersTable
-            ref={table}
-            rows={rows}
-            total={total}
-            paging={paging}
-            pageSizes={ORDERS_PAGE_SIZES}
-            sort={sort}
-            selected={selected}
-            loading={list.loading}
-            filtered={hasActiveFilter(deferredFilter)}
-            trashing={trashing}
-            onCreate={() => void openForm()}
-            onCreateIntent={preloadForm}
-            onEdit={(id) => {
-              const order = rows.find((candidate) => candidate.id === id);
-              if (order) void openForm(order);
-            }}
-            onTrash={() => void trashSelected()}
-            onSortChange={(next) => {
-              setSort(next);
-              setPaging((current) => ({ ...current, page: 1 }));
-            }}
-            onPagingChange={(next) => setPaging(next.pageSize === paging.pageSize ? next : { page: 1, pageSize: next.pageSize })}
-            onSelectionChange={setSelected}
-            onFilterClear={() => {
-              setFilter(EMPTY_ORDER_FILTER);
-              setPaging((current) => ({ ...current, page: 1 }));
-            }}
-          />
-        </div>
-      )}
+      <OrdersTable
+        ref={table}
+        rows={rows}
+        total={total}
+        paging={paging}
+        pageSizes={ORDERS_PAGE_SIZES}
+        sort={sort}
+        selected={selected}
+        loading={list.loading}
+        filtered={hasActiveFilter(deferredFilter)}
+        trashing={trashing}
+        failed={list.error !== undefined}
+        onCreate={() => void openForm()}
+        onCreateIntent={preloadForm}
+        onEdit={(id) => {
+          const order = rows.find((candidate) => candidate.id === id);
+          if (order) void openForm(order);
+        }}
+        onTrash={() => void trashSelected()}
+        onSortChange={(next) => {
+          setSort(next);
+          backToFirstPage();
+        }}
+        onPagingChange={(next) => setPaging(next.pageSize === paging.pageSize ? next : { page: 1, pageSize: next.pageSize })}
+        onSelectionChange={setSelected}
+        onFilterClear={() => {
+          setFilter(EMPTY_ORDER_FILTER);
+          backToFirstPage();
+        }}
+        onRetry={list.reload}
+      />
     </div>
   );
 }

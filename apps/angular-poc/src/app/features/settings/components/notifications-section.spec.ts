@@ -53,10 +53,11 @@ const slider = (fixture: ComponentFixture<Host>): NphSlider => fixture.nativeEle
 const fields = (fixture: ComponentFixture<Host>): NphField[] => Array.from(fixture.nativeElement.querySelectorAll('nph-field'));
 
 describe('the notifications section', () => {
-  it('is a card named by the dictionary, with the switches in a named group', async () => {
+  it('is a form section named by the dictionary, with the switches in a named group', async () => {
     const fixture = await render();
-    const card = fixture.nativeElement.querySelector('nph-card') as unknown as { heading: string; description: string };
-    expect([card.heading, card.description]).toEqual([texts.heading, texts.description]);
+    const section = fixture.nativeElement.querySelector('nph-form-section') as unknown as { heading: string };
+    expect(section.heading).toBe(texts.heading);
+    expect(fixture.nativeElement.querySelector('nph-form-section > p.description')?.textContent).toBe(texts.description);
     expect(fixture.nativeElement.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe(texts.switches);
     expect(switches(fixture).map((item) => item.text)).toEqual([texts.email, texts.push]);
   });
