@@ -96,7 +96,8 @@ async function shown(element: NphTooltip): Promise<void> {
 async function opened(element: NphTooltip): Promise<void> {
   await vi.waitFor(() => expect(element.open).toBe(true), { timeout: 5000 });
   await element.updateComplete;
-  expect(isShown(element)).toBe(true);
+  // The balloon enters the top layer after the render, which can lag on a loaded runner.
+  await vi.waitFor(() => expect(isShown(element)).toBe(true), { timeout: 5000 });
 }
 
 /** Hovers the element and waits out `motion/hover-delay` until the balloon is shown. */
