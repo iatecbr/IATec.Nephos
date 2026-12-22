@@ -274,6 +274,8 @@ describe('the finance page', () => {
       expect(toasts()).toEqual([]);
       emit(panel(fixture), 'nph-save', null);
       await vi.waitFor(() => expect(panel(fixture).open).toBe(false));
+      // The toast loads its element on demand; wait for it so it does not reach a later spec after clearPage().
+      await vi.waitFor(() => expect(toasts()).toEqual([{ severity: 'success', description: texts.toasts.created }]));
     });
     it('closes the panel when the person gives up, and nothing is saved', async () => {
       const create = vi.fn();
