@@ -154,6 +154,23 @@ api:
     constraint: >-
       Property only. A value per column key, such as the total, drawn with the background and
       the typography of the header. Without a value for any column, there is no footer.
+  nph-row-action:
+    type: event
+    required: false
+    default: "none"
+    reflects: false
+    constraint: >-
+      Fired when the person activates a button of a cell or of the actions, with detail
+      { row, action }: row is the key of the row, action the action of the button cell, or
+      edit and more of the actions. Bubbles, not composed.
+  nph-row-toggle:
+    type: event
+    required: false
+    default: "none"
+    reflects: false
+    constraint: >-
+      Fired when the person opens or closes a row by its chevron, with detail { row, open }.
+      The table has already changed open in its rows. Bubbles, not composed.
 variants:
   default:
     axis: size

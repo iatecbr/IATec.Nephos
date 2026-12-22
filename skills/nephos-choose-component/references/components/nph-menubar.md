@@ -39,6 +39,7 @@ Gives an application its command menus in a horizontal bar, such as File, Edit a
 | `more-label` | string |  | false | empty | false | The text of the overflow top item, already localized, such as More. The bar measures itself and puts the top items that do not fit into that last item. Empty: nothing overflows into a menu, and the piece warns once in development. |
 | `narrow` | boolean |  | false | false | true | The consumer swaps the bar for the button with the bars icon, which opens one panel with the menus as items with a submenu. The consumer chooses it, since the width is the page to know: the piece does not measure the breakpoint, by the rule of narrow of nph-navigation-menu. It needs menu-label, and without it the piece draws nothing and emits console.error in development. Reflects so the consumer can style and check the state. |
 | `menu-label` | string |  | false | empty | false | The accessible name of the narrow button, already localized, such as Menu. Required when narrow, because the icon has no text. Not read when the bar is wide. |
+| `nph-item-select` | event |  | false | none | false | Fired only when the person activates an item, with detail { value, checked, menu }: checked is the new state of a single or multiple choice and null on a common item; menu is the value of the top item the command belongs to, also from the overflow panel and the narrow button. The bar then replaces menus with a new list that carries the new checked; it never changes the objects of the consumer. Bubbles, not composed. |
 
 ## Variants
 

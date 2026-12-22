@@ -85,6 +85,16 @@ api:
     reflects: false
     constraint: >-
       Accessible name of the menu. Empty: the menu is named by its trigger.
+  nph-item-select:
+    type: event
+    required: false
+    default: "none"
+    reflects: false
+    constraint: >-
+      Fired only when the person activates an item, with detail { value, checked }: checked
+      is the new state of a single choice, a multiple choice or a switch, and null on a common
+      item. The menu then replaces items with a new list that carries the new checked; it
+      never changes the objects of the consumer. Bubbles, not composed.
 variants:
   severity:
     axis: appearance

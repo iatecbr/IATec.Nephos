@@ -347,6 +347,8 @@ tokens:
   flyout: "sidebar/flyout-background, sidebar/flyout-border, sidebar/flyout-radius, elevation/dropdown, sidebar/flyout-title, sidebar/flyout-foreground, sidebar/flyout-option-hover"
   flyout_option: "control/height-default, sidebar/item-padding, sidebar/flyout-item-radius, sidebar/flyout-item-focus-border-radius, sidebar/flyout-item-focus-halo-radius, sidebar/item-foreground-active, sidebar/item-foreground-open, state/disabled-opacity"
   mobile: "sidebar/mobile-offset, sidebar/scrim"
+  text: "sidebar/item-foreground, the text of the panel and of the message under the navigation"
+  loading: "sidebar/item-height for each skeleton row; sidebar/rail-button-size for each skeleton square of the collapsed rail"
   focus: "focus/border, focus/halo, focus/ring-width, focus/border-radius-sidebar-item, focus/radius-sidebar-item"
   motion: "motion/expand-duration and motion/expand-easing for the width; motion/enter-* and motion/exit-* for the panels"
 ai_hints:

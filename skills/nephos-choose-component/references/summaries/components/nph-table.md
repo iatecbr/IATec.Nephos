@@ -80,6 +80,8 @@ Shows data that the person reads and compares in rows and columns, with caption,
 | `columns` | array |  | true | empty list |
 | `rows` | array |  | true | empty list |
 | `footer` | object |  | false | null |
+| `nph-row-action` | event |  | false | none |
+| `nph-row-toggle` | event |  | false | none |
 
 Events (manifest): `nph-row-toggle`, `nph-row-action`.
 

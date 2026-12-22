@@ -59,7 +59,14 @@ Gives the person one list of records to find a record, read its status and act o
 | `page-size` | number |  | false | null | false | Items per page. Without it, or without `total-items`, there is no footer. |
 | `page-sizes` | array |  | false | [] | false | The sizes of the select of items per page. Without them, the wide footer is the range type. |
 | `total-items` | number |  | false | null | false | The total of records, not of the page. With one page, no footer. |
-| `pagination-labels` | string |  | false |  | false | `pagination-label`, `page-label` (`{page}`), `first-label`, `previous-label`, `next-label`, `last-label`, `position-text` (`{start}`, `{end}`, `{total}`) and `page-size-label`, all already localized and all handed to the nph-data-table, which hands them to the nph-pagination. |
+| `pagination-label` | string |  | false |  | false | The name of the navigation of the nph-pagination. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `page-label` | string |  | false |  | false | The name of each page number, with `{page}`. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `first-label` | string |  | false |  | false | The name of the first arrow. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `previous-label` | string |  | false |  | false | The name of the previous arrow. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `next-label` | string |  | false |  | false | The name of the next arrow. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `last-label` | string |  | false |  | false | The name of the last arrow. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `position-text` | string |  | false |  | false | The position text, with `{start}`, `{end}` and `{total}`. Already localized, and handed to the nph-data-table, which hands it to the nph-pagination. |
+| `page-size-label` | string |  | false |  | false | The visible label of items per page, which also names its nph-select. Already localized, and handed to the nph-data-table, which draws it. |
 | `page-status-text` | string |  | false |  | false | What the status region says after a page change, with `{page}`, `{pages}`, `{from}`, `{to}` and `{total}`, such as `Page 3 of 13, rows 21 to 30` (T-PD4). Without it, nothing is said. |
 | `sort-ascending-text` | string |  | false |  | false | What the status region says after an ascending sort, with `{column}`. Without it, nothing is said. |
 | `sort-descending-text` | string |  | false |  | false | What the status region says after a descending sort, with `{column}`. Without it, nothing is said. |

@@ -358,6 +358,8 @@ tokens:
   weekday: "text/label-sm, calendar/weekday-foreground"
   header: "calendar/header-height, calendar/header-height-large, space/inline, calendar/title-foreground (color/foreground on the year range), color/secondary-foreground, text/label-md"
   grid: "space/container-padding, space/inline"
+  period_cell: "calendar/period-cell-height on default and calendar/period-cell-height-large on large, the height of the month and year cell"
+  selected_focus: "calendar/cell-selected-focus-border, the ring inside a chosen day in focus"
 ai_hints:
   - "Use nph-calendar when a date or a period is picked in a grid; for a field the person types in and a panel that opens, use nph-date-picker, which already holds this grid."
   - "Give mode single with value for one date, or mode range with months 2, start and end for a period."
