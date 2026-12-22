@@ -3,8 +3,9 @@
  *
  * Reads `package.json` and the `dist/` that `npm run build:lib` wrote, and
  * checks that what a consumer imports is really there:
- *   - the package contract: scoped name, public, release candidate on the
- *     `rc` tag, `lit` and Font Awesome as peers;
+ *   - the package contract: scoped name, public, a release candidate on the
+ *     `rc` tag or a stable version on `latest` (P156), `lit` and Font Awesome
+ *     as peers;
  *   - every component folder has an `exports` entry that resolves, in
  *     JavaScript and in declarations, declares its tag in
  *     `HTMLElementTagNameMap` and is described by the manifest;
@@ -94,8 +95,12 @@ function resolveExport(subpath, condition) {
 /* 1. Package contract. */
 check(pkg.name === '@iatec/nephos', `name is ${pkg.name}, expected @iatec/nephos`);
 check(pkg.private !== true, 'package.json is still private');
-check(/^\d+\.\d+\.\d+-rc\.\d+$/.test(pkg.version), `version ${pkg.version} is not a release candidate (x.y.z-rc.N)`);
-check(pkg.publishConfig?.tag === 'rc', 'publishConfig.tag must be "rc": a release candidate never takes the latest tag');
+/* A release candidate goes to `rc` and a stable version to `latest` (P75, P156); any other prerelease is refused, as in the pipeline. */
+const releaseCandidate = /^\d+\.\d+\.\d+-rc\.\d+$/.test(pkg.version);
+const stable = /^\d+\.\d+\.\d+$/.test(pkg.version);
+check(releaseCandidate || stable, `version ${pkg.version} is neither a release candidate (x.y.z-rc.N) nor a stable version (x.y.z)`);
+const expectedTag = stable ? 'latest' : 'rc';
+check(pkg.publishConfig?.tag === expectedTag, `publishConfig.tag is ${pkg.publishConfig?.tag} and must be "${expectedTag}" for ${pkg.version}: a release candidate goes to rc and a stable version to latest (P156)`);
 check(
   typeof pkg.publishConfig?.registry === 'string' && pkg.publishConfig.registry.endsWith('/_packaging/IATec.Community/npm/registry/'),
   'publishConfig.registry must be the IATec.Community feed',
