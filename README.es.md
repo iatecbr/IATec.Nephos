@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=README.md | source-sha256=75e793f7e173bd7a7cac9051d778593a80ba72695c36d52acef2b90a9c944df1 | status=revisado -->
+<!-- i18n: lang=es | source=README.md | source-sha256=f6d5bdaf6a073f4e2b19bcd5c08c43ddc93ebe0d9e96faac04a53967329754db | status=revisado -->
 
 # Nephos 5.0
 
@@ -87,15 +87,15 @@ Omitir ambos entrega Sistemas en claro.
 
 ## Usar el paquete
 
-Nephos se publica como `@iatec/nephos`. Las release candidates (`5.0.0-rc.N`) van a un
-feed privado de Azure DevOps Artifacts, bajo la etiqueta npm `rc`; el pipeline nunca las publica en `latest`;
+Nephos se publica como `@iatec/nephos`. La versión estable, `5.0.0`, está en un
+feed privado de Azure DevOps Artifacts, bajo la etiqueta npm `latest` (P156);
 **todo consumidor necesita un token npm de Font Awesome Pro**, porque `lit` y Font
 Awesome Pro son peer dependencies. La instalación, los tokens y la configuración para
 Angular, Vue, React y Blazor están en [`docs/consuming.md`](docs/consuming.md). Una aplicación Angular, React o Vue instala también `@iatec/nephos-angular`, `@iatec/nephos-react` o `@iatec/nephos-vue`, que
 se publican en lockstep con `@iatec/nephos` (misma versión, mismo feed, misma etiqueta): vea [Angular](docs/consuming.md#angular), [React](docs/consuming.md#react) y [Vue](docs/consuming.md#vue-3).
 
 ```bash
-npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 ```js
@@ -106,7 +106,7 @@ import '@iatec/nephos/nph-button';
 Para construir y comprobar el paquete desde un clon: `npm run build:lib`, luego
 `npm run test:package` y `npm run pack:check`. La decisión es la P75, en
 [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md), que se mantiene solo en
-inglés. El Azure Pipeline que publica las release candidates está definido en
+inglés. El Azure Pipeline que publica los paquetes está definido en
 [`azure-pipelines.yml`](azure-pipelines.yml); consulte [`docs/release.md`](docs/release.md).
 
 ## Decisiones técnicas vigentes

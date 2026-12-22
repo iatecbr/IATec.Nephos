@@ -136,7 +136,8 @@ describe('the package that is published (DSA-160)', () => {
 
   it('is published to the same feed and under the same tag as @iatec/nephos', () => {
     assert.deepEqual(manifest.publishConfig, core.publishConfig);
-    assert.equal(manifest.publishConfig.tag, 'rc');
+    /* A release candidate goes to `rc` and a stable version to `latest` (P156). */
+    assert.equal(manifest.publishConfig.tag, /^\d+\.\d+\.\d+$/.test(core.version) ? 'latest' : 'rc');
   });
 
   it('carries the README and the LICENSE, and the sources of the build do not leave it', () => {

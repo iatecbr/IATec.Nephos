@@ -7,11 +7,9 @@ Web Components, and `@iatec/nephos-angular`, its Angular package. The decisions
 behind them are **P75** and **P146** in [`decisoes-tecnicas.md`](decisoes-tecnicas.md),
 which exists in English only.
 
-> **Release candidate.** The package is published as `5.0.0-rc.N` under the npm
-> tag `rc` to a private feed; the pipeline never publishes it under `latest`.
-> Install it by its exact version or with `@rc`, never without a tag. It is for
-> products that will try Nephos before a stable release; the API can still
-> change between release candidates.
+> **Stable version.** The package is published as `5.0.0` under the npm tag
+> `latest` to a private feed (P156). Release candidates of a later version go
+> under the tag `rc`; install one only by its exact version or with `@rc`.
 
 ## What the package is
 
@@ -31,7 +29,7 @@ native scrollbar stylesheet.
 | `@iatec/nephos/scrollbar.css` | The color of the native scrollbar. Load it right after `tokens.css`. |
 | `@iatec/nephos/custom-elements.json` | The manifest that editors and documentation tools read. |
 
-Available in `5.0.0-rc.4`: every `nph-*` entry point the package exports. The
+Available in `5.0.0`: every `nph-*` entry point the package exports. The
 list of components, with their properties, is in `custom-elements.json`. The
 variants and states of each one are in Storybook (`npm run storybook`) and in
 its sheet, `fichas/<name>.md`.
@@ -58,17 +56,17 @@ CI secret store. Never commit a token, and never commit an `.npmrc` that has one
 //npm.fontawesome.com/:_authToken=<FONT_AWESOME_PRO_TOKEN>
 ```
 
-Then install the release candidate, with the peers:
+Then install the package, with the peers:
 
 ```bash
-npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 `lit` and the two Font Awesome packages are **peer dependencies**: your
 application owns their versions. The ranges are `lit ^3.3.3` and
 `@fortawesome/pro-light-svg-icons` and `pro-solid-svg-icons` `^6.7.2`. Each
-release candidate has its own version (`rc.1`, `rc.2`, ...): a published version
-is never replaced, so pin the one you tested.
+version is published once: a published version is never replaced, so pin the
+one you tested.
 
 ## Tokens, brand and color scheme
 
@@ -123,16 +121,16 @@ Every tag is declared in `HTMLElementTagNameMap`, so `createElement` and
 ## Angular
 
 Use `@iatec/nephos-angular`, which needs Angular 22.3 or later. It adapts the custom elements of `@iatec/nephos` to Angular and is published
-to the same feed and under the same `rc` tag, **in lockstep**: both packages have the same version, and the Angular package has an exact peer dependency
+to the same feed and under the same tag, **in lockstep**: both packages have the same version, and the Angular package has an exact peer dependency
 on `@iatec/nephos`. The full reference is the README of the package, [`packages/angular/README.md`](../packages/angular/README.md); this
 section is the way in.
 
 ### Install
 
-Set up the registries and the tokens as in [Install](#install), then install the two packages at the same release candidate, with the peers:
+Set up the registries and the tokens as in [Install](#install), then install the two packages at the same version, with the peers:
 
 ```bash
-npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
+npm install @iatec/nephos-angular @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
 ```
 
 `@angular/core`, `common`, `forms` and `router`, `@angular/cdk` and `rxjs` are peer dependencies too. Load the tokens in `angular.json`,
@@ -271,7 +269,7 @@ block loads, not with the first screen.
 ### Limits
 
 No server-side rendering or hydration. No alert controller: a destructive confirmation waits for `nph-alert-dialog`. The dialog controller keeps no stack, and the toast controller builds no
-queue. The API can still change between release candidates.
+queue.
 
 ### Without the package
 
@@ -318,8 +316,8 @@ point and its own component: props are typed from the element, an `nph-` event i
 (`nph-input` and `nph-select` bind `value`, `nph-checkbox` and `nph-switch` bind `checked`, the radios of one `name` share one model). The plugin
 `createNephos` and the composables `useNphCompact()`, `useNphToast()` and `useNphDialog()` come from the primary entry point, and `<NphOverlayHost />` renders
 the content of the dialogs. The wrappers render the element for you, so do not set `isCustomElement`: a tag the compiler leaves alone gets neither types
-nor `v-model`. The package is published to the same feed, under the same `rc` tag and in lockstep with `@iatec/nephos` (the same version and an
-exact peer dependency). Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-vue@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
+nor `v-model`. The package is published to the same feed, under the same tag and in lockstep with `@iatec/nephos` (the same version and an
+exact peer dependency). Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-vue @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
 
 ```vue
 <script setup lang="ts">
@@ -375,8 +373,8 @@ import '@iatec/nephos/nph-togglebutton';
 **Typed wrappers (`@iatec/nephos-react`).** The repository has a React package, `packages/react` (P147), that wraps each element with
 `@lit/react`: props are typed from the component, and an `nph-` event is a prop (`nph-tab-change` is `onNphTabChange`). Each element has its
 own entry point, a native event such as `input` or `change` is a prop too (`onInput`, `onChange`), and the hooks `useNphCompact()` and `useNphAtLeast('md')` read the viewport.
-The package is published to the same feed, under the same `rc` tag and in lockstep with `@iatec/nephos` (the same version and an exact peer dependency).
-Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-react@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
+The package is published to the same feed, under the same tag and in lockstep with `@iatec/nephos` (the same version and an exact peer dependency).
+Set up the registries as in [Install](#install), then run `npm install @iatec/nephos-react @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
 
 ```tsx
 import { NphTabs } from '@iatec/nephos-react/nph-tabs';
@@ -572,12 +570,12 @@ folder, so do not look for one in `node_modules/@iatec/nephos`. Nothing installs
 them for you and no script writes outside the repository.
 
 To use them, take `skills/<name>/` from a clone of the repository **at the tag of
-the version of `@iatec/nephos` you use** (for `5.0.0-rc.4`, the tag
-`v5.0.0-rc.4`), so the skills describe the components you have installed. Then
+the version of `@iatec/nephos` you use** (for `5.0.0`, the tag
+`v5.0.0`), so the skills describe the components you have installed. Then
 link or copy each folder you want into the skills directory of your agent:
 
 ```bash
-git clone --branch v5.0.0-rc.4 --depth 1 <repository-url> nephos
+git clone --branch v5.0.0 --depth 1 <repository-url> nephos
 ln -s "$PWD/nephos/skills/nephos-choose-component" <skills-directory-of-your-agent>/
 ```
 

@@ -109,6 +109,7 @@ P62.4 subsection for the detail).
 | **P153** | The React and Vue packages are published, in lockstep with `@iatec/nephos` and `@iatec/nephos-angular` (amends P147 item 14 and P151 item 14; extends P75, P144 and P146) | 08/12/2026 | Medium. The names and the exact peer are what a consumer writes in a lockfile; a version in the feed can never be replaced, so the first `rc` of each package fixes its content for good | Brought by `DSA-197`. Reviewed in the pull request that brings it; the merge is the approval |
 | **P154** | Oxlint runs on this repository, with its own configuration and a count of its warnings (amends the out-of-scope item of the amendment of DSA-202 to P152; extends P75) | 14/12/2026 | Low. A linter that fails the pipeline on an error, and on a rule that reports more than `scripts/lint-baseline.json`; it changes no component and no package | Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval |
 | **P155** | Two skills for whoever changes this repository, in `.kiro/skills/`, each with a script and scenarios written first (extends P152 and P154) | 14/12/2026 | Low. Text and scripts that read the repository and write nothing; they change no component and no package | Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval |
+| **P156** | The stable version `5.0.0`, published under `latest` (amends the out-of-scope item of P75; extends P144, P146 and P153) | 22/12/2026 | Medium. A version in the feed can never be replaced, and `latest` is what a consumer gets with no tag: after `5.0.0`, a change of the API goes through a new major or a deprecation | Approved by Helielton on 22/12/2026. Reviewed in the pull request that brings it; the merge is the approval |
 
 **Outside this note, still awaiting his confirmation:** license, CI variable,
 credential and platform of **Font Awesome Pro**. See `PO-001` in the vault.
@@ -1809,8 +1810,9 @@ publishes them together, in lockstep (see the amendment of 02/12/2026 of P146).
 15/10/2026: her confirmation is requested in the review of the pull request that brings
 this decision. Reviewed in that pull request; the merge is the approval.
 
+**Annotation of 22/12/2026 (P156).** The out-of-scope item "a release that takes the `latest` tag" is superseded by P156: the stable
+version `5.0.0` goes to `latest`. Release candidates keep the `rc` tag.
 ---
-
 ## P74 — `nph-avatar`: API and semantics
 
 **Decision.** `nph-avatar` is a Web Component with **open Shadow DOM** (P01), CSS in its
@@ -11768,6 +11770,27 @@ most component tests already read their own CSS (`?raw`) for a literal, and no o
    English and spelled like the rest of the documentation.
 **Out of scope.** The audit as a gate of the pipeline: it is `npm run audit:components`, a command, and a pull request that wants it in `azure-pipelines.yml` records it. Deciding for
 the person: the audit reports, the owners decide. Running an agent against the scenarios. Skills for the consumer (P152).
+**Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
+## P156 — The stable version `5.0.0`, published under `latest` (amends the out-of-scope item of P75; extends P144, P146 and P153)
+**Technical conflict.** P75 left out of scope "a release that takes the `latest` tag", and the package contract enforces it:
+`packages/web-components/scripts/test-package.mjs` fails on any version that is not `x.y.z-rc.N` and on a `publishConfig.tag` other than `rc`, and
+`packages/angular/scripts/entry-points.test.mjs` asserts the tag `rc`. The pipeline already publishes a stable version under `latest`
+(`azure-pipelines.yml`, the step that resolves the dist-tag), so the only thing between the release candidates and a stable version is the rule.
+The four packages reached `5.0.0-rc.9` on `v/5.0.0`, with every task of `docs/operacao/tarefas/` done, and the products that consume them need a
+version they can install without a tag.
+**Decision.** Approved by Helielton on 22/12/2026, going from `5.0.0-rc.9` straight to `5.0.0`, without publishing `rc.9`.
+1. **The version.** `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue` are published as `5.0.0`, in lockstep
+   (P144 item 7, P146, P153), with the exact peer on `@iatec/nephos`.
+2. **The tag.** A stable version goes to `latest`; a release candidate keeps going to `rc`. `publishConfig.tag` of each package follows the version:
+   `rc` for `x.y.z-rc.N`, `latest` for `x.y.z`. `test-package.mjs` and the tests of the Angular package check the pair, and any other prerelease
+   stays refused, as in the pipeline.
+3. **The release.** A pull request moves the four versions to `5.0.0` and `publishConfig.tag` to `latest`; after its merge, the tag `v5.0.0` on the
+   merge commit is the release decision, as for a release candidate (`docs/release.md`). The feed is the same private feed; P19 and P75 on public
+   publishing do not change.
+4. **The documentation of the consumer.** `README.md`, `docs/consuming.md` and its translations, the READMEs of the framework packages and the
+   skills install the version without the `@rc` tag, and no longer say the package is a release candidate.
+**Out of scope.** Any public registry. A policy for the next versions (a patch, a minor, a new release candidate of `5.1.0`), which `docs/release.md`
+describes only for this release. The license of the Font Awesome Pro artwork in a package, which P75 left to a later release.
 **Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions

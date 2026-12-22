@@ -4,9 +4,8 @@ Nephos for Angular: the custom elements of `@iatec/nephos`, adapted to Angular (
 integration with Angular Forms, `provideNephos` for the texts and defaults of the application, the integration of the navigation pieces with
 the Router, and the toast and dialog controllers. It has no markup, CSS or visual of its own: the elements draw everything, and keyboard, focus and ARIA stay in them.
 
-> **Release candidate.** It is published as `5.0.0-rc.N` under the npm tag `rc` to the private feed `IATec.Community`, in lockstep with
-> `@iatec/nephos`: both packages have the same version, and the peer dependency on `@iatec/nephos` is that exact version. The API can still
-> change between release candidates.
+> **Stable version.** It is published as `5.0.0` under the npm tag `latest` to the private feed `IATec.Community` (P156), in lockstep with
+> `@iatec/nephos`: both packages have the same version, and the peer dependency on `@iatec/nephos` is that exact version.
 
 ## Install
 
@@ -14,7 +13,7 @@ Angular 22.3 or later. The package needs the registries and the Font Awesome Pro
 never in the repository (see `docs/consuming.md` of the repository, "Install").
 
 ```bash
-npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos-angular @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 `@iatec/nephos`, `lit`, the two Font Awesome packages, `@angular/cdk` and `rxjs` are peer dependencies: your application owns their versions, and `@iatec/nephos`

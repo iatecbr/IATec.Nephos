@@ -82,15 +82,15 @@ Omitting both gives you Sistemas in light mode.
 
 ## Using the package
 
-Nephos is published as `@iatec/nephos`. Release candidates (`5.0.0-rc.N`) go to a
-private Azure DevOps Artifacts feed under the npm tag `rc`; the pipeline never publishes them to `latest`; **every
+Nephos is published as `@iatec/nephos`. The stable version, `5.0.0`, is in a
+private Azure DevOps Artifacts feed under the npm tag `latest` (P156); **every
 consumer needs a Font Awesome Pro npm token**, because `lit` and Font Awesome Pro
 are peer dependencies. Install, tokens, and the Angular, Vue, React and Blazor setups
 are in [`docs/consuming.md`](docs/consuming.md). An Angular, React or Vue application also installs `@iatec/nephos-angular`, `@iatec/nephos-react` or `@iatec/nephos-vue`, which
 are published in lockstep with `@iatec/nephos` (same version, same feed, same tag): see [Angular](docs/consuming.md#angular), [React](docs/consuming.md#react) and [Vue](docs/consuming.md#vue-3).
 
 ```bash
-npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 ```js
@@ -101,7 +101,7 @@ import '@iatec/nephos/nph-button';
 To build and check the package from a clone: `npm run build:lib`, then
 `npm run test:package` and `npm run pack:check`. The decision is P75, in
 [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md), which exists in English
-only. The Azure Pipeline that publishes release candidates is defined in
+only. The Azure Pipeline that publishes the packages is defined in
 [`azure-pipelines.yml`](azure-pipelines.yml); see [`docs/release.md`](docs/release.md).
 
 ## Technical decisions in force

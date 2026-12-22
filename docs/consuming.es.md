@@ -1,4 +1,4 @@
-<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=70927b194e5ac88321b9eb8673bf887ca390baa8560d701b2804e870364ce45b | status=rascunho -->
+<!-- i18n: lang=es | source=docs/consuming.md | source-sha256=b1c974f5c7c1b68761674f251a30d34a4449e6b6c51fdfcbcfe07f42eb364669 | status=rascunho -->
 
 # Consumir Nephos
 
@@ -12,11 +12,9 @@ Nephos, y `@iatec/nephos-angular`, su paquete Angular. Las decisiones detrás de
 son la **P75** y la **P146**, en [`decisoes-tecnicas.md`](decisoes-tecnicas.md), que
 existe solo en inglés.
 
-> **Release candidate.** El paquete se publica como `5.0.0-rc.N` bajo la etiqueta npm
-> `rc` en un feed privado; el pipeline nunca lo publica bajo `latest`. Instálelo
-> por su versión exacta o con `@rc`, nunca sin etiqueta. Sirve para productos que
-> probarán Nephos antes de una versión estable; la API todavía puede cambiar entre
-> release candidates.
+> **Versión estable.** El paquete se publica como `5.0.0` bajo la etiqueta npm
+> `latest` en un feed privado (P156). Las release candidates de una versión
+> posterior van a la etiqueta `rc`; instale una solo por su versión exacta o con `@rc`.
 
 ## Qué es el paquete
 
@@ -36,7 +34,7 @@ desplazamiento nativa.
 | `@iatec/nephos/scrollbar.css` | El color de la barra de desplazamiento nativa. Cárguelo justo después de `tokens.css`. |
 | `@iatec/nephos/custom-elements.json` | El manifiesto que leen los editores y las herramientas de documentación. |
 
-Disponibles en `5.0.0-rc.4`: todos los puntos de entrada `nph-*` que exporta el
+Disponibles en `5.0.0`: todos los puntos de entrada `nph-*` que exporta el
 paquete. La lista de componentes, con sus propiedades, está en
 `custom-elements.json`. Las variantes y los estados de cada uno están en Storybook
 (`npm run storybook`) y en su ficha, `fichas/<name>.md`.
@@ -64,16 +62,16 @@ tenga uno.
 //npm.fontawesome.com/:_authToken=<FONT_AWESOME_PRO_TOKEN>
 ```
 
-Luego instale la release candidate, con los peers:
+Luego instale el paquete, con los peers:
 
 ```bash
-npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 `lit` y los dos paquetes de Font Awesome son **peer dependencies**: su aplicación es
 dueña de sus versiones. Los rangos son `lit ^3.3.3` y `@fortawesome/pro-light-svg-icons`
-y `pro-solid-svg-icons` `^6.7.2`. Cada release candidate tiene su propia versión
-(`rc.1`, `rc.2`, ...): una versión publicada nunca se reemplaza, así que fije la que
+y `pro-solid-svg-icons` `^6.7.2`. Cada versión se publica
+una vez: una versión publicada nunca se reemplaza, así que fije la que
 probó.
 
 ## Tokens, marca y esquema de color
@@ -129,16 +127,16 @@ Toda etiqueta está declarada en `HTMLElementTagNameMap`, así que `createElemen
 ## Angular
 
 Use `@iatec/nephos-angular`, que requiere Angular 22.3 o superior. Adapta los custom elements de `@iatec/nephos` a Angular y se publica
-en el mismo feed y bajo la misma etiqueta `rc`, **en lockstep**: los dos paquetes tienen la misma versión, y el paquete Angular tiene una peer dependency exacta
+en el mismo feed y bajo la misma etiqueta, **en lockstep**: los dos paquetes tienen la misma versión, y el paquete Angular tiene una peer dependency exacta
 de `@iatec/nephos`. La referencia completa es el README del paquete, [`packages/angular/README.md`](../packages/angular/README.md); esta
 sección es la puerta de entrada.
 
 ### Instalación
 
-Configure los registries y los tokens como en [Instalación](#instalación), y luego instale los dos paquetes en la misma release candidate, con las peers:
+Configure los registries y los tokens como en [Instalación](#instalación), y luego instale los dos paquetes en la misma versión, con las peers:
 
 ```bash
-npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
+npm install @iatec/nephos-angular @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
 ```
 
 `@angular/core`, `common`, `forms` y `router`, `@angular/cdk` y `rxjs` también son peer dependencies. Cargue los tokens en `angular.json`,
@@ -277,7 +275,7 @@ bloque carga, no con la primera pantalla.
 ### Límites
 
 Sin renderizado en el servidor ni hidratación. Sin controller de alerta: una confirmación destructiva espera a `nph-alert-dialog`. El controller de diálogo no mantiene pila, y el de toast no arma
-cola. La API todavía puede cambiar entre release candidates.
+cola.
 
 ### Sin el paquete
 
@@ -324,8 +322,8 @@ entry point y su propio componente: las props se tipan a partir del elemento, un
 formulario acepta `v-model` (`nph-input` y `nph-select` enlazan `value`, `nph-checkbox` y `nph-switch` enlazan `checked`, los radios de un mismo `name`
 comparten un modelo). El plugin `createNephos` y los composables `useNphCompact()`, `useNphToast()` y `useNphDialog()` vienen del entry point principal, y
 `<NphOverlayHost />` renderiza el contenido de los diálogos. Los wrappers renderizan el elemento por usted, así que no configure `isCustomElement`: una
-etiqueta que el compilador deja pasar no recibe tipos ni `v-model`. El paquete se publica en el mismo feed, bajo la misma etiqueta `rc` y en lockstep con `@iatec/nephos` (la misma versión y una
-dependencia peer exacta). Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-vue@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
+etiqueta que el compilador deja pasar no recibe tipos ni `v-model`. El paquete se publica en el mismo feed, bajo la misma etiqueta y en lockstep con `@iatec/nephos` (la misma versión y una
+dependencia peer exacta). Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-vue @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons vue`.
 
 ```vue
 <script setup lang="ts">
@@ -381,8 +379,8 @@ import '@iatec/nephos/nph-togglebutton';
 **Wrappers tipados (`@iatec/nephos-react`).** El repositorio tiene un paquete React, `packages/react` (P147), que envuelve cada elemento con
 `@lit/react`: las props se tipan a partir del componente, y un evento `nph-` es una prop (`nph-tab-change` es `onNphTabChange`). Cada elemento
 tiene su propio entry point, un evento nativo como `input` o `change` también es una prop (`onInput`, `onChange`), y los hooks `useNphCompact()` y `useNphAtLeast('md')` leen el viewport.
-El paquete se publica en el mismo feed, bajo la misma etiqueta `rc` y en lockstep con `@iatec/nephos` (la misma versión y una dependencia peer exacta).
-Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-react@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
+El paquete se publica en el mismo feed, bajo la misma etiqueta y en lockstep con `@iatec/nephos` (la misma versión y una dependencia peer exacta).
+Configure los registros como en [Instalação](#instalación) y ejecute `npm install @iatec/nephos-react @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons react react-dom`.
 
 ```tsx
 import { NphTabs } from '@iatec/nephos-react/nph-tabs';
@@ -578,13 +576,13 @@ repositorio y **no** están en `@iatec/nephos`: el paquete no trae una carpeta
 por usted y ningún script escribe fuera del repositorio.
 
 Para usarlas, tome `skills/<name>/` de un clon del repositorio **en la tag de la
-versión de `@iatec/nephos` que usa** (para `5.0.0-rc.4`, la tag
-`v5.0.0-rc.4`), de modo que las skills describan los componentes que instaló.
+versión de `@iatec/nephos` que usa** (para `5.0.0`, la tag
+`v5.0.0`), de modo que las skills describan los componentes que instaló.
 Luego enlace o copie cada carpeta que quiera al directorio de skills de su
 agente:
 
 ```bash
-git clone --branch v5.0.0-rc.4 --depth 1 <repository-url> nephos
+git clone --branch v5.0.0 --depth 1 <repository-url> nephos
 ln -s "$PWD/nephos/skills/nephos-choose-component" <skills-directory-of-your-agent>/
 ```
 
