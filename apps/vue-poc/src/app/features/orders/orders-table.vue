@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { NphButton } from '@iatec/nephos-vue/nph-button';
-import { NphDataTable } from '@iatec/nephos-vue/nph-data-table';
+import { NphPaginatedTable } from '@iatec/nephos-vue/nph-paginated-table';
 import { NphPopconfirm } from '@iatec/nephos-vue/nph-popconfirm';
 import { NphToolbar } from '@iatec/nephos-vue/nph-toolbar';
 import type { NphDataTableColumn, NphDataTableRow } from '@iatec/nephos/nph-data-table';
 import type { NphDropdownMenuEntry } from '@iatec/nephos/nph-dropdown-menu';
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { formatCurrency, formatFullDay } from '../../core/format';
 import { fillMessage } from '../../core/messages/messages';
 import { useMessages } from '../../core/messages/use-messages';
@@ -20,7 +20,7 @@ export interface OrdersPaging {
 }
 
 /**
- * The orders as a table: sorting, selection, paging and the actions of a row. The data comes in already filtered, sorted and cut to the page;
+ * The orders as a table, the block `nph-paginated-table`: sorting, selection, paging, the actions of a row and the load error. The data comes in already filtered, sorted and cut to the page;
  * the table says what the person chose and changes nothing by itself.
  */
 const props = defineProps<{
@@ -36,6 +36,8 @@ const props = defineProps<{
   readonly filtered: boolean;
   /** The orders are going to the trash: the confirmation stays open and its button loads until the page calls `closeConfirmation`. */
   readonly trashing: boolean;
+  /** The page could not be read: the table keeps its header and shows the error with Try again under it. */
+  readonly failed: boolean;
 }>();
 const emit = defineEmits<{
   create: [];
@@ -48,6 +50,7 @@ const emit = defineEmits<{
   pagingChange: [paging: OrdersPaging];
   selectionChange: [selected: readonly string[]];
   filterClear: [];
+  retry: [];
 }>();
 
 /** The id of the button that opens the confirmation: the popconfirm looks its trigger up by it. */
@@ -57,13 +60,19 @@ const messages = useMessages();
 const { table, columns: names, actions: actionTexts, trash } = messages.orders;
 const confirmation = ref<InstanceType<typeof NphPopconfirm> | null>(null);
 const createButton = ref<InstanceType<typeof NphButton> | null>(null);
+const tableBlock = ref<InstanceType<typeof NphPaginatedTable> | null>(null);
 
 defineExpose({
   /** Closes the confirmation: when the orders went away their button is already gone, and the focus goes to the create button. */
-  closeConfirmation(): void {
-    /* After the next paint, so that the button of the removed orders is already gone from the page. */
+  async closeConfirmation(): Promise<void> {
+    /* The button that opened the confirmation leaves with the bulk bar, and the focus inside the confirmation leaves with it, so the
+     * confirmation has no focus to give back. Once the table has drawn the page bar again, after the next paint, the confirmation closes and
+     * the focus goes to the create button, unless the person already moved it. */
+    await nextTick();
+    await (tableBlock.value?.$el as { updateComplete?: Promise<unknown> } | undefined)?.updateComplete;
     requestAnimationFrame(() => {
       if (confirmation.value) confirmation.value.$el.open = false;
+      if (document.activeElement === null || document.activeElement === document.body) createButton.value?.$el.focus();
     });
   },
 });
@@ -115,9 +124,9 @@ function onSortChange(detail: { readonly key: string; readonly direction: string
 </script>
 
 <template>
-  <NphDataTable
+  <NphPaginatedTable
+    ref="tableBlock"
     selectable
-    pagination-layout="wide"
     :label="table.label"
     :columns="columns"
     :rows="rows"
@@ -146,11 +155,17 @@ function onSortChange(detail: { readonly key: string; readonly direction: string
     :last-label="table.last"
     :position-text="table.position"
     :page-size-label="table.pageSize"
+    :page-status-text="table.pageStatus"
+    :sort-ascending-text="table.sortAscending"
+    :sort-descending-text="table.sortDescending"
+    :error-text="failed ? table.errorText : ''"
+    :retry-label="messages.states.retry"
     @nph-sort-change="onSortChange($event.detail)"
     @nph-selection-change="emit('selectionChange', $event.detail.selected)"
     @nph-page-change="emit('pagingChange', { page: $event.detail.page, pageSize: $event.detail.pageSize ?? paging.pageSize })"
     @nph-row-action="$event.detail.action === 'edit' && emit('edit', $event.detail.row)"
     @nph-filter-clear="emit('filterClear')"
+    @nph-action="emit('retry')"
   >
     <NphToolbar slot="toolbar" type="page" :label="table.toolbar">
       <NphButton
@@ -169,7 +184,7 @@ function onSortChange(detail: { readonly key: string; readonly direction: string
       <NphButton severity="secondary" emphasis="ghost" @click="emit('selectionChange', [])">{{ table.clearSelection }}</NphButton>
       <NphButton :id="TRASH_TRIGGER_ID" slot="end" severity="danger" emphasis="ghost" icon-start="trash">{{ messages.orders.actions.trash }}</NphButton>
     </NphToolbar>
-  </NphDataTable>
+  </NphPaginatedTable>
   <NphPopconfirm
     ref="confirmation"
     type="destructive"

@@ -34,10 +34,11 @@ const radios = (fixture: ComponentFixture<Host>): NphRadio[] => Array.from(fixtu
 const fields = (fixture: ComponentFixture<Host>): NphField[] => Array.from(fixture.nativeElement.querySelectorAll('nph-field'));
 
 describe('the appearance section', () => {
-  it('is a card named by the dictionary, with two required fields', async () => {
+  it('is a form section named by the dictionary, with two required fields', async () => {
     const fixture = await render();
-    const card = fixture.nativeElement.querySelector('nph-card') as unknown as { heading: string; description: string; headingLevel: number };
-    expect([card.heading, card.description, card.headingLevel]).toEqual([texts.heading, texts.description, 2]);
+    const section = fixture.nativeElement.querySelector('nph-form-section') as unknown as { heading: string };
+    expect(section.heading).toBe(texts.heading);
+    expect(fixture.nativeElement.querySelector('nph-form-section > p.description')?.textContent).toBe(texts.description);
     expect(fields(fixture).map((field) => [field.label, field.required])).toEqual([[texts.brand, true], [texts.colorScheme, true]]);
   });
 

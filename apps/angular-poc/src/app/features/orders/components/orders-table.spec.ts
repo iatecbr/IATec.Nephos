@@ -5,7 +5,7 @@
  */
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import type { NphButton } from '@iatec/nephos/nph-button';
-import type { NphDataTable } from '@iatec/nephos/nph-data-table';
+import type { NphPaginatedTable } from '@iatec/nephos/nph-paginated-table';
 import type { NphPopconfirm } from '@iatec/nephos/nph-popconfirm';
 import type { NphToolbar } from '@iatec/nephos/nph-toolbar';
 import { appConfig } from '../../../app.config';
@@ -33,6 +33,7 @@ interface Inputs {
   loading?: boolean;
   filtered?: boolean;
   trashing?: boolean;
+  failed?: boolean;
 }
 
 async function render(inputs: Inputs = {}): Promise<ComponentFixture<OrdersTable>> {
@@ -46,7 +47,7 @@ async function render(inputs: Inputs = {}): Promise<ComponentFixture<OrdersTable
   return fixture;
 }
 
-const table = (fixture: ComponentFixture<OrdersTable>): NphDataTable => fixture.nativeElement.querySelector('nph-data-table') as NphDataTable;
+const table = (fixture: ComponentFixture<OrdersTable>): NphPaginatedTable => fixture.nativeElement.querySelector('nph-paginated-table') as NphPaginatedTable;
 const popconfirm = (fixture: ComponentFixture<OrdersTable>): NphPopconfirm => fixture.nativeElement.querySelector('nph-popconfirm') as NphPopconfirm;
 
 /** Collects what an output sends. */
@@ -102,7 +103,6 @@ describe('the table of the orders', () => {
       expect(table(fixture).pageSize).toBe(20);
       expect(table(fixture).pageSizes).toEqual([10, 20, 50]);
       expect(table(fixture).totalItems).toBe(27);
-      expect(table(fixture).paginationLayout).toBe('wide');
       expect([
         table(fixture).paginationLabel,
         table(fixture).pageLabel,
@@ -112,7 +112,33 @@ describe('the table of the orders', () => {
         table(fixture).lastLabel,
         table(fixture).positionText,
         table(fixture).pageSizeLabel,
-      ]).toEqual([texts.pagination, texts.page, texts.first, texts.previous, texts.next, texts.last, texts.position, texts.pageSize]);
+        table(fixture).pageStatusText,
+        table(fixture).sortAscendingText,
+        table(fixture).sortDescendingText,
+      ]).toEqual([
+        texts.pagination,
+        texts.page,
+        texts.first,
+        texts.previous,
+        texts.next,
+        texts.last,
+        texts.position,
+        texts.pageSize,
+        texts.pageStatus,
+        texts.sortAscending,
+        texts.sortDescending,
+      ]);
+    });
+    it('shows the load error with Try again only while the read failed, and asks again on its action', async () => {
+      const ok = await render();
+      expect(table(ok).errorText).toBe('');
+      TestBed.resetTestingModule();
+      const fixture = await render({ failed: true });
+      expect(table(fixture).errorText).toBe(texts.errorText);
+      expect(table(fixture).retryLabel).toBe(messagesPtBr.states.retry);
+      const retries = listen<void>(fixture.componentInstance.retry);
+      table(fixture).dispatchEvent(new CustomEvent('nph-action', { detail: {}, bubbles: true }));
+      expect(retries).toHaveLength(1);
     });
 
     it('shows the sort it was given and the skeleton while it loads', async () => {

@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, ErrorHandler, inject, signal, viewChild } from '@angular/core';
 import { NphDialogController } from '@iatec/nephos-angular/dialog';
+import { NphPageHeaderComponent } from '@iatec/nephos-angular/nph-page-header';
 import { NphToastController } from '@iatec/nephos-angular/toast';
 import { fillMessage, injectMessages } from '../../core/messages/messages';
-import { ErrorState } from '../../shared/components/error-state';
-import { PageHeader } from '../../shared/components/page-header';
 import { OrderFormDialog, type OrderFormDialogData } from './components/order-form-dialog';
 import { OrdersFilters } from './components/orders-filters';
 import { OrdersTable, type OrdersPaging } from './components/orders-table';
@@ -12,55 +11,50 @@ import type { Order, OrderDraft } from './order.model';
 import { ORDERS_PAGE_SIZES, OrdersData } from './orders-data';
 
 /**
- * The orders: a list with filters, sorting, selection and paging, a dialog to create and edit, and a confirmation to move the selected
+ * The orders, the listing of the screen recipes: the page header, the filter bar and the paginated table, with filters, sorting, selection and paging, a dialog to create and edit, and a confirmation to move the selected
  * orders to the trash. Each result is a toast. The data is the page's own `OrdersData`.
  */
 @Component({
   selector: 'app-orders-list',
-  imports: [ErrorState, OrdersFilters, OrdersTable, PageHeader],
+  imports: [NphPageHeaderComponent, OrdersFilters, OrdersTable],
   providers: [OrdersData],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-page-header [heading]="messages.navigation.orders" [description]="messages.pages.ordersDescription" />
-    <app-orders-filters [filter]="data.filter()" (filterChange)="data.setFilter($event)" />
-    @if (data.list.error()) {
-      <app-error-state
-        [heading]="messages.states.errorHeading"
-        [description]="messages.states.errorDescription"
-        [retryText]="messages.states.retry"
-        (retry)="data.list.reload()"
-      />
-    } @else {
-      <app-orders-table
-        [attr.aria-busy]="data.refreshing()"
-        [rows]="rows()"
-        [total]="total()"
-        [paging]="paging()"
-        [pageSizes]="pageSizes"
-        [sort]="data.sort()"
-        [selected]="data.selected()"
-        [loading]="data.refreshing()"
-        [filtered]="filtered()"
-        [trashing]="trashing()"
-        (create)="openForm()"
-        (edit)="editOrder($event)"
-        (trash)="trashSelected()"
-        (sortChange)="data.setSort($event)"
-        (pagingChange)="changePaging($event)"
-        (selectionChange)="data.selected.set($event)"
-        (filterClear)="clearFilters()"
-      />
-    }
+    <nph-page-header>
+      {{ messages.navigation.orders }}
+      <span slot="subtitle">{{ messages.pages.ordersDescription }}</span>
+    </nph-page-header>
+    <app-orders-filters [filter]="data.filter()" [total]="total()" (filterChange)="data.setFilter($event)" />
+    <app-orders-table
+      [attr.aria-busy]="data.refreshing()"
+      [rows]="rows()"
+      [total]="total()"
+      [paging]="paging()"
+      [pageSizes]="pageSizes"
+      [sort]="data.sort()"
+      [selected]="data.selected()"
+      [loading]="data.refreshing()"
+      [filtered]="filtered()"
+      [trashing]="trashing()"
+      [failed]="data.list.error() !== undefined"
+      (create)="openForm()"
+      (edit)="editOrder($event)"
+      (trash)="trashSelected()"
+      (sortChange)="data.setSort($event)"
+      (pagingChange)="changePaging($event)"
+      (selectionChange)="data.selected.set($event)"
+      (filterClear)="clearFilters()"
+      (retry)="data.list.reload()"
+    />
   `,
+  /* The listing recipe: one column that stops at layout/max-app. The page header owns the space below it; the filter bar and the table are two subjects, space/section apart. */
   styles: `
     :host {
       display: block;
-    }
-    app-page-header {
-      margin-block-end: var(--nph-space-section);
+      max-inline-size: var(--nph-layout-max-app);
     }
     app-orders-filters {
-      margin-block-end: var(--nph-space-stack);
+      margin-block-end: var(--nph-space-section);
     }
   `,
 })

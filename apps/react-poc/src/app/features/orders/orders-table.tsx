@@ -1,5 +1,5 @@
 import { NphButton, type NphButtonElement } from '@iatec/nephos-react/nph-button';
-import { NphDataTable } from '@iatec/nephos-react/nph-data-table';
+import { NphPaginatedTable } from '@iatec/nephos-react/nph-paginated-table';
 import { NphPopconfirm, type NphPopconfirmElement } from '@iatec/nephos-react/nph-popconfirm';
 import { NphToolbar } from '@iatec/nephos-react/nph-toolbar';
 import type { NphDataTableColumn, NphDataTableRow } from '@iatec/nephos/nph-data-table';
@@ -31,6 +31,8 @@ export interface OrdersTableProps {
   readonly filtered: boolean;
   /** The orders are going to the trash: the confirmation stays open and its button loads until the page calls `closeConfirmation`. */
   readonly trashing: boolean;
+  /** The page could not be read: the table keeps its header and shows the error with Try again under it. */
+  readonly failed: boolean;
   readonly onCreate: () => void;
   /** The person shows intent to create: the code of the dialog loads ahead of the click. */
   readonly onCreateIntent: () => void;
@@ -41,6 +43,7 @@ export interface OrdersTableProps {
   readonly onPagingChange: (paging: OrdersPaging) => void;
   readonly onSelectionChange: (selected: readonly string[]) => void;
   readonly onFilterClear: () => void;
+  readonly onRetry: () => void;
 }
 
 export interface OrdersTableHandle {
@@ -52,7 +55,7 @@ export interface OrdersTableHandle {
 const TRASH_TRIGGER_ID = 'orders-trash-trigger';
 
 /**
- * The orders as a table: sorting, selection, paging and the actions of a row. The data comes in already filtered, sorted and cut to the page;
+ * The orders as a table, the block `nph-paginated-table`: sorting, selection, paging and the actions of a row and the load error. The data comes in already filtered, sorted and cut to the page;
  * the table says what the person chose and changes nothing by itself.
  */
 export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(function OrdersTable(props, ref) {
@@ -62,9 +65,12 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
   const createButton = useRef<NphButtonElement>(null);
   useImperativeHandle(ref, () => ({
     closeConfirmation: () => {
-      /* After the next paint, so that the button of the removed orders is already gone from the page. */
+      /* The button that opened the confirmation leaves with the bulk bar, and the focus inside the confirmation leaves with it, so the
+       * confirmation has no focus to give back. After the next paint, when the table has drawn the page bar again, the confirmation closes and
+       * the focus goes to the create button, unless the person already moved it. */
       requestAnimationFrame(() => {
         if (confirmation.current) confirmation.current.open = false;
+        if (document.activeElement === null || document.activeElement === document.body) createButton.current?.focus();
       });
     },
   }));
@@ -105,9 +111,8 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
 
   return (
     <>
-      <NphDataTable
+      <NphPaginatedTable
         selectable
-        paginationLayout="wide"
         label={table.label}
         columns={columns}
         rows={rows}
@@ -136,6 +141,11 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
         lastLabel={table.last}
         positionText={table.position}
         pageSizeLabel={table.pageSize}
+        pageStatusText={table.pageStatus}
+        sortAscendingText={table.sortAscending}
+        sortDescendingText={table.sortDescending}
+        errorText={props.failed ? table.errorText : ''}
+        retryLabel={messages.states.retry}
         onNphSortChange={({ detail }) => {
           if (isOrderSortKey(detail.key) && (detail.direction === 'ascending' || detail.direction === 'descending')) {
             props.onSortChange({ key: detail.key, direction: detail.direction });
@@ -149,6 +159,7 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
           if (detail.action === 'edit') props.onEdit(detail.row);
         }}
         onNphFilterClear={props.onFilterClear}
+        onNphAction={props.onRetry}
       >
         <NphToolbar slot="toolbar" type="page" label={table.toolbar}>
           <NphButton ref={createButton} slot="end" id="orders-create" iconStart="plus" onClick={props.onCreate} onPointerEnter={props.onCreateIntent} onFocus={props.onCreateIntent}>{messages.orders.actions.create}</NphButton>
@@ -159,7 +170,7 @@ export const OrdersTable = forwardRef<OrdersTableHandle, OrdersTableProps>(funct
             <NphButton slot="end" severity="danger" emphasis="ghost" iconStart="trash" id={TRASH_TRIGGER_ID}>{messages.orders.actions.trash}</NphButton>
           </NphToolbar>
         ) : null}
-      </NphDataTable>
+      </NphPaginatedTable>
       <NphPopconfirm
         ref={confirmation}
         type="destructive"

@@ -7,6 +7,7 @@ import { useMessages } from './core/messages/use-messages';
 /* One chunk per page, as the routes of the Angular application are lazy. */
 const Dashboard = lazy(() => import('./features/dashboard/dashboard'));
 const OrdersList = lazy(() => import('./features/orders/orders-list'));
+const Finance = lazy(() => import('./features/finance/finance'));
 const Settings = lazy(() => import('./features/settings/settings'));
 
 const router = createBrowserRouter([
@@ -16,7 +17,9 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: 'dashboard', element: <Dashboard /> },
       { path: 'orders', element: <OrdersList /> },
+      { path: 'finance', element: <Finance /> },
       { path: 'settings', element: <Settings /> },
+      { path: '*', element: <Navigate to="/dashboard" replace /> },
     ],
   },
 ]);

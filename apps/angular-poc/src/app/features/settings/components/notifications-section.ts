@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
 import { NphCheckboxControlDirective } from '@iatec/nephos-angular/nph-checkbox';
 import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
+import { NphFormSectionComponent } from '@iatec/nephos-angular/nph-form-section';
 import { NphRadioComponent, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
 import { NphSliderControlDirective } from '@iatec/nephos-angular/nph-slider';
 import { NphSwitchComponent } from '@iatec/nephos-angular/nph-switch';
@@ -19,7 +19,7 @@ import { DIGESTS, type UserSettings } from '../user-settings.model';
   selector: 'app-notifications-section',
   imports: [
     FormField,
-    NphCardComponent,
+    NphFormSectionComponent,
     NphCheckboxControlDirective,
     NphFieldComponent,
     NphRadioComponent,
@@ -29,12 +29,8 @@ import { DIGESTS, type UserSettings } from '../user-settings.model';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nph-card
-      [heading]="messages.settings.notifications.heading"
-      [headingLevel]="2"
-      [description]="messages.settings.notifications.description"
-    >
-      <div class="fields">
+    <nph-form-section [heading]="messages.settings.notifications.heading">
+      <p class="description">{{ messages.settings.notifications.description }}</p>
         <div class="switches" role="group" [attr.aria-label]="messages.settings.notifications.switches">
           <nph-switch
             [text]="messages.settings.notifications.email"
@@ -67,17 +63,17 @@ import { DIGESTS, type UserSettings } from '../user-settings.model';
         <nph-field class="limit" [label]="messages.settings.notifications.dailyLimit" [help]="limitHelp()" [error]="message(notifications().dailyLimit)">
           <nph-slider [step]="1" [formField]="notifications().dailyLimit" />
         </nph-field>
-      </div>
-    </nph-card>
+    </nph-form-section>
   `,
   styles: `
     :host {
       display: block;
     }
-    .fields {
-      display: flex;
-      flex-direction: column;
-      gap: var(--nph-space-stack);
+    .description {
+      margin: 0;
+      color: var(--nph-color-muted-foreground);
+      font-size: var(--nph-text-body-md-font-size);
+      line-height: var(--nph-text-body-md-line-height);
     }
     /* The slider draws the value above its handle: the space keeps it off the checkbox above. */
     .limit {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
 import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
+import { NphFormSectionComponent } from '@iatec/nephos-angular/nph-form-section';
 import { NphInputControlDirective } from '@iatec/nephos-angular/nph-input';
 import { NphSkeletonComponent } from '@iatec/nephos-angular/nph-skeleton';
 import { injectMessages } from '../../../core/messages/messages';
@@ -12,11 +12,11 @@ import { BioEditor } from './bio-editor';
 /** The profile: name, e-mail, phone and the presentation, whose editor loads when the block comes into view. */
 @Component({
   selector: 'app-profile-section',
-  imports: [BioEditor, FormField, NphCardComponent, NphFieldComponent, NphInputControlDirective, NphSkeletonComponent],
+  imports: [BioEditor, FormField, NphFormSectionComponent, NphFieldComponent, NphInputControlDirective, NphSkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nph-card [heading]="messages.settings.profile.heading" [headingLevel]="2" [description]="messages.settings.profile.description">
-      <div class="fields">
+    <nph-form-section [heading]="messages.settings.profile.heading">
+      <p class="description">{{ messages.settings.profile.description }}</p>
         <nph-field required [label]="messages.settings.profile.name" [error]="message(profile().name)">
           <nph-input autocomplete="name" [formField]="profile().name" />
         </nph-field>
@@ -31,17 +31,17 @@ import { BioEditor } from './bio-editor';
         } @placeholder {
           <nph-skeleton shape="block" class="editor-skeleton" [attr.aria-label]="messages.settings.profile.bioLoading" />
         }
-      </div>
-    </nph-card>
+    </nph-form-section>
   `,
   styles: `
     :host {
       display: block;
     }
-    .fields {
-      display: flex;
-      flex-direction: column;
-      gap: var(--nph-space-stack);
+    .description {
+      margin: 0;
+      color: var(--nph-color-muted-foreground);
+      font-size: var(--nph-text-body-md-font-size);
+      line-height: var(--nph-text-body-md-line-height);
     }
     .editor-skeleton {
       block-size: var(--nph-chart-plot-height);

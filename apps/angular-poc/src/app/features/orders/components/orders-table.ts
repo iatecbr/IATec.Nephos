@@ -1,7 +1,7 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, inject, Injector, input, output, viewChild } from '@angular/core';
 import { NphButtonComponent } from '@iatec/nephos-angular/nph-button';
-import { NphDataTableComponent } from '@iatec/nephos-angular/nph-data-table';
+import { NphPaginatedTableComponent } from '@iatec/nephos-angular/nph-paginated-table';
 import { NphPopconfirmComponent } from '@iatec/nephos-angular/nph-popconfirm';
 import { NphToolbarComponent } from '@iatec/nephos-angular/nph-toolbar';
 import type { NphDataTableColumn, NphDataTableRow } from '@iatec/nephos/nph-data-table';
@@ -21,18 +21,17 @@ export interface OrdersPaging {
 const TRASH_TRIGGER_ID = 'orders-trash-trigger';
 
 /**
- * The orders as a table: sorting, selection, paging and the actions of a row. The data comes in already filtered, sorted and cut to the page;
+ * The orders as a table, the block `nph-paginated-table`: sorting, selection, paging, the actions of a row and the load error. The data comes in already filtered, sorted and cut to the page;
  * the table says what the person chose and changes nothing by itself.
  */
 @Component({
   selector: 'app-orders-table',
-  imports: [NphButtonComponent, NphDataTableComponent, NphPopconfirmComponent, NphToolbarComponent],
+  imports: [NphButtonComponent, NphPaginatedTableComponent, NphPopconfirmComponent, NphToolbarComponent],
   providers: [CurrencyPipe, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nph-data-table
+    <nph-paginated-table
       selectable
-      paginationLayout="wide"
       [label]="messages.orders.table.label"
       [columns]="columns()"
       [rows]="tableRows()"
@@ -61,11 +60,17 @@ const TRASH_TRIGGER_ID = 'orders-trash-trigger';
       [lastLabel]="messages.orders.table.last"
       [positionText]="messages.orders.table.position"
       [pageSizeLabel]="messages.orders.table.pageSize"
+      [pageStatusText]="messages.orders.table.pageStatus"
+      [sortAscendingText]="messages.orders.table.sortAscending"
+      [sortDescendingText]="messages.orders.table.sortDescending"
+      [errorText]="failed() ? messages.orders.table.errorText : ''"
+      [retryLabel]="messages.states.retry"
       (nphSortChange)="changeSort($event.detail.key, $event.detail.direction)"
       (nphSelectionChange)="selectionChange.emit($event.detail.selected)"
       (nphPageChange)="changePage($event.detail.page, $event.detail.pageSize)"
       (nphRowAction)="rowAction($event.detail.row, $event.detail.action)"
       (nphFilterClear)="filterClear.emit()"
+      (nphAction)="retry.emit()"
     >
       <nph-toolbar slot="toolbar" type="page" [label]="messages.orders.table.toolbar">
         <nph-button #createButton="nphButton" slot="end" id="orders-create" iconStart="plus" (click)="create.emit()">{{ messages.orders.actions.create }}</nph-button>
@@ -90,7 +95,7 @@ const TRASH_TRIGGER_ID = 'orders-trash-trigger';
           </nph-button>
         </nph-toolbar>
       }
-    </nph-data-table>
+    </nph-paginated-table>
     <nph-popconfirm
       type="destructive"
       [for]="triggerId"
@@ -123,15 +128,18 @@ export class OrdersTable {
   readonly filtered = input(false);
   /** The orders are going to the trash: the confirmation stays open and its button loads until the page calls `closeConfirmation`. */
   readonly trashing = input(false);
+  /** The page could not be read: the table keeps its header and shows the error with Try again under it. */
+  readonly failed = input(false);
 
-  readonly create = output<void>();
+  readonly create = output();
   readonly edit = output<string>();
   /** The person confirmed moving the selected orders to the trash. */
-  readonly trash = output<void>();
+  readonly trash = output();
   readonly sortChange = output<OrderSort>();
   readonly pagingChange = output<OrdersPaging>();
   readonly selectionChange = output<readonly string[]>();
-  readonly filterClear = output<void>();
+  readonly filterClear = output();
+  readonly retry = output();
 
   protected readonly messages = injectMessages();
   protected readonly triggerId = TRASH_TRIGGER_ID;
@@ -139,6 +147,7 @@ export class OrdersTable {
   private readonly date = inject(DatePipe);
   private readonly injector = inject(Injector);
   private readonly confirmation = viewChild(NphPopconfirmComponent);
+  private readonly createButton = viewChild<NphButtonComponent>('createButton');
 
   protected readonly actions: readonly NphDropdownMenuEntry[] = [{ value: 'edit', text: this.messages.orders.actions.edit, icon: 'pen' }];
 
@@ -204,16 +213,22 @@ export class OrdersTable {
   }
 
   /**
-   * Closes the confirmation after the next render, so that when the orders went away their button is already gone from the page and the focus
-   * goes to `returnFocusTo`, and when they did not, to the button that opened it.
+   * Closes the confirmation after the next render and paint. When the orders did not go, the focus goes back to the button that opened it.
+   * When they went, that button left with the bulk bar and the focus inside the confirmation left with it, so the confirmation has no focus
+   * to give back: the focus goes to the create button, which the table draws again with the page bar, unless the person already moved it.
    */
   closeConfirmation(): void {
     afterNextRender(
       () => {
-        const element = this.confirmation()?.element;
-        if (element) {
-          element.open = false;
-        }
+        requestAnimationFrame(() => {
+          const element = this.confirmation()?.element;
+          if (element) {
+            element.open = false;
+          }
+          if (document.activeElement === null || document.activeElement === document.body) {
+            this.createButton()?.element.focus();
+          }
+        });
       },
       { injector: this.injector },
     );

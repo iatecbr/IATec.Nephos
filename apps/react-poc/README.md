@@ -16,13 +16,26 @@ The application imports `@iatec/nephos-react` and `@iatec/nephos` from their bui
 - `src/app/core/messages/messages.pt-BR.ts` is the only file with words of the interface; every other name in the code is English.
 - `app.tsx` puts `<NphProvider>` above `RouterProvider`: the labels, the toast region and `navigate`, so a click on a link of `nph-sidebar`
   goes through React Router and the page does not reload.
-- The shell has `nph-sidebar` (the mobile mode when `useNphCompact()`) and the user menu.
+- The frame is the block `nph-shell` (`core/layout/app-shell.tsx`): `nph-sidebar` in the `menu` slot, the block `nph-top-bar` in the `top` slot
+  with the breadcrumb, the organization, the notifications in an `nph-popover`, the block `nph-app-launcher` and the account menu, and the page
+  in the content slot. The Shell owns the menu mode and the drawer of the phone; the frame keeps the mode it reports and calls `changeRoute`
+  after each navigation. `nph-command` opens with Ctrl K or from the account menu. A page puts its `nph-footer-action-bar` in the `actions`
+  slot of the Shell with a portal (`core/layout/shell-element.ts`). The `nph-action` of `nph-empty-and-loading-states` has no event prop in
+  the wrapper, so `core/events/use-host-event.ts` listens to it from a ref.
+- Every page starts with the block `nph-page-header`; a load error or an empty area is the block `nph-empty-and-loading-states`.
 - `/dashboard`: indicators, revenue chart with the period tabs, and the activity history. Each read shows loading, error and empty states.
-- `/orders`: filters, sorting, selection and paging in `nph-data-table`; creates and edits an order in a dialog opened with `useNphDialog()`
-  (the content is a React component, the actions are in `<NphDialogFooter>`); moves the selected orders to the trash after an
-  `nph-popconfirm`; tells each result in a toast. The in-memory data is `createInMemoryOrders`; a test gives its own `source`.
-- `/settings`: a form of three sections. A control is bound with `value` or `checked` and `onInput` or `onChange`, which the wrappers bind
-  because React 19 does not on a custom element. An error shows in `nph-field` once the field was touched or a save was tried. `nph-switch` is
-  not a form control, so the page reads and writes it by hand. The brand and the color scheme are written to `data-nph-brand` and
+- `/orders`: the listing of the screen recipes: the block `nph-filter-bar` (the search applies while typing, the state and the first day wait
+  for Apply, one chip per filter) and the block `nph-paginated-table` with sorting, selection, paging and its own load error. Creates and edits
+  an order in a dialog opened with `useNphDialog()` (the content is a React component, the actions are in `<NphDialogFooter>`); moves the
+  selected orders to the trash after an `nph-popconfirm`; tells each result in a toast. The in-memory data is `createInMemoryOrders`; a test
+  gives its own `source`.
+- `/finance`: the block `nph-dashboard-with-cards-and-charts`: one period for the page, four indicators, three charts and, in the table slot,
+  the entries of the period in `nph-paginated-table` with `nph-filter-bar` in its toolbar, a bulk action and a menu per row. An entry is
+  created and edited in the block `nph-edit-panel` (a toggle group, fields, switches and a text area); a deleted entry comes back from the Undo
+  of its toast. What the page shows is made by plain functions in `finance-view.ts` and `finance-form.ts`, the same in the three proof
+  applications; the data is `createInMemoryFinance`, with a fixed today.
+- `/settings`: the form of the screen recipes: one `nph-form-section` per subject and the `nph-footer-action-bar` in the Shell. A control is
+  bound with `value` or `checked` and `onInput` or `onChange`, which the wrappers bind because React 19 does not on a custom element. An error
+  shows in `nph-field` once the field was touched or a save was tried. The brand and the color scheme are written to `data-nph-brand` and
   `data-nph-color-scheme` as they change. Nothing is persisted.
-- Left out on purpose: the command palette, the breadcrumb and the rich text editor, which the Angular application has.
+- Left out on purpose: the rich text editor, which the Angular application has.

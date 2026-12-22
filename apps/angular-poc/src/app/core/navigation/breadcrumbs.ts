@@ -37,4 +37,6 @@ export class Breadcrumbs {
     );
     return [home, ...trail];
   });
+  /** The title of the current page, the last level of the trail: the Shell reads it to the screen reader after each navigation. */
+  readonly title = computed(() => this.levels().at(-1)?.label ?? '');
 }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormField, type FieldTree } from '@angular/forms/signals';
-import { NphCardComponent } from '@iatec/nephos-angular/nph-card';
 import { NphFieldComponent } from '@iatec/nephos-angular/nph-field';
+import { NphFormSectionComponent } from '@iatec/nephos-angular/nph-form-section';
 import { NphOptionComponent } from '@iatec/nephos-angular/nph-option';
 import { NphRadioComponent, NphRadioGroupDirective } from '@iatec/nephos-angular/nph-radio';
 import { NphSelectControlDirective } from '@iatec/nephos-angular/nph-select';
@@ -12,15 +12,11 @@ import { BRANDS, COLOR_SCHEMES, type UserSettings } from '../user-settings.model
 /** The appearance: the brand and the color scheme. The page applies them to the document as soon as they change. */
 @Component({
   selector: 'app-appearance-section',
-  imports: [FormField, NphCardComponent, NphFieldComponent, NphOptionComponent, NphRadioComponent, NphRadioGroupDirective, NphSelectControlDirective],
+  imports: [FormField, NphFieldComponent, NphFormSectionComponent, NphOptionComponent, NphRadioComponent, NphRadioGroupDirective, NphSelectControlDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nph-card
-      [heading]="messages.settings.appearance.heading"
-      [headingLevel]="2"
-      [description]="messages.settings.appearance.description"
-    >
-      <div class="fields">
+    <nph-form-section [heading]="messages.settings.appearance.heading">
+      <p class="description">{{ messages.settings.appearance.description }}</p>
         <nph-field required [label]="messages.settings.appearance.brand" [error]="message(appearance().brand)">
           <nph-select [placeholder]="messages.settings.appearance.brandPlaceholder" [formField]="appearance().brand">
             @for (brand of brands; track brand) {
@@ -35,17 +31,17 @@ import { BRANDS, COLOR_SCHEMES, type UserSettings } from '../user-settings.model
             }
           </div>
         </nph-field>
-      </div>
-    </nph-card>
+    </nph-form-section>
   `,
   styles: `
     :host {
       display: block;
     }
-    .fields {
-      display: flex;
-      flex-direction: column;
-      gap: var(--nph-space-stack);
+    .description {
+      margin: 0;
+      color: var(--nph-color-muted-foreground);
+      font-size: var(--nph-text-body-md-font-size);
+      line-height: var(--nph-text-body-md-line-height);
     }
   `,
 })

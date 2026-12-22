@@ -5,8 +5,7 @@ import { SIMULATED_LATENCY } from '../../core/data/simulated-latency';
 import { useAsync } from '../../core/data/use-async';
 import { fillMessage } from '../../core/messages/messages';
 import { useMessages } from '../../core/messages/use-messages';
-import ErrorState from '../../shared/components/error-state.vue';
-import PageHeader from '../../shared/components/page-header.vue';
+import { NphPageHeader } from '@iatec/nephos-vue/nph-page-header';
 import OrderFormDialog, { type OrderFormDialogData } from './order-form-dialog.vue';
 import { EMPTY_ORDER_FILTER, NO_ORDER_SORT, hasActiveFilter, type OrderFilter, type OrderSort } from './order-filter.model';
 import type { Order, OrderDraft } from './order.model';
@@ -15,7 +14,7 @@ import OrdersFilters from './orders-filters.vue';
 import OrdersTable, { type OrdersPaging } from './orders-table.vue';
 
 /**
- * The orders: a list with filters, sorting, selection and paging, a dialog to create and edit, and a confirmation to move the selected
+ * The orders, the listing of the screen recipes: the page header, the filter bar and the paginated table, with sorting, selection and paging, a dialog to create and edit, and a confirmation to move the selected
  * orders to the trash. Each result is a toast. A test gives its own `source`.
  */
 const props = defineProps<{ readonly source?: OrdersSource }>();
@@ -130,45 +129,45 @@ function onFilterClear(): void {
 </script>
 
 <template>
-  <div>
-    <PageHeader :heading="messages.navigation.orders" :description="messages.pages.ordersDescription" />
-    <div class="filters">
-      <OrdersFilters :model-value="filter" @update:model-value="onFilterChange" />
-    </div>
-    <ErrorState
-      v-if="list.error.value !== undefined"
-      :heading="messages.states.errorHeading"
-      :description="messages.states.errorDescription"
-      :retry-text="messages.states.retry"
+  <div class="page">
+    <NphPageHeader>
+      {{ messages.navigation.orders }}
+      <span slot="subtitle">{{ messages.pages.ordersDescription }}</span>
+    </NphPageHeader>
+    <OrdersFilters class="filters" :model-value="filter" :total="total" @update:model-value="onFilterChange" />
+    <OrdersTable
+      ref="table"
+      :rows="rows"
+      :total="total"
+      :paging="paging"
+      :page-sizes="ORDERS_PAGE_SIZES"
+      :sort="sort"
+      :selected="selected"
+      :loading="list.loading.value"
+      :filtered="hasActiveFilter(filter)"
+      :trashing="trashing"
+      :failed="list.error.value !== undefined"
+      @create="openForm()"
+      @create-intent="preloadForm"
+      @edit="onEdit"
+      @trash="trashSelected"
+      @sort-change="onSortChange"
+      @paging-change="onPagingChange"
+      @selection-change="selected = $event"
+      @filter-clear="onFilterClear"
       @retry="list.reload"
     />
-    <div v-else :aria-busy="list.loading.value">
-      <OrdersTable
-        ref="table"
-        :rows="rows"
-        :total="total"
-        :paging="paging"
-        :page-sizes="ORDERS_PAGE_SIZES"
-        :sort="sort"
-        :selected="selected"
-        :loading="list.loading.value"
-        :filtered="hasActiveFilter(filter)"
-        :trashing="trashing"
-        @create="openForm()"
-        @create-intent="preloadForm"
-        @edit="onEdit"
-        @trash="trashSelected"
-        @sort-change="onSortChange"
-        @paging-change="onPagingChange"
-        @selection-change="selected = $event"
-        @filter-clear="onFilterClear"
-      />
-    </div>
   </div>
 </template>
 
 <style scoped>
+/* The listing recipe: one column that stops at layout/max-app. The page header owns the space below it; the filter bar and the table are
+ * two subjects, space/section apart. */
+.page {
+  max-inline-size: var(--nph-layout-max-app);
+}
 .filters {
-  margin-block-end: var(--nph-space-stack);
+  display: block;
+  margin-block-end: var(--nph-space-section);
 }
 </style>
