@@ -214,16 +214,70 @@ api:
     default: "null"
     reflects: false
     constraint: "The total of records, not of the page. With one page, no footer."
-  pagination-labels:
+  pagination-label:
     type: string
     required: false
     default: ""
     reflects: false
     constraint: >-
-      `pagination-label`, `page-label` (`{page}`), `first-label`, `previous-label`, `next-label`,
-      `last-label`, `position-text` (`{start}`, `{end}`, `{total}`) and `page-size-label`, all
-      already localized and all handed to the nph-data-table, which hands them to the
-      nph-pagination.
+      The name of the navigation of the nph-pagination.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  page-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The name of each page number, with `{page}`.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  first-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The name of the first arrow.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  previous-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The name of the previous arrow.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  next-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The name of the next arrow.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  last-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The name of the last arrow.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  position-text:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The position text, with `{start}`, `{end}` and `{total}`.
+      Already localized, and handed to the nph-data-table, which hands it to the nph-pagination.
+  page-size-label:
+    type: string
+    required: false
+    default: ""
+    reflects: false
+    constraint: >-
+      The visible label of items per page, which also names its nph-select. Already localized,
+      and handed to the nph-data-table, which draws it.
   page-status-text:
     type: string
     required: false

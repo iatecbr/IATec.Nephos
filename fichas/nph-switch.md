@@ -155,6 +155,7 @@ tokens:
   label_gap: space/inline
   text: text/label-md
   text_color: switch/label-foreground
+  label_offset: switch/label-offset
   invalid: switch/border-error
   disabled: state/disabled-opacity
   focus: [border/width, focus/border, focus/ring-width, focus/halo, radius/full, switch/border-error, focus/halo-error]

@@ -42,7 +42,28 @@ Shows one measure across categories, over time or in parts of a whole, so the pe
 | `unit` | string |  | false | empty | false | The unit written in the headers of the table alternative. The card description says it for the sighted reader. |
 | `locale` | string |  | false | empty | false | The locale of the numbers and the percentages. Empty takes the one of the browser. |
 | `summary` | string |  | false | empty | false | The text summary of what the data means, the accessible name of the area (WCAG 1.1.1). Without it the chart renders and emits console.warn once in development. |
-| `labels` | string |  | false | empty | false | Every visible text is its own string property, already localized, with no default: total-label, others-label, type-label, series-label, no-data-label, no-value-label, category-label, value-label, difference-label, view-table-label, view-chart-label, retry-label, error-message, loading-label, empty-heading, empty-description, no-result-heading, no-result-description, no-series-heading and no-series-description. |
+| `total-label` | string |  | false | empty | false | Already localized, with no default, as every visible text of the chart. The label under the total in the center of the donut. |
+| `others-label` | string |  | false | empty | false | Already localized. The name of the series that groups the series from the seventh on and any series with others set. A grouped series with it empty warns in development. |
+| `type-label` | string |  | false | empty | false | Already localized. The name of the chart type, the first part of the description the code builds for the area, before the series and the range of the categories. |
+| `series-label` | string |  | false | empty | false | Already localized. Written before the names of the visible series in the description the code builds for the area; empty writes the names alone. |
+| `no-data-label` | string |  | false | empty | false | Already localized. Drawn on the plot, and read in the name of the mark, for a category whose value is null. |
+| `no-value-label` | string |  | false | empty | false | Already localized. The text of a null value in the tooltip and in the cells of the table alternative. |
+| `category-label` | string |  | false | empty | false | Already localized. The header of the category column of the table alternative, the name of the table when summary is empty, and written before the range of the categories in the description the code builds. |
+| `value-label` | string |  | false | empty | false | Already localized. The header of the value column of the table alternative of the donut, with the unit. |
+| `difference-label` | string |  | false | empty | false | Already localized. The header of the difference to the goal column of the table alternative, drawn only with a goal and one visible series in a vertical type. |
+| `view-table-label` | string |  | false | empty | false | Already localized. The text of the button that swaps the area for the table alternative. |
+| `view-chart-label` | string |  | false | empty | false | Already localized. The text of the same button while the table is shown, which brings the chart back. |
+| `retry-label` | string |  | false | empty | false | Already localized. The text of the Try again button of the error state, which fires nph-retry. |
+| `error-message` | string |  | false | empty | false | Already localized. The sentence of the error state, also announced when the state becomes error. |
+| `loading-label` | string |  | false | empty | false | Already localized. Announced when the state becomes loading. |
+| `empty-heading` | string |  | false | empty | false | Already localized. The heading of the empty state, also announced when the state becomes empty. |
+| `empty-description` | string |  | false | empty | false | Already localized. The description of the empty state. |
+| `no-result-heading` | string |  | false | empty | false | Already localized. The heading of the no-result state, also announced when the state becomes no-result. |
+| `no-result-description` | string |  | false | empty | false | Already localized. The description of the no-result state. |
+| `no-series-heading` | string |  | false | empty | false | Already localized. The heading shown in the area when the person hides every series in the legend. |
+| `no-series-description` | string |  | false | empty | false | Already localized. The description shown with no-series-heading. |
+| `nph-retry` | event |  | false | none | false | The person pressed Try again in the error state. No detail. The consumer sets state to loading and gives the data back. Bubbles and composed; never fired by code. |
+| `nph-series-visibility-change` | event |  | false | none | false | The person showed or hid a series in the legend, with detail { index, visible }. Bubbles and composed; never fired by code. |
 
 ## Variants
 

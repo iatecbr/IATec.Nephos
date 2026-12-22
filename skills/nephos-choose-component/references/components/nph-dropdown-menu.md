@@ -36,6 +36,7 @@ Gathers the secondary actions of a screen or of an item in a floating menu that 
 | `size` | enum | `default`, `compact` | false | default | true | The size of the item in Figma, set on the whole menu: a dense list is dense as a whole. Reflects because the internal CSS selects the rows by it. Any other value draws nothing and emits console.error in development. |
 | `align` | enum | `start`, `end` | false | start | true | The edge of the trigger the panel lines up with, as the align of nph-popover without center. start, the default, lines it up with the start edge of the trigger; end, with its end edge, so a trigger on the right opens the menu toward the inside of the window. The edges are logical: in a right-to-left page the start is the right and the end is the left. Any other value draws nothing and emits console.error in development. |
 | `label` | string |  | false | empty | false | Accessible name of the menu. Empty: the menu is named by its trigger. |
+| `nph-item-select` | event |  | false | none | false | Fired only when the person activates an item, with detail { value, checked }: checked is the new state of a single choice, a multiple choice or a switch, and null on a common item. The menu then replaces items with a new list that carries the new checked; it never changes the objects of the consumer. Bubbles, not composed. |
 
 ## Variants
 

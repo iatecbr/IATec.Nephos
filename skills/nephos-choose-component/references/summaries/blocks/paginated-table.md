@@ -96,7 +96,14 @@ Gives the person one list of records to find a record, read its status and act o
 | `page-size` | number |  | false | null |
 | `page-sizes` | array |  | false | [] |
 | `total-items` | number |  | false | null |
-| `pagination-labels` | string |  | false |  |
+| `pagination-label` | string |  | false |  |
+| `page-label` | string |  | false |  |
+| `first-label` | string |  | false |  |
+| `previous-label` | string |  | false |  |
+| `next-label` | string |  | false |  |
+| `last-label` | string |  | false |  |
+| `position-text` | string |  | false |  |
+| `page-size-label` | string |  | false |  |
 | `page-status-text` | string |  | false |  |
 | `sort-ascending-text` | string |  | false |  |
 | `sort-descending-text` | string |  | false |  |

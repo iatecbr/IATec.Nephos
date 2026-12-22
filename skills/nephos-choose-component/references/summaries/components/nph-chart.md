@@ -89,7 +89,28 @@ Shows one measure across categories, over time or in parts of a whole, so the pe
 | `unit` | string |  | false | empty |
 | `locale` | string |  | false | empty |
 | `summary` | string |  | false | empty |
-| `labels` | string |  | false | empty |
+| `total-label` | string |  | false | empty |
+| `others-label` | string |  | false | empty |
+| `type-label` | string |  | false | empty |
+| `series-label` | string |  | false | empty |
+| `no-data-label` | string |  | false | empty |
+| `no-value-label` | string |  | false | empty |
+| `category-label` | string |  | false | empty |
+| `value-label` | string |  | false | empty |
+| `difference-label` | string |  | false | empty |
+| `view-table-label` | string |  | false | empty |
+| `view-chart-label` | string |  | false | empty |
+| `retry-label` | string |  | false | empty |
+| `error-message` | string |  | false | empty |
+| `loading-label` | string |  | false | empty |
+| `empty-heading` | string |  | false | empty |
+| `empty-description` | string |  | false | empty |
+| `no-result-heading` | string |  | false | empty |
+| `no-result-description` | string |  | false | empty |
+| `no-series-heading` | string |  | false | empty |
+| `no-series-description` | string |  | false | empty |
+| `nph-retry` | event |  | false | none |
+| `nph-series-visibility-change` | event |  | false | none |
 
 Events (manifest): `NPH_CHART_SERIES_VISIBILITY_CHANGE_EVENT`, `NPH_CHART_RETRY_EVENT`.
 

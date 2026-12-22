@@ -67,6 +67,13 @@
       "default": "empty",
       "reflects": false,
       "constraint": "The accessible name of the narrow button, already localized, such as Menu. Required when narrow, because the icon has no text. Not read when the bar is wide."
+    },
+    "nph-item-select": {
+      "type": "event",
+      "required": false,
+      "default": "none",
+      "reflects": false,
+      "constraint": "Fired only when the person activates an item, with detail { value, checked, menu }: checked is the new state of a single or multiple choice and null on a common item; menu is the value of the top item the command belongs to, also from the overflow panel and the narrow button. The bar then replaces menus with a new list that carries the new checked; it never changes the objects of the consumer. Bubbles, not composed."
     }
   },
   "variants": {

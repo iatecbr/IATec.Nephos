@@ -242,7 +242,19 @@
       "focus/halo-warn",
       "focus/halo-help",
       "focus/halo-danger",
-      "focus/halo-success"
+      "focus/halo-success",
+      "button/primary-focus-border",
+      "icon-button/primary-focus-border",
+      "button/info-focus-border",
+      "icon-button/info-focus-border",
+      "button/warn-focus-border",
+      "icon-button/warn-focus-border",
+      "button/help-focus-border",
+      "icon-button/help-focus-border",
+      "button/danger-focus-border",
+      "icon-button/danger-focus-border",
+      "button/success-focus-border",
+      "icon-button/success-focus-border"
     ],
     "solid_primary": [
       "button/primary-solid-background",
@@ -325,6 +337,16 @@
       "icon-button/danger-tinted-foreground",
       "button/danger-tinted-foreground-hover",
       "icon-button/danger-tinted-foreground-hover"
+    ],
+    "outline_border": [
+      "button/primary-outline-border",
+      "button/primary-outline-border-hover",
+      "icon-button/primary-outline-border",
+      "icon-button/primary-outline-border-hover",
+      "button/danger-outline-border",
+      "button/danger-outline-border-hover",
+      "icon-button/danger-outline-border",
+      "icon-button/danger-outline-border-hover"
     ],
     "ghost_secondary_hover": [
       "button/secondary-ghost-background-hover",

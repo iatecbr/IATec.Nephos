@@ -70,6 +70,7 @@ Gathers the secondary actions of a screen or of an item in a floating menu that 
 | `size` | enum | `default`, `compact` | false | default |
 | `align` | enum | `start`, `end` | false | start |
 | `label` | string |  | false | empty |
+| `nph-item-select` | event |  | false | none |
 
 Events (manifest): `nph-item-select`.
 

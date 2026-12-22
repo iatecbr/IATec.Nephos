@@ -78,6 +78,7 @@ Gives an application its command menus in a horizontal bar, such as File, Edit a
 | `more-label` | string |  | false | empty |
 | `narrow` | boolean |  | false | false |
 | `menu-label` | string |  | false | empty |
+| `nph-item-select` | event |  | false | none |
 
 Events (manifest): `nph-item-select`.
 
