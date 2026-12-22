@@ -11,7 +11,7 @@ This skill is the binding of `@iatec/nephos-vue` to Vue 3.5 and above. It copies
 
 ## Status of the package
 
-The package is a release candidate: it is published as `5.0.0-rc.N` under the npm tag `rc` to the private feed `IATec.Community`, in lockstep with `@iatec/nephos` (the same version, and an exact peer dependency). The API can change between release candidates, so pin the version you tested. Without the package, see the last section.
+The package is published as `5.0.0` under the npm tag `latest` to the private feed `IATec.Community`, in lockstep with `@iatec/nephos` (the same version, and an exact peer dependency). Pin the version you tested. Without the package, see the last section.
 
 ## Tokens and imports
 

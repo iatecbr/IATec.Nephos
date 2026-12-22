@@ -1,4 +1,4 @@
-<!-- i18n: lang=pt-BR | source=README.md | source-sha256=75e793f7e173bd7a7cac9051d778593a80ba72695c36d52acef2b90a9c944df1 | status=revisado -->
+<!-- i18n: lang=pt-BR | source=README.md | source-sha256=f6d5bdaf6a073f4e2b19bcd5c08c43ddc93ebe0d9e96faac04a53967329754db | status=revisado -->
 
 # Nephos 5.0
 
@@ -86,15 +86,15 @@ Omitir os dois entrega Sistemas no claro.
 
 ## Usando o pacote
 
-O Nephos é publicado como `@iatec/nephos`. As release candidates (`5.0.0-rc.N`) vão
-para um feed privado do Azure DevOps Artifacts, sob a tag npm `rc`; a pipeline nunca as publica em `latest`;
+O Nephos é publicado como `@iatec/nephos`. A versão estável, `5.0.0`, está em um
+feed privado do Azure DevOps Artifacts, sob a tag npm `latest` (P156);
 **todo consumidor precisa de um token npm do Font Awesome Pro**, porque `lit` e Font
 Awesome Pro são peer dependencies. A instalação, os tokens e a configuração para
 Angular, Vue, React e Blazor estão em [`docs/consuming.md`](docs/consuming.md). Uma aplicação Angular, React ou Vue instala também o `@iatec/nephos-angular`, `@iatec/nephos-react` ou `@iatec/nephos-vue`, que
 são publicados em lockstep com o `@iatec/nephos` (mesma versão, mesmo feed, mesma tag): veja [Angular](docs/consuming.md#angular), [React](docs/consuming.md#react) e [Vue](docs/consuming.md#vue-3).
 
 ```bash
-npm install @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
+npm install @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons
 ```
 
 ```js
@@ -105,7 +105,7 @@ import '@iatec/nephos/nph-button';
 Para construir e conferir o pacote a partir de um clone: `npm run build:lib`, depois
 `npm run test:package` e `npm run pack:check`. A decisão é a P75, em
 [`docs/decisoes-tecnicas.md`](docs/decisoes-tecnicas.md), que existe apenas em inglês.
-A Azure Pipeline que publica as release candidates está definida em
+A Azure Pipeline que publica os pacotes está definida em
 [`azure-pipelines.yml`](azure-pipelines.yml); veja [`docs/release.md`](docs/release.md).
 
 ## Decisões técnicas vigentes

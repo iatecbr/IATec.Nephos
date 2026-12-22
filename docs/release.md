@@ -1,10 +1,10 @@
-# Release of `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue` (release candidates)
+# Release of `@iatec/nephos`, `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue`
 
 This note has no translations: it is an internal instruction for those who
 maintain the repository, not usage documentation. See [`i18n.md`](i18n.md).
 
-It describes how a release candidate such as `5.0.0-rc.1` reaches the Azure
-Artifacts feed, and how the static Storybook is built for a release. Two packages
+It describes how a release candidate such as `5.0.0-rc.1`, and the stable version
+`5.0.0` (P156), reach the Azure Artifacts feed, and how the static Storybook is built for a release. Two packages
 are published together, in lockstep (P144 item 7, P146, P153): `@iatec/nephos`,
 `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue`. They have the
 same version, and the peer dependency of each framework package on `@iatec/nephos` is
@@ -207,6 +207,16 @@ Read on 2026-12-11 (DSA-198): the three framework packages were first published 
 `latest` there. `@iatec/nephos` has `latest` on `5.0.0-rc.1`, and `@iatec/nephos-angular`, `@iatec/nephos-react` and
 `@iatec/nephos-vue` on `5.0.0-rc.6`; the four have `rc` on `5.0.0-rc.7`.
 
+## Releasing the stable version
+The stable version `5.0.0` follows the same steps as a release candidate, with three differences (P156):
+1. The pull request sets the version of `packages/web-components/package.json` with
+   `npm version 5.0.0 -w @iatec/nephos --no-git-tag-version --workspaces-update=false`, then runs
+   `node scripts/version-lockstep.mjs`, and sets `publishConfig.tag` to `latest` in the four packages.
+   `npm run test:package` and the tests of the Angular package fail when the tag does not match the version:
+   `rc` for `x.y.z-rc.N`, `latest` for `x.y.z`.
+2. The tag is `v5.0.0`, on the merge commit of that pull request.
+3. Publish gives the four packages the dist-tag `latest`. Check it after the run:
+   `npm view <package> dist-tags --registry <feed>` shows `latest` on `5.0.0` for the four, and `rc` where it was.
 If Build fails on the version guard, the tag does not match
 `packages/web-components/package.json`: fix the version through a PR and tag again with the right name.
 If Publish says the version already exists, bump to the next `rc.N`.

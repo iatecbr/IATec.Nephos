@@ -11,14 +11,14 @@ This skill is the binding of `@iatec/nephos-angular` to Angular. It copies the R
 
 ## Status of the package
 
-The package is a release candidate: it is published as `5.0.0-rc.N` under the npm tag `rc` to the private feed `IATec.Community`, in lockstep with `@iatec/nephos` (the same version, and an exact peer dependency). The API can change between release candidates, so pin the version you tested. Without the package, see the last section.
+The package is published as `5.0.0` under the npm tag `latest` to the private feed `IATec.Community`, in lockstep with `@iatec/nephos` (the same version, and an exact peer dependency). Pin the version you tested. Without the package, see the last section.
 
 ## Install
 
 Angular 22.3 or later. The packages come from two registries and each needs a token: the Azure Artifacts feed `IATec.Community` and Font Awesome Pro. Put both tokens in the `.npmrc` of your user or in the secret store of the CI. Never write a token in the repository and never commit an `.npmrc` that has one.
 
 ```bash
-npm install @iatec/nephos-angular@rc @iatec/nephos@rc lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
+npm install @iatec/nephos-angular @iatec/nephos lit @fortawesome/pro-light-svg-icons @fortawesome/pro-solid-svg-icons @angular/cdk rxjs
 ```
 
 `@iatec/nephos`, `lit`, the two Font Awesome packages, `@angular/cdk` and `rxjs` are peer dependencies. Load the tokens once, in `angular.json`, under `projects.<app>.architect.build.options`, and silence the CommonJS warning of Font Awesome:
