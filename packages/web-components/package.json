@@ -1,6 +1,6 @@
 {
   "name": "@iatec/nephos",
-  "version": "5.0.0-rc.9",
+  "version": "5.0.0",
   "description": "Nephos, IATec's Design System: Web Components written in Lit, with the design tokens as CSS custom properties.",
   "license": "Unlicense",
   "type": "module",
@@ -23,7 +23,7 @@
   "sideEffects": true,
   "publishConfig": {
     "registry": "https://sda-iatec.pkgs.visualstudio.com/_packaging/IATec.Community/npm/registry/",
-    "tag": "rc"
+    "tag": "latest"
   },
   "scripts": {
     "build:lib": "node scripts/build-lib.mjs",
