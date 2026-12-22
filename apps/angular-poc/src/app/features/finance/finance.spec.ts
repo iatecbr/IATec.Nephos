@@ -376,6 +376,8 @@ describe('the finance page', () => {
       await settle(fixture);
       rowAction(fixture, String(first?.key), 'remove');
       await vi.waitFor(() => expect(table(fixture).selected).toEqual([second?.key]));
+      // The toast of the removal is shown after the selection changes; wait for it so it does not reach the next spec after clearPage().
+      await vi.waitFor(() => expect(toasts()).toHaveLength(1));
     });
     it('tells a failure to remove in an error toast and keeps the entry', async () => {
       const { fixture } = await start(() => ({ remove: () => Promise.reject(new Error('offline')) }));
