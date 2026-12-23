@@ -25,7 +25,7 @@ Indiane accepted the documentation of the `nph-grid` and `nph-grid-item` board
 through the acceptance section `9037:869` (page `NPH — Stack`). On the same day
 she closed DP-GR8 (the token of the panel gap), and the board was updated with
 her answer. The Figma UX QA and the textual audit were approved on 23-12-2026, in
-round 5, by two independent reviewers.
+round 5, by two independent reviewers. After the update for DP-ST8 and DP-GR8, a focused review of the changed nodes and of the token bindings ran in two rounds on 23-12-2026; the final round was approved by two independent reviewers.
 
 The semantic token `layout/gutter-compact` and the component tokens
 `grid/gap-default` and `grid/gap-panel` went to `v/5.0.0` in the same push as
