@@ -153,8 +153,8 @@ function seed() {
   put('fichas/nph-button.md', SHEET('nph-button', 'component'));
   put('fichas/nph-accordion.md', SHEET('nph-accordion', 'component') + 'The items are nph-accordion-item.\n');
   put('fichas/nph-file-upload.md', SHEET('nph-file-upload', 'component') + 'The rows are nph-file-upload-item.\n');
-  put('fichas/nph-grid.md', SHEET('nph-grid', 'component') + 'The items are nph-grid-item.\n');
-  put('fichas/nph-stack.md', SHEET('nph-stack', 'component') + 'The weight is the nph-stack-item.\n');
+  put('fichas/nph-grid.md', `${SHEET('nph-grid', 'component')}The items are nph-grid-item.\n`);
+  put('fichas/nph-stack.md', `${SHEET('nph-stack', 'component')}The weight is the nph-stack-item.\n`);
   put('fichas/blocos/page-header.md', SHEET('page-header', 'block'));
   put('fichas/blocos/README.md', '# Blocks\n');
   const modules = ['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload', 'nph-grid', 'nph-stack', 'nph-page-header'].map((tag) => ({ path: `dist/${tag}/${tag}.js`, declarations: [ELEMENT(tag)] }));

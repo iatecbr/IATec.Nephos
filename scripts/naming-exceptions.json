@@ -697,6 +697,8 @@
       "fichas/nph-badge.md",
       "fichas/nph-button.md",
       "fichas/nph-file-upload.md",
+      "fichas/nph-grid.md",
+      "fichas/nph-stack.md",
       "fichas\\/nph-badge\\.md:\\d+: backslash inside quotes",
       "level is \"component\" and the sheet is in fichas\\/blocos"
     ]
