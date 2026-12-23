@@ -105,10 +105,14 @@ and columns.
 |---|---|---|
 | number of columns | `layout/columns` | 12, every band |
 | gap `default`, columns and rows | `grid/gap-default` | `layout/gutter` (24) |
-| gap `panel`, columns and rows | `grid/gap-panel` | `layout/gutter-compact` (16), new semantic on `core/space/400`, pair of `layout/gutter` (DP-GR8) |
+| gap `panel`, columns and rows | `grid/gap-panel` | `layout/gutter-compact` (16) |
 | window bands | — | md 768, lg 1024, xl 1280, xxl 1600, the values of `tokens_breakpoint`. In code they are media queries in rem, not tokens (P66 item 8). |
 
 In CSS: `--nph-grid-gap-default`, `--nph-grid-gap-panel`. The piece draws no color.
+
+> Note outside the board: `layout/gutter-compact` is the new semantic token of
+> DP-GR8, on `core/space/400`, pair of `layout/gutter` (Figma variable
+> `VariableID:9056:2029`).
 
 ## Accessibility
 

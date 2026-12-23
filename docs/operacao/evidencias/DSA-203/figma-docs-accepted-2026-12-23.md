@@ -83,9 +83,11 @@ line between blocks.
 Weight, as drawn in the board: weight 0 on every child keeps each one at its
 natural size; weights 0 and 1 make the child with weight take the leftover;
 weights 1 and 2 start from the natural size and split the leftover in one third
-and two thirds (flex-grow semantics). Note for the code: the official A2UI Lit
-renderer uses `flex: N`, which splits the whole space, not the leftover; check
-which one the A2UI basic catalog expects and record it in the spec.
+and two thirds (flex-grow semantics).
+
+> Note outside the board, from the 2026-12-23 research: the official A2UI Lit
+> renderer uses `flex: N`, which splits the whole space, not the leftover. The
+> accepted board describes flex-grow. See "Left for the code owner" in DSA-203.
 
 ### Limits (from the matrix)
 - Minimum: one child. The gap does not appear, because it only sits between children.

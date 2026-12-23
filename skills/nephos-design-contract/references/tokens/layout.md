@@ -2,13 +2,14 @@
 
 # Tokens: layout
 
-- Tokens: 31 in 31 row(s); 31 row(s) have guidance in the header of `design.md`.
+- Tokens: 32 in 32 row(s); 31 row(s) have guidance in the header of `design.md`.
 - A row without guidance is a gap in the header, not a permission: ask, never invent a use.
 
 | Token | CSS name | Value (in each mode) | Use | Do not use |
 | --- | --- | --- | --- | --- |
 | `layout/columns` | `--nph-layout-columns` | `12` | 12 columns at EVERY breakpoint. If the composition does not fit, change how many columns the block occupies - never how many columns exist. |  |
 | `layout/gutter` | `--nph-layout-gutter` | `core/space/600` | Gutter between columns, equal at every breakpoint. DO NOT USE as space between items of a list - that is space/stack. |  |
+| `layout/gutter-compact` | `--nph-layout-gutter-compact` | `core/space/400` | (no guidance in design.md) |  |
 | `layout/header-height` | `--nph-layout-header-height` | `core/layout-height/header` | Height of the top bar. Fits a control/height-default (36) with breathing room. |  |
 | `layout/margin-compact` | `--nph-layout-margin-compact` | `core/space/400` | Side margin of the page below 768px. |  |
 | `layout/margin-default` | `--nph-layout-margin-default` | `core/space/600` | Side margin of the page from 768 to 1279px, and from 768px when the page has a sidebar. It is the default margin. |  |

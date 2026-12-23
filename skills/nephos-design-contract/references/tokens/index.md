@@ -2,7 +2,7 @@
 
 # Index of the semantic tokens
 
-Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1870 semantic tokens in 88 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
+Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1877 semantic tokens in 90 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
 
 | Group | Tokens | With guidance |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`file-upload-item`](file-upload-item.md) | 36 | 0 |
 | [`focus`](focus.md) | 24 | 20 |
 | [`focus-ring`](focus-ring.md) | 3 | 3 |
+| [`grid`](grid.md) | 2 | 0 |
 | [`hover-card`](hover-card.md) | 24 | 0 |
 | [`icon`](icon.md) | 4 | 3 |
 | [`icon-button`](icon-button.md) | 44 | 0 |
@@ -47,7 +48,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`input-otp`](input-otp.md) | 6 | 0 |
 | [`kbd`](kbd.md) | 3 | 0 |
 | [`label`](label.md) | 3 | 0 |
-| [`layout`](layout.md) | 31 | 31 |
+| [`layout`](layout.md) | 32 | 31 |
 | [`list-participants`](list-participants.md) | 3 | 0 |
 | [`menubar`](menubar.md) | 8 | 0 |
 | [`motion`](motion.md) | 19 | 19 |
@@ -78,6 +79,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`space`](space.md) | 11 | 11 |
 | [`spinner`](spinner.md) | 1 | 0 |
 | [`split-button`](split-button.md) | 6 | 0 |
+| [`stack`](stack.md) | 4 | 0 |
 | [`state`](state.md) | 3 | 2 |
 | [`status`](status.md) | 30 | 30 |
 | [`stepper`](stepper.md) | 40 | 0 |
