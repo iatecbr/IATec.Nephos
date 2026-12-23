@@ -67,6 +67,8 @@ const MANAGED_DIRS = [REFERENCES_DIR, DESIGN_REFERENCES_DIR, ...Object.keys(FRAM
 export const CHILD_PIECES = {
   'nph-accordion-item': 'nph-accordion',
   'nph-file-upload-item': 'nph-file-upload',
+  'nph-grid-item': 'nph-grid',
+  'nph-stack-item': 'nph-stack',
 };
 
 /**

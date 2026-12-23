@@ -1,0 +1,40 @@
+/**
+ * Internal style of `nph-grid`.
+ *
+ * Selectors here are NOT public API (P02). The piece has no visual of its own. The grid always has the
+ * `layout/columns` columns (12, at every breakpoint); what changes is how many columns each `nph-grid-item`
+ * occupies. The gap reads the component tokens `grid/gap-default` (`layout/gutter`) and `grid/gap-panel`
+ * (`layout/gutter-compact`).
+ * An invalid value matches no attribute rule below, so the default of the first rule applies.
+ */
+:host {
+  display: grid;
+  grid-template-columns: repeat(var(--nph-layout-columns), minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--nph-grid-gap-default);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([gap='panel']) {
+  gap: var(--nph-grid-gap-panel);
+}
+
+:host([align='start']) {
+  align-items: start;
+}
+
+:host([align='center']) {
+  align-items: center;
+}
+
+:host([align='end']) {
+  align-items: end;
+}
+
+/* A child that is not an `nph-grid-item` is outside the contract: the grid does not place it. */
+::slotted(:not(nph-grid-item)) {
+  display: none;
+}

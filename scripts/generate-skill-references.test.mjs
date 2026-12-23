@@ -147,15 +147,17 @@ const readLinks = () => read('skills/nephos-design-contract/SKILL.md').split('\n
 
 /** A repository with two components, a child piece, one block and a few tokens. */
 function seed() {
-  for (const tag of ['nph-badge', 'nph-button', 'nph-accordion', 'nph-accordion-item', 'nph-file-upload', 'nph-file-upload-item']) dir(`packages/web-components/src/components/${tag}`);
+  for (const tag of ['nph-badge', 'nph-button', 'nph-accordion', 'nph-accordion-item', 'nph-file-upload', 'nph-file-upload-item', 'nph-grid', 'nph-grid-item', 'nph-stack', 'nph-stack-item']) dir(`packages/web-components/src/components/${tag}`);
   dir('packages/web-components/src/blocs/nph-page-header');
   put('fichas/nph-badge.md', SHEET('nph-badge', 'component'));
   put('fichas/nph-button.md', SHEET('nph-button', 'component'));
   put('fichas/nph-accordion.md', SHEET('nph-accordion', 'component') + 'The items are nph-accordion-item.\n');
   put('fichas/nph-file-upload.md', SHEET('nph-file-upload', 'component') + 'The rows are nph-file-upload-item.\n');
+  put('fichas/nph-grid.md', `${SHEET('nph-grid', 'component')}The items are nph-grid-item.\n`);
+  put('fichas/nph-stack.md', `${SHEET('nph-stack', 'component')}The weight is the nph-stack-item.\n`);
   put('fichas/blocos/page-header.md', SHEET('page-header', 'block'));
   put('fichas/blocos/README.md', '# Blocks\n');
-  const modules = ['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload', 'nph-page-header'].map((tag) => ({ path: `dist/${tag}/${tag}.js`, declarations: [ELEMENT(tag)] }));
+  const modules = ['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload', 'nph-grid', 'nph-stack', 'nph-page-header'].map((tag) => ({ path: `dist/${tag}/${tag}.js`, declarations: [ELEMENT(tag)] }));
   put('packages/web-components/dist/custom-elements.json', JSON.stringify({ modules }));
   put('packages/web-components/src/tokens/source/core.tokens.json', JSON.stringify({ color: { red: { $value: '#f00', $type: 'color' } } }));
   put('packages/web-components/src/tokens/source/theme.tokens.json', '{}');
@@ -172,7 +174,7 @@ function seed() {
 /** The two skills of the fixture, each with a link to every reference the generator writes for it. */
 function seedSkills() {
   const choose = [
-    ...['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload'].map((t) => `[${t}](references/summaries/components/${t}.md)`),
+    ...['nph-badge', 'nph-button', 'nph-accordion', 'nph-file-upload', 'nph-grid', 'nph-stack'].map((t) => `[${t}](references/summaries/components/${t}.md)`),
     '[nph-page-header](references/summaries/blocks/page-header.md)',
     '[blocks](references/blocks.md)',
     '[evidence](references/usage-evidence.md)',
@@ -225,7 +227,7 @@ describe('the references', () => {
   it('documents a child piece through its parent in the index', () => {
     run(root, { log: quiet });
     assert.match(read(`${REFERENCES_DIR}/index.md`), /`nph-accordion-item`.*components\/nph-accordion\.md/);
-    assert.deepEqual(Object.keys(CHILD_PIECES).sort(), ['nph-accordion-item', 'nph-file-upload-item']);
+    assert.deepEqual(Object.keys(CHILD_PIECES).sort(), ['nph-accordion-item', 'nph-file-upload-item', 'nph-grid-item', 'nph-stack-item']);
   });
 });
 

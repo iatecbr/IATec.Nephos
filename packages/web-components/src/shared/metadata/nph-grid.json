@@ -1,0 +1,159 @@
+{
+  "piece": "nph-grid",
+  "level": "component",
+  "status": "active",
+  "solves": "Splits the width of a screen or of a block into the 12 Nephos columns, with the number of columns each item takes changing with the window width, so forms in columns, rows of cards and dashboards are built without the consumer writing CSS. It has no visual of its own.",
+  "use_when": [
+    "A form in one column on the phone and in two on the desktop.",
+    "A list of cards that goes from one to four per row.",
+    "A dashboard with a main area and a side area.",
+    "A dense panel with many blocks: the gap panel."
+  ],
+  "do_not_use_when": [
+    "Giving the page a margin or limiting its width — use the Shell block, which has the margin and the maximum width.",
+    "Stacking in one direction, with every item at span 12 in every band — use nph-stack.",
+    "Showing data in rows and columns — use nph-table.",
+    "Putting a piece directly in the grid — wrap each one in an nph-grid-item."
+  ],
+  "api": {
+    "gap": {
+      "type": "enum",
+      "values": [
+        "default",
+        "panel"
+      ],
+      "required": false,
+      "default": "default",
+      "reflects": true,
+      "constraint": "default is 24 and panel is 16, the same for columns and rows. Use panel only in a dense panel. A value outside the list falls back to the default and warns in development."
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ],
+      "required": false,
+      "default": "stretch",
+      "reflects": true,
+      "constraint": "The height of the items of the same row. A value outside the list falls back to the default and warns in development."
+    },
+    "span": {
+      "type": "number",
+      "required": false,
+      "default": "12",
+      "reflects": false,
+      "constraint": "A property of the companion nph-grid-item, not of the nph-grid. An integer from 1 to 12, applied in the base band, below 768. A value outside 1 to 12 or not an integer is ignored and warns in development."
+    },
+    "span-md": {
+      "type": "number",
+      "required": false,
+      "default": "span",
+      "reflects": false,
+      "constraint": "A property of the nph-grid-item. 1 to 12, from 768. If absent, it inherits span."
+    },
+    "span-lg": {
+      "type": "number",
+      "required": false,
+      "default": "span-md",
+      "reflects": false,
+      "constraint": "A property of the nph-grid-item. 1 to 12, from 1024. If absent, it inherits span-md."
+    },
+    "span-xl": {
+      "type": "number",
+      "required": false,
+      "default": "span-lg",
+      "reflects": false,
+      "constraint": "A property of the nph-grid-item. 1 to 12, from 1280. If absent, it inherits span-lg."
+    },
+    "span-xxl": {
+      "type": "number",
+      "required": false,
+      "default": "span-xl",
+      "reflects": false,
+      "constraint": "A property of the nph-grid-item. 1 to 12, from 1600. If absent, it inherits span-xl."
+    }
+  },
+  "variants": {
+    "gap": {
+      "axis": "density",
+      "choose_when": "default on screens; panel only in a dense panel with many blocks.",
+      "do_not_combine_with": []
+    }
+  },
+  "states": {
+    "default": {
+      "token": "grid/gap-default",
+      "changes_for_user": "Items are placed on the 12 columns with the gap between columns and rows; the piece has no state and does not change with interaction."
+    }
+  },
+  "business_rules": [
+    "The grid always has 12 columns, in every band of the window: what changes is how many columns each item takes, never how many columns exist.",
+    "The bands follow the window width, not the width of the place where the grid sits: a grid in a narrow panel uses the band of the window.",
+    "The base band starts at span 12: below 768, each item takes the whole width. Open columns in the larger bands.",
+    "An item with more columns than the free ones in the row goes down to the next row.",
+    "The position of an item is not a property: the content order rules, and it is the focus and reading order.",
+    "A child that is not an nph-grid-item is outside the contract: the grid does not place it and warns in development."
+  ],
+  "domain_errors": [],
+  "tokens": {
+    "columns": "layout/columns",
+    "gap_default": "grid/gap-default",
+    "gap_panel": "grid/gap-panel"
+  },
+  "ai_hints": [
+    "Use nph-grid when the columns must change with the window width; for one direction only, use nph-stack.",
+    "Wrap every piece in an nph-grid-item and say how many of the 12 columns it takes with span, span-md, span-lg, span-xl and span-xxl.",
+    "Start from span 12 and open columns in the larger bands; close each row in 12 columns when possible.",
+    "Use the gap default on screens and panel only in a dense panel.",
+    "Do not use nph-grid for the page margin or the maximum width: the Shell block has them."
+  ],
+  "accessibility": {
+    "semantics": "No role and no ARIA attribute of its own; the screen reader reads the items in content order. The grid is not a data table.",
+    "accessible_name": "not_applicable",
+    "keyboard": [],
+    "focus": "The piece does not take focus. The items are read in content order, which is the order in which they appear; no property changes the position of an item.",
+    "contrast": "The piece has no color nor text of its own. The contrast is that of each piece inside the items.",
+    "color_alternative": "The piece uses no color; the columns are given by the gap between items."
+  },
+  "invalid_combinations": [
+    "A piece directly in the nph-grid, with no nph-grid-item — the grid does not place it.",
+    "A span outside 1 to 12 — it is ignored.",
+    "The nph-grid with every item at span 12 in every band — it is a stack; use the nph-stack.",
+    "Page margin or maximum width on the nph-grid — they belong to the Shell block."
+  ],
+  "relations": {
+    "combines_with": [
+      "nph-grid-item",
+      "nph-stack",
+      "nph-card"
+    ],
+    "parents": [
+      "nph-grid-item",
+      "shell content area"
+    ],
+    "children": [
+      "nph-grid-item"
+    ],
+    "complements_block": [
+      "shell"
+    ],
+    "appears_in": []
+  },
+  "anti_patterns": [
+    "Using the nph-grid to give the page a margin or limit its width.",
+    "Using the nph-grid to stack in one direction.",
+    "Putting a piece directly in the nph-grid.",
+    "Reordering items by style to change what is seen but not what is read."
+  ],
+  "sources": {
+    "design_md": "design.md, layout/columns, layout/gutter and layout/gutter-compact, grid/gap-default and grid/gap-panel, and tokens_breakpoint for the bands",
+    "decision": "DSA-204, 23-12-2026: GR1 to GR8 answered by the design owner; P66 item 8, the bands are media queries in rem",
+    "tests": "packages/web-components/src/components/nph-grid/nph-grid.test.ts",
+    "usage_evidence": "none in code yet; it is the Grid of the A2UI catalog, and the accepted board shows a form in two columns, a row of cards and a dense panel",
+    "storybook": "packages/web-components/src/components/nph-grid/nph-grid.stories.ts",
+    "figma": "DS-IA-NEPHOS 5.0, nph-grid and nph-grid-item documentation frame 9035:26, set 9033:387 and companion nph-grid-item 9033:35"
+  }
+}

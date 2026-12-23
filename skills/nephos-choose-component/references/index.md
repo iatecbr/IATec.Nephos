@@ -4,7 +4,7 @@
 
 Find the intent in the second column, then open the summary of the piece: when to use it, when not to, the invalid combinations, the variants, the hints and the API without its constraints. The summary links the full reference, which holds the constraint of each API entry and the accessibility; the sheet it points to is the source.
 
-## Components (68)
+## Components (70)
 
 | Piece | What it solves |
 | --- | --- |
@@ -31,6 +31,7 @@ Find the intent in the second column, then open the summary of the piece: when t
 | [`nph-empty`](summaries/components/nph-empty.md) | Says why an area has no content to show and what the person can do, with an illustration, a heading that says what is missing and an optional description that says what to do. |
 | [`nph-field`](summaries/components/nph-field.md) | Composes the label, the control, the help text and the error message of a form field, and carries the error state. It names and describes the control it wraps, or names the group of radios or checkboxes it wraps. |
 | [`nph-file-upload`](summaries/components/nph-file-upload.md) | Receives files in a form, by the button or by drag and drop, and shows each file in a list right below the zone with the state of its upload, so the person sees what is accepted before choosing and what happened to each file after. |
+| [`nph-grid`](summaries/components/nph-grid.md) | Splits the width of a screen or of a block into the 12 Nephos columns, with the number of columns each item takes changing with the window width, so forms in columns, rows of cards and dashboards are built without the consumer writing CSS. It has no visual of its own. |
 | [`nph-hover-card`](summaries/components/nph-hover-card.md) | Previews the destination of a link in a read-only card, with a title, a description and a meta line, opened when the pointer rests on the link or when the link takes keyboard focus, so the person decides whether to follow the link without leaving the page. |
 | [`nph-icon`](summaries/components/nph-icon.md) | Provides an icon from the Nephos core with consistent size, family and accessibility, without introducing color or artwork outside the approved collection. |
 | [`nph-image`](summaries/components/nph-image.md) | Shows the image of a product, file or content in an area of fixed size, with the loading, empty and error states, so the area stays the same with or without the image. |
@@ -62,6 +63,7 @@ Find the intent in the second column, then open the summary of the piece: when t
 | [`nph-slider`](summaries/components/nph-slider.md) | Lets the person pick a value, or a range, on a continuous scale of numbers, by dragging a thumb or with the arrow keys, and takes part in the form that contains it. |
 | [`nph-spinner`](summaries/components/nph-spinner.md) | Shows that the system is working when the wait has no set time to end, without being the only sign that something is happening. |
 | [`nph-split-button`](summaries/components/nph-split-button.md) | A group of two parts for one dominant action with a few variations: the main part runs the most common action with one click, and the arrow opens a menu with the variations of that same action. |
+| [`nph-stack`](summaries/components/nph-stack.md) | Places Nephos pieces one below the other or side by side, with a gap from a closed scale, so a screen or a block is ordered without the consumer writing CSS. It has no visual of its own. |
 | [`nph-stepper`](summaries/components/nph-stepper.md) | Shows the steps of a process in order, such as a sign-up, a hiring or a setup wizard, and where the person is: the completed steps, the current one, the ones still to do and the ones with an error. |
 | [`nph-switch`](summaries/components/nph-switch.md) | Gives the person a switch that turns a setting on or off, with an immediate effect, and shows the state by the position of the knob, with the name of the setting next to it. |
 | [`nph-table`](summaries/components/nph-table.md) | Shows data that the person reads and compares in rows and columns, with caption, header, cells and footer, and lets a row open its detail or the next level of a hierarchy. |
@@ -113,3 +115,5 @@ These have no sheet of their own and are used inside their parent. Read the refe
 | --- | --- |
 | `nph-accordion-item` | [`nph-accordion`](components/nph-accordion.md) |
 | `nph-file-upload-item` | [`nph-file-upload`](components/nph-file-upload.md) |
+| `nph-grid-item` | [`nph-grid`](components/nph-grid.md) |
+| `nph-stack-item` | [`nph-stack`](components/nph-stack.md) |

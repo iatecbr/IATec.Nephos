@@ -21,7 +21,7 @@ do_not_use_when:
   - "To choose one among several: use nph-rich-option, which is the selectable card."
   - "For content that opens and closes: use nph-collapsible, which is the expandable card."
   - "For a layer that floats over the page: use nph-popover, nph-hover-card or nph-dialog."
-  - "For a collection or a gallery: the layout is the product's, a list or a grid of cards."
+  - "For laying out a collection or a gallery: the card is the item, not the layout; place the cards in an nph-grid, each one in an nph-grid-item."
   - "Inside another card: a card never holds a card."
 api:
   type:
@@ -473,8 +473,9 @@ card pattern in the APG.
 - **To choose one among several** — use `nph-rich-option`: the selectable card is that piece.
 - **For content that opens and closes** — use `nph-collapsible`: the expandable card is that piece.
 - **For a layer that floats over the page** — use `nph-popover`, `nph-hover-card` or `nph-dialog`.
-- **For a collection or a gallery** — the layout is the product's: a `ul` of cards in a list or a
-  grid.
+- **For laying out a collection or a gallery** — the card is the item, not the layout: place the
+  cards in an `nph-grid`, each one in an `nph-grid-item`; items in sequence with no container of
+  their own are a list.
 - **Inside another card.**
 
 **Limits (the cases the layout meets):**

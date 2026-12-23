@@ -2,7 +2,7 @@
 
 # Where each piece is used already
 
-The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 39 of 91 pieces are marked `none`.
+The sheet field `sources.usage_evidence` says where a piece is used already. A piece marked `none` is documented and tested, and no approved screen proves it: say so when you recommend it, and do not present it as proven in use. 41 of 93 pieces are marked `none`.
 
 A piece is marked `none` when the field is empty, starts with `none` or `pending`, starts with `no screen consumes it yet`, or says no approved screen consumes it. For `see text`, read what the sheet says: an Examples story or a Docs page of the piece is documentation, not an approved screen, and a planned consumer is not a consumer.
 
@@ -31,6 +31,7 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-empty`](summaries/components/nph-empty.md) | none | none in code yet; the accepted board shows the nph-combobox list in state=vazio |
 | [`nph-field`](summaries/components/nph-field.md) | none | none in code yet |
 | [`nph-file-upload`](summaries/components/nph-file-upload.md) | none | no screen consumes it yet |
+| [`nph-grid`](summaries/components/nph-grid.md) | none | none in code yet; it is the Grid of the A2UI catalog, and the accepted board shows a form in two columns, a row of cards and a dense panel |
 | [`nph-hover-card`](summaries/components/nph-hover-card.md) | none | no screen consumes it yet |
 | [`nph-icon`](summaries/components/nph-icon.md) | see text | branch v/3.0.0, PR #6, merge 437dd60 |
 | [`nph-image`](summaries/components/nph-image.md) | see text | nph-table (planned) will take it for the thumbnail and the expanded item |
@@ -62,6 +63,7 @@ A piece is marked `none` when the field is empty, starts with `none` or `pending
 | [`nph-slider`](summaries/components/nph-slider.md) | see text | the Examples section of the nph-slider Docs page |
 | [`nph-spinner`](summaries/components/nph-spinner.md) | see text | nph-button, in the `carregando` state, planned in Batch B |
 | [`nph-split-button`](summaries/components/nph-split-button.md) | none | none in code yet |
+| [`nph-stack`](summaries/components/nph-stack.md) | none | none in code yet; it is the Column and the Row of the A2UI catalog, and the accepted board shows a form, a block header and filters |
 | [`nph-stepper`](summaries/components/nph-stepper.md) | none | no screen consumes it yet |
 | [`nph-switch`](summaries/components/nph-switch.md) | see text | nph-dropdown-menu uses the small size in the switch slot of its item, without a label |
 | [`nph-table`](summaries/components/nph-table.md) | none | none yet |

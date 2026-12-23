@@ -48,7 +48,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`input-otp`](input-otp.md) | 6 | 0 |
 | [`kbd`](kbd.md) | 3 | 0 |
 | [`label`](label.md) | 3 | 0 |
-| [`layout`](layout.md) | 32 | 31 |
+| [`layout`](layout.md) | 32 | 32 |
 | [`list-participants`](list-participants.md) | 3 | 0 |
 | [`menubar`](menubar.md) | 8 | 0 |
 | [`motion`](motion.md) | 19 | 19 |

@@ -43,6 +43,8 @@ import { NphFilterBar } from '../blocs/nph-filter-bar/nph-filter-bar.js';
 import { NphFolderPicker } from '../blocs/nph-folder-picker/nph-folder-picker.js';
 import { NphFooterActionBar } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.js';
 import { NphFormSection } from '../blocs/nph-form-section/nph-form-section.js';
+import { NphGrid } from '../elements/nph-grid/nph-grid.js';
+import { NphGridItem } from '../elements/nph-grid-item/nph-grid-item.js';
 import { NphHoverCard } from '../elements/nph-hover-card/nph-hover-card.js';
 import { NphIcon } from '../elements/nph-icon/nph-icon.js';
 import { NphImage } from '../elements/nph-image/nph-image.js';
@@ -79,6 +81,8 @@ import { NphSkeleton } from '../elements/nph-skeleton/nph-skeleton.js';
 import { NphSlider } from '../elements/nph-slider/nph-slider.js';
 import { NphSpinner } from '../elements/nph-spinner/nph-spinner.js';
 import { NphSplitButton } from '../elements/nph-split-button/nph-split-button.js';
+import { NphStack } from '../elements/nph-stack/nph-stack.js';
+import { NphStackItem } from '../elements/nph-stack-item/nph-stack-item.js';
 import { NphStepper } from '../elements/nph-stepper/nph-stepper.js';
 import { NphSummaryRowWithAction } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.js';
 import { NphSwitch } from '../elements/nph-switch/nph-switch.js';
@@ -390,6 +394,20 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphFormSection>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphFormSection>, name: 'input' }],
   },
   {
+    tag: 'nph-grid',
+    Component: NphGrid,
+    inputs: ['gap' as const satisfies keyof ComponentProps<typeof NphGrid>, 'align' as const satisfies keyof ComponentProps<typeof NphGrid>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphGrid>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphGrid>, name: 'input' }],
+  },
+  {
+    tag: 'nph-grid-item',
+    Component: NphGridItem,
+    inputs: ['span' as const satisfies keyof ComponentProps<typeof NphGridItem>, 'spanMd' as const satisfies keyof ComponentProps<typeof NphGridItem>, 'spanLg' as const satisfies keyof ComponentProps<typeof NphGridItem>, 'spanXl' as const satisfies keyof ComponentProps<typeof NphGridItem>, 'spanXxl' as const satisfies keyof ComponentProps<typeof NphGridItem>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphGridItem>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphGridItem>, name: 'input' }],
+  },
+  {
     tag: 'nph-hover-card',
     Component: NphHoverCard,
     inputs: ['href' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'heading' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'description' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'meta' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'metaIcon' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'metaTitle' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'side' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'arrow' as const satisfies keyof ComponentProps<typeof NphHoverCard>, 'open' as const satisfies keyof ComponentProps<typeof NphHoverCard>],
@@ -640,6 +658,20 @@ export const ELEMENT_CASES: readonly ElementCase[] = [
     inputs: ['severity' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'emphasis' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'size' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'text' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'iconStart' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'menuLabel' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'label' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'items' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'disabled' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'mainDisabled' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'menuDisabled' as const satisfies keyof ComponentProps<typeof NphSplitButton>, 'loading' as const satisfies keyof ComponentProps<typeof NphSplitButton>],
     events: [{ prop: 'onNphMainAction' as const satisfies keyof ComponentProps<typeof NphSplitButton>, name: 'nph-main-action' }, { prop: 'onNphItemSelect' as const satisfies keyof ComponentProps<typeof NphSplitButton>, name: 'nph-item-select' }],
     native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphSplitButton>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphSplitButton>, name: 'input' }],
+  },
+  {
+    tag: 'nph-stack',
+    Component: NphStack,
+    inputs: ['direction' as const satisfies keyof ComponentProps<typeof NphStack>, 'gap' as const satisfies keyof ComponentProps<typeof NphStack>, 'align' as const satisfies keyof ComponentProps<typeof NphStack>, 'justify' as const satisfies keyof ComponentProps<typeof NphStack>, 'wrap' as const satisfies keyof ComponentProps<typeof NphStack>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphStack>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphStack>, name: 'input' }],
+  },
+  {
+    tag: 'nph-stack-item',
+    Component: NphStackItem,
+    inputs: ['weight' as const satisfies keyof ComponentProps<typeof NphStackItem>],
+    events: [],
+    native: [{ prop: 'onChange' as const satisfies keyof ComponentProps<typeof NphStackItem>, name: 'change' }, { prop: 'onInput' as const satisfies keyof ComponentProps<typeof NphStackItem>, name: 'input' }],
   },
   {
     tag: 'nph-stepper',

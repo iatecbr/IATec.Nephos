@@ -46,6 +46,8 @@ Every element and block of `@iatec/nephos-react` (private feed). Import the comp
 | `nph-folder-picker` | `@iatec/nephos-react/nph-folder-picker` | `NphFolderPicker` | `onNphFolderPickerChoose`, `onNphFolderPickerClose`, `onNphFolderPickerConfirm`, `onNphFolderPickerCreate`, `onNphFolderPickerEntity`, `onNphFolderPickerLoad`, `onNphFolderPickerRetry`, `onNphFolderPickerSearch` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-react/nph-footer-action-bar` | `NphFooterActionBar` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-react/nph-form-section` | `NphFormSection` |  |  |  |
+| `nph-grid` | `@iatec/nephos-react/nph-grid` | `NphGrid` |  |  |  |
+| `nph-grid-item` | `@iatec/nephos-react/nph-grid-item` | `NphGridItem` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-react/nph-hover-card` | `NphHoverCard` |  |  |  |
 | `nph-icon` | `@iatec/nephos-react/nph-icon` | `NphIcon` |  |  |  |
 | `nph-image` | `@iatec/nephos-react/nph-image` | `NphImage` |  |  |  |
@@ -82,6 +84,8 @@ Every element and block of `@iatec/nephos-react` (private feed). Import the comp
 | `nph-slider` | `@iatec/nephos-react/nph-slider` | `NphSlider` |  | `value`, `start`, `end` |  |
 | `nph-spinner` | `@iatec/nephos-react/nph-spinner` | `NphSpinner` |  |  |  |
 | `nph-split-button` | `@iatec/nephos-react/nph-split-button` | `NphSplitButton` | `onNphItemSelect`, `onNphMainAction` |  |  |
+| `nph-stack` | `@iatec/nephos-react/nph-stack` | `NphStack` |  |  |  |
+| `nph-stack-item` | `@iatec/nephos-react/nph-stack-item` | `NphStackItem` |  |  |  |
 | `nph-stepper` | `@iatec/nephos-react/nph-stepper` | `NphStepper` | `onNphStepSelect` |  |  |
 | `nph-summary-row-with-action` | `@iatec/nephos-react/nph-summary-row-with-action` | `NphSummaryRowWithAction` | `onNphSummaryRowToggle` |  |  |
 | `nph-switch` | `@iatec/nephos-react/nph-switch` | `NphSwitch` |  |  |  |
