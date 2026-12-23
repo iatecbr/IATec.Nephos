@@ -820,7 +820,16 @@
     "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "Screens",
     "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Cases",
     "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "Limits",
-    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Required examples"
+    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Required examples",
+    "components-nph-stack-validation": "Validation",
+    "components-nph-stack-validation--vertical": "Vertical",
+    "components-nph-stack-validation--horizontal": "Horizontal",
+    "components-nph-stack-validation--wrap": "Wrap",
+    "components-nph-stack-validation--weight": "Weight",
+    "components-nph-grid-validation": "Validation",
+    "components-nph-grid-validation--spans": "Spans",
+    "components-nph-grid-validation--responsive": "Responsive",
+    "components-nph-grid-validation--gaps": "Gaps"
   },
   "colorScheme": {
     "light": "Light mode",
@@ -9307,7 +9316,14 @@
       "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "The wide, medium and phone screens, each in light and dark mode: the indicators and the charts follow the width of the layout, and the phone ends after the charts.",
       "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "The cases of the matrix: loading, empty in the period, no result, an error in one chart card and an error in one indicator, each card on its own, with the header of the chart card in view.",
       "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "The minimum, six indicators, more than six series and long titles.",
-      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "The three required examples: the consumption report on the wide screen, on the medium screen and on the phone."
+      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "The three required examples: the consumption report on the wide screen, on the medium screen and on the phone.",
+      "components-nph-stack-validation--vertical": "In a column, the children stack with the five steps of the gap scale.",
+      "components-nph-stack-validation--horizontal": "In a row, the children are aligned on both axes.",
+      "components-nph-stack-validation--wrap": "A row that does not fit goes onto the next line when it wraps.",
+      "components-nph-stack-validation--weight": "A child with a weight takes the free space of the row.",
+      "components-nph-grid-validation--spans": "Each item takes a number of the 12 columns.",
+      "components-nph-grid-validation--responsive": "The span changes by breakpoint: one column on the phone, two, then three.",
+      "components-nph-grid-validation--gaps": "The default gap is the layout gutter and the panel gap is tighter."
     }
   },
   "multiComboboxDocs": {
@@ -20019,5 +20035,18 @@
     "example1": "Recommended: the consumption report on the wide screen. One period for the page, the indicators in one row, packages per month beside storage per folder, and the table of the period.",
     "example2": "Alternative: the same page on the medium screen. Indicators two per row and the charts one below the other, with no sideways scroll.",
     "example3": "Phone: the main indicator at full width, the others two per row, period and charts at full width; the page ends after the charts."
+  },
+  "stackValidation": {
+    "first": "First",
+    "second": "Second",
+    "third": "Third",
+    "fourth": "Fourth"
+  },
+  "gridValidation": {
+    "full": "Full width",
+    "main": "Main",
+    "side": "Side",
+    "third": "One third",
+    "card": "Card"
   }
 }

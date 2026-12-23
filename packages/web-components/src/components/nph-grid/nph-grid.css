@@ -1,0 +1,34 @@
+/**
+ * Internal style of `nph-grid`.
+ *
+ * Selectors here are NOT public API (P02). The piece has no visual of its own. The grid always has the
+ * `layout/columns` columns (12, at every breakpoint); what changes is how many columns each `nph-grid-item`
+ * occupies. The default gap is `layout/gutter`; the panel gap reads `space/stack` (GR5, DP-GR8 provisional).
+ * An invalid value matches no attribute rule below, so the default of the first rule applies.
+ */
+:host {
+  display: grid;
+  grid-template-columns: repeat(var(--nph-layout-columns), minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--nph-layout-gutter);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([gap='panel']) {
+  gap: var(--nph-space-stack);
+}
+
+:host([align='start']) {
+  align-items: start;
+}
+
+:host([align='center']) {
+  align-items: center;
+}
+
+:host([align='end']) {
+  align-items: end;
+}

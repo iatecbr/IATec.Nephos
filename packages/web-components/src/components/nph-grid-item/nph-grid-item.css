@@ -1,0 +1,47 @@
+/**
+ * Internal style of `nph-grid-item`.
+ *
+ * Selectors here are NOT public API (P02). The item has no visual of its own. The component writes the custom
+ * properties `--_span`, `--_span-md`, `--_span-lg`, `--_span-xl` and `--_span-xxl` on itself from its properties;
+ * a value that is not set inherits the one of the smaller breakpoint (mobile first), and `span` defaults to every
+ * column, so below `md` each item takes the full width.
+ *
+ * A media query does not accept a custom property, so the breakpoints are written here (P66, item 8), as `rem`
+ * because `rem` in a media query follows the default font size of the browser: `md` 768 px is 48rem, `lg` 1024 px
+ * is 64rem, `xl` 1280 px is 80rem and `xxl` 1600 px is 100rem, at 16 px. The values come from `tokens_breakpoint`
+ * in `design.md`.
+ */
+:host {
+  --_cols: var(--_span, var(--nph-layout-columns));
+  display: block;
+  grid-column: span var(--_cols);
+  min-inline-size: 0;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  :host {
+    --_cols: var(--_span-md, var(--_span, var(--nph-layout-columns)));
+  }
+}
+
+@media (width >= 64rem) {
+  :host {
+    --_cols: var(--_span-lg, var(--_span-md, var(--_span, var(--nph-layout-columns))));
+  }
+}
+
+@media (width >= 80rem) {
+  :host {
+    --_cols: var(--_span-xl, var(--_span-lg, var(--_span-md, var(--_span, var(--nph-layout-columns)))));
+  }
+}
+
+@media (width >= 100rem) {
+  :host {
+    --_cols: var(--_span-xxl, var(--_span-xl, var(--_span-lg, var(--_span-md, var(--_span, var(--nph-layout-columns))))));
+  }
+}

@@ -1,0 +1,83 @@
+/**
+ * Internal style of `nph-stack`.
+ *
+ * Selectors here are NOT public API (P02). The piece has no visual of its own: no padding, background, border,
+ * radius or elevation. The gap reads the semantic space tokens, which serve both axes (ST3, option A of DSA-203).
+ * An invalid value matches no attribute rule below, so the default of the first rule applies.
+ */
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--nph-space-stack);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([direction='horizontal']) {
+  flex-direction: row;
+}
+
+:host([direction='horizontal'][wrap]) {
+  flex-wrap: wrap;
+}
+
+:host([gap='none']) {
+  gap: 0;
+}
+
+:host([gap='tight']) {
+  gap: var(--nph-space-stack-tight);
+}
+
+:host([gap='snug']) {
+  gap: var(--nph-space-stack-snug);
+}
+
+:host([gap='section']) {
+  gap: var(--nph-space-section);
+}
+
+:host([align='start']) {
+  align-items: flex-start;
+}
+
+:host([align='center']) {
+  align-items: center;
+}
+
+:host([align='end']) {
+  align-items: flex-end;
+}
+
+:host([align='baseline']) {
+  align-items: baseline;
+}
+
+:host([justify='center']) {
+  justify-content: center;
+}
+
+:host([justify='end']) {
+  justify-content: flex-end;
+}
+
+:host([justify='between']) {
+  justify-content: space-between;
+}
+
+:host([justify='around']) {
+  justify-content: space-around;
+}
+
+:host([justify='evenly']) {
+  justify-content: space-evenly;
+}
+
+/* Long text wraps instead of overflowing a narrow container. */
+::slotted(*) {
+  min-inline-size: 0;
+}

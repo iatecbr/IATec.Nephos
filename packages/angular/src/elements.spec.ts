@@ -44,6 +44,8 @@ import { NphFilterBarComponent } from '../blocs/nph-filter-bar/nph-filter-bar.co
 import { NphFolderPickerComponent } from '../blocs/nph-folder-picker/nph-folder-picker.component';
 import { NphFooterActionBarComponent } from '../blocs/nph-footer-action-bar/nph-footer-action-bar.component';
 import { NphFormSectionComponent } from '../blocs/nph-form-section/nph-form-section.component';
+import { NphGridComponent } from '../nph-grid/nph-grid.component';
+import { NphGridItemComponent } from '../nph-grid-item/nph-grid-item.component';
 import { NphHoverCardComponent } from '../nph-hover-card/nph-hover-card.component';
 import { NphIconComponent } from '../nph-icon/nph-icon.component';
 import { NphImageComponent } from '../nph-image/nph-image.component';
@@ -80,6 +82,8 @@ import { NphSkeletonComponent } from '../nph-skeleton/nph-skeleton.component';
 import { NphSliderComponent } from '../nph-slider/nph-slider.component';
 import { NphSpinnerComponent } from '../nph-spinner/nph-spinner.component';
 import { NphSplitButtonComponent } from '../nph-split-button/nph-split-button.component';
+import { NphStackComponent } from '../nph-stack/nph-stack.component';
+import { NphStackItemComponent } from '../nph-stack-item/nph-stack-item.component';
 import { NphStepperComponent } from '../nph-stepper/nph-stepper.component';
 import { NphSummaryRowWithActionComponent } from '../blocs/nph-summary-row-with-action/nph-summary-row-with-action.component';
 import { NphSwitchComponent } from '../nph-switch/nph-switch.component';
@@ -420,6 +424,22 @@ class NphFormSectionHost {
 }
 
 @Component({
+  imports: [NphGridComponent],
+  template: `<nph-grid [gap]="undefined" [align]="undefined" />`,
+})
+class NphGridHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphGridItemComponent],
+  template: `<nph-grid-item [span]="undefined" [spanMd]="undefined" [spanLg]="undefined" [spanXl]="undefined" [spanXxl]="undefined" />`,
+})
+class NphGridItemHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphHoverCardComponent],
   template: `<nph-hover-card [href]="undefined" [heading]="undefined" [description]="undefined" [meta]="undefined" [metaIcon]="undefined" [metaTitle]="undefined" [side]="undefined" [arrow]="undefined" [open]="undefined" />`,
 })
@@ -708,6 +728,22 @@ class NphSplitButtonHost {
 }
 
 @Component({
+  imports: [NphStackComponent],
+  template: `<nph-stack [direction]="undefined" [gap]="undefined" [align]="undefined" [justify]="undefined" [wrap]="undefined" />`,
+})
+class NphStackHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
+  imports: [NphStackItemComponent],
+  template: `<nph-stack-item [weight]="undefined" />`,
+})
+class NphStackItemHost {
+  record(_event: CustomEvent<unknown>): void {}
+}
+
+@Component({
   imports: [NphStepperComponent],
   template: `<nph-stepper [steps]="undefined" [current]="undefined" [nonLinear]="undefined" [label]="undefined" [completedLabel]="undefined" [pendingLabel]="undefined" [errorLabel]="undefined" [optionalLabel]="undefined" [stepText]="undefined" [hostName]="undefined" (nphStepSelect)="record($event)" />`,
 })
@@ -884,6 +920,8 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-folder-picker', NphFolderPickerHost, NphFolderPickerComponent],
   ['nph-footer-action-bar', NphFooterActionBarHost, NphFooterActionBarComponent],
   ['nph-form-section', NphFormSectionHost, NphFormSectionComponent],
+  ['nph-grid', NphGridHost, NphGridComponent],
+  ['nph-grid-item', NphGridItemHost, NphGridItemComponent],
   ['nph-hover-card', NphHoverCardHost, NphHoverCardComponent],
   ['nph-icon', NphIconHost, NphIconComponent],
   ['nph-image', NphImageHost, NphImageComponent],
@@ -920,6 +958,8 @@ const ELEMENTS: ReadonlyArray<readonly [string, Type<unknown>, Type<unknown>]> =
   ['nph-slider', NphSliderHost, NphSliderComponent],
   ['nph-spinner', NphSpinnerHost, NphSpinnerComponent],
   ['nph-split-button', NphSplitButtonHost, NphSplitButtonComponent],
+  ['nph-stack', NphStackHost, NphStackComponent],
+  ['nph-stack-item', NphStackItemHost, NphStackItemComponent],
   ['nph-stepper', NphStepperHost, NphStepperComponent],
   ['nph-summary-row-with-action', NphSummaryRowWithActionHost, NphSummaryRowWithActionComponent],
   ['nph-switch', NphSwitchHost, NphSwitchComponent],

@@ -820,7 +820,16 @@
     "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "Pantallas",
     "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Casos",
     "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "Límites",
-    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Ejemplos obligatorios"
+    "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Ejemplos obligatorios",
+    "components-nph-stack-validation": "Validación",
+    "components-nph-stack-validation--vertical": "Vertical",
+    "components-nph-stack-validation--horizontal": "Horizontal",
+    "components-nph-stack-validation--wrap": "Salto de línea",
+    "components-nph-stack-validation--weight": "Peso",
+    "components-nph-grid-validation": "Validación",
+    "components-nph-grid-validation--spans": "Spans",
+    "components-nph-grid-validation--responsive": "Responsivo",
+    "components-nph-grid-validation--gaps": "Espaciados"
   },
   "colorScheme": {
     "light": "Modo claro",
@@ -9307,7 +9316,14 @@
       "blocs-nph-dashboard-with-cards-and-charts-validation--screens": "Las pantallas ancha, media y móvil, cada una en modo claro y oscuro: los indicadores y los gráficos siguen el ancho del layout, y el móvil termina tras los gráficos.",
       "blocs-nph-dashboard-with-cards-and-charts-validation--cases": "Los casos de la matriz: cargando, vacío en el período, sin resultado, error en una tarjeta de gráfico y error en un indicador, cada tarjeta por su cuenta, con el encabezado de la tarjeta de gráfico a la vista.",
       "blocs-nph-dashboard-with-cards-and-charts-validation--limits": "El mínimo, seis indicadores, más de seis series y títulos largos.",
-      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Los tres ejemplos obligatorios: el informe de consumo en la pantalla ancha, en la media y en el móvil."
+      "blocs-nph-dashboard-with-cards-and-charts-validation--required-examples": "Los tres ejemplos obligatorios: el informe de consumo en la pantalla ancha, en la media y en el móvil.",
+      "components-nph-stack-validation--vertical": "En columna, los hijos se apilan con los cinco pasos de la escala de espaciado.",
+      "components-nph-stack-validation--horizontal": "En fila, los hijos se alinean en los dos ejes.",
+      "components-nph-stack-validation--wrap": "Una fila que no cabe pasa a la línea siguiente cuando salta de línea.",
+      "components-nph-stack-validation--weight": "Un hijo con peso ocupa el espacio libre de la fila.",
+      "components-nph-grid-validation--spans": "Cada elemento ocupa un número de las 12 columnas.",
+      "components-nph-grid-validation--responsive": "El span cambia por breakpoint: una columna en el celular, dos, luego tres.",
+      "components-nph-grid-validation--gaps": "El espaciado predeterminado es el gutter del layout y el del panel es menor."
     }
   },
   "multiComboboxDocs": {
@@ -20019,5 +20035,18 @@
     "example1": "Recomendado: el informe de consumo en la pantalla ancha. Un período para la página, los indicadores en una fila, paquetes por mes junto al almacenamiento por carpeta y la tabla del período.",
     "example2": "Alternativo: la misma página en la pantalla media. Indicadores de dos en dos y los gráficos uno bajo el otro, sin desplazamiento lateral.",
     "example3": "Móvil: el indicador principal a todo el ancho, los otros de dos en dos, período y gráficos a todo el ancho; la página termina tras los gráficos."
+  },
+  "stackValidation": {
+    "first": "Primero",
+    "second": "Segundo",
+    "third": "Tercero",
+    "fourth": "Cuarto"
+  },
+  "gridValidation": {
+    "full": "Ancho completo",
+    "main": "Principal",
+    "side": "Lateral",
+    "third": "Un tercio",
+    "card": "Tarjeta"
   }
 }
