@@ -1,12 +1,11 @@
 /**
  * `nph-stack` — places its children in one column or one row, with a gap from a closed scale.
  *
- * PROVISIONAL contract of DSA-203: the Figma documentation is not accepted yet (gate `figma-docs-accepted`
- * pending), so this code follows the proposal and the answers of Indiane recorded in
- * `docs/operacao/tarefas/DSA-203.md`, and may change when the documentation is accepted:
+ * Contract accepted in Figma (documentation frame `9030:95`, set `9029:132`), recorded as text in the evidence of
+ * the `figma-docs-accepted` gate of DSA-203, sheet `fichas/nph-stack.md`:
  * - `direction` `vertical` (default) or `horizontal`;
- * - `gap` `none`, `tight` (4), `snug` (8), `default` (16) or `section` (32), read from the semantic space tokens,
- *   which serve both axes (ST3, option A);
+ * - `gap` `none`, `tight` (4), `snug` (8), `default` (16) or `section` (32), read from the component tokens
+ *   `stack/gap-*`, which serve both axes (ST3, option A);
  * - `align` (cross axis) `start`, `center`, `end`, `stretch` (default) or `baseline`;
  * - `justify` (main axis) `start` (default), `center`, `end`, `between`, `around` or `evenly` (ST4);
  * - `wrap`: wraps the children onto more lines, meaningful only in the horizontal direction;

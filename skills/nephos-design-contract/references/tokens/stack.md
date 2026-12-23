@@ -4,6 +4,7 @@
 
 - Tokens: 4 in 4 row(s); 0 row(s) have guidance in the header of `design.md`.
 - A row without guidance is a gap in the header, not a permission: ask, never invent a use.
+- Sheet: [fichas/nph-stack.md](../../../../fichas/nph-stack.md); it lists the tokens the component consumes.
 
 | Token | CSS name | Value (in each mode) | Use | Do not use |
 | --- | --- | --- | --- | --- |

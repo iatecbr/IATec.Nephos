@@ -1,8 +1,8 @@
 /**
  * `nph-grid-item` — a child of an `nph-grid` that says how many of the 12 columns it occupies.
  *
- * PROVISIONAL contract of DSA-204: the Figma documentation is not accepted yet (gate `figma-docs-accepted`
- * pending), recorded in `docs/operacao/tarefas/DSA-204.md`:
+ * Contract accepted in Figma (companion component `9033:35` of the set `9033:387`), recorded as text in the evidence
+ * of the `figma-docs-accepted` gate of DSA-204, sheet `fichas/nph-grid.md`:
  * - `span`: an integer from 1 to 12, every column by default, so below 768 px each item takes the full width;
  * - `span-md`, `span-lg`, `span-xl` and `span-xxl`: the span from that breakpoint up, each an integer from 1 to 12.
  *   Mobile first: a span that is not set inherits the one of the smaller breakpoint (GR3);

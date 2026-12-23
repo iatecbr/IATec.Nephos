@@ -15644,7 +15644,7 @@
       "Para elegir uno entre varios: usa nph-rich-option, que es la tarjeta seleccionable.",
       "Para contenido que se abre y se cierra: usa nph-collapsible, que es la tarjeta expandible.",
       "Para una capa que flota sobre la página: usa nph-popover, nph-hover-card o nph-dialog.",
-      "Para una colección o una galería: el diseño es del producto, una lista o una cuadrícula de tarjetas.",
+      "Para disponer una colección o una galería: la tarjeta es el elemento, no el diseño; coloque las tarjetas en un nph-grid, cada una en un nph-grid-item.",
       "Dentro de otra tarjeta: una tarjeta nunca guarda una tarjeta."
     ],
     "relationsText": "Las acciones del encabezado y del pie son nph-button, el estado es nph-badge, el inicio es nph-icon, nph-avatar o nph-image, el divisor es nph-separator y el estado de carga es nph-skeleton. La tarjeta los coloca y no cambia ninguno. Elegir uno entre varios es el nph-rich-option, y el contenido que se abre y se cierra es el nph-collapsible.",

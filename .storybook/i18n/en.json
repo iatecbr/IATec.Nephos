@@ -15644,7 +15644,7 @@
       "To choose one among several: use nph-rich-option, which is the selectable card.",
       "For content that opens and closes: use nph-collapsible, which is the expandable card.",
       "For a layer that floats over the page: use nph-popover, nph-hover-card or nph-dialog.",
-      "For a collection or a gallery: the layout is the product's, a list or a grid of cards.",
+      "For laying out a collection or a gallery: the card is the item, not the layout; place the cards in an nph-grid, each one in an nph-grid-item.",
       "Inside another card: a card never holds a card."
     ],
     "relationsText": "The actions of the header and of the footer are nph-button, the status is nph-badge, the start is nph-icon, nph-avatar or nph-image, the divider is nph-separator and the loading state is nph-skeleton. The card places them and changes none of them. Choosing one among several is the nph-rich-option, and content that opens and closes is the nph-collapsible.",

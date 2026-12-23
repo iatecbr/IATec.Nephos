@@ -1,5 +1,5 @@
 /**
- * Tests of `nph-grid` and `nph-grid-item` (provisional contract of DSA-204), in a real browser (P21, item 5).
+ * Tests of `nph-grid` and `nph-grid-item` (contract accepted in Figma, DSA-204), in a real browser (P21, item 5).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../../tokens/generated/tokens.css';
@@ -69,7 +69,7 @@ describe('the 12 columns', () => {
 
   it('span splits the row by columns', async () => {
     const { items } = await mount(600, {}, [{ span: '4' }, { span: '8' }]);
-    const gutter = resolved('--nph-layout-gutter');
+    const gutter = resolved('--nph-grid-gap-default');
     const column = (600 - 11 * gutter) / 12;
     expect(items[0]!.getBoundingClientRect().width).toBeCloseTo(4 * column + 3 * gutter, 0);
     expect(items[1]!.getBoundingClientRect().width).toBeCloseTo(8 * column + 7 * gutter, 0);
@@ -90,14 +90,15 @@ describe('the 12 columns', () => {
 describe('gap and align', () => {
   it('the default gap is layout/gutter, for columns and rows', async () => {
     const { items } = await mount(600, {}, [{ span: '6' }, { span: '6' }, { span: '12' }]);
-    const gutter = resolved('--nph-layout-gutter');
+    const gutter = resolved('--nph-grid-gap-default');
     expect(items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().right).toBeCloseTo(gutter, 0);
     expect(items[2]!.getBoundingClientRect().top - items[0]!.getBoundingClientRect().bottom).toBeCloseTo(gutter, 0);
   });
 
-  it('the panel gap is space/stack', async () => {
+  it('the panel gap is grid/gap-panel (16)', async () => {
     const { items } = await mount(600, { gap: 'panel' }, [{ span: '6' }, { span: '6' }]);
-    expect(items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().right).toBeCloseTo(resolved('--nph-space-stack'), 0);
+    expect(items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().right).toBeCloseTo(resolved('--nph-grid-gap-panel'), 0);
+    expect(resolved('--nph-grid-gap-panel')).toBe(16);
   });
 
   it('align places the items in the row', async () => {
@@ -122,7 +123,7 @@ describe('invalid input (ST7)', () => {
   it('a grid value outside the list falls back to the default and warns', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const { items } = await mount(600, { gap: 'huge' }, [{ span: '6' }, { span: '6' }]);
-    expect(items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().right).toBeCloseTo(resolved('--nph-layout-gutter'), 0);
+    expect(items[1]!.getBoundingClientRect().left - items[0]!.getBoundingClientRect().right).toBeCloseTo(resolved('--nph-grid-gap-default'), 0);
     expect(String(warn.mock.calls[0]?.[0])).toContain('[nph-grid]');
   });
 
@@ -134,12 +135,25 @@ describe('invalid input (ST7)', () => {
   });
 });
 
+describe('a child that is not an nph-grid-item', () => {
+  it('is not placed by the grid and warns', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { grid } = await mount(600, {}, [{ span: '6' }]);
+    const stray = document.createElement('div');
+    stray.textContent = 'stray';
+    grid.append(stray);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(getComputedStyle(stray).display).toBe('none');
+    expect(warn.mock.calls.some((call) => String(call[0]).includes('[nph-grid]'))).toBe(true);
+  });
+});
+
 describe('token contract', () => {
   const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media \([^)]*\)/g, '@media');
 
   it('every custom property read exists in tokens.css', () => {
     const used = [...strip(gridCss + itemCss).matchAll(/var\((--nph-[a-z0-9-]+)/g)].map((match) => match[1]);
-    expect(new Set(used)).toEqual(new Set(['--nph-layout-columns', '--nph-layout-gutter', '--nph-space-stack']));
+    expect(new Set(used)).toEqual(new Set(['--nph-layout-columns', '--nph-grid-gap-default', '--nph-grid-gap-panel']));
     for (const name of used) expect(tokensCss, name).toContain(`${name}:`);
   });
 

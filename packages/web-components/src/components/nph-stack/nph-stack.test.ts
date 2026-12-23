@@ -1,5 +1,5 @@
 /**
- * Tests of `nph-stack` (provisional contract of DSA-203), in a real browser (P21, item 5): the gap, the
+ * Tests of `nph-stack` (contract accepted in Figma, DSA-203), in a real browser (P21, item 5): the gap, the
  * direction and the alignment only exist where there is layout.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -59,7 +59,7 @@ describe('registration and API', () => {
 describe('drawing', () => {
   it('vertical by default: the children stack with the default gap', async () => {
     const stack = await mount();
-    const gap = resolved('--nph-space-stack');
+    const gap = resolved('--nph-stack-gap-default');
     expect(gap).toBe(16);
     expect(box(stack, 'b').top - box(stack, 'a').bottom).toBe(gap);
     expect(stack.getBoundingClientRect().width).toBe(300);
@@ -72,7 +72,7 @@ describe('drawing', () => {
 
   it('horizontal: the children sit side by side with the same gap scale', async () => {
     const stack = await mount({ direction: 'horizontal' });
-    expect(box(stack, 'b').left - box(stack, 'a').right).toBe(resolved('--nph-space-stack'));
+    expect(box(stack, 'b').left - box(stack, 'a').right).toBe(resolved('--nph-stack-gap-default'));
     expect(box(stack, 'a').top).toBe(box(stack, 'b').top);
   });
 
@@ -162,7 +162,7 @@ describe('token contract', () => {
 
   it('every custom property in the CSS exists in tokens.css', () => {
     const used = [...css.matchAll(/var\((--nph-[a-z0-9-]+)\)/g)].map((match) => match[1]);
-    expect(new Set(used)).toEqual(new Set(['--nph-space-stack', '--nph-space-stack-tight', '--nph-space-stack-snug', '--nph-space-section']));
+    expect(new Set(used)).toEqual(new Set(['--nph-stack-gap-default', '--nph-stack-gap-tight', '--nph-stack-gap-snug', '--nph-stack-gap-section']));
     for (const name of used) expect(tokensCss, name).toContain(`${name}:`);
   });
 

@@ -1,5 +1,5 @@
 /**
- * Tests of `nph-stack-item` (provisional contract of DSA-203, ST8), in a real browser (P21, item 5).
+ * Tests of `nph-stack-item` (contract accepted in Figma, DSA-203, DP-ST8), in a real browser (P21, item 5).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../../tokens/generated/tokens.css';
@@ -35,12 +35,11 @@ describe('registration and API', () => {
     expect(customElements.get('nph-stack-item')).toBe(NphStackItem);
   });
 
-  it('the public API is exactly weight, 0 by default, and it reflects', async () => {
+  it('the public API is exactly weight, 0 by default', async () => {
     const declared = [...(NphStackItem as unknown as { elementProperties: Map<string, unknown> }).elementProperties.keys()];
     expect(declared).toEqual(['weight']);
     const [item] = await mount({});
     expect(item.weight).toBe(0);
-    expect(item.getAttribute('weight')).toBe('0');
   });
 });
 
@@ -63,8 +62,24 @@ describe('drawing', () => {
   });
 });
 
+describe('weight is a number from 0, with decimals and no ceiling', () => {
+  it.each(['0.5', '12', '13', '100'])('weight %s is valid and draws with no warning', async (weight) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const [item] = await mount({ weight });
+    expect(item.getBoundingClientRect().width).toBeGreaterThan(20);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('decimals share the leftover in proportion', async () => {
+    const [a, b] = await mount({ weight: '0.5' }, { weight: '1.5' });
+    const free = 300 - 40;
+    expect(a.getBoundingClientRect().width).toBeCloseTo(20 + free / 4, 0);
+    expect(b.getBoundingClientRect().width).toBeCloseTo(20 + (free * 3) / 4, 0);
+  });
+});
+
 describe('invalid input (ST7)', () => {
-  it.each(['13', '-1', '1.5', 'abc'])('weight %s keeps the natural size and warns', async (weight) => {
+  it.each(['-1', 'abc', 'Infinity'])('weight %s keeps the natural size and warns', async (weight) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const [item] = await mount({ weight });
     expect(item.getBoundingClientRect().width).toBe(20);
@@ -74,9 +89,9 @@ describe('invalid input (ST7)', () => {
 });
 
 describe('token contract', () => {
-  it('the CSS has no custom property and no literal design value', () => {
+  it('the CSS reads no design token and has no literal design value', () => {
     const css = componentCss.replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(css).not.toMatch(/var\(/);
+    expect(css).not.toMatch(/var\(--nph-/);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     expect(css).not.toMatch(/\d(px|rem|em|ms|s|deg|turn|%)/);
   });

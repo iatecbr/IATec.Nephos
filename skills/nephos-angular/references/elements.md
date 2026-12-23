@@ -46,6 +46,8 @@ Every element and block of `@iatec/nephos-angular`. Import the component from th
 | `nph-folder-picker` | `@iatec/nephos-angular/nph-folder-picker` | `NphFolderPickerComponent` | `nphFolderPickerChoose`, `nphFolderPickerClose`, `nphFolderPickerConfirm`, `nphFolderPickerCreate`, `nphFolderPickerEntity`, `nphFolderPickerLoad`, `nphFolderPickerRetry`, `nphFolderPickerSearch` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-angular/nph-footer-action-bar` | `NphFooterActionBarComponent` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-angular/nph-form-section` | `NphFormSectionComponent` |  |  |  |
+| `nph-grid` | `@iatec/nephos-angular/nph-grid` | `NphGridComponent` |  |  |  |
+| `nph-grid-item` | `@iatec/nephos-angular/nph-grid-item` | `NphGridItemComponent` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-angular/nph-hover-card` | `NphHoverCardComponent` |  |  |  |
 | `nph-icon` | `@iatec/nephos-angular/nph-icon` | `NphIconComponent` |  |  |  |
 | `nph-image` | `@iatec/nephos-angular/nph-image` | `NphImageComponent` |  |  |  |
@@ -82,6 +84,8 @@ Every element and block of `@iatec/nephos-angular`. Import the component from th
 | `nph-slider` | `@iatec/nephos-angular/nph-slider` | `NphSliderComponent` |  | `NphSliderControlDirective` | value: value, start, end |
 | `nph-spinner` | `@iatec/nephos-angular/nph-spinner` | `NphSpinnerComponent` |  |  |  |
 | `nph-split-button` | `@iatec/nephos-angular/nph-split-button` | `NphSplitButtonComponent` | `nphItemSelect`, `nphMainAction` |  |  |
+| `nph-stack` | `@iatec/nephos-angular/nph-stack` | `NphStackComponent` |  |  |  |
+| `nph-stack-item` | `@iatec/nephos-angular/nph-stack-item` | `NphStackItemComponent` |  |  |  |
 | `nph-stepper` | `@iatec/nephos-angular/nph-stepper` | `NphStepperComponent` | `nphStepSelect` |  |  |
 | `nph-summary-row-with-action` | `@iatec/nephos-angular/nph-summary-row-with-action` | `NphSummaryRowWithActionComponent` | `nphSummaryRowToggle` |  |  |
 | `nph-switch` | `@iatec/nephos-angular/nph-switch` | `NphSwitchComponent` |  |  | not a form control |

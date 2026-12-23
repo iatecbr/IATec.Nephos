@@ -1,63 +1,16 @@
 /**
  * Internal style of `nph-stack-item`.
  *
- * Selectors here are NOT public API (P02). The item has no visual of its own. `weight` is the `flex-grow` of the
- * item in its `nph-stack`; an invalid weight matches no rule below and the item keeps its natural size.
+ * Selectors here are NOT public API (P02). The item has no visual of its own. The component writes the custom
+ * property `--_weight` on itself from `weight`: it is the `flex-grow` of the item in its `nph-stack`, so a child with
+ * weight takes the leftover space in proportion to its weight and starts from its natural size.
  */
 :host {
   display: block;
-  flex: 0 1 auto;
+  flex: var(--_weight, 0) 1 auto;
   min-inline-size: 0;
 }
 
 :host([hidden]) {
   display: none;
-}
-
-:host([weight='1']) {
-  flex-grow: 1;
-}
-
-:host([weight='2']) {
-  flex-grow: 2;
-}
-
-:host([weight='3']) {
-  flex-grow: 3;
-}
-
-:host([weight='4']) {
-  flex-grow: 4;
-}
-
-:host([weight='5']) {
-  flex-grow: 5;
-}
-
-:host([weight='6']) {
-  flex-grow: 6;
-}
-
-:host([weight='7']) {
-  flex-grow: 7;
-}
-
-:host([weight='8']) {
-  flex-grow: 8;
-}
-
-:host([weight='9']) {
-  flex-grow: 9;
-}
-
-:host([weight='10']) {
-  flex-grow: 10;
-}
-
-:host([weight='11']) {
-  flex-grow: 11;
-}
-
-:host([weight='12']) {
-  flex-grow: 12;
 }

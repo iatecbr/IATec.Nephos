@@ -1,14 +1,14 @@
 /**
  * `nph-grid` — places its `nph-grid-item` children on the 12 columns of `layout/columns`.
  *
- * PROVISIONAL contract of DSA-204: the Figma documentation is not accepted yet (gate `figma-docs-accepted`
- * pending), so this code follows the proposal and the answers of Indiane recorded in
- * `docs/operacao/tarefas/DSA-204.md`, and may change when the documentation is accepted:
+ * Contract accepted in Figma (documentation frame `9035:26`, set `9033:387`), recorded as text in the evidence of
+ * the `figma-docs-accepted` gate of DSA-204, sheet `fichas/nph-grid.md`:
  * - the grid always has 12 columns; each `nph-grid-item` says how many it occupies (GR1, GR2);
- * - `gap` `default` (`layout/gutter`, 24) or `panel` (16), for the columns and the rows (GR5);
+ * - `gap` `default` (`grid/gap-default`, 24) or `panel` (`grid/gap-panel`, 16), for the columns and the rows (GR5);
  * - `align` `start`, `center`, `end` or `stretch` (default): the height of the items in a row;
  * - the default slot holds the items. No visual of its own, no role and no ARIA. The visual order is the DOM order;
- * - a value outside a list falls back to the default and warns in development (ST7).
+ * - a value outside a list falls back to the default and warns in development (ST7). A child that is not an
+ *   `nph-grid-item` is not placed by the grid and warns in development.
  */
 import { LitElement, html, unsafeCSS } from 'lit';
 import gridCss from './nph-grid.css?inline';
@@ -58,8 +58,19 @@ export class NphGrid extends LitElement {
     check('align', this.align ?? '', NPH_GRID_ALIGNS);
   }
 
+  /** A child that is not an `nph-grid-item` is outside the contract: the CSS hides it and this warns. */
+  private onSlotChange(event: Event): void {
+    const slot = event.target;
+    if (!(slot instanceof HTMLSlotElement)) return;
+    for (const child of slot.assignedElements()) {
+      if (child.localName !== 'nph-grid-item') {
+        devWarn(`<${child.localName}> is not an nph-grid-item and is not placed. Wrap it in an nph-grid-item.`);
+      }
+    }
+  }
+
   protected override render() {
-    return html`<slot></slot>`;
+    return html`<slot @slotchange=${this.onSlotChange}></slot>`;
   }
 }
 

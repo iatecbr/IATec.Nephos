@@ -46,6 +46,8 @@ Every element and block of `@iatec/nephos-vue` (private feed). Import the compon
 | `nph-folder-picker` | `@iatec/nephos-vue/nph-folder-picker` | `NphFolderPicker` | `@nph-folder-picker-choose`, `@nph-folder-picker-close`, `@nph-folder-picker-confirm`, `@nph-folder-picker-create`, `@nph-folder-picker-entity`, `@nph-folder-picker-load`, `@nph-folder-picker-retry`, `@nph-folder-picker-search` |  |  |
 | `nph-footer-action-bar` | `@iatec/nephos-vue/nph-footer-action-bar` | `NphFooterActionBar` |  |  |  |
 | `nph-form-section` | `@iatec/nephos-vue/nph-form-section` | `NphFormSection` |  |  |  |
+| `nph-grid` | `@iatec/nephos-vue/nph-grid` | `NphGrid` |  |  |  |
+| `nph-grid-item` | `@iatec/nephos-vue/nph-grid-item` | `NphGridItem` |  |  |  |
 | `nph-hover-card` | `@iatec/nephos-vue/nph-hover-card` | `NphHoverCard` |  |  |  |
 | `nph-icon` | `@iatec/nephos-vue/nph-icon` | `NphIcon` |  |  |  |
 | `nph-image` | `@iatec/nephos-vue/nph-image` | `NphImage` |  |  |  |
@@ -82,6 +84,8 @@ Every element and block of `@iatec/nephos-vue` (private feed). Import the compon
 | `nph-slider` | `@iatec/nephos-vue/nph-slider` | `NphSlider` |  | v-model (value, on input); v-model:start (start, on input); v-model:end (end, on input) |  |
 | `nph-spinner` | `@iatec/nephos-vue/nph-spinner` | `NphSpinner` |  |  |  |
 | `nph-split-button` | `@iatec/nephos-vue/nph-split-button` | `NphSplitButton` | `@nph-item-select`, `@nph-main-action` |  |  |
+| `nph-stack` | `@iatec/nephos-vue/nph-stack` | `NphStack` |  |  |  |
+| `nph-stack-item` | `@iatec/nephos-vue/nph-stack-item` | `NphStackItem` |  |  |  |
 | `nph-stepper` | `@iatec/nephos-vue/nph-stepper` | `NphStepper` | `@nph-step-select` |  |  |
 | `nph-summary-row-with-action` | `@iatec/nephos-vue/nph-summary-row-with-action` | `NphSummaryRowWithAction` | `@nph-summary-row-toggle` |  |  |
 | `nph-switch` | `@iatec/nephos-vue/nph-switch` | `NphSwitch` |  | v-model (checked, on change) |  |

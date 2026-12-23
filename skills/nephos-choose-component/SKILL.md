@@ -128,6 +128,8 @@ Each line gives the piece, what it is for, and the nearest neighbor with the rul
 - [`nph-icon`](references/summaries/components/nph-icon.md): an icon of the Nephos core. Not alone for an action with consequences (write a text label), and a missing icon is a gap to report.
 - [`nph-kbd`](references/summaries/components/nph-kbd.md): a keyboard shortcut key beside what it triggers, static. Not when the piece must be clickable or take focus (`nph-button`).
 - [`nph-separator`](references/summaries/components/nph-separator.md): a decorative line between sibling items or regions. Not to outline a field, not to space two blocks (the space tokens).
+- [`nph-stack`](references/summaries/components/nph-stack.md): places pieces one below the other or side by side with a gap from the scale; it is the column and the row. Wrap a child in `nph-stack-item` with `weight` when it must grow. Not to give a block a surface (`nph-card`), not for columns that change with the screen size (`nph-grid`).
+- [`nph-grid`](references/summaries/components/nph-grid.md): splits the width into the 12 columns, each `nph-grid-item` taking a number of them that changes with the window width. Not for the page margin or maximum width (the Shell block), not to stack in one direction (`nph-stack`).
 - [`nph-resizable`](references/summaries/components/nph-resizable.md): gives more room to one of two or three neighbor contents by dragging the handle. Not to show or hide a side area (`nph-sidebar`), not to separate two contents without dragging (`nph-separator`).
 
 ### Compose a section of a screen with a block
