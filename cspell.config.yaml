@@ -35,6 +35,8 @@ ignorePaths:
   - .storybook/i18n/es.json
   # The historical record keeps the text of its time (P64, amendment of 15/10/2026).
   - docs/operacao/evidencias/**
+  # Official A2UI test data, kept as the A2UI repository wrote it: its URLs are malformed on purpose (DSA-216).
+  - packages/web-components/src/a2ui/core/conformance/**
   - docs/operacao/contextos/**
   # Done tasks that cite the British text of their time: DSA-30 D8 is the evidence of it, and
   # DSA-15 records the language migration as it was written.

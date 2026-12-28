@@ -27,3 +27,14 @@ export {
   type A2uiTransportFailure,
   type A2uiTransportMetadata,
 } from './transports/types';
+export {
+  A2uiUrlPolicyError,
+  createAllowlistUrlPolicy,
+  createPermissiveUrlPolicy,
+  redactUrl,
+  validateHostEntry,
+  type A2uiAllowlistOptions,
+  type A2uiUrlBaselineOptions,
+  type A2uiUrlContext,
+  type A2uiUrlPolicy,
+} from './core/url-policy';
