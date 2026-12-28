@@ -509,7 +509,7 @@ describe('pointer', () => {
     await settle();
     expect(option(element, 'Sales').active).toBe(true);
     expect(activeOf(element)).toBe(option(element, 'Sales'));
-    expect(getComputedStyle(option(element, 'Sales')).backgroundColor).toBe(resolved('background-color', '--nph-color-accent'));
+    expect(getComputedStyle(option(element, 'Sales')).backgroundColor).toBe(resolved('background-color', '--nph-color-primary-surface'));
   });
 
   it('a disabled option is not chosen and does not become active', async () => {

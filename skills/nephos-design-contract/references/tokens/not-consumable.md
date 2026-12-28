@@ -4,7 +4,7 @@
 
 A component consumes only semantic tokens (design.md, hard rule 4). The core tokens below are the primitives the semantic layer aliases; the theme tokens switch with the brand. Never write one of them in component CSS or in an application: pick the semantic token of the same intent from the other files of this folder.
 
-## Core (305)
+## Core (306)
 
 - `core/alpha`: black-0, black-10, black-25, black-40, black-5, black-60, danger-400-40, success-400-40, warn-400-40, white-10, white-15
 - `core/avatar-overlap`: 100
@@ -48,7 +48,7 @@ A component consumes only semantic tokens (design.md, hard rule 4). The core tok
 - `core/weight`: regular, medium, semibold
 - `core/warn`: 50, 100, 200, 300, 400, 600, 700, 800, 900
 - `core/image-size`: 100, 200, 300, 400, 500, 600
-- `core/opacity`: 16, 50
+- `core/opacity`: 16, 50, 100
 - `core/tracking`: normal
 - `core/target-size`: minimum
 

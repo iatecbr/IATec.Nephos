@@ -219,13 +219,13 @@ describe('anatomy and measures', () => {
 
 describe('states and precedence (D5)', () => {
   for (const scheme of ['light', 'dark'] as const) {
-    it(`${scheme}: active has the hover look, color/accent with color/accent-foreground`, async () => {
+    it(`${scheme}: active has the hover look, color/primary-surface with color/accent-foreground`, async () => {
       document.documentElement.setAttribute('data-nph-color-scheme', scheme);
       const element = await mount('<nph-option>Finance</nph-option>');
       expect(getComputedStyle(element).backgroundColor).toBe('rgba(0, 0, 0, 0)');
       element.active = true;
       expect(element.matches(':state(active)')).toBe(true);
-      expect(getComputedStyle(element).backgroundColor).toBe(resolved('background-color', '--nph-color-accent'));
+      expect(getComputedStyle(element).backgroundColor).toBe(resolved('background-color', '--nph-color-primary-surface'));
       expect(getComputedStyle(element).color).toBe(resolved('color', '--nph-color-accent-foreground'));
     });
 
@@ -338,7 +338,7 @@ describe('the checkbox marker (P91 amended by P96)', () => {
       expect(getComputedStyle(element).backgroundColor).toBe('rgba(0, 0, 0, 0)');
       expect(getComputedStyle(element).color).toBe(resolved('color', '--nph-color-popover-foreground'));
       element.active = true;
-      expect(getComputedStyle(element).backgroundColor).toBe(resolved('background-color', '--nph-color-accent'));
+      expect(getComputedStyle(element).backgroundColor).toBe(resolved('background-color', '--nph-color-primary-surface'));
       element.selected = false;
       await element.updateComplete;
       expect(box.checked).toBe(false);

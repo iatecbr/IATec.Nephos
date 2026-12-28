@@ -8645,11 +8645,11 @@
     },
     "background-hover": {
       "$type": "color",
-      "$value": "{color.accent-subtle}"
+      "$value": "{color.primary-surface}"
     },
     "background-hover-opacity": {
       "$type": "number",
-      "$value": "{core.opacity.50}"
+      "$value": "{core.opacity.100}"
     },
     "border": {
       "$type": "color",
@@ -8755,11 +8755,11 @@
     },
     "option-background-hover": {
       "$type": "color",
-      "$value": "{color.accent}"
+      "$value": "{color.primary-surface}"
     },
     "option-background-hover-opacity": {
       "$type": "number",
-      "$value": "{core.opacity.50}"
+      "$value": "{core.opacity.100}"
     },
     "option-disabled-opacity": {
       "$type": "number",
@@ -8885,7 +8885,7 @@
     },
     "cell-background-hover": {
       "$type": "color",
-      "$value": "{color.accent}"
+      "$value": "{color.primary-surface}"
     },
     "cell-foreground-hover": {
       "$type": "color",

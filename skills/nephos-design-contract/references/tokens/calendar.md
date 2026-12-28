@@ -11,7 +11,7 @@
 | `calendar/day-radius` | `--nph-calendar-day-radius` | `core/radius/450` | (no guidance in design.md) |  |
 | `calendar/day-focus-radius` | `--nph-calendar-day-focus-radius` | `core/radius/600` | (no guidance in design.md) |  |
 | `calendar/cell-foreground` | `--nph-calendar-cell-foreground` | `color/foreground` | (no guidance in design.md) |  |
-| `calendar/cell-background-hover` | `--nph-calendar-cell-background-hover` | `color/accent` | (no guidance in design.md) |  |
+| `calendar/cell-background-hover` | `--nph-calendar-cell-background-hover` | `color/primary-surface` | (no guidance in design.md) |  |
 | `calendar/cell-foreground-hover` | `--nph-calendar-cell-foreground-hover` | `color/accent-foreground` | (no guidance in design.md) |  |
 | `calendar/cell-foreground-disabled` | `--nph-calendar-cell-foreground-disabled` | `color/muted-foreground` | (no guidance in design.md) |  |
 | `calendar/cell-current-foreground` | `--nph-calendar-cell-current-foreground` | `color/primary-text` | (no guidance in design.md) |  |

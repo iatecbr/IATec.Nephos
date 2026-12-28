@@ -463,12 +463,12 @@ describe('what the screen reader hears', () => {
 });
 
 describe('what the rich look does not change', () => {
-  it('a plain option keeps the full accent when active, with no layer, and draws the ring only with the keyboard state (DSA-124)', async () => {
+  it('a plain option keeps the full hover color when active, with no layer, and draws the ring only with the keyboard state (DSA-124)', async () => {
     const element = await mount('<nph-option>Finance</nph-option>');
     element.active = true;
     element.keyboard = true;
     await element.updateComplete;
-    expect(getComputedStyle(element).backgroundColor).toBe(colorOf('--nph-color-accent'));
+    expect(getComputedStyle(element).backgroundColor).toBe(colorOf('--nph-color-primary-surface'));
     expect(getComputedStyle(element).color).toBe(colorOf('--nph-color-accent-foreground'));
     expect(part(element, '.layer')).toBeNull();
     expect(getComputedStyle(part(element, '.focus-border') as HTMLElement).display).toBe('block');
@@ -498,7 +498,7 @@ describe('what the rich look does not change', () => {
     element.rich = false;
     element.active = true;
     await element.updateComplete;
-    expect(getComputedStyle(element).backgroundColor).toBe(colorOf('--nph-color-accent'));
+    expect(getComputedStyle(element).backgroundColor).toBe(colorOf('--nph-color-primary-surface'));
     expect(part(element, '.layer')).toBeNull();
   });
 });

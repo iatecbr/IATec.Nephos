@@ -9,8 +9,8 @@
 | Token | CSS name | Value (in each mode) | Use | Do not use |
 | --- | --- | --- | --- | --- |
 | `rich-option/background` | `--nph-rich-option-background` | `color/card` | (no guidance in design.md) |  |
-| `rich-option/background-hover` | `--nph-rich-option-background-hover` | `color/accent-subtle` | (no guidance in design.md) |  |
-| `rich-option/background-hover-opacity` | `--nph-rich-option-background-hover-opacity` | `core/opacity/50` | (no guidance in design.md) |  |
+| `rich-option/background-hover` | `--nph-rich-option-background-hover` | `color/primary-surface` | (no guidance in design.md) |  |
+| `rich-option/background-hover-opacity` | `--nph-rich-option-background-hover-opacity` | `core/opacity/100` | (no guidance in design.md) |  |
 | `rich-option/border` | `--nph-rich-option-border` | `color/border-subtle` | (no guidance in design.md) |  |
 | `rich-option/border-error` | `--nph-rich-option-border-error` | `status/error` | (no guidance in design.md) |  |
 | `rich-option/border-width` | `--nph-rich-option-border-width` | `border/width` | (no guidance in design.md) |  |

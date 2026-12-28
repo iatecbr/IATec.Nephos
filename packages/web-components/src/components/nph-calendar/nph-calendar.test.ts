@@ -248,7 +248,7 @@ describe('the day states', () => {
     expect(day(calendar, '2026-10-21').closest('td')?.getAttribute('aria-selected')).toBe('false');
   });
 
-  it('paints the hover with color/accent without moving the focus', async () => {
+  it('paints the hover with color/primary-surface without moving the focus', async () => {
     const calendar = await mount({ month: '2026-10' });
     const target = day(calendar, '2026-10-22');
     const rest = getComputedStyle(target).backgroundColor;
@@ -563,6 +563,11 @@ describe('the range', () => {
     expect(day(calendar, '2026-10-10').hasAttribute('data-preview')).toBe(false);
     expect(day(calendar, '2026-10-15').hasAttribute('data-preview')).toBe(false);
     expect(getComputedStyle(day(calendar, '2026-10-12')).borderTopLeftRadius).toBe('0px');
+    /* The band and the day over it are one color: they do not split into two tones. */
+    const previewed = day(calendar, '2026-10-12');
+    const cell = previewed.closest('.cell') as HTMLElement;
+    expect(cell.hasAttribute('data-preview')).toBe(true);
+    expect(getComputedStyle(cell, '::before').backgroundColor).toBe(getComputedStyle(previewed).backgroundColor);
     await userEvent.unhover(day(calendar, '2026-10-14'));
     await settle(calendar);
     expect(day(calendar, '2026-10-12').hasAttribute('data-preview')).toBe(false);

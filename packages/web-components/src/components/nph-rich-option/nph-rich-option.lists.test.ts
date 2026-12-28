@@ -229,7 +229,7 @@ describe('nph-select with rich options', () => {
     expect(node.description).toBe('For one person and one project.');
   });
 
-  it('a plain option in the same list keeps the full accent when active, and the keyboard brings it the ring (DSA-124)', async () => {
+  it('a plain option in the same list keeps the full hover color when active, and the keyboard brings it the ring (DSA-124)', async () => {
     const select = await mount();
     trigger(select).focus();
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
@@ -237,7 +237,7 @@ describe('nph-select with rich options', () => {
     const plain = optionAt(select, 3);
     expect(plain.active).toBe(true);
     expect(plain.keyboard).toBe(true);
-    expect(getComputedStyle(plain).backgroundColor).toBe(colorOf('--nph-color-accent'));
+    expect(getComputedStyle(plain).backgroundColor).toBe(colorOf('--nph-color-primary-surface'));
     expect(getComputedStyle(plain.shadowRoot?.querySelector('.focus-border') as HTMLElement).display).toBe('block');
   });
 

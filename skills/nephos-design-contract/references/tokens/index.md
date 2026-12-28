@@ -97,4 +97,4 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`tree-select`](tree-select.md) | 8 | 0 |
 | [`tree-table`](tree-table.md) | 26 | 0 |
 
-The core (305) and theme (18) tokens are not consumable: see [not-consumable.md](not-consumable.md).
+The core (306) and theme (18) tokens are not consumable: see [not-consumable.md](not-consumable.md).

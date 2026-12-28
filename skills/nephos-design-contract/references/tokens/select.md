@@ -16,8 +16,8 @@
 | `select/option-label-gap` | `--nph-select-option-label-gap` | `space/inline-tight` | (no guidance in design.md) |  |
 | `select/option-text-gap` | `--nph-select-option-text-gap` | `space/stack-tight` | (no guidance in design.md) |  |
 | `select/option-radius` | `--nph-select-option-radius` | `radius/inner` | (no guidance in design.md) |  |
-| `select/option-background-hover` | `--nph-select-option-background-hover` | `color/accent` | (no guidance in design.md) |  |
-| `select/option-background-hover-opacity` | `--nph-select-option-background-hover-opacity` | `core/opacity/50` | (no guidance in design.md) |  |
+| `select/option-background-hover` | `--nph-select-option-background-hover` | `color/primary-surface` | (no guidance in design.md) |  |
+| `select/option-background-hover-opacity` | `--nph-select-option-background-hover-opacity` | `core/opacity/100` | (no guidance in design.md) |  |
 | `select/option-disabled-opacity` | `--nph-select-option-disabled-opacity` | `state/disabled-opacity` | (no guidance in design.md) |  |
 | `select/option-foreground` | `--nph-select-option-foreground` | `color/popover-foreground` | (no guidance in design.md) |  |
 | `select/option-foreground-hover` | `--nph-select-option-foreground-hover` | `color/accent-foreground` | (no guidance in design.md) |  |

@@ -141,13 +141,13 @@
   inset-inline-end: 50%;
 }
 
-/* The preview from the Start to the pointer or the arrows: `color/accent`, square. */
+/* The preview from the Start to the pointer or the arrows: the hover color of the day, square. */
 .cell[data-preview]::before {
-  background-color: var(--nph-color-accent);
+  background-color: var(--nph-calendar-cell-background-hover);
 }
 
 .cell[data-edge]::before {
-  background-color: var(--nph-color-accent);
+  background-color: var(--nph-calendar-cell-background-hover);
 }
 
 .cell[data-edge='after']::before {
@@ -190,7 +190,7 @@
   color: var(--nph-calendar-cell-foreground-disabled);
 }
 
-/* Hover: `color/accent`. It does not move the focus. */
+/* Hover: `calendar/cell-background-hover`. It does not move the focus. */
 .day:hover:not(:disabled),
 .item:hover:not(:disabled) {
   background-color: var(--nph-calendar-cell-background-hover);
@@ -253,7 +253,7 @@
   color: var(--nph-calendar-cell-foreground-hover);
 }
 
-/* The preview: square, `color/accent`, the number in `color/foreground`. */
+/* The preview: square, `calendar/cell-background-hover`, the number in `color/foreground`. */
 .day[data-preview] {
   border-radius: var(--nph-radius-none);
   background-color: var(--nph-calendar-cell-background-hover);
