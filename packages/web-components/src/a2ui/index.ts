@@ -13,6 +13,8 @@ export {
   type A2uiCatalog,
   type A2uiCore,
   type A2uiCoreOptions,
+  type A2uiLocalWarning,
+  type A2uiRendererDataModel,
   type A2uiErrorCode,
   type A2uiErrorMessage,
   type A2uiNodeSnapshot,
@@ -38,3 +40,10 @@ export {
   type A2uiUrlContext,
   type A2uiUrlPolicy,
 } from './core/url-policy';
+export {
+  A2UI_TRUST_PROFILES,
+  trustProfile,
+  type A2uiLimits,
+  type A2uiTrustLevel,
+  type A2uiTrustProfile,
+} from './core/profiles';

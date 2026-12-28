@@ -362,7 +362,7 @@ describe('the boundary of the core', () => {
 
   it('imports only the root of @a2ui/web_core and itself: no Lit, no DOM, no universal layer (P157, item 4)', () => {
     const sources = import.meta.glob<string>(['./*.ts', '!./*.test.ts'], { query: '?raw', import: 'default', eager: true });
-    expect(Object.keys(sources).sort()).toEqual(['./core.ts', './index.ts', './internal.ts', './types.ts', './url-policy.ts']);
+    expect(Object.keys(sources).sort()).toEqual(['./core.ts', './guard.ts', './index.ts', './internal.ts', './navigation.ts', './profiles.ts', './sensitive.ts', './types.ts', './url-policy.ts']);
     for (const [file, text] of Object.entries(sources)) {
       const specifiers = [...text.matchAll(/from\s+'([^']+)'/g)].map((match) => match[1] ?? '');
       for (const specifier of specifiers) {

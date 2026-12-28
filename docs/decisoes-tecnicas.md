@@ -11839,6 +11839,14 @@ URL security policy of the protocol (issue #4045).
    component count, depth, rate). `restricted` is the default, so the most restrictive configuration a consumer did not loosen applies. The URL policy of the protocol (contexts
    `media`, `navigation` and `embed`) is applied by the repository, because the library marks the URL properties and does not enforce the marks; when the library implements #4045, a
    pull request decides whether to move to it.
+   **The values (DP-S1 to DP-S3 of DSA-216, answered by Helielton on 28/12/2026).** `restricted`: every component, every action of the
+   surface, `openUrl` only after the confirmation of the application, the allowlist URL policy with no host until the application lists its
+   hosts, and the limits 256 KB per message, 500 components per surface, a depth of 32, 20 surfaces and 50 messages per second. `untrusted`: no
+   `Modal`, no `openUrl`, only the action names the application lists, `sendDataModel` ignored, and 64 KB, 200 components, a depth of 16, 5
+   surfaces and 10 messages per second. `trusted`: the permissive URL policy, every action, `openUrl` at once, and only the limits of the
+   library. A reference cycle is refused under every profile. The value of an obscured `TextField`, and the value at each data model path the
+   application lists, is `[redacted]` in everything the renderer sends. Text and markdown take no HTML path: each allowed markdown token
+   becomes a node built by Lit, never `innerHTML`, so DOMPurify is not a dependency.
 8. **Artifacts (DP-A7).** Out of 5.1. The A2UI v1.0 defines no artifact, and the feature needs a server and a storage policy that do not exist.
 9. **The framework packages (DP-A8).** The catalog elements and the host are custom elements. `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue` import
    `@iatec/nephos/a2ui` and host the surface in the idiom of their framework (the transport, the confirmation of actions and the toast as services or providers, the events of the host as
