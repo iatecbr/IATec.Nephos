@@ -93,7 +93,7 @@ api:
     default: "false"
     reflects: true
     constraint: >-
-      Turns on the rich look of the option: a description below the label, a softer hover
+      Turns on the rich look of the option: a description below the label, a hover
       that is a layer at select/option-background-hover-opacity, no selected background,
       and the parts aligned to the top (DSA-128). The focus border and halo of the list items
       are drawn by the plain option too, when active by the keyboard (DSA-124).
@@ -177,7 +177,7 @@ states:
     changes_for_user: "The whole option at state/disabled-opacity; it cannot be chosen."
   rich_hover_and_active:
     token: "select/option-background-hover at select/option-background-hover-opacity"
-    changes_for_user: "The rich option: a layer under the content, softer than the plain option; the label stays select/option-foreground-hover."
+    changes_for_user: "The rich option: a layer under the content, in the color of the plain option; the label stays select/option-foreground-hover."
   rich_keyboard_active:
     token: "select/option-focus-border and select/option-focus-halo"
     changes_for_user: "The rich option active by the keyboard: the layer, a focus border outside the option and a halo outside it. The pointer hover has no border."
@@ -233,7 +233,7 @@ accessibility:
   keyboard:
     - "not_applicable: the option never takes the focus; the list that owns it handles the keyboard."
   focus: "not_applicable: the focus stays on the trigger of the list, which points to the active option with aria-activedescendant. The rich option active by the keyboard draws the focus border and the halo of the list items."
-  contrast: "The label meets 4.5:1 on color/popover and color/accent, in light and dark mode (D8). The check in color/primary on color/popover measures 5.37:1 in light and 3.91:1 in dark (default brand, measured in DSA-124)."
+  contrast: "The label meets 4.5:1 on color/popover and color/primary-surface, in light and dark mode (D8). The check in color/primary on color/popover measures 5.37:1 in light and 3.91:1 in dark (default brand, measured in DSA-124)."
   color_alternative: "The selected option has no background: the check or the checked box says it; the dot goes with the written state."
 invalid_combinations:
   - "A start outside none, icon, avatar and dot — the option draws nothing."
@@ -257,7 +257,7 @@ anti_patterns:
   - "A long description on the rich option."
   - "Writing nph-rich-option inside a list."
 sources:
-  design_md: "design.md, color/popover-foreground, color/accent, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity"
+  design_md: "design.md, color/popover-foreground, color/primary-surface, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity"
   decision: "P91 — API and semantics of nph-select and nph-option; P96 amends it with marker; P134 adds the rich look"
   tests: "packages/web-components/src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, packages/web-components/src/components/nph-rich-option/nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-select/nph-select.test.ts"
   usage_evidence: "the Option section of the nph-select Docs page"
@@ -351,7 +351,7 @@ The same states of the rich option, with the tokens of the rich look:
 
 | State | Token | What changes for the person |
 |---|---|---|
-| Hover / active | `select/option-background-hover` at `select/option-background-hover-opacity`, label in `select/option-foreground-hover` | The layer under the content, softer than the plain option |
+| Hover / active | `select/option-background-hover` at `select/option-background-hover-opacity`, label in `select/option-foreground-hover` | The layer under the content, in the color of the plain option |
 | Active by the keyboard | `select/option-focus-border`, `select/option-focus-halo` | The layer, the focus border outside the option and the halo outside it; the active option sits over its neighbors |
 | Selected | `select/option-marker` | No background: the check, or the checked box. In hover or active, the same layer, and the border and halo when active by the keyboard |
 | Disabled | `select/option-disabled-opacity` | The whole option fades; the secondary text and the description take `select/option-foreground`; with `marker="checkbox"` the box stays at its default and only the option opacity applies. The list skips it |
@@ -385,7 +385,7 @@ halo, and that clip stays.
 | Accessible name | The label text and the secondary text. The start, the dot, the check and the box of `marker="checkbox"` are hidden from the screen reader; the box is also `inert`. On a rich option the description is the accessible description of the option, through `ElementInternals` because an id does not cross a shadow root, and its line is hidden from the screen reader |
 | Keyboard | `not_applicable`: the list that owns the option handles the keyboard |
 | Focus | `not_applicable`: the focus stays on the trigger of the list, which points to the active option with `aria-activedescendant`. The rich option active by the keyboard draws a 1 px `select/option-focus-border` and a 4 px `select/option-focus-halo` outside it; the layer alone is below 3:1 and the border meets it |
-| Contrast | The label meets 4.5:1 on `color/popover` and `color/accent` (D8). The check in `color/primary` on `color/popover` measures 5.37:1 in light and 3.91:1 in dark (default brand, DSA-124) |
+| Contrast | The label meets 4.5:1 on `color/popover` and `color/primary-surface` (D8). The check in `color/primary` on `color/popover` measures 5.37:1 in light and 3.91:1 in dark (default brand, DSA-124) |
 | Alternative to color | The selected option has no background: the check or the checked box says it; the dot goes with the written state |
 | Known limits | Forced colors and right-to-left are not treated yet |
 
@@ -470,7 +470,7 @@ check says the choice (DSA-124). The option has no motion.
 
 ## Sources and decisions
 
-- **The repository `design.md`:** `color/popover-foreground`, `color/accent`,
+- **The repository `design.md`:** `color/popover-foreground`, `color/primary-surface`,
   `color/accent-foreground`, `color/primary`, `select/option-focus-*`,
   `color/muted-foreground`, `status/*`, `text/label-md`, `radius/inner`, `radius/full`,
   `icon/size-md` and `state/disabled-opacity`.

@@ -559,7 +559,7 @@ states:
     token: "none"
     changes_for_user: "Only the field shows."
   shortcut-active:
-    token: "color/accent, color/accent-foreground"
+    token: "color/primary-surface, color/accent-foreground"
     changes_for_user: "The shortcut on the arrows or under the pointer takes the hover look of nph-option."
   shortcut-selected:
     token: "color/primary-surface, color/primary"
@@ -734,7 +734,7 @@ fields of different sizes in one form; two single date fields for the start and 
 | Calendar button | Open | `icon-button/secondary-ghost-background-hover` | The hover-active look with the solid icon, and `aria-expanded` true |
 | Panel | Closed | none | Only the field shows |
 | Panel | Open | `date-picker/panel-background`, `date-picker/panel-border`, `date-picker/panel-radius`, `elevation/dropdown` | The panel shows below the field, the focus goes to a day |
-| Shortcut | Active | `color/accent`, `color/accent-foreground` | The shortcut on the arrows or under the pointer takes the hover look of `nph-option` |
+| Shortcut | Active | `color/primary-surface`, `color/accent-foreground` | The shortcut on the arrows or under the pointer takes the hover look of `nph-option` |
 | Shortcut | Selected | `color/primary-surface`, `color/primary` | The fill and the check marker; kept under the opacity when also disabled |
 
 The field states come by instance from `nph-field`, `nph-input` and `nph-button`. The calendar icon is

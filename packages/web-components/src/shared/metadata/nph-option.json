@@ -96,7 +96,7 @@
       "required": false,
       "default": "false",
       "reflects": true,
-      "constraint": "Turns on the rich look of the option: a description below the label, a softer hover that is a layer at select/option-background-hover-opacity, no selected background, and the parts aligned to the top (DSA-128). The focus border and halo of the list items are drawn by the plain option too, when active by the keyboard (DSA-124). It reflects because the internal CSS selects the look by it. The plain option is the default and does not change; a list may hold both, such as the create row of nph-combobox, which is plain."
+      "constraint": "Turns on the rich look of the option: a description below the label, a hover that is a layer at select/option-background-hover-opacity, no selected background, and the parts aligned to the top (DSA-128). The focus border and halo of the list items are drawn by the plain option too, when active by the keyboard (DSA-124). It reflects because the internal CSS selects the look by it. The plain option is the default and does not change; a list may hold both, such as the create row of nph-combobox, which is plain."
     },
     "description": {
       "type": "string",
@@ -180,7 +180,7 @@
     },
     "rich_hover_and_active": {
       "token": "select/option-background-hover at select/option-background-hover-opacity",
-      "changes_for_user": "The rich option: a layer under the content, softer than the plain option; the label stays select/option-foreground-hover."
+      "changes_for_user": "The rich option: a layer under the content, in the color of the plain option; the label stays select/option-foreground-hover."
     },
     "rich_keyboard_active": {
       "token": "select/option-focus-border and select/option-focus-halo",
@@ -245,7 +245,7 @@
       "not_applicable: the option never takes the focus; the list that owns it handles the keyboard."
     ],
     "focus": "not_applicable: the focus stays on the trigger of the list, which points to the active option with aria-activedescendant. The rich option active by the keyboard draws the focus border and the halo of the list items.",
-    "contrast": "The label meets 4.5:1 on color/popover and color/accent, in light and dark mode (D8). The check in color/primary on color/popover measures 5.37:1 in light and 3.91:1 in dark (default brand, measured in DSA-124).",
+    "contrast": "The label meets 4.5:1 on color/popover and color/primary-surface, in light and dark mode (D8). The check in color/primary on color/popover measures 5.37:1 in light and 3.91:1 in dark (default brand, measured in DSA-124).",
     "color_alternative": "The selected option has no background: the check or the checked box says it; the dot goes with the written state."
   },
   "invalid_combinations": [
@@ -288,7 +288,7 @@
     "Writing nph-rich-option inside a list."
   ],
   "sources": {
-    "design_md": "design.md, color/popover-foreground, color/accent, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity",
+    "design_md": "design.md, color/popover-foreground, color/primary-surface, color/accent-foreground, color/primary, select/option-focus-*, color/muted-foreground, status/*, text/label-md, radius/inner, radius/full, icon/size-md and state/disabled-opacity",
     "decision": "P91 — API and semantics of nph-select and nph-option; P96 amends it with marker; P134 adds the rich look",
     "tests": "packages/web-components/src/components/nph-option/nph-option.test.ts, nph-option.rich.test.ts, packages/web-components/src/components/nph-rich-option/nph-rich-option.lists.test.ts and packages/web-components/src/components/nph-select/nph-select.test.ts",
     "usage_evidence": "the Option section of the nph-select Docs page",

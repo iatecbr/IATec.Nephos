@@ -525,7 +525,7 @@
       "changes_for_user": "Only the field shows."
     },
     "shortcut-active": {
-      "token": "color/accent, color/accent-foreground",
+      "token": "color/primary-surface, color/accent-foreground",
       "changes_for_user": "The shortcut on the arrows or under the pointer takes the hover look of nph-option."
     },
     "shortcut-selected": {

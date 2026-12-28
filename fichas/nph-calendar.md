@@ -286,7 +286,7 @@ states:
     changes_for_user: "The number of a day of the month, no background."
   day-hover:
     token: "calendar/cell-background-hover, calendar/cell-foreground-hover"
-    changes_for_user: "The day takes the accent background under the pointer; the hover does not move the focus."
+    changes_for_user: "The day takes the primary surface under the pointer; the hover does not move the focus."
   day-focus:
     token: "focus/border, focus/halo, focus/ring-width, calendar/day-focus-radius, border/width"
     changes_for_user: "A border of border/width in focus/border inside the cell and a halo of focus/ring-width in focus/halo outside it, at the focus radius."
@@ -315,11 +315,11 @@ states:
     token: "calendar/range-background, calendar/range-foreground, radius/none"
     changes_for_user: "A day between the start and the end is square, in the surface fill; today in it keeps the outline and the medium number, and a middle day outside the month keeps the fill with the number in calendar/cell-foreground-disabled."
   range-preview:
-    token: "color/accent, calendar/cell-background-hover, calendar/cell-foreground, radius/none"
-    changes_for_user: "With the start chosen and no end, the pointer or the arrow keys on a day draw a square band in the accent fill from the start to that day, in either direction. There is no preview on touch."
+    token: "calendar/cell-background-hover, calendar/cell-foreground, radius/none"
+    changes_for_user: "With the start chosen and no end, the pointer or the arrow keys on a day draw a square band in the primary surface from the start to that day, in either direction. There is no preview on touch."
   view-cell:
     token: "calendar/cell-foreground, calendar/cell-background-hover, calendar/cell-foreground-hover, calendar/cell-selected-background, calendar/cell-selected-foreground, calendar/cell-current-foreground, calendar/cell-current-border, focus/border, focus/halo, calendar/day-radius, calendar/day-focus-radius"
-    changes_for_user: "The month or year cell follows the day: hover in the accent fill, the current month or year with the outline and the number in calendar/cell-current-foreground, the chosen one in the primary fill, and the focus border and halo."
+    changes_for_user: "The month or year cell follows the day: hover in the primary surface, the current month or year with the outline and the number in calendar/cell-current-foreground, the chosen one in the primary fill, and the focus border and halo."
   view-cell-disabled:
     token: "state/disabled-opacity, calendar/cell-foreground-disabled"
     changes_for_user: "A month or a year with no allowed day fades, accepts no choice and the focus skips it."
@@ -402,7 +402,7 @@ anti_patterns:
   - "Writing the labels without translating them, or leaving the arrows without a name."
   - "Marking a holiday with min and max: a day outside them is skipped by the focus; use unavailable."
 sources:
-  design_md: "design.md, the calendar/* tokens, color/foreground, color/muted-foreground, color/accent, color/accent-foreground, color/primary, color/primary-foreground, color/primary-surface, color/primary-on-surface, color/primary-text, focus/*, state/disabled-opacity, control/height-*, space/container-padding, space/inline, text/body-md, text/label-md and text/label-sm"
+  design_md: "design.md, the calendar/* tokens, color/foreground, color/muted-foreground, color/accent-foreground, color/primary, color/primary-foreground, color/primary-surface, color/primary-on-surface, color/primary-text, focus/*, state/disabled-opacity, control/height-*, space/container-padding, space/inline, text/body-md, text/label-md and text/label-sm"
   decision: "P133 — nph-date-picker and nph-calendar: API and semantics"
   tests: "packages/web-components/src/components/nph-calendar/nph-calendar.test.ts and nph-calendar.logic.test.ts"
   usage_evidence: "the panel of nph-date-picker uses it; no other screen consumes it yet"
@@ -472,7 +472,7 @@ The day, by part of the grid:
 | State | Token | What changes for the person |
 |---|---|---|
 | Day, current month | `calendar/cell-foreground` | The number, no background |
-| Hover | `calendar/cell-background-hover`, `calendar/cell-foreground-hover` | The accent background under the pointer; it does not move the focus |
+| Hover | `calendar/cell-background-hover`, `calendar/cell-foreground-hover` | The primary surface under the pointer; it does not move the focus |
 | Focus | `focus/border`, `focus/halo`, `focus/ring-width`, `calendar/day-focus-radius`, `border/width` | A border inside the cell and a halo outside it |
 | Disabled (outside `min` or `max`, or closed by the window of the End) | `state/disabled-opacity`, `calendar/cell-foreground-disabled` | The whole day fades; no choice; the focus skips it |
 | Unavailable by rule | `calendar/cell-foreground-disabled`, `focus/border`, `focus/halo` | Only the number fades; no opacity on the cell; it takes focus and cannot be chosen |
@@ -485,7 +485,7 @@ The day, by part of the grid:
 | Range middle | `calendar/range-background`, `calendar/range-foreground`, `radius/none` | Square, in the surface fill |
 | Range middle and today | `calendar/range-background`, `calendar/range-foreground`, `calendar/cell-current-border`, `radius/none` | Square, the fill kept, the outline of today and the medium number |
 | Range middle, outside the month | `calendar/range-background`, `calendar/cell-foreground-disabled`, `radius/none` | The fill is kept and the number is muted |
-| Preview | `color/accent` (the band), `calendar/cell-background-hover`, `calendar/cell-foreground`, `radius/none` | A square band from the start to the pointer or to the day on the arrows |
+| Preview | `calendar/cell-background-hover` (the band and the day), `calendar/cell-foreground`, `radius/none` | A square band from the start to the pointer or to the day on the arrows |
 
 The month and year cell follows the day: default in `calendar/cell-foreground`; hover in `calendar/cell-background-hover` with
 `calendar/cell-foreground-hover`; the current month or year with the outline and the number in
