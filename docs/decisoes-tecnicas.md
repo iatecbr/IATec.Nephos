@@ -11828,6 +11828,13 @@ URL security policy of the protocol (issue #4045).
    blocked until it is answered; nothing of this note depends on it except that task.
 6. **Transports for 5.1 (DP-A5).** The interface `A2uiTransport`, an in-memory transport, a mock that replays recorded scenarios, JSONL over `fetch`, SSE and WebSocket. The adapters
    for A2A, AG-UI and MCP wait for a real server. The credentials of a transport never reach the core.
+   **Reconnection (DP-T1 of DSA-209, answered by Helielton on 28/12/2026).** A2UI v1.0 has no way to resume a session: an agent that reconnects
+   sends its `createSurface` again, which the core refuses. So a transport never reconnects or replays on its own once a message was delivered: a
+   dropped connection ends its stream with the reason (`A2uiTransportError`, `dropped`), the host keeps the surfaces and shows them as stale
+   (DSA-207, DP-D7), and the application connects again when it wants. Only the first connection, before anything was delivered, is tried again
+   after a network failure or a timeout, never after a refusal, four times, after 1, 2, 4 and 8 seconds (`retryDelaysMs` changes the waits). SSE
+   is read with `fetch`, not with `EventSource`, which reconnects on its own and sends no header; the `retry` and `id` fields of an event are
+   ignored. A WebSocket closed with the code 1000 ends the session; any other close after it opened is a drop.
 7. **Trust profiles (DP-A6).** Three profiles, `trusted`, `restricted` and `untrusted`, each with its allowed components, allowed actions, URL origins and limits (message size,
    component count, depth, rate). `restricted` is the default, so the most restrictive configuration a consumer did not loosen applies. The URL policy of the protocol (contexts
    `media`, `navigation` and `embed`) is applied by the repository, because the library marks the URL properties and does not enforce the marks; when the library implements #4045, a
