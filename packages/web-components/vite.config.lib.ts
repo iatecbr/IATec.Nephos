@@ -21,6 +21,8 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+/** The transports of A2UI that the package publishes, each its own entry (P157, item 6). */
+const A2UI_TRANSPORTS = ['memory', 'mock', 'fetch-jsonl'];
 /** The two source folders of the package: the components and the blocks (`src/blocs`). Both write to the same flat `dist/`. */
 const sourceDirs = [`${root}src/components`, `${root}src/blocs`];
 /** `src/components/<name>/<name>.ts` and `src/blocs/<name>/<name>.ts` are the entries of the element `<name>`. */
@@ -34,6 +36,8 @@ const entries = {
   ),
   /* `@iatec/nephos/a2ui` (P157, item 4): one entry, so the A2UI code loads only where it is imported. */
   'a2ui/index': `${root}src/a2ui/index.ts`,
+  /* `a2ui/transports/memory`, `a2ui/transports/mock` and `a2ui/transports/fetch-jsonl` (P157, item 6): one entry per transport. */
+  ...Object.fromEntries(A2UI_TRANSPORTS.map((name) => [`a2ui/transports/${name}`, `${root}src/a2ui/transports/${name}.ts`])),
 };
 const GLOBAL_CSS_MARKER = '\0nephos-global-css:';
 /** The id must not end in `.css`, or Vite would treat the module as a stylesheet. */
