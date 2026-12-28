@@ -3,16 +3,18 @@
   "task": "DSA-209",
   "gate": "review-and-merge",
   "date": "2026-12-28",
-  "owner": "helielton",
+  "owner": "helifiora",
   "command": "npx vitest run --project behaviors packages/web-components/src/a2ui",
   "exit_code": 0,
-  "sha": null,
+  "sha": "cac1aecc353a2b2b870cae784da4664dfffb62b8",
   "external_origin": null
 }
 ```
 # DSA-209 — `review-and-merge`
 
-The transports of A2UI are in `packages/web-components/src/a2ui/transports/`, in two pull requests: #352 (the contract, memory, mock, JSONL over fetch; merged on 2026-12-28 at `15b8e79`) and the second one (SSE, WebSocket and the reconnection rule of DP-T1). Each is an entry of the package: `@iatec/nephos/a2ui/transports/memory`, `mock`, `fetch-jsonl`, `sse` and `websocket`. The `sha` is filled in when the second pull request is merged.
+The transports of A2UI are in `packages/web-components/src/a2ui/transports/`, in two pull requests: #352 (the contract, memory, mock, JSONL over fetch; merged on 2026-12-28 at `15b8e79`) and the second one (SSE, WebSocket and the reconnection rule of DP-T1). Each is an entry of the package: `@iatec/nephos/a2ui/transports/memory`, `mock`, `fetch-jsonl`, `sse` and `websocket`. PR #353 (`feat/dsa-209-a2ui-sse-websocket`) was merged on 2026-12-28 (17:18:05Z), at commit `cac1aec`, by `helifiora`; its head `0238c31` is an ancestor of the integration branch, and its CI passed (Build, Test, Storybook).
+
+**No review is recorded on either pull request.** The Copilot review was requested on #352 and #353, and neither left a requested reviewer; the GitHub API lists no review. This record states the gap and does not fill it.
 
 ## What the gate asks, and its test
 
