@@ -13,6 +13,10 @@
       "types": "./dist/a2ui/index.d.ts",
       "import": "./dist/a2ui/index.js"
     },
+    "./a2ui/transports/*": {
+      "types": "./dist/a2ui/transports/*.d.ts",
+      "import": "./dist/a2ui/transports/*.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./scrollbar.css": "./dist/scrollbar.css",
     "./custom-elements.json": "./dist/custom-elements.json",
