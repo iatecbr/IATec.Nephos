@@ -298,6 +298,7 @@ read the documentation for that version.
 | `vue-router`, `@vitejs/plugin-vue` and `vue-tsc` (`devDependencies` of the root, for `apps/vue-poc`, P151) | ^5.7.6, ^6.1.2 and ^3.4.4 |
 | `lexical` and the `@lexical/*` packages (`devDependencies`, bundled into `nph-rich-text-editor`) | ^0.53.0 |
 | `d3-scale`, `d3-shape` and `d3-array` (`devDependencies`, bundled into `nph-chart`; types in `@types/d3-*`) | ^4.0.3, ^3.2.1 and ^3.2.5 |
+| `@a2ui/web_core` (`devDependencies`, pinned, bundled into `@iatec/nephos/a2ui`, P157) | 0.19.1 |
 | `typescript` | ~6.0 |
 | `@angular/core`, `common`, `forms`, `router`, `cdk`, `platform-browser`, `compiler`, `compiler-cli`, `build` and `cli` (`devDependencies` of the root, for `packages/angular`, P146) | ^22.3.4; `build` and `cli` ^22.3.2 |
 | `ng-packagr` | ^22.3.0 |

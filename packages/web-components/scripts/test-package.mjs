@@ -286,6 +286,24 @@ for (const file of distFiles) {
   }
 }
 check(BEHAVIORS_IMPORT.test("import { nextIndex } from '@iatec/nephos-behaviors/core'"), 'BEHAVIORS_IMPORT: misses a behaviors import');
+/**
+ * The specifiers a module imports: a static `import` or `export ... from` at the start of a statement, and a dynamic
+ * `import('...')`. A `from '...'` inside a string is not an import: the bundled `@a2ui/web_core` (P157) has the message
+ * "is not reachable from '${rootId}'", which a pattern that reads `from` anywhere took for one.
+ */
+function importSpecifiers(text) {
+  const statics = [...text.matchAll(/^[ \t]*(?:import|export)\b[^'"`;]*?["']([^"']+)["']/gm)].map((match) => match[1]);
+  const dynamics = [...text.matchAll(/\bimport\(\s*["']([^"']+)["']\s*\)/g)].map((match) => match[1]);
+  return [...statics, ...dynamics];
+}
+check(
+  JSON.stringify(
+    importSpecifiers(
+      "import { html } from 'lit';\nimport './a.js';\nexport { b } from \"./b.js\";\nconst c = () => import('./c.js');\nthrow new Error(`not reachable from '${rootId}'`);",
+    ),
+  ) === JSON.stringify(['lit', './a.js', './b.js', './c.js']),
+  'importSpecifiers: reads an import a module does not have, or misses one it has',
+);
 const definitions = new Map();
 for (const file of javascript) {
   const where = relative(PACKAGE_ROOT, file);
@@ -293,8 +311,7 @@ for (const file of javascript) {
   check(!/import\.meta\.env/.test(text), `${where}: still reads import.meta.env, which only a Vite consumer defines`);
   check(!/(?:from|import)\s*["'][^"']*\?inline/.test(text), `${where}: still imports a stylesheet with ?inline`);
   check(!/\/Users\/|[A-Za-z]:\\\\/.test(text), `${where}: carries a local path`);
-  for (const match of text.matchAll(/(?:from|import)\s*["']([^"']+)["']/g)) {
-    const specifier = match[1];
+  for (const specifier of importSpecifiers(text)) {
     const allowed = specifier.startsWith('.') || /^lit(\/|$)/.test(specifier) || specifier.startsWith('@fortawesome/');
     check(allowed, `${where}: imports "${specifier}", which is neither relative, lit nor @fortawesome`);
     if (specifier.startsWith('.')) {

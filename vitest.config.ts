@@ -43,7 +43,8 @@ const WAIT_FOR_TIMEOUT = 10_000;
  * they cost no iframe, no import over HTTP and no wait on a loaded agent. A file joins the list by
  * its name, `<name>.logic.test.ts`, and must import no module that touches `document` or `window`.
  */
-const NODE_TESTS = ['packages/web-components/src/components/**/*.logic.test.ts'];
+/* The A2UI core has no DOM (P157, item 4), so its tests run in Node, as the core of `packages/behaviors` does. */
+const NODE_TESTS = ['packages/web-components/src/components/**/*.logic.test.ts', 'packages/web-components/src/a2ui/core/**/*.test.ts'];
 /** A new object per project: Vitest writes the project name into each instance. */
 const browser = () => ({
   enabled: true,
