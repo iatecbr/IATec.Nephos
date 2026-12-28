@@ -11792,6 +11792,53 @@ version they can install without a tag.
 **Out of scope.** Any public registry. A policy for the next versions (a patch, a minor, a new release candidate of `5.1.0`), which `docs/release.md`
 describes only for this release. The license of the Font Awesome Pro artwork in a package, which P75 left to a later release.
 **Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
+## P157 — The A2UI feature: the official library `@a2ui/web_core`, the Nephos catalog in `src/a2ui/`, one entry of `@iatec/nephos` that the wrappers consume (extends P03, P75, P144, P145, P146, P147 and P151)
+**Technical conflict.** The A2UI v1.0 protocol (https://a2ui.org/specification/v1.0-a2ui/) lets an agent describe a surface (components, a data model, actions) as JSON
+messages that a renderer draws with its own catalog of components. Nephos has the components but no place for a protocol: no decision says where its code lives, which library
+carries the messages, how a catalog entry becomes a Nephos piece, or what reaches the Angular, React and Vue packages. The spike of DSA-205
+(`docs/operacao/evidencias/DSA-205/spike-report-2026-12-23.md`) showed that the official library renders Nephos pieces from a v1.0 `createSurface` through one adapter element per
+catalog entry, passes 909 of the 909 v1.0 conformance cases it runs, costs 146,521 bytes gzip on top of three pieces, ships with a wrong `zod` range in 0.19.0, and does not apply the
+URL security policy of the protocol (issue #4045).
+**Decision.** Answered by Helielton on 28/12/2026 (DP-A1 to DP-A3 and DP-A5 to DP-A8 of DSA-206), with the direction of 23/12/2026 recorded in DSA-205; DP-A4 is Indiane's and stays open.
+1. **The library (DP-A1).** The official `@a2ui/web_core` carries the protocol: the message processor, the surfaces and their data models, the binding of props, the v1.0
+   validation, the expressions and the functions of the basic catalog, and its universal layer of Lit elements (`A2uiLitElement`). It enters as a `devDependency` pinned to an exact
+   version (0.19.0) and is bundled into the build, as `lexical` (`nph-rich-text-editor`) and `d3-*` (`nph-chart`) are; `lit` stays a peer dependency and never enters the build.
+   `zod` is pinned to 3.25.x with an `overrides` entry of the root, because 0.19.0 declares `^4.6.6` and its binding does not work with `zod` 4 (DSA-205, item 5); the override goes away
+   with the first release that carries the fix of the A2UI repository (#4942). `@a2ui/lit` is not bundled: its `a2ui-surface` is a host, and the host of Nephos is `nph-a2ui-surface`
+   (item 4), which renders the root with `renderA2uiNode` of the universal layer; it may be used in tests as a reference host. The library is behind interfaces of the repository, so a
+   change of library does not change the public API of `@iatec/nephos/a2ui`.
+2. **What this repository implements.** On top of the library, the repository implements the part of the protocol that touches Nephos: the catalog of Nephos (one adapter element per
+   catalog entry, which binds to the A2UI node and renders the Nephos piece, and applies `weight` as `flex` on its host), the catalog JSON Schema generated from the manifest and the
+   sheets (DSA-210), the host, the transports, the trust profiles and the URL policy. The catalog of Nephos replaces the basic catalog of the library; the basic elements
+   (`a2ui-basic-*`) are not registered by `@iatec/nephos`.
+3. **Protocol versions (DP-A2).** v1.0 only. v0.9.x and v0.8 are not supported: a second catalog doubles the adapters, the schema and the tests for a version no consumer of Nephos
+   sends. The library supports the older versions, and nothing in the package registers them. (The question of DP-A2 said the Lit renderer of the library is v0.9; DSA-205 showed that the
+   v1.0 catalog is in `@a2ui/web_core` and the `a2ui-surface` of `@a2ui/lit` renders it, so that reason does not hold, and the cost of the second catalog is the reason.)
+4. **Location and exports (DP-A3).** In `@iatec/nephos`, not in a package of its own:
+   - `packages/web-components/src/a2ui/core/` wraps the message processor and the state of the library behind the interfaces of the repository. It imports only the root of
+     `@a2ui/web_core`, which has no `lit` (DSA-205: the root bundles 133 modules and none of `lit`), and no DOM, as `packages/behaviors/src/core` has none; its tests run in the `node`
+     project.
+   - `packages/web-components/src/a2ui/catalog/` holds the adapter elements, which use Lit and the universal layer of the library; `packages/web-components/src/a2ui/transports/`
+     holds the transports (item 6).
+   - The host `nph-a2ui-surface` is a component in `src/components/nph-a2ui-surface/`, with its four files (P03) and its sheet, generated into the three wrappers like any component.
+   - The package exports `./a2ui` (core and catalog) and `./a2ui/transports/*`, next to `./nph-*`. The A2UI code loads only where one of these is imported; no other entry grows.
+5. **The host without a visual of its own (DP-A4).** Open: Indiane decides. The recommendation is that `nph-a2ui-surface` has `display: contents` and draws only what existing pieces
+   draw (`nph-skeleton`, `nph-empty`, `nph-badge`, `nph-action-result`), so it needs no Figma documentation of its own. The decision moves to DSA-214, the task of the host, which is
+   blocked until it is answered; nothing of this note depends on it except that task.
+6. **Transports for 5.1 (DP-A5).** The interface `A2uiTransport`, an in-memory transport, a mock that replays recorded scenarios, JSONL over `fetch`, SSE and WebSocket. The adapters
+   for A2A, AG-UI and MCP wait for a real server. The credentials of a transport never reach the core.
+7. **Trust profiles (DP-A6).** Three profiles, `trusted`, `restricted` and `untrusted`, each with its allowed components, allowed actions, URL origins and limits (message size,
+   component count, depth, rate). `restricted` is the default, so the most restrictive configuration a consumer did not loosen applies. The URL policy of the protocol (contexts
+   `media`, `navigation` and `embed`) is applied by the repository, because the library marks the URL properties and does not enforce the marks; when the library implements #4045, a
+   pull request decides whether to move to it.
+8. **Artifacts (DP-A7).** Out of 5.1. The A2UI v1.0 defines no artifact, and the feature needs a server and a storage policy that do not exist.
+9. **The framework packages (DP-A8).** The catalog elements and the host are custom elements. `@iatec/nephos-angular`, `@iatec/nephos-react` and `@iatec/nephos-vue` import
+   `@iatec/nephos/a2ui` and host the surface in the idiom of their framework (the transport, the confirmation of actions and the toast as services or providers, the events of the host as
+   outputs), with no markup, CSS or visual of their own, as P146, P147 and P151 require (DSA-218 to DSA-220).
+10. **`AGENTS.md`.** The table "Where the agent may write" lists `packages/web-components/src/a2ui/`, and forbids `lit` and the DOM in `src/a2ui/core/`.
+**Out of scope.** Rewriting the protocol core in the repository. A package of its own for A2UI. Protocol versions before v1.0. The adapters for A2A, AG-UI and MCP. Artifacts. The
+visual of the catalog and of the host, which DSA-207 (Indiane) and DP-A4 decide. Any change to an existing component.
+**Status.** Brought in this pull request. Reviewed in the pull request that brings it; the merge is the approval.
 ---
 ## How to change one of these decisions
 
