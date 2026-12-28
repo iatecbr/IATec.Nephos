@@ -364,8 +364,7 @@ from the sheets, the manifest and the token sources into `skills/*/references/` 
 inside `@iatec/nephos` (amendment of DSA-190), with no package of their own. The generator and the skills themselves are DSA-181 to DSA-191. The skill
 `nephos-code-style` (amendment of DSA-202) is written by hand and ships the configuration of Oxfmt and Oxlint for a project that uses Nephos. Oxlint also runs on this
 repository (P154), with its own `.oxlintrc.json` and the count of its warnings in `scripts/lint-baseline.json`; Oxfmt does not: it is not a dependency here and formats none of its code.
-P157 adds the A2UI feature to `@iatec/nephos`: the official `@a2ui/web_core`, pinned and bundled as `lexical` and `d3` are, carries the v1.0 protocol, with `zod` pinned to 3.25.x by an
-override of the root until a release of the library fixes its range; the repository implements the Nephos catalog (one adapter element per catalog entry), the host
+P157 adds the A2UI feature to `@iatec/nephos`: the official `@a2ui/web_core`, pinned (0.19.1) and bundled as `lexical` and `d3` are, carries the v1.0 protocol; the repository implements the Nephos catalog (one adapter element per catalog entry), the host
 `nph-a2ui-surface`, the transports, the trust profiles and the URL policy, in `packages/web-components/src/a2ui/`, exported as `./a2ui` and `./a2ui/transports/*`. v1.0 only. The
 Angular, React and Vue packages import that entry and host the surface in the idiom of their framework, with no markup of their own.
 

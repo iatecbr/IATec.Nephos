@@ -11802,9 +11802,10 @@ URL security policy of the protocol (issue #4045).
 **Decision.** Answered by Helielton on 28/12/2026 (DP-A1 to DP-A3 and DP-A5 to DP-A8 of DSA-206), with the direction of 23/12/2026 recorded in DSA-205; DP-A4 is Indiane's and stays open.
 1. **The library (DP-A1).** The official `@a2ui/web_core` carries the protocol: the message processor, the surfaces and their data models, the binding of props, the v1.0
    validation, the expressions and the functions of the basic catalog, and its universal layer of Lit elements (`A2uiLitElement`). It enters as a `devDependency` pinned to an exact
-   version (0.19.0) and is bundled into the build, as `lexical` (`nph-rich-text-editor`) and `d3-*` (`nph-chart`) are; `lit` stays a peer dependency and never enters the build.
-   `zod` is pinned to 3.25.x with an `overrides` entry of the root, because 0.19.0 declares `^4.6.6` and its binding does not work with `zod` 4 (DSA-205, item 5); the override goes away
-   with the first release that carries the fix of the A2UI repository (#4942). `@a2ui/lit` is not bundled: its `a2ui-surface` is a host, and the host of Nephos is `nph-a2ui-surface`
+   version (0.19.1) and is bundled into the build, as `lexical` (`nph-rich-text-editor`) and `d3-*` (`nph-chart`) are; `lit` stays a peer dependency and never enters the build.
+   0.19.0, the version of the spike, declared `zod` `^4.6.6`, and its binding does not work with `zod` 4 (DSA-205, item 5); 0.19.1, published on 28/12/2026, declares `^3.25.76`
+   (the fix #4942 of the A2UI repository), so npm installs `zod` 3 under the library and no override is needed. A test of the core proves that a `@path` binding resolves to its
+   value, so a release that breaks it again fails the build. `@a2ui/lit` is not bundled: its `a2ui-surface` is a host, and the host of Nephos is `nph-a2ui-surface`
    (item 4), which renders the root with `renderA2uiNode` of the universal layer; it may be used in tests as a reference host. The library is behind interfaces of the repository, so a
    change of library does not change the public API of `@iatec/nephos/a2ui`.
 2. **What this repository implements.** On top of the library, the repository implements the part of the protocol that touches Nephos: the catalog of Nephos (one adapter element per

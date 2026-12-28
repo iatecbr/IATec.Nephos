@@ -22,7 +22,7 @@ Read with the direction of 2026-12-23 recorded in DSA-205 (the A2UI code stays i
 
 | Decision | Answer | Where it is written |
 |---|---|---|
-| DP-A1, library | The official `@a2ui/web_core`, pinned and bundled; the repository implements on top of it the part that renders the Nephos components. `@a2ui/lit` is allowed by the answer and is not bundled, because the host is `nph-a2ui-surface`. | P157, items 1 and 2 |
+| DP-A1, library | The official `@a2ui/web_core`, pinned (0.19.1) and bundled; the repository implements on top of it the part that renders the Nephos components. `@a2ui/lit` is allowed by the answer and is not bundled, because the host is `nph-a2ui-surface`. | P157, items 1 and 2 |
 | DP-A2, versions | As recommended: v1.0 only. The reason is corrected by DSA-205. | P157, item 3 |
 | DP-A3, location and exports | As recommended, in `@iatec/nephos`: `src/a2ui/`, `./a2ui` and `./a2ui/transports/*`, the host in `src/components/`. | P157, item 4 |
 | DP-A5, transports | As recommended. | P157, item 6 |
