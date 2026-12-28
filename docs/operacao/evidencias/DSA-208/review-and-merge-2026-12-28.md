@@ -3,16 +3,18 @@
   "task": "DSA-208",
   "gate": "review-and-merge",
   "date": "2026-12-28",
-  "owner": "helielton",
+  "owner": "helifiora",
   "command": "npx vitest run --project behaviors packages/web-components/src/a2ui/core",
   "exit_code": 0,
-  "sha": null,
+  "sha": "953b5773fc044d9db44de8b1725c2b4b45316209",
   "external_origin": null
 }
 ```
 # DSA-208 — `review-and-merge`
 
-The core of the A2UI v1.0 protocol is `packages/web-components/src/a2ui/core/`, over the root of `@a2ui/web_core` 0.19.1 (P157, item 1), exported as `@iatec/nephos/a2ui`. It has 31 tests in the `node` project (`core.test.ts`), which pass. The `sha` is filled in when the pull request is merged.
+The core of the A2UI v1.0 protocol is `packages/web-components/src/a2ui/core/`, over the root of `@a2ui/web_core` 0.19.1 (P157, item 1), exported as `@iatec/nephos/a2ui`. It has 31 tests in the `node` project (`core.test.ts`), which pass. PR #351 (`feat/dsa-208-a2ui-core`) was merged on 2026-12-28 (14:51:00Z), at commit `953b577`, by `helifiora`; the head `c6864c9` is an ancestor of the integration branch, and its CI passed (Build, Test, Storybook).
+
+**No review is recorded on the pull request.** The Copilot review was requested by `gh pr edit` and by the REST API, and neither left a requested reviewer; the GitHub API lists no review. This record states the gap and does not fill it.
 
 ## Each message and rule of the specification, and its test
 
