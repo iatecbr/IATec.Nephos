@@ -2,7 +2,7 @@
   /*
    * Declarations of the `@iatec/nephos` package (P70, amended by P75).
    *
-   * Emits only `.d.ts`, from the component and block sources, to `dist/components/<name>/` and
+   * Emits only `.d.ts`, from the component and block sources and the A2UI feature (`src/a2ui/`, P157), to `dist/components/<name>/` and
    * `dist/blocs/<name>/`; `scripts/build-lib.mjs` then flattens both to `dist/<name>/<name>.d.ts`:
    * the layout of the JavaScript that `vite.config.lib.ts` writes. Stories,
    * tests and demos are not part of the package. `vite/client` stays in `types`
@@ -17,13 +17,14 @@
     "outDir": "dist",
     "rootDir": "src"
   },
-  "include": ["src/components/**/*.ts", "src/blocs/**/*.ts"],
+  "include": ["src/components/**/*.ts", "src/blocs/**/*.ts", "src/a2ui/**/*.ts"],
   "exclude": [
     "src/components/**/*.test.ts",
     "src/components/**/*.stories.ts",
     "src/components/**/*.demo.ts",
     "src/blocs/**/*.test.ts",
     "src/blocs/**/*.stories.ts",
-    "src/blocs/**/*.demo.ts"
+    "src/blocs/**/*.demo.ts",
+    "src/a2ui/**/*.test.ts"
   ]
 }

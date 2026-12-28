@@ -57,6 +57,7 @@
     "version:check": "node scripts/version-lockstep.mjs --check"
   },
   "devDependencies": {
+    "@a2ui/web_core": "0.19.1",
     "@angular/build": "^22.3.2",
     "@angular/cdk": "^22.3.4",
     "@angular/cli": "^22.3.2",

@@ -8,7 +8,8 @@
  * entries share and that is not a component goes to `dist/shared/`.
  *
  * `lit` and `@fortawesome/*` are peer dependencies and never enter the build. The D3 math modules of
- * `nph-chart` (`d3-array`, `d3-scale`, `d3-shape`) are dev dependencies and ARE bundled into it (DSA-101).
+ * `nph-chart` (`d3-array`, `d3-scale`, `d3-shape`) are dev dependencies and ARE bundled into it (DSA-101), and so is
+ * `@a2ui/web_core` into the `a2ui/index` entry (P157, item 1).
  * The CSS imported with `?inline` is inlined as a string by Vite itself, and so are the
  * illustrations of `nph-empty` (a data URI, P84 amended by DSA-115): the package emits no
  * asset file. The only CSS that is not `?inline`, the global style of `nph-label` (P62.1), is
@@ -23,13 +24,17 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 /** The two source folders of the package: the components and the blocks (`src/blocs`). Both write to the same flat `dist/`. */
 const sourceDirs = [`${root}src/components`, `${root}src/blocs`];
 /** `src/components/<name>/<name>.ts` and `src/blocs/<name>/<name>.ts` are the entries of the element `<name>`. */
-const entries = Object.fromEntries(
-  sourceDirs.flatMap((dir) =>
-    readdirSync(dir, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
-      .map((entry) => [`${entry.name}/${entry.name}`, `${dir}/${entry.name}/${entry.name}.ts`]),
+const entries = {
+  ...Object.fromEntries(
+    sourceDirs.flatMap((dir) =>
+      readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && entry.name.startsWith('nph-'))
+        .map((entry) => [`${entry.name}/${entry.name}`, `${dir}/${entry.name}/${entry.name}.ts`]),
+    ),
   ),
-);
+  /* `@iatec/nephos/a2ui` (P157, item 4): one entry, so the A2UI code loads only where it is imported. */
+  'a2ui/index': `${root}src/a2ui/index.ts`,
+};
 const GLOBAL_CSS_MARKER = '\0nephos-global-css:';
 /** The id must not end in `.css`, or Vite would treat the module as a stylesheet. */
 const GLOBAL_CSS_SUFFIX = '.js';
