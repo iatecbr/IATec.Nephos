@@ -122,12 +122,16 @@ Why:
 
 - The core (`MessageProcessor`, state, node resolution, v1.0 validation, expressions, basic functions) passes 909 of 909 conformance cases it runs. Rewriting it would give up a suite of about 1,200 cases that the project keeps up to date with the specification.
 - The universal layer already does the work that is hard to get right: binding props to the data model, scoped templates, validation state, accessibility attributes and action dispatch. The adapters in the spike are about 70 lines for four components.
-- The weight of the library is bounded: 146,521 bytes gzip over three Nephos pieces, and it only loads where a surface is rendered.
+- The weight of the library is bounded: 146,521 bytes gzip over three Nephos pieces, and with its own entry (condition 2) it loads only where a surface is imported.
 
 Conditions:
 
 1. **Pin `zod` to 3.25.x** (a direct dependency or an override) in the package that uses the library, until an npm release carries #4942. Without it, binding fails silently (item 5). Re-measure the size when the release arrives, because `zod` 4 changes it.
-2. **Keep it out of the main bundle of `@iatec/nephos`.** The 146 KB gzip would reach every consumer that never renders a surface. DSA-206 decides the form (an optional entry of the package or a separate package); the spike supports either.
+2. **Same package, its own entry.** Helielton directed on 2026-12-23 that the A2UI code stays in `@iatec/nephos`, inside the web component library (`packages/web-components/src/a2ui/`, the folder DSA-208 already names), and that the Angular, React and Vue packages consume it, as DSA-218 to DSA-220 plan. The recommended form is:
+   - `@a2ui/web_core` enters as a `devDependency` bundled into the build, the same pattern as `lexical` (bundled into `nph-rich-text-editor`) and `d3-*` (bundled into `nph-chart`). The `zod` 3 pin of condition 1 then stays inside our build and never reaches the consumer's resolver.
+   - The A2UI code is published as its own subpath (for example `@iatec/nephos/a2ui` and the `nph-a2ui-surface` element of DSA-214), so the 146 KB gzip loads only where a surface is imported. `@iatec/nephos` already ships one module per element, so no other entry grows.
+   - The wrappers import that entry and add only the idiom of their framework (provider, services, outputs), with no markup or CSS of their own.
+   - The exact subpath, and whether `exports` needs a new pattern next to `./nph-*`, are for DSA-206.
 3. **One adapter per catalog entry, written in this repository** and generated from the sheet and the manifest when possible. Each adapter applies `weight` (`style.flex = String(weight)` on its host), maps `justify` (`stretch` to `start`) and renders the Nephos element. The adapter carries no markup or CSS of its own beyond the Nephos element, as `AGENTS.md` requires of framework packages.
 4. **Do not rely on `display: contents` hosts for `weight`.** A host element that is a flex item must have a real box. The adapters use `display: block` or `contents` only where the Nephos element is the item.
 5. **Apply our own URL check** (media, navigation, embed) in the adapters for any component that carries a URL, until the library implements the policy of #4045. Do not treat `x-a2ui-url-context` as enforced.
@@ -135,7 +139,12 @@ Conditions:
 
 Risks accepted: the upstream release cadence (0.19.0 shipped with a wrong `zod` range); a dependency on the A2UI repository for v1.0 changes; the v1.0 specification and the URL policy are still moving (`Status: Draft`).
 
-Open points for DSA-206: the package form (condition 2), whether `@a2ui/lit`'s `a2ui-surface` is the host or Nephos writes its own, and how `nph-grid` maps the `Grid` of the catalog (the spike mapped only `Row` and `Column`).
+Open points for DSA-206:
+
+- The subpath and the `exports` pattern of condition 2.
+- DSA-208 says the core is written in `src/a2ui/core/` with no Lit and no DOM. If the library is adopted, that task becomes the integration of `@a2ui/web_core` (its core already has no Lit outside `universal/`), not a rewrite. DSA-206 records which, and the task follows.
+- Whether `a2ui-surface` from `@a2ui/lit` is the host, or `nph-a2ui-surface` (DSA-214) hosts the surface on its own. The spike used `@a2ui/lit` only as a test host.
+- How `nph-grid` maps the `Grid` of the catalog. The spike mapped only `Row` and `Column`.
 
 ## Commands run
 
