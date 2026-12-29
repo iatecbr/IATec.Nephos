@@ -6,7 +6,7 @@
   "owner": "helielton",
   "command": "npx vitest run --project behaviors packages/web-components/src/a2ui/core",
   "exit_code": 0,
-  "sha": null,
+  "sha": "1d91c617242b8d7e394541f1c19c1b1a98b27fe7",
   "external_origin": null
 }
 ```
@@ -32,3 +32,5 @@ The threats of an agent that sends A2UI to a Nephos renderer, an agent that may 
 | T14 | The credentials of the transport reach the agent's payload or the core. | They stay inside the transport (DSA-209). | transports.test.ts › keeps its credentials (each transport) |
 
 Out of this review, as the task says: the authentication of the agent and of the user, which belong to the transport and the application.
+
+Merged in PR #355 on 2026-12-29 (12:58:06Z), at commit `1d91c61`, by `helifiora`; the head `a2c71dc` is an ancestor of the integration branch. The first run of its CI (build 673229) failed on a 60 s timeout of the `Documentation` story of `nph-scheduler`, which the pull request does not touch, on an agent with a load of 88 on 8 cores; the test stage, run again with no change, passed. **No review is recorded on the pull request.**
