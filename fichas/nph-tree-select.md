@@ -347,6 +347,7 @@ tokens:
   panel_max_height: tree-select/panel-max-height
   panel_width: "tree-select/panel-width in single and search; tree-select/panel-width-multiple in multiple; the field width when it is larger"
   panel_offset: tree-select/panel-offset
+  panel_item_hover: "tree-select/item-background-hover, in place of tree/item-background-hover; the label in tree/item-foreground-hover"
   panel_shadow: elevation/dropdown
   tree: "tree/* of nph-tree: tree/padding around the rows, tree/item-height, tree/indent, the focus of the item; the balloon of a cut label is the nph-tooltip"
   skeleton: skeleton/background
@@ -398,7 +399,7 @@ anti_patterns:
   - "Writing the data as children."
   - "Fixing the width in pixels."
 sources:
-  design_md: "design.md, tree-select/*, layout/input-width, layout/multi-combobox-width, layout/max-list-height, color/popover, color/border-subtle, color/skeleton, skeleton/background, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/background, color/muted, color/muted-foreground, color/foreground, color/accent, color/primary-surface, color/primary-on-surface, status/error, focus/*, state/disabled-opacity, control/height-*, space/control-padding, space/inline, space/inline-tight, radius/control, radius/container, radius/full, border/width, elevation/dropdown, text/body-md and text/label-sm; select/*, combobox/* and multi-combobox/* border and height in the token source"
+  design_md: "design.md, tree-select/*, layout/input-width, layout/multi-combobox-width, layout/max-list-height, color/popover, color/border-subtle, color/skeleton, skeleton/background, color/input, color/field-border, color/field-border-bottom, color/input-hover, color/background, color/muted, color/muted-foreground, color/foreground, color/primary-surface, color/primary-on-surface, status/error, focus/*, state/disabled-opacity, control/height-*, space/control-padding, space/inline, space/inline-tight, radius/control, radius/container, radius/full, border/width, elevation/dropdown, text/body-md and text/label-sm; select/*, combobox/* and multi-combobox/* border and height in the token source"
   decision: "P138 — API and semantics of nph-tree-select; the tree rows are shared with nph-tree as a module (the same path as P95), the form pattern is P80 and the field contract is P83"
   tests: "packages/web-components/src/components/nph-tree-select/nph-tree-select.test.ts"
   usage_evidence: "the Examples story of the nph-tree-select Validation page"
@@ -564,8 +565,8 @@ shadow root of another element.
 | Arrow area | No background and no divider, also when disabled; the field background shows through it |
 | Text | `text/body-md`, `<piece>/foreground`; the placeholder in `<piece>/muted-foreground` |
 | Chip | `multi-combobox/chip-background`; `radius/full`; horizontal padding `space/inline`; gap `space/inline-tight`; the label `text/label-sm` in `multi-combobox/chip-foreground` |
-| Panel | `tree-select/panel-background`, `tree-select/panel-border`, `tree-select/panel-border-width`, `tree-select/panel-radius`, `tree-select/panel-max-height`, `tree-select/panel-offset`, `tree-select/panel-width`, `tree-select/panel-width-multiple`; shadow `elevation/dropdown` |
-| Tree | The `tree/*` tokens of `nph-tree`, by the shared rows; the balloon of a cut label is the `nph-tooltip` |
+| Panel | `tree-select/panel-background`, `tree-select/panel-border`, `tree-select/panel-border-width`, `tree-select/panel-radius`, `tree-select/panel-max-height`, `tree-select/panel-offset`, `tree-select/panel-width`, `tree-select/panel-width-multiple`; the item on hover in `tree-select/item-background-hover`; shadow `elevation/dropdown` |
+| Tree | The `tree/*` tokens of `nph-tree`, by the shared rows, except the hover background, which is `tree-select/item-background-hover`; the balloon of a cut label is the `nph-tooltip` |
 | First load | `skeleton/background` |
 | Focus | `focus/border`, `focus/halo`, `focus/halo-error`, `focus/ring-width`, `focus/radius-control` |
 | Disabled | `state/disabled-opacity` on `<piece>/background-disabled` |
@@ -626,7 +627,7 @@ ancestors.
   `layout/multi-combobox-width`, `layout/max-list-height`, `color/popover`,
   `color/border-subtle`, `color/skeleton`, `skeleton/background`, `color/input`,
   `color/field-border`, `color/field-border-bottom`, `color/input-hover`, `color/background`, `color/muted`, `color/muted-foreground`,
-  `color/foreground`, `color/accent`, `color/primary-surface`, `color/primary-on-surface`,
+  `color/foreground`, `color/primary-surface`, `color/primary-on-surface`,
   `status/error`, `focus/*`, `state/disabled-opacity`, `control/height-*`,
   `space/control-padding`, `space/inline`, `space/inline-tight`, `radius/control`,
   `radius/container`, `radius/full`, `border/width`, `elevation/dropdown`, `text/body-md` and

@@ -395,6 +395,13 @@
   max-block-size: var(--nph-tree-select-panel-max-height);
   overflow-y: auto;
 }
+/*
+ * Inside the panel the item hovers in the color of the lists of the family (`nph-select`, `nph-combobox`), not in
+ * the one of the loose `nph-tree`. The selector is the hover of `nph-tree.rows.css`, only within the panel.
+ */
+.panel .item:not([aria-disabled='true'], [data-selected], [data-focus], :focus-visible):hover .face {
+  background-color: var(--nph-tree-select-item-background-hover);
+}
 /* Reduced motion: opacity only. */
 @media (prefers-reduced-motion: reduce) {
   .panel,

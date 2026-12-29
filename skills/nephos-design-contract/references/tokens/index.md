@@ -2,7 +2,7 @@
 
 # Index of the semantic tokens
 
-Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1877 semantic tokens in 90 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
+Pick the group by what you are painting or spacing, then read its file for the CSS name, the value and when to use it. 1878 semantic tokens in 90 groups. A token with no guidance is a gap in `design.md`: ask, never invent.
 
 | Group | Tokens | With guidance |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Pick the group by what you are painting or spacing, then read its file for the C
 | [`toolbar`](toolbar.md) | 15 | 0 |
 | [`tooltip`](tooltip.md) | 2 | 0 |
 | [`tree`](tree.md) | 28 | 0 |
-| [`tree-select`](tree-select.md) | 8 | 0 |
+| [`tree-select`](tree-select.md) | 9 | 0 |
 | [`tree-table`](tree-table.md) | 26 | 0 |
 
 The core (306) and theme (18) tokens are not consumable: see [not-consumable.md](not-consumable.md).

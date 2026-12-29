@@ -2037,6 +2037,7 @@
   --nph-tree-icon-foreground-selected: var(--nph-color-primary-text);
   --nph-tree-focus-border: var(--nph-focus-border);
   --nph-tree-focus-halo: var(--nph-focus-halo);
+  --nph-tree-select-item-background-hover: var(--nph-color-primary-surface);
   --nph-panel-menu-subgroup-foreground-open: var(--nph-color-primary-text);
   --nph-panel-menu-subgroup-background-hover: var(--nph-color-primary-surface);
   --nph-panel-menu-focus-border: var(--nph-focus-border);

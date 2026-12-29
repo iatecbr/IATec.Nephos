@@ -484,6 +484,18 @@ describe('single', () => {
     expect(activeKey(element)).toBe('docs');
   });
 
+  it('hover paints the item with tree-select/item-background-hover, the color of the option of nph-select', async () => {
+    const element = await mount({ expanded: ['docs'] });
+    await open(element);
+    await userEvent.hover(row(element, 'reports'));
+    await settle(element);
+    const face = row(element, 'reports').querySelector('.face') as HTMLElement;
+    const color = getComputedStyle(face).backgroundColor;
+    expect(color).toBe(resolved('background-color', '--nph-tree-select-item-background-hover'));
+    expect(color).toBe(resolved('background-color', '--nph-select-option-background-hover'));
+    expect(color).not.toBe(resolved('background-color', '--nph-tree-item-background-hover'));
+  });
+
   it('the active item draws the focus of the tree item by the keyboard only', async () => {
     const element = await mount();
     await open(element);
@@ -1023,9 +1035,9 @@ describe('token contract', () => {
     for (const name of used) expect(tokensCss, name).toContain(`${name}:`);
   });
 
-  it('consumes every one of the eight tree-select/* tokens', () => {
+  it('consumes every one of the nine tree-select/* tokens', () => {
     const declared = [...new Set([...tokensCss.matchAll(/(--nph-tree-select-[a-z0-9-]+):/g)].map((match) => match[1] ?? ''))];
-    expect(declared).toHaveLength(8);
+    expect(declared).toHaveLength(9);
     for (const name of declared) expect(used, name).toContain(name);
   });
 

@@ -2,7 +2,7 @@
 
 # Tokens: tree-select
 
-- Tokens: 8 in 8 row(s); 0 row(s) have guidance in the header of `design.md`.
+- Tokens: 9 in 9 row(s); 0 row(s) have guidance in the header of `design.md`.
 - A row without guidance is a gap in the header, not a permission: ask, never invent a use.
 - Sheet: [fichas/nph-tree-select.md](../../../../fichas/nph-tree-select.md); it lists the tokens the component consumes.
 
@@ -16,3 +16,4 @@
 | `tree-select/panel-offset` | `--nph-tree-select-panel-offset` | `core/space/100` | (no guidance in design.md) |  |
 | `tree-select/panel-width` | `--nph-tree-select-panel-width` | `layout/input-width` | (no guidance in design.md) |  |
 | `tree-select/panel-width-multiple` | `--nph-tree-select-panel-width-multiple` | `layout/multi-combobox-width` | (no guidance in design.md) |  |
+| `tree-select/item-background-hover` | `--nph-tree-select-item-background-hover` | `color/primary-surface` | (no guidance in design.md) |  |
