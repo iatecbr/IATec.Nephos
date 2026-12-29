@@ -7,6 +7,8 @@ export {
   type A2uiCatalog,
   type A2uiCore,
   type A2uiCoreOptions,
+  type A2uiLocalWarning,
+  type A2uiRendererDataModel,
   type A2uiErrorCode,
   type A2uiErrorMessage,
   type A2uiNodeSnapshot,
